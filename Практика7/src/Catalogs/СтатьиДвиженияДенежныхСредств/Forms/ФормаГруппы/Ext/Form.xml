@@ -4,39 +4,20 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Folders</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<ButtonGroup name="ГруппаГлобальныеКоманды" id="23">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Глобальные команды</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="24"/>
-				<ChildItems>
-					<Button name="ФормаОбщаяКомандаИсторияИзменений" id="29">
-						<Type>CommandBarButton</Type>
-						<Visible>false</Visible>
-						<CommandName>CommonCommand.ИсторияИзменений</CommandName>
-						<DataPath>Объект.Ref</DataPath>
-						<RepresentationInContextMenu>OnlyInContextMenu</RepresentationInContextMenu>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="30"/>
-					</Button>
-					<Button name="ФормаОбщаяКомандаДополнительныеСведенияКоманднаяПанель" id="31">
-						<Type>CommandBarButton</Type>
-						<Visible>false</Visible>
-						<CommandName>CommonCommand.ДополнительныеСведенияКоманднаяПанель</CommandName>
-						<DataPath>Объект.Ref</DataPath>
-						<RepresentationInContextMenu>OnlyInContextMenu</RepresentationInContextMenu>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаОбщаяКомандаДополнительныеСведенияКоманднаяПанельРасширеннаяПодсказка" id="32"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
+			<Button name="ФормаИзменитьФорму" id="12">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="13"/>
+			</Button>
+			<Button name="ФормаСправка" id="14">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="15"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -44,40 +25,54 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="Наименование" id="3">
-			<DataPath>Объект.Description</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="11"/>
-		</InputField>
-		<InputField name="Код" id="1">
-			<DataPath>Объект.Code</DataPath>
-			<UserVisible>
-				<xr:Common>false</xr:Common>
-			</UserVisible>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="10"/>
-		</InputField>
+		<UsualGroup name="СтандартныеРеквизиты" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Стандартные реквизиты</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СтандартныеРеквизитыExtendedTooltip" id="8"/>
+			<ChildItems>
+				<InputField name="Наименование" id="3">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="11"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="10"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
 		<InputField name="Родитель" id="5">
 			<DataPath>Объект.Parent</DataPath>
 			<EditMode>EnterOnInput</EditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
 			<AutoEditMode>true</AutoEditMode>
 			<AutoMarkIncomplete>true</AutoMarkIncomplete>
 			<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
-			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="9"/>
+			<ExtendedTooltip name="РодительExtendedTooltip" id="9"/>
 		</InputField>
 		<InputField name="Описание" id="16">
 			<DataPath>Объект.Описание</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<Height>3</Height>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MaxWidth>50</MaxWidth>
 			<AutoMaxHeight>false</AutoMaxHeight>
-			<MaxHeight>3</MaxHeight>
-			<VerticalStretch>false</VerticalStretch>
+			<MaxHeight>6</MaxHeight>
 			<MultiLine>true</MultiLine>
 			<InputHint>
 				<v8:item>

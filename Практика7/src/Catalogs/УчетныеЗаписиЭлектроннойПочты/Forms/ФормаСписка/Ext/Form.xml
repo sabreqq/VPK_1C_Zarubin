@@ -2,23 +2,54 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ПоказыватьНедействительных" id="57">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="58"/>
-			</Button>
-		</ChildItems>
+	<MobileDeviceCommandBarContent>
+		<xr:Item>
+			<xr:Presentation/>
+			<xr:CheckState>0</xr:CheckState>
+			<xr:Value xsi:type="xs:string">КоманднаяПанель</xr:Value>
+		</xr:Item>
+	</MobileDeviceCommandBarContent>
+	<AutoCommandBar name="Форма_КоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаПользовательскихНастроек" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПользовательскихНастроекРасширеннаяПодсказка" id="28"/>
+		</UsualGroup>
+		<CommandBar name="КоманднаяПанель" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<CommandSource>Form</CommandSource>
+			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<Button name="ПоказыватьНедействительных" id="51">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
+					<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+					<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="52"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
@@ -31,7 +62,6 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -45,10 +75,11 @@
 			<ShowRoot>true</ShowRoot>
 			<AllowRootChoice>false</AllowRootChoice>
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>ГруппаПользовательскихНастроек</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
-			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="10"/>
+			<ContextMenu name="Список_КонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="Список_КоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="10"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="31">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -75,7 +106,6 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="Наименование" id="4">
@@ -87,24 +117,22 @@
 							<v8:content>Наименование</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>30</Width>
 					<HorizontalStretch>true</HorizontalStretch>
-					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="11"/>
+					<ContextMenu name="Наименование_КонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="11"/>
 				</LabelField>
 				<LabelField name="ИмяПользователя" id="6">
 					<DataPath>Список.ИмяПользователя</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Имя отправителя</v8:content>
+							<v8:content>Имя пользователя</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ИмяПользователяКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="ИмяПользователяРасширеннаяПодсказка" id="12"/>
+					<Width>20</Width>
+					<ContextMenu name="ИмяПользователя_КонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="ИмяПользователяExtendedTooltip" id="12"/>
 				</LabelField>
 				<LabelField name="АдресЭлектроннойПочты" id="8">
 					<DataPath>Список.АдресЭлектроннойПочты</DataPath>
@@ -114,25 +142,15 @@
 							<v8:content>Адрес почты</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="АдресЭлектроннойПочтыКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="АдресЭлектроннойПочтыРасширеннаяПодсказка" id="13"/>
-				</LabelField>
-				<LabelField name="ВладелецУчетнойЗаписи" id="43">
-					<DataPath>Список.ВладелецУчетнойЗаписи</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ВладелецУчетнойЗаписиКонтекстноеМеню" id="44"/>
-					<ExtendedTooltip name="ВладелецУчетнойЗаписиРасширеннаяПодсказка" id="45"/>
+					<Width>20</Width>
+					<ContextMenu name="АдресЭлектроннойПочты_КонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="АдресЭлектроннойПочтыExtendedTooltip" id="13"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="24">
 					<DataPath>Список.Ссылка</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="25"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="26"/>
 				</LabelField>
@@ -151,7 +169,7 @@
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
+				<DynamicDataRead>false</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
 	СправочникУчетныеЗаписиЭлектроннойПочты.Ссылка КАК Ссылка,
 	СправочникУчетныеЗаписиЭлектроннойПочты.ПометкаУдаления КАК ПометкаУдаления,
@@ -183,6 +201,136 @@
 	Справочник.УчетныеЗаписиЭлектроннойПочты КАК СправочникУчетныеЗаписиЭлектроннойПочты
 		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Пользователи КАК Пользователи
 		ПО СправочникУчетныеЗаписиЭлектроннойПочты.ВладелецУчетнойЗаписи = Пользователи.Ссылка</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Наименование</dcssch:dataPath>
+					<dcssch:field>Наименование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Недействителен</dcssch:dataPath>
+					<dcssch:field>Недействителен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьЧислоПопытокУзнатьИдентификаторОтправленногоПисьма</dcssch:dataPath>
+					<dcssch:field>УдалитьЧислоПопытокУзнатьИдентификаторОтправленногоПисьма</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПриОтправкеПисемТребуетсяАвторизация</dcssch:dataPath>
+					<dcssch:field>ПриОтправкеПисемТребуетсяАвторизация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтправлятьСкрытыеКопииПисемНаЭтотАдрес</dcssch:dataPath>
+					<dcssch:field>ОтправлятьСкрытыеКопииПисемНаЭтотАдрес</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АвторизацияСПомощьюПочтовогоСервиса</dcssch:dataPath>
+					<dcssch:field>АвторизацияСПомощьюПочтовогоСервиса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПользовательSMTP</dcssch:dataPath>
+					<dcssch:field>ПользовательSMTP</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтредактированныеПредопределенныеРеквизиты</dcssch:dataPath>
+					<dcssch:field>ОтредактированныеПредопределенныеРеквизиты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПочтовогоСервиса</dcssch:dataPath>
+					<dcssch:field>ИмяПочтовогоСервиса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
+					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьДляОтправки</dcssch:dataPath>
+					<dcssch:field>ИспользоватьДляОтправки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИмяПользователя</dcssch:dataPath>
+					<dcssch:field>ИмяПользователя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресЭлектроннойПочты</dcssch:dataPath>
+					<dcssch:field>АдресЭлектроннойПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВремяОжидания</dcssch:dataPath>
+					<dcssch:field>ВремяОжидания</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьДляПолучения</dcssch:dataPath>
+					<dcssch:field>ИспользоватьДляПолучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьЗащищенноеСоединениеДляВходящейПочты</dcssch:dataPath>
+					<dcssch:field>ИспользоватьЗащищенноеСоединениеДляВходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИспользоватьЗащищенноеСоединениеДляИсходящейПочты</dcssch:dataPath>
+					<dcssch:field>ИспользоватьЗащищенноеСоединениеДляИсходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОставлятьКопииСообщенийНаСервере</dcssch:dataPath>
+					<dcssch:field>ОставлятьКопииСообщенийНаСервере</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПериодХраненияСообщенийНаСервере</dcssch:dataPath>
+					<dcssch:field>ПериодХраненияСообщенийНаСервере</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Пользователь</dcssch:dataPath>
+					<dcssch:field>Пользователь</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПортСервераВходящейПочты</dcssch:dataPath>
+					<dcssch:field>ПортСервераВходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПортСервераИсходящейПочты</dcssch:dataPath>
+					<dcssch:field>ПортСервераИсходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПротоколВходящейПочты</dcssch:dataPath>
+					<dcssch:field>ПротоколВходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СерверВходящейПочты</dcssch:dataPath>
+					<dcssch:field>СерверВходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СерверИсходящейПочты</dcssch:dataPath>
+					<dcssch:field>СерверИсходящейПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВладелецУчетнойЗаписи</dcssch:dataPath>
+					<dcssch:field>ВладелецУчетнойЗаписи</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТребуетсяВходНаСерверПередОтправкой</dcssch:dataPath>
+					<dcssch:field>ТребуетсяВходНаСерверПередОтправкой</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
+					<dcssch:field>Предопределенный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВладелецНедействителен</dcssch:dataPath>
+					<dcssch:field>ВладелецНедействителен</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Владелец недействителен</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
 				<MainTable>Catalog.УчетныеЗаписиЭлектроннойПочты</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -241,7 +389,6 @@
 			</ToolTip>
 			<Action>ПоказыватьНедействительных</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 	</Commands>
 </Form>

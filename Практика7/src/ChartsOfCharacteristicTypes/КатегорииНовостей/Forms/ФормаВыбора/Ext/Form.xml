@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
@@ -11,12 +10,12 @@
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Item.Список.StandardCommand.Choose</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="25"/>
+				<ExtendedTooltip name="ФормаВыбратьExtendedTooltip" id="25"/>
 			</Button>
 			<Button name="ФормаКомандаОбновитьССервера" id="20">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.КомандаОбновитьССервера</CommandName>
-				<ExtendedTooltip name="ФормаКомандаОбновитьССервераРасширеннаяПодсказка" id="26"/>
+				<ExtendedTooltip name="ФормаКомандаОбновитьССервераExtendedTooltip" id="26"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -26,8 +25,21 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelDecoration name="ДекорацияТребуетсяОбновлениеССервера" id="22">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<VerticalAlign>Top</VerticalAlign>
+			<ContextMenu name="ДекорацияТребуетсяОбновлениеССервераКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ДекорацияТребуетсяОбновлениеССервераExtendedTooltip" id="27"/>
+			<Events>
+				<Event name="URLProcessing">ДекорацияТребуетсяОбновлениеССервераОбработкаНавигационнойСсылки</Event>
+			</Events>
+		</LabelDecoration>
 		<Table name="Список" id="1">
 			<Representation>Tree</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<ReadOnly>true</ReadOnly>
 			<DefaultItem>true</DefaultItem>
 			<ChangeRowSet>false</ChangeRowSet>
@@ -41,10 +53,9 @@
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
+			<SearchStringLocation>None</SearchStringLocation>
 			<ViewStatusLocation>None</ViewStatusLocation>
 			<SearchControlLocation>None</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -60,8 +71,10 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="28"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="28"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="34">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -90,13 +103,13 @@
 				<LabelField name="Код" id="5">
 					<DataPath>Список.Code</DataPath>
 					<ContextMenu name="КодКонтекстноеМеню" id="6"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="29"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="29"/>
 				</LabelField>
 				<LabelField name="Наименование" id="8">
 					<DataPath>Список.Description</DataPath>
 					<Width>40</Width>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="30"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="30"/>
 				</LabelField>
 				<LabelField name="ТипЗначенияВспомогательный" id="11">
 					<DataPath>Список.ТипЗначенияВспомогательный</DataPath>
@@ -133,11 +146,12 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Автоматически</v8:content>
+							<v8:content>Заполняется
+автоматически?</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="ЗаполняетсяАвтоматическиКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="ЗаполняетсяАвтоматическиРасширеннаяПодсказка" id="32"/>
+					<ExtendedTooltip name="ЗаполняетсяАвтоматическиExtendedTooltip" id="32"/>
 				</CheckBoxField>
 				<LabelField name="ТребуетсяОбновление" id="17">
 					<DataPath>Список.ТребуетсяОбновление</DataPath>
@@ -148,7 +162,7 @@
 						</v8:item>
 					</Title>
 					<ContextMenu name="ТребуетсяОбновлениеКонтекстноеМеню" id="18"/>
-					<ExtendedTooltip name="ТребуетсяОбновлениеРасширеннаяПодсказка" id="33"/>
+					<ExtendedTooltip name="ТребуетсяОбновлениеExtendedTooltip" id="33"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="46">
 					<DataPath>Список.Ref</DataPath>
@@ -283,10 +297,15 @@
 					<v8:content>Обновить с сервера</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЗагрузитьКлассификаторы</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
 			<Action>КомандаОбновитьССервера</Action>
 			<FunctionalOptions>
 				<Item>FunctionalOption.РазрешенаРаботаСНовостямиЧерезИнтернет</Item>
 			</FunctionalOptions>
+			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>

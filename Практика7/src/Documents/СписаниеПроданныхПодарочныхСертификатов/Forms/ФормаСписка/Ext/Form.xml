@@ -5,7 +5,6 @@
 	<CommandSet>
 		<ExcludedCommand>Delete</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаВажныеКоманды" id="36">
@@ -32,13 +31,6 @@
 						<Representation>Picture</Representation>
 						<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="43"/>
 					</Popup>
-					<Button name="ФормаОбщаяКомандаОтчетПоДвижениям" id="76">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ОтчетПоДвижениям</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаОбщаяКомандаОтчетПоДвижениямРасширеннаяПодсказка" id="77"/>
-					</Button>
 				</ChildItems>
 			</ButtonGroup>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="44">
@@ -51,6 +43,13 @@
 				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
 				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="45"/>
 				<ChildItems>
+					<Button name="ОбщаяКомандаОтчетПоДвижениям" id="54">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.ОтчетПоДвижениям</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ОбщаяКомандаОтчетПоДвижениямРасширеннаяПодсказка" id="55"/>
+					</Button>
 					<Popup name="ПодменюЗаполнить" id="48">
 						<Title>
 							<v8:item>
@@ -62,26 +61,23 @@
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
-			<Button name="ФормаИзменитьФорму" id="69">
+			<Button name="ФормаИзменитьФорму" id="50">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="70"/>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="51"/>
 			</Button>
-			<Button name="ФормаСправка" id="67">
+			<Button name="ФормаСправка" id="52">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Help</CommandName>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="68"/>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="53"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
-	<Events>
-		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
-	</Events>
 	<ChildItems>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
@@ -98,7 +94,6 @@
 			<CommandSet>
 				<ExcludedCommand>Delete</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -112,9 +107,12 @@
 			<ShowRoot>true</ShowRoot>
 			<AllowRootChoice>false</AllowRootChoice>
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>1:02023637-7868-4a5f-8576-835a76e0c9ba</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -144,9 +142,6 @@
 				<LabelField name="Дата" id="16">
 					<DataPath>Список.Date</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<Width>9</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Format>
@@ -160,9 +155,6 @@
 				</LabelField>
 				<LabelField name="Номер" id="19">
 					<DataPath>Список.Number</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="НомерКонтекстноеМеню" id="20"/>
@@ -173,9 +165,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="24"/>
 				</LabelField>
@@ -190,9 +179,6 @@
 							<v8:content>Подразделение</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="СтруктурнаяЕдиницаКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="СтруктурнаяЕдиницаРасширеннаяПодсказка" id="27"/>
 				</LabelField>
@@ -201,9 +187,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="30"/>
 				</LabelField>
@@ -212,9 +195,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="АвторКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="33"/>
 				</LabelField>
@@ -223,9 +203,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="57"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="58"/>
 				</LabelField>

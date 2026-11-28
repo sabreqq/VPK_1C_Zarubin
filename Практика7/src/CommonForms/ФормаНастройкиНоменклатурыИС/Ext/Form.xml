@@ -3,35 +3,40 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Параметры номенклатуры ИС</v8:content>
+			<v8:content>Параметры номенклатуры ИС МП</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<ChildItems>
-			<Button name="ФормаВыбрать" id="250">
+			<Button name="ФормаЗаписатьИЗакрыть" id="3">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
+				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="251"/>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="4"/>
 			</Button>
-			<Button name="ФормаОтмена" id="248">
+			<Button name="ФормаСправка" id="1">
 				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Отмена</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="249"/>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаЗакрытьБезСохранения" id="219">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗакрытьБезСохранения</CommandName>
+				<ExtendedTooltip name="ФормаЗакрытьБезСохраненияРасширеннаяПодсказка" id="220"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
@@ -45,7 +50,7 @@
 			</Title>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ГруппаВариантыЕдиницыИзмеренияРасширеннаяПодсказка" id="155"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаВариантыЕдиницыИзмеренияОтступ" id="179">
@@ -106,8 +111,6 @@
 								<RadioButtonField name="ВариантЕдиницыИзмеренияУпаковка" id="158">
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -158,8 +161,6 @@
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<Shortcut>Ctrl+S</Shortcut>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -185,8 +186,7 @@
 								<InputField name="ПотребительскаяУпаковка" id="245">
 									<DataPath>ПотребительскаяУпаковка</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<Width>10</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<DropListButton>false</DropListButton>
 									<ChoiceButton>true</ChoiceButton>
@@ -226,8 +226,6 @@
 								<RadioButtonField name="ВариантЕдиницыИзмеренияЧастьУпаковки" id="174">
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -259,11 +257,15 @@
 										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<SpinButton>true</SpinButton>
 									<ContextMenu name="ПолеКоличествоЧастичноеВыбытиеКонтекстноеМеню" id="205"/>
-									<ExtendedTooltip name="ПолеКоличествоЧастичноеВыбытиеРасширеннаяПодсказка" id="206"/>
+									<ExtendedTooltip name="ПолеКоличествоЧастичноеВыбытиеРасширеннаяПодсказка" id="206">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>ед.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 									<Events>
 										<Event name="OnChange">ПолеКоличествоЧастичноеВыбытиеПриИзменении</Event>
 									</Events>
@@ -295,8 +297,6 @@
 								<RadioButtonField name="ВариантЕдиницыИзмеренияБлокКороб" id="166">
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -329,11 +329,15 @@
 									</Title>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<SpinButton>true</SpinButton>
 									<ContextMenu name="ПолеКоличествоКоробКонтекстноеМеню" id="208"/>
-									<ExtendedTooltip name="ПолеКоличествоКоробРасширеннаяПодсказка" id="209"/>
+									<ExtendedTooltip name="ПолеКоличествоКоробРасширеннаяПодсказка" id="209">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>шт.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 									<Events>
 										<Event name="OnChange">ПолеКоличествоКоробПриИзменении</Event>
 									</Events>
@@ -366,8 +370,6 @@
 								<RadioButtonField name="ВариантЕдиницыИзмеренияИмеетФиксированныйВес" id="195">
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -394,11 +396,15 @@
 									<DataPath>ПолеКоличествоФиксированныйВес</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<SpinButton>true</SpinButton>
 									<ContextMenu name="ПолеКоличествоФиксированныйВесКонтекстноеМеню" id="211"/>
-									<ExtendedTooltip name="ПолеКоличествоФиксированныйВесРасширеннаяПодсказка" id="212"/>
+									<ExtendedTooltip name="ПолеКоличествоФиксированныйВесРасширеннаяПодсказка" id="212">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>ед.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 									<Events>
 										<Event name="OnChange">ПолеКоличествоФиксированныйВесПриИзменении</Event>
 									</Events>
@@ -431,8 +437,6 @@
 								<RadioButtonField name="ВариантЕдиницыИзмеренияТребуетсяВзвешивание" id="169">
 									<DataPath>ВариантИспользованияЕдиницыХранения</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -470,7 +474,7 @@
 			</Title>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ГруппаВариантыУчетаЧастичногоВыбытияРасширеннаяПодсказка" id="30"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаВариантыУчетаЧастичногоВыбытияОтступ" id="186">
@@ -533,8 +537,6 @@
 									<DataPath>ВариантЧастичногоВыбытия</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -587,8 +589,6 @@
 									<DataPath>ВариантЧастичногоВыбытия</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -646,8 +646,6 @@
 									<DataPath>ВариантЧастичногоВыбытия</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<RadioButtonType>Auto</RadioButtonType>
 									<ChoiceList>
 										<xr:Item>
@@ -681,10 +679,15 @@
 										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ПолеКоличествоУпаковкаКонтекстноеМеню" id="214"/>
-									<ExtendedTooltip name="ПолеКоличествоУпаковкаРасширеннаяПодсказка" id="215"/>
+									<ExtendedTooltip name="ПолеКоличествоУпаковкаРасширеннаяПодсказка" id="215">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>ед.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 									<Events>
 										<Event name="OnChange">ПолеКоличествоУпаковкаПриИзменении</Event>
 									</Events>
@@ -709,7 +712,6 @@
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
-									<ShowTitle>true</ShowTitle>
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="ГруппаСтраницаНесколькоРасширеннаяПодсказка" id="120"/>
 									<ChildItems>
@@ -758,8 +760,6 @@
 												<InputField name="НастройкиНоменклатурыНомерСтроки" id="109">
 													<DataPath>НастройкиНоменклатуры.НомерСтроки</DataPath>
 													<ReadOnly>true</ReadOnly>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
 													<Width>3</Width>
 													<ContextMenu name="НастройкиНоменклатурыНомерСтрокиКонтекстноеМеню" id="110"/>
 													<ExtendedTooltip name="НастройкиНоменклатурыНомерСтрокиРасширеннаяПодсказка" id="111"/>
@@ -772,14 +772,11 @@
 														</v8:item>
 													</Title>
 													<Group>Horizontal</Group>
-													<ShowTitle>true</ShowTitle>
 													<ShowInHeader>true</ShowInHeader>
 													<ExtendedTooltip name="НастройкиНоменклатурыГруппаУпаковкаРасширеннаяПодсказка" id="142"/>
 													<ChildItems>
 														<InputField name="НастройкиНоменклатурыХарактеристика" id="235">
 															<DataPath>НастройкиНоменклатуры.Характеристика</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="НастройкиНоменклатурыХарактеристикаКонтекстноеМеню" id="236"/>
 															<ExtendedTooltip name="НастройкиНоменклатурыХарактеристикаРасширеннаяПодсказка" id="237"/>
 															<Events>
@@ -796,7 +793,6 @@
 														</v8:item>
 													</Title>
 													<Group>Horizontal</Group>
-													<ShowTitle>true</ShowTitle>
 													<ShowInHeader>true</ShowInHeader>
 													<ExtendedTooltip name="НастройкиНоменклатурыГруппаИспользуемаяНоменклатураРасширеннаяПодсказка" id="144"/>
 													<ChildItems>
@@ -808,13 +804,11 @@
 																</v8:item>
 															</Title>
 															<Group>InCell</Group>
-															<ShowTitle>true</ShowTitle>
 															<ExtendedTooltip name="НастройкиНоменклатурыГруппаНоменклатураЧастичногоВыбытияРасширеннаяПодсказка" id="116"/>
 															<ChildItems>
 																<InputField name="НастройкиНоменклатурыНоменклатураЧастичногоВыбытия" id="100">
 																	<DataPath>НастройкиНоменклатуры.НоменклатураЧастичногоВыбытия</DataPath>
-																	<EditMode>EnterOnInput</EditMode>
-																	<AutoEditMode>true</AutoEditMode>
+																	<MarkRequiredComplete>true</MarkRequiredComplete>
 																	<CreateButton>false</CreateButton>
 																	<AutoMarkIncomplete>true</AutoMarkIncomplete>
 																	<ContextMenu name="НастройкиНоменклатурыНоменклатураЧастичногоВыбытияКонтекстноеМеню" id="101"/>
@@ -827,8 +821,6 @@
 																<InputField name="НастройкиНоменклатурыЕдиницаИзмерения" id="112">
 																	<DataPath>НастройкиНоменклатуры.ЕдиницаИзмеренияЧастичногоВыбытия</DataPath>
 																	<ReadOnly>true</ReadOnly>
-																	<EditMode>EnterOnInput</EditMode>
-																	<AutoEditMode>true</AutoEditMode>
 																	<ContextMenu name="НастройкиНоменклатурыЕдиницаИзмеренияКонтекстноеМеню" id="113"/>
 																	<ExtendedTooltip name="НастройкиНоменклатурыЕдиницаИзмеренияРасширеннаяПодсказка" id="114"/>
 																</InputField>
@@ -836,8 +828,7 @@
 														</ColumnGroup>
 														<InputField name="НастройкиНоменклатурыХарактеристикаЧастичногоВыбытия" id="103">
 															<DataPath>НастройкиНоменклатуры.ХарактеристикаЧастичногоВыбытия</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
+															<MarkRequiredComplete>true</MarkRequiredComplete>
 															<CreateButton>false</CreateButton>
 															<AutoMarkIncomplete>true</AutoMarkIncomplete>
 															<ContextMenu name="НастройкиНоменклатурыХарактеристикаЧастичногоВыбытияКонтекстноеМеню" id="104"/>
@@ -849,8 +840,6 @@
 														<InputField name="НастройкиНоменклатурыНоменклатура" id="106">
 															<DataPath>НастройкиНоменклатуры.Номенклатура</DataPath>
 															<Visible>false</Visible>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="НастройкиНоменклатурыНоменклатураКонтекстноеМеню" id="107"/>
 															<ExtendedTooltip name="НастройкиНоменклатурыНоменклатураРасширеннаяПодсказка" id="108"/>
 														</InputField>
@@ -868,14 +857,11 @@
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
-									<ShowTitle>true</ShowTitle>
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="ГруппаСтраницаОднаНоменклатураРасширеннаяПодсказка" id="122"/>
 									<ChildItems>
 										<InputField name="НоменклатураЧастичногоВыбытия" id="123">
 											<DataPath>НоменклатураЧастичногоВыбытия</DataPath>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<CreateButton>false</CreateButton>
 											<ContextMenu name="НоменклатураЧастичногоВыбытияКонтекстноеМеню" id="124"/>
 											<ExtendedTooltip name="НоменклатураЧастичногоВыбытияРасширеннаяПодсказка" id="125"/>
@@ -885,8 +871,6 @@
 										</InputField>
 										<InputField name="ХарактеристикаЧастичногоВыбытия" id="128">
 											<DataPath>ХарактеристикаЧастичногоВыбытия</DataPath>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<CreateButton>false</CreateButton>
 											<ContextMenu name="ХарактеристикаЧастичногоВыбытияКонтекстноеМеню" id="129"/>
 											<ExtendedTooltip name="ХарактеристикаЧастичногоВыбытияРасширеннаяПодсказка" id="130"/>
@@ -964,8 +948,7 @@
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>cfg:CatalogRef.ВидыПродукцииИС</v8:Type>
-				<v8:Type>cfg:CatalogRef.КлючиВидовПродукцииИС</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="Упаковка" id="11">
@@ -1260,6 +1243,17 @@
 			</Type>
 			<FillCheck>ShowError</FillCheck>
 		</Attribute>
+		<Attribute name="ЭтоЗакрытие" id="52">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это закрытие</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 		<Attribute name="РежимПросмотра" id="53">
 			<Title>
 				<v8:item>
@@ -1308,6 +1302,17 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Допустимо использование упаковок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДопустмаНастроеннаяНоменклатура" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Допустма настроенная номенклатура</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1364,45 +1369,25 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="АдресДанныхНастроекПараметровНоменклатуры" id="63">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Адрес данных настроек параметров номенклатуры</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Отмена" id="3">
+		<Command name="ЗаписатьИЗакрыть" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Отмена</v8:content>
+					<v8:content>Записать и закрыть</v8:content>
 				</v8:item>
 			</Title>
-			<Action>Отмена</Action>
-			<ActionPurpose>Finish</ActionPurpose>
-			<SelectedRowsUse>Use</SelectedRowsUse>
+			<Action>ЗаписатьИЗакрыть</Action>
 		</Command>
-		<Command name="Выбрать" id="4">
+		<Command name="ЗакрытьБезСохранения" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>Закрыть</v8:content>
 				</v8:item>
 			</Title>
-			<Action>Выбрать</Action>
-			<ModifiesSavedData>true</ModifiesSavedData>
-			<ActionPurpose>Finish</ActionPurpose>
-			<SelectedRowsUse>Use</SelectedRowsUse>
+			<Action>ЗакрытьБезСохранения</Action>
 		</Command>
 	</Commands>
 	<Parameters>
@@ -1425,6 +1410,11 @@
 		<Parameter name="НаборУпаковок">
 			<Type/>
 		</Parameter>
+		<Parameter name="ДопустмаНастроеннаяНоменклатура">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Parameter>
 		<Parameter name="УпаковкиВключены">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -1437,8 +1427,7 @@
 		</Parameter>
 		<Parameter name="ВидПродукции">
 			<Type>
-				<v8:Type>cfg:CatalogRef.ВидыПродукцииИС</v8:Type>
-				<v8:Type>cfg:CatalogRef.КлючиВидовПродукцииИС</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 		</Parameter>
 		<Parameter name="КарточкаТовараСодержитВесовойПризнак">
@@ -1455,15 +1444,6 @@
 		<Parameter name="ДопустимаНастройкаЛогистическойЕдиницы">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресДанныхНастроекПараметровНоменклатуры">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
 			</Type>
 		</Parameter>
 	</Parameters>

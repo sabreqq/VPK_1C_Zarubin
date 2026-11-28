@@ -11,18 +11,10 @@
 	<Group>Vertical</Group>
 	<CommandSet>
 		<ExcludedCommand>Copy</ExcludedCommand>
+		<ExcludedCommand>Create</ExcludedCommand>
+		<ExcludedCommand>Delete</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаСправка" id="61">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="62"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 	</Events>
@@ -43,7 +35,7 @@
 		</UsualGroup>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
+			<CommandBarLocation>None</CommandBarLocation>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
 			<EnableStartDrag>true</EnableStartDrag>
@@ -53,8 +45,6 @@
 				<ExcludedCommand>Copy</ExcludedCommand>
 				<ExcludedCommand>Delete</ExcludedCommand>
 			</CommandSet>
-			<CurrentRowUse>SelectionPresentation</CurrentRowUse>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -71,7 +61,9 @@
 			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -118,36 +110,20 @@
 						</v8:item>
 					</ToolTip>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаВыгрузкаРасширеннаяПодсказка" id="28"/>
 					<ChildItems>
 						<PictureField name="РезультатВыгрузки" id="38">
 							<DataPath>Список.РезультатВыгрузки</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<ValuesPicture>
-								<xr:Ref>CommonPicture.КаналыПродажСостоянияОбменаДанными</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:Ref>CommonPicture.СостояниеОбменаДанными</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</ValuesPicture>
-							<Border width="1">
-								<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-							</Border>
 							<ContextMenu name="РезультатВыгрузкиКонтекстноеМеню" id="39"/>
 							<ExtendedTooltip name="РезультатВыгрузкиРасширеннаяПодсказка" id="40"/>
 						</PictureField>
 						<LabelField name="ДатаВыгрузки" id="41">
 							<DataPath>Список.ДатаВыгрузки</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Дата выгрузки</v8:content>
-								</v8:item>
-							</Title>
-							<Format>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ДП='Выгрузка не выполнялась'</v8:content>
-								</v8:item>
-							</Format>
 							<ContextMenu name="ДатаВыгрузкиКонтекстноеМеню" id="42"/>
 							<ExtendedTooltip name="ДатаВыгрузкиРасширеннаяПодсказка" id="43"/>
 						</LabelField>
@@ -155,12 +131,6 @@
 				</ColumnGroup>
 				<LabelField name="ДатаУспешнойВыгрузки" id="44">
 					<DataPath>Список.ДатаУспешнойВыгрузки</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата успешной выгрузки</v8:content>
-						</v8:item>
-					</Title>
 					<ContextMenu name="ДатаУспешнойВыгрузкиКонтекстноеМеню" id="45"/>
 					<ExtendedTooltip name="ДатаУспешнойВыгрузкиРасширеннаяПодсказка" id="46"/>
 				</LabelField>
@@ -178,36 +148,20 @@
 						</v8:item>
 					</ToolTip>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаЗагрузкаРасширеннаяПодсказка" id="26"/>
 					<ChildItems>
 						<PictureField name="РезультатЗагрузки" id="29">
 							<DataPath>Список.РезультатЗагрузки</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<ValuesPicture>
-								<xr:Ref>CommonPicture.КаналыПродажСостоянияОбменаДанными</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:Ref>CommonPicture.СостояниеОбменаДанными</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</ValuesPicture>
-							<Border width="1">
-								<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-							</Border>
 							<ContextMenu name="РезультатЗагрузкиКонтекстноеМеню" id="30"/>
 							<ExtendedTooltip name="РезультатЗагрузкиРасширеннаяПодсказка" id="31"/>
 						</PictureField>
 						<LabelField name="ДатаЗагрузки" id="32">
 							<DataPath>Список.ДатаЗагрузки</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Дата загрузки</v8:content>
-								</v8:item>
-							</Title>
-							<Format>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ДП='Загрузка не выполнялась'</v8:content>
-								</v8:item>
-							</Format>
 							<ContextMenu name="ДатаЗагрузкиКонтекстноеМеню" id="33"/>
 							<ExtendedTooltip name="ДатаЗагрузкиРасширеннаяПодсказка" id="34"/>
 						</LabelField>
@@ -215,12 +169,6 @@
 				</ColumnGroup>
 				<LabelField name="ДатаУспешнойЗагрузки" id="35">
 					<DataPath>Список.ДатаУспешнойЗагрузки</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата успешной загрузки</v8:content>
-						</v8:item>
-					</Title>
 					<ContextMenu name="ДатаУспешнойЗагрузкиКонтекстноеМеню" id="36"/>
 					<ExtendedTooltip name="ДатаУспешнойЗагрузкиРасширеннаяПодсказка" id="37"/>
 				</LabelField>
@@ -251,27 +199,25 @@
 	СправочникНастройкиИнтеграцииСИнтернетМагазином.ТипСайта КАК ТипСайта,
 	СостоянияОбменовИнтернетМагазинаВыгрузка.ДатаОкончания КАК ДатаВыгрузки,
 	ВЫБОР
-		КОГДА СостоянияОбменовИнтернетМагазинаВыгрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Выполнено)
-			ТОГДА 0
 		КОГДА СостоянияОбменовИнтернетМагазинаВыгрузка.РезультатВыполненияОбмена ЕСТЬ NULL
-			Тогда 1
+				ИЛИ СостоянияОбменовИнтернетМагазинаВыгрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Выполнено)
+			ТОГДА 0
 		КОГДА СостоянияОбменовИнтернетМагазинаВыгрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Предупреждение_СообщениеОбменаБылоРанееПринято)
-			ТОГДА 1
+			ТОГДА 2
 		КОГДА СостоянияОбменовИнтернетМагазинаВыгрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.ВыполненоСПредупреждениями)
-			ТОГДА 1
-		ИНАЧЕ 2
+			ТОГДА 2
+		ИНАЧЕ 1
 	КОНЕЦ КАК РезультатВыгрузки,
 	СостоянияОбменовИнтернетМагазинаЗагрузка.ДатаОкончания КАК ДатаЗагрузки,
 	ВЫБОР
-		КОГДА СостоянияОбменовИнтернетМагазинаЗагрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Выполнено)
-			ТОГДА 0
 		КОГДА СостоянияОбменовИнтернетМагазинаЗагрузка.РезультатВыполненияОбмена ЕСТЬ NULL
-			ТОГДА 1
+				ИЛИ СостоянияОбменовИнтернетМагазинаЗагрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Выполнено)
+			ТОГДА 0
 		КОГДА СостоянияОбменовИнтернетМагазинаЗагрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.Предупреждение_СообщениеОбменаБылоРанееПринято)
-			ТОГДА 1
+			ТОГДА 2
 		КОГДА СостоянияОбменовИнтернетМагазинаЗагрузка.РезультатВыполненияОбмена = ЗНАЧЕНИЕ(Перечисление.РезультатыВыполненияОбмена.ВыполненоСПредупреждениями)
-			ТОГДА 1
-		ИНАЧЕ 2
+			ТОГДА 2
+		ИНАЧЕ 1
 	КОНЕЦ КАК РезультатЗагрузки,
 	СостоянияУспешныхОбменовИнтернетМагазинаЗагрузка.ДатаОкончания КАК ДатаУспешнойЗагрузки,
 	СостоянияУспешныхОбменовИнтернетМагазинаВыгрузка.ДатаОкончания КАК ДатаУспешнойВыгрузки
@@ -289,506 +235,6 @@
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостоянияУспешныхОбменовИнтернетМагазина КАК СостоянияУспешныхОбменовИнтернетМагазинаВыгрузка
 		ПО СправочникНастройкиИнтеграцииСИнтернетМагазином.Ссылка = СостоянияУспешныхОбменовИнтернетМагазинаВыгрузка.НастройкаИнтеграции
 			И (СостоянияУспешныхОбменовИнтернетМагазинаВыгрузка.ДействиеПриОбмене = ЗНАЧЕНИЕ(Перечисление.ДействияПриОбмене.ВыгрузкаДанных))</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СкладДляПодстановкиВЗаказы</dcssch:dataPath>
-					<dcssch:field>СкладДляПодстановкиВЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КаталогВыгрузки</dcssch:dataPath>
-					<dcssch:field>КаталогВыгрузки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаУспешнойЗагрузки</dcssch:dataPath>
-					<dcssch:field>ДатаУспешнойЗагрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата успешной загрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КлючИнтеграции</dcssch:dataPath>
-					<dcssch:field>КлючИнтеграции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПодчиненныеДокументы</dcssch:dataPath>
-					<dcssch:field>ПодчиненныеДокументы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиВыгрузкиДопРеквизитовНоменклатуры</dcssch:dataPath>
-					<dcssch:field>НастройкиВыгрузкиДопРеквизитовНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьКартинки</dcssch:dataPath>
-					<dcssch:field>ВыгружатьКартинки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидЗаказа</dcssch:dataPath>
-					<dcssch:field>ВидЗаказа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФайлЗагрузки</dcssch:dataPath>
-					<dcssch:field>ФайлЗагрузки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиПоискаКонтрагентов</dcssch:dataPath>
-					<dcssch:field>НастройкиПоискаКонтрагентов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиВыгрузкиРеквизитов</dcssch:dataPath>
-					<dcssch:field>НастройкиВыгрузкиРеквизитов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидЦенУслуг</dcssch:dataPath>
-					<dcssch:field>ВидЦенУслуг</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьДнейГрафика</dcssch:dataPath>
-					<dcssch:field>ВыгружатьДнейГрафика</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьИзменения</dcssch:dataPath>
-					<dcssch:field>ВыгружатьИзменения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоличествоПовторений</dcssch:dataPath>
-					<dcssch:field>КоличествоПовторений</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьНаСайт</dcssch:dataPath>
-					<dcssch:field>ВыгружатьНаСайт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьИзмененияНоменклатуры</dcssch:dataPath>
-					<dcssch:field>ВыгружатьИзмененияНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьОстаткиПоСкладам</dcssch:dataPath>
-					<dcssch:field>ВыгружатьОстаткиПоСкладам</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбменТоварами</dcssch:dataPath>
-					<dcssch:field>ОбменТоварами</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторРегламентногоЗадания</dcssch:dataPath>
-					<dcssch:field>ИдентификаторРегламентногоЗадания</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыполнятьПолнуюВыгрузкуПринудительно</dcssch:dataPath>
-					<dcssch:field>ВыполнятьПолнуюВыгрузкуПринудительно</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ГруппаДляНовойНоменклатуры</dcssch:dataPath>
-					<dcssch:field>ГруппаДляНовойНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ГруппаДляНовыхКонтрагентов</dcssch:dataPath>
-					<dcssch:field>ГруппаДляНовыхКонтрагентов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПротоколОбменаCMS</dcssch:dataPath>
-					<dcssch:field>ПротоколОбменаCMS</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ГруппаДоступаДляНовыхКонтрагентов</dcssch:dataPath>
-					<dcssch:field>ГруппаДоступаДляНовыхКонтрагентов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеНоменклатурыДляВыгрузки</dcssch:dataPath>
-					<dcssch:field>НаименованиеНоменклатурыДляВыгрузки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаНачалаВыгрузкиЗаказов</dcssch:dataPath>
-					<dcssch:field>ДатаНачалаВыгрузкиЗаказов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПробиватьЧекиПоОнлайнОплатам</dcssch:dataPath>
-					<dcssch:field>ПробиватьЧекиПоОнлайнОплатам</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторКаталогаУслуг</dcssch:dataPath>
-					<dcssch:field>ИдентификаторКаталогаУслуг</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РегистрироватьИзменения</dcssch:dataPath>
-					<dcssch:field>РегистрироватьИзменения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторРегламентногоЗаданияПечатьЧеков</dcssch:dataPath>
-					<dcssch:field>ИдентификаторРегламентногоЗаданияПечатьЧеков</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПереходURLАдминЗоны</dcssch:dataPath>
-					<dcssch:field>ПереходURLАдминЗоны</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СтруктураКаталога</dcssch:dataPath>
-					<dcssch:field>СтруктураКаталога</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьРегламентныеЗадания</dcssch:dataPath>
-					<dcssch:field>ИспользоватьРегламентныеЗадания</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Комментарий</dcssch:dataPath>
-					<dcssch:field>Комментарий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОрганизацияДляПодстановкиВЗаказы</dcssch:dataPath>
-					<dcssch:field>ОрганизацияДляПодстановкиВЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КонтрагентДляПодстановкиВЗаказы</dcssch:dataPath>
-					<dcssch:field>КонтрагентДляПодстановкиВЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособУстановкиДатыОтгрузкиЗаказаКоличествоДней</dcssch:dataPath>
-					<dcssch:field>СпособУстановкиДатыОтгрузкиЗаказаКоличествоДней</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиВыгрузкиДопРеквизитовЗаказов</dcssch:dataPath>
-					<dcssch:field>НастройкиВыгрузкиДопРеквизитовЗаказов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиВыгрузкиОстатковПоставщиковНаСайт</dcssch:dataPath>
-					<dcssch:field>НастройкиВыгрузкиОстатковПоставщиковНаСайт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидыЦен</dcssch:dataPath>
-					<dcssch:field>ВидыЦен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбменЗаказами</dcssch:dataPath>
-					<dcssch:field>ОбменЗаказами</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьОстаток</dcssch:dataPath>
-					<dcssch:field>ВыгружатьОстаток</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьТоварыТолькоСНеНулевойЦеной</dcssch:dataPath>
-					<dcssch:field>ВыгружатьТоварыТолькоСНеНулевойЦеной</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбменЗаписьНаУслуги</dcssch:dataPath>
-					<dcssch:field>ОбменЗаписьНаУслуги</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбновлятьТолькоНеПроведенныеЗаказыПриЗагрузке</dcssch:dataPath>
-					<dcssch:field>ОбновлятьТолькоНеПроведенныеЗаказыПриЗагрузке</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОнлайнОплаты</dcssch:dataPath>
-					<dcssch:field>ОнлайнОплаты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОтборГруппыКатегорииНоменклатуры</dcssch:dataPath>
-					<dcssch:field>ОтборГруппыКатегорииНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МетодОценкиДляПодстановкиВНоменклатуру</dcssch:dataPath>
-					<dcssch:field>МетодОценкиДляПодстановкиВНоменклатуру</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПереходАдресСайта</dcssch:dataPath>
-					<dcssch:field>ПереходАдресСайта</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СохраненнаяТаблицаКаталогов</dcssch:dataPath>
-					<dcssch:field>СохраненнаяТаблицаКаталогов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РазмерПорции</dcssch:dataPath>
-					<dcssch:field>РазмерПорции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РежимВыгрузкиЦен</dcssch:dataPath>
-					<dcssch:field>РежимВыгрузкиЦен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СостояниеЗаказа</dcssch:dataPath>
-					<dcssch:field>СостояниеЗаказа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СостояниеЗаказНаряда</dcssch:dataPath>
-					<dcssch:field>СостояниеЗаказНаряда</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОтправлятьАнонимнуюСтатистику</dcssch:dataPath>
-					<dcssch:field>ОтправлятьАнонимнуюСтатистику</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаСоздания</dcssch:dataPath>
-					<dcssch:field>ДатаСоздания</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособИдентификацииКонтрагентов</dcssch:dataPath>
-					<dcssch:field>СпособИдентификацииКонтрагентов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособУстановкиДатыОтгрузкиЗаказа</dcssch:dataPath>
-					<dcssch:field>СпособУстановкиДатыОтгрузкиЗаказа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидЦеныДляПодстановкиВЗаказы</dcssch:dataPath>
-					<dcssch:field>ВидЦеныДляПодстановкиВЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаЗапасовДляПодстановкиВНоменклатуру</dcssch:dataPath>
-					<dcssch:field>СчетУчетаЗапасовДляПодстановкиВНоменклатуру</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбязательноеНаличиеФотографий</dcssch:dataPath>
-					<dcssch:field>ОбязательноеНаличиеФотографий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкиВыгрузкиДопРеквизитовНоменклатурыИспользовать</dcssch:dataPath>
-					<dcssch:field>НастройкиВыгрузкиДопРеквизитовНоменклатурыИспользовать</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьОптимизированныйОбменКартинок</dcssch:dataPath>
-					<dcssch:field>ИспользоватьОптимизированныйОбменКартинок</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВалютаДляПодстановкиВЗаказы</dcssch:dataPath>
-					<dcssch:field>ВалютаДляПодстановкиВЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НастройкаЗавершена</dcssch:dataPath>
-					<dcssch:field>НастройкаЗавершена</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьЦены</dcssch:dataPath>
-					<dcssch:field>ВыгружатьЦены</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьОстатокПоставщиков</dcssch:dataPath>
-					<dcssch:field>ВыгружатьОстатокПоставщиков</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АдресСайта</dcssch:dataPath>
-					<dcssch:field>АдресСайта</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Логин</dcssch:dataPath>
-					<dcssch:field>Логин</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Пароль</dcssch:dataPath>
-					<dcssch:field>Пароль</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаВыгрузки</dcssch:dataPath>
-					<dcssch:field>ДатаВыгрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата выгрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбмениватьсяСтатусамиЗаказа</dcssch:dataPath>
-					<dcssch:field>ОбмениватьсяСтатусамиЗаказа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьДоставку</dcssch:dataPath>
-					<dcssch:field>ИспользоватьДоставку</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УчетнаяЗаписьДляОповещения</dcssch:dataPath>
-					<dcssch:field>УчетнаяЗаписьДляОповещения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьОповещения</dcssch:dataPath>
-					<dcssch:field>ИспользоватьОповещения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОтправлятьСкрытуюКопиюВПоддержку</dcssch:dataPath>
-					<dcssch:field>ОтправлятьСкрытуюКопиюВПоддержку</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УзелОбменаТовары</dcssch:dataPath>
-					<dcssch:field>УзелОбменаТовары</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УзелОбменаУслуги</dcssch:dataPath>
-					<dcssch:field>УзелОбменаУслуги</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УзелОбменаЗаказы</dcssch:dataPath>
-					<dcssch:field>УзелОбменаЗаказы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УзелОбменаССайтом</dcssch:dataPath>
-					<dcssch:field>УзелОбменаССайтом</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторСайта1СUMI</dcssch:dataPath>
-					<dcssch:field>ИдентификаторСайта1СUMI</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПрефиксДокументов</dcssch:dataPath>
-					<dcssch:field>ПрефиксДокументов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДобавлятьОтносительныеПутиИзображенийБезДвоичныхДанных</dcssch:dataPath>
-					<dcssch:field>ДобавлятьОтносительныеПутиИзображенийБезДвоичныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОжидатьЗавершенияИмпортаФайловСервером</dcssch:dataPath>
-					<dcssch:field>ОжидатьЗавершенияИмпортаФайловСервером</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РасписаниеРегламентногоЗадания</dcssch:dataPath>
-					<dcssch:field>РасписаниеРегламентногоЗадания</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантОбновленияЗаказовИнтернетМагазина</dcssch:dataPath>
-					<dcssch:field>ВариантОбновленияЗаказовИнтернетМагазина</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НеобходимоВыполнитьПолныйОбмен</dcssch:dataPath>
-					<dcssch:field>НеобходимоВыполнитьПолныйОбмен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантУстановкиСкидкиДляИнтернетМагазина</dcssch:dataPath>
-					<dcssch:field>ВариантУстановкиСкидкиДляИнтернетМагазина</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РасписаниеРегламентногоЗаданияПолныйОбмен</dcssch:dataPath>
-					<dcssch:field>РасписаниеРегламентногоЗаданияПолныйОбмен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьПолныйОбмен</dcssch:dataPath>
-					<dcssch:field>ИспользоватьПолныйОбмен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПричинаОтмены</dcssch:dataPath>
-					<dcssch:field>ПричинаОтмены</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипБулевоЗначенияДляВыгрузки</dcssch:dataPath>
-					<dcssch:field>ТипБулевоЗначенияДляВыгрузки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьЗаказыНаСайт</dcssch:dataPath>
-					<dcssch:field>ВыгружатьЗаказыНаСайт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаНачалаВыгрузкиЗаказовКоличествоДней</dcssch:dataPath>
-					<dcssch:field>ДатаНачалаВыгрузкиЗаказовКоличествоДней</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаНачалаВыгрузкиЗаказовДинамическая</dcssch:dataPath>
-					<dcssch:field>ДатаНачалаВыгрузкиЗаказовДинамическая</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СоответствиеСтатусовЗаказов</dcssch:dataPath>
-					<dcssch:field>СоответствиеСтатусовЗаказов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СоответствиеВидовОплат</dcssch:dataPath>
-					<dcssch:field>СоответствиеВидовОплат</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СоответствиеСлужбДоставки</dcssch:dataPath>
-					<dcssch:field>СоответствиеСлужбДоставки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СоответствиеПолейНоменклатуры</dcssch:dataPath>
-					<dcssch:field>СоответствиеПолейНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СтруктурныеЕдиницы</dcssch:dataPath>
-					<dcssch:field>СтруктурныеЕдиницы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СостояниеНастроек</dcssch:dataPath>
-					<dcssch:field>СостояниеНастроек</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаУспешнойВыгрузки</dcssch:dataPath>
-					<dcssch:field>ДатаУспешнойВыгрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата успешной выгрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПодпискиНаСобытие</dcssch:dataPath>
-					<dcssch:field>ПодпискиНаСобытие</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СоответствиеДополнительныхПолейНоменклатуры</dcssch:dataPath>
-					<dcssch:field>СоответствиеДополнительныхПолейНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипИсточникаИнтеграции</dcssch:dataPath>
-					<dcssch:field>ТипИсточникаИнтеграции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипСайта</dcssch:dataPath>
-					<dcssch:field>ТипСайта</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РезультатВыгрузки</dcssch:dataPath>
-					<dcssch:field>РезультатВыгрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Результат выгрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаЗагрузки</dcssch:dataPath>
-					<dcssch:field>ДатаЗагрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата загрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РезультатЗагрузки</dcssch:dataPath>
-					<dcssch:field>РезультатЗагрузки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Результат загрузки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
 				<MainTable>Catalog.НастройкиИнтеграцииСИнтернетМагазином</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -816,6 +262,23 @@
 			</Settings>
 		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="ДобавитьНовуюИнтеграцию" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить новую интеграцию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить новую интеграцию</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьНовуюИнтеграцию</Action>
+		</Command>
+	</Commands>
 	<CommandInterface>
 		<CommandBar>
 			<Item>

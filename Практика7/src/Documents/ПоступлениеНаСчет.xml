@@ -257,7 +257,6 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Document.ОтчетКомиссионера</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Document.ПередачаТоваровМеждуОрганизациями</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Document.ОтчетКомитенту</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Document.РасходСоСчета</xr:Item>
 			</BasedOn>
 			<InputByString>
 				<xr:Field>Document.ПоступлениеНаСчет.StandardAttribute.Number</xr:Field>
@@ -297,7 +296,6 @@
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ДоходыИРасходыКассовыйМетодЭквайринг</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ДвиженияДенежныхСредств</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ОплатаДокументов</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.НДСЗаписиКнигиПокупок</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ЗакупкиДляКУДиР</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.РасчетыПоКредитамИЗаймам</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ДоходыИРасходыНераспределенные</xr:Item>
@@ -929,7 +927,6 @@
 						<v8:Type>cfg:DocumentRef.РасходнаяНакладная</v8:Type>
 						<v8:Type>cfg:DocumentRef.АктВыполненныхРабот</v8:Type>
 						<v8:Type>cfg:DocumentRef.НачислениеНалогов</v8:Type>
-						<v8:Type>cfg:DocumentRef.РасходСоСчета</v8:Type>
 						<v8:Type>cfg:DocumentRef.ПеремещениеДСПлан</v8:Type>
 						<v8:Type>cfg:DocumentRef.ПоступлениеДСПлан</v8:Type>
 						<v8:Type>cfg:DocumentRef.ЗаказПокупателя</v8:Type>
@@ -1054,6 +1051,21 @@
 					<FillChecking>DontCheck</FillChecking>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
 					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.ВалютаДенежныхСредств</xr:Name>
+							<xr:DataPath xsi:type="xs:string">0:7cab78c9-f268-4b25-82b7-9e938fcaff8d</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+						<xr:Link>
+							<xr:Name>ВидОперации</xr:Name>
+							<xr:DataPath xsi:type="xs:string">0:da4d2c0e-3ce4-4d7b-be59-fc36d5f7523e</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+						<xr:Link>
+							<xr:Name>Отбор.Владелец</xr:Name>
+							<xr:DataPath xsi:type="xs:string">0:dc8e518a-5a62-4c92-870e-aec043e2218f</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
 						<xr:Link>
 							<xr:Name>Отбор.ПометкаУдаления</xr:Name>
 							<xr:DataPath xsi:type="xs:string">Document.ПоступлениеНаСчет.StandardAttribute.DeletionMark</xr:DataPath>
@@ -1874,7 +1886,13 @@
 					<FillValue xsi:nil="true"/>
 					<FillChecking>DontCheck</FillChecking>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
-					<ChoiceParameterLinks/>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Корреспонденция</xr:Name>
+							<xr:DataPath xsi:type="xs:string">0:6d574719-c419-4afb-b90d-0a6be67ce87a</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
 					<ChoiceParameters>
 						<app:item name="Отбор.ТипСтруктурнойЕдиницы">
 							<app:value xsi:type="xr:DesignTimeRef">Enum.ТипыСтруктурныхЕдиниц.EnumValue.Подразделение</app:value>
@@ -5442,7 +5460,18 @@
 							<MaxValue xsi:nil="true"/>
 							<FillChecking>DontCheck</FillChecking>
 							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
-							<ChoiceParameterLinks/>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.Договор</xr:Name>
+									<xr:DataPath xsi:type="xs:string">0:d7833832-0e7b-4662-9a53-c6c34b2fad31/0:b2ee2a43-9763-4ea3-9aec-64548c75e154</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+								<xr:Link>
+									<xr:Name>Отбор.Контрагент</xr:Name>
+									<xr:DataPath xsi:type="xs:string">0:44a1c68f-ae38-43da-bd1d-8a26b9f94387</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
 							<ChoiceParameters/>
 							<QuickChoice>Auto</QuickChoice>
 							<CreateOnInput>Auto</CreateOnInput>
@@ -5496,27 +5525,6 @@
 			<Template>ОбразецЗагрузкиДанных_xlsx</Template>
 			<Template>ОбразецЗагрузкиДанных_mxl</Template>
 			<Template>ОбразецЗагрузкиДанных_csv</Template>
-			<Command uuid="5e56ae2b-e22b-4c28-9a52-53e9e31664f3">
-				<Properties>
-					<Name>ПоступленияНаСчет</Name>
-					<Synonym>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Поступления на счет</v8:content>
-						</v8:item>
-					</Synonym>
-					<Comment/>
-					<Group>NavigationPanelOrdinary</Group>
-					<CommandParameterType/>
-					<ParameterUseMode>Single</ParameterUseMode>
-					<ModifiesData>false</ModifiesData>
-					<Representation>Auto</Representation>
-					<ToolTip/>
-					<Picture/>
-					<Shortcut/>
-					<OnMainServerUnavalableBehavior>Auto</OnMainServerUnavalableBehavior>
-				</Properties>
-			</Command>
 		</ChildObjects>
 	</Document>
 </MetaDataObject>

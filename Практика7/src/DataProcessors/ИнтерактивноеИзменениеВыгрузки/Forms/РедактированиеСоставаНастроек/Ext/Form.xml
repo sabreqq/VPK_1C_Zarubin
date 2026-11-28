@@ -10,7 +10,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -20,19 +19,24 @@
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.СохранитьНастройку</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаСохранитьExtendedTooltip" id="14"/>
+			</Button>
+			<Button name="ФормаОтмена" id="4">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Сохранить</v8:content>
+						<v8:content>Отмена</v8:content>
 					</v8:item>
 				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаСохранитьРасширеннаяПодсказка" id="14"/>
+				<ExtendedTooltip name="ФормаОтменаExtendedTooltip" id="15"/>
 			</Button>
 			<Button name="ФормаСправка" id="1">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Help</CommandName>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="16"/>
+				<ExtendedTooltip name="ФормаСправкаExtendedTooltip" id="16"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -40,34 +44,12 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="ПредставлениеНастройки" id="11">
-			<DataPath>ПредставлениеТекущейНастройки</DataPath>
-			<DefaultItem>true</DefaultItem>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Имя сохраняемой настройки</v8:content>
-				</v8:item>
-			</Title>
-			<TitleLocation>Top</TitleLocation>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Имя, под которым будут сохранены текущие настройки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<AutoMarkIncomplete>true</AutoMarkIncomplete>
-			<ContextMenu name="ПредставлениеНастройкиКонтекстноеМеню" id="12"/>
-			<ExtendedTooltip name="ПредставлениеНастройкиРасширеннаяПодсказка" id="19"/>
-		</InputField>
 		<Table name="ВариантыНастроек" id="5">
 			<Representation>List</Representation>
 			<TitleLocation>Top</TitleLocation>
-			<CommandBarLocation>Top</CommandBarLocation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<ChangeRowOrder>false</ChangeRowOrder>
-			<SelectionMode>SingleRow</SelectionMode>
-			<RowSelectionMode>Row</RowSelectionMode>
+			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
 			<VerticalLinesBWA>false</VerticalLinesBWA>
@@ -92,51 +74,37 @@
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>Pickup</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
 				<ExcludedCommand>UncheckAll</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>true</ShowCommandBar>
 			<ContextMenu name="ВариантыНастроекКонтекстноеМеню" id="6"/>
-			<AutoCommandBar name="ВариантыНастроекКоманднаяПанель" id="7">
-				<Autofill>false</Autofill>
-				<ChildItems>
-					<Button name="ВариантыНастроекУдалить" id="44">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Item.ВариантыНастроек.StandardCommand.Delete</CommandName>
-						<RepresentationInContextMenu>OnlyInContextMenu</RepresentationInContextMenu>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ExtendedTooltip name="ВариантыНастроекУдалитьРасширеннаяПодсказка" id="45"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
-			<ExtendedTooltip name="ВариантыНастроекРасширеннаяПодсказка" id="17"/>
-			<SearchStringAddition name="ВариантыНастроекСтрокаПоиска" id="20">
-				<Enabled>false</Enabled>
+			<AutoCommandBar name="ВариантыНастроекКоманднаяПанель" id="7"/>
+			<ExtendedTooltip name="ВариантыНастроекExtendedTooltip" id="17"/>
+			<SearchStringAddition name="ВариантыНастроекSearchString" id="20">
 				<AdditionSource>
 					<Item>ВариантыНастроек</Item>
 					<Type>SearchStringRepresentation</Type>
 				</AdditionSource>
-				<ContextMenu name="ВариантыНастроекСтрокаПоискаКонтекстноеМеню" id="21"/>
-				<ExtendedTooltip name="ВариантыНастроекСтрокаПоискаРасширеннаяПодсказка" id="22"/>
+				<ContextMenu name="ВариантыНастроекSearchStringContextMenu" id="21"/>
+				<ExtendedTooltip name="ВариантыНастроекSearchStringExtendedTooltip" id="22"/>
 			</SearchStringAddition>
-			<ViewStatusAddition name="ВариантыНастроекСостояниеПросмотра" id="23">
-				<Enabled>false</Enabled>
+			<ViewStatusAddition name="ВариантыНастроекViewStatus" id="23">
 				<AdditionSource>
 					<Item>ВариантыНастроек</Item>
 					<Type>ViewStatusRepresentation</Type>
 				</AdditionSource>
-				<ContextMenu name="ВариантыНастроекСостояниеПросмотраКонтекстноеМеню" id="24"/>
-				<ExtendedTooltip name="ВариантыНастроекСостояниеПросмотраРасширеннаяПодсказка" id="25"/>
+				<ContextMenu name="ВариантыНастроекViewStatusContextMenu" id="24"/>
+				<ExtendedTooltip name="ВариантыНастроекViewStatusExtendedTooltip" id="25"/>
 			</ViewStatusAddition>
-			<SearchControlAddition name="ВариантыНастроекУправлениеПоиском" id="26">
-				<Enabled>false</Enabled>
+			<SearchControlAddition name="ВариантыНастроекSearchControl" id="26">
 				<AdditionSource>
 					<Item>ВариантыНастроек</Item>
 					<Type>SearchControl</Type>
 				</AdditionSource>
-				<ContextMenu name="ВариантыНастроекУправлениеПоискомКонтекстноеМеню" id="27"/>
-				<ExtendedTooltip name="ВариантыНастроекУправлениеПоискомРасширеннаяПодсказка" id="28"/>
+				<ContextMenu name="ВариантыНастроекSearchControlContextMenu" id="27"/>
+				<ExtendedTooltip name="ВариантыНастроекSearchControlExtendedTooltip" id="28"/>
 			</SearchControlAddition>
 			<Events>
 				<Event name="Selection">ВариантыНастроекВыбор</Event>
@@ -155,10 +123,31 @@
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВариантыНастроекЗначениеКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ВариантыНастроекЗначениеРасширеннаяПодсказка" id="18"/>
+					<ExtendedTooltip name="ВариантыНастроекЗначениеExtendedTooltip" id="18"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
+		<InputField name="ПредставлениеНастройки" id="11">
+			<DataPath>ПредставлениеТекущейНастройки</DataPath>
+			<DefaultItem>true</DefaultItem>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя сохраняемой настройки</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Top</TitleLocation>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя, под которым будут сохранены текущие настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ПредставлениеНастройкиКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="ПредставлениеНастройкиExtendedTooltip" id="19"/>
+		</InputField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -403,7 +392,6 @@
 			</ToolTip>
 			<Action>СохранитьНастройку</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПроизвестиВыбор" id="2">
 			<Title>

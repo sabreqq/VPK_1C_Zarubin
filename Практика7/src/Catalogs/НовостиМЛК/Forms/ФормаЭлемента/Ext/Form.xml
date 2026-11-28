@@ -26,24 +26,21 @@
 		<ExcludedCommand>WriteAndClose</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаСохранитьНовость" id="103">
 				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
 				<BackColor>style:ImportantColor</BackColor>
 				<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Записать и закрыть</v8:content>
+						<v8:content>Обновить новость</v8:content>
 					</v8:item>
 				</Title>
 				<ToolTipRepresentation>None</ToolTipRepresentation>
-				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаСохранитьНовостьРасширеннаяПодсказка" id="104"/>
 			</Button>
 		</ChildItems>
@@ -74,130 +71,100 @@
 						</v8:item>
 					</Title>
 					<TitleTextColor>#666666</TitleTextColor>
-					<Group>AlwaysHorizontal</Group>
+					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>WeakSeparation</Representation>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаСозданиеНовостиРасширеннаяПодсказка" id="4"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаШапка" id="111">
+						<InputField name="УведомлениеЗаголовок" id="5">
+							<DataPath>Объект.Description</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа шапка</v8:content>
+									<v8:content>Заголовок</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
+							<TitleLocation>Top</TitleLocation>
+							<Width>41</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="УведомлениеЗаголовокКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="УведомлениеЗаголовокРасширеннаяПодсказка" id="7"/>
+							<Events>
+								<Event name="OnChange">УведомлениеЗаголовокПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="УведомлениеСообщение" id="8">
+							<DataPath>Объект.Сообщение</DataPath>
+							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа шапка</v8:content>
+									<v8:content>Краткое сообщение</v8:content>
 								</v8:item>
-							</ToolTip>
-							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="112"/>
-							<ChildItems>
-								<InputField name="УведомлениеЗаголовок" id="5">
-									<DataPath>Объект.Description</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Заголовок</v8:content>
-										</v8:item>
-									</Title>
-									<TitleLocation>Top</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<HorizontalStretch>true</HorizontalStretch>
-									<ContextMenu name="УведомлениеЗаголовокКонтекстноеМеню" id="6"/>
-									<ExtendedTooltip name="УведомлениеЗаголовокРасширеннаяПодсказка" id="7"/>
-									<Events>
-										<Event name="OnChange">УведомлениеЗаголовокПриИзменении</Event>
-									</Events>
-								</InputField>
-								<InputField name="УведомлениеСообщение" id="8">
-									<DataPath>Объект.Сообщение</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Краткое сообщение</v8:content>
-										</v8:item>
-									</Title>
-									<TitleLocation>Top</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Height>3</Height>
-									<HorizontalStretch>true</HorizontalStretch>
-									<VerticalStretch>false</VerticalStretch>
-									<MultiLine>true</MultiLine>
-									<ContextMenu name="УведомлениеСообщениеКонтекстноеМеню" id="9"/>
-									<ExtendedTooltip name="УведомлениеСообщениеРасширеннаяПодсказка" id="10"/>
-									<Events>
-										<Event name="OnChange">УведомлениеСообщениеПриИзменении</Event>
-									</Events>
-								</InputField>
-								<Button name="Получатели" id="101">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ИзменитьПолучателей</CommandName>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Получатели новости</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedTooltip name="ПолучателиРасширеннаяПодсказка" id="102"/>
-								</Button>
-								<CheckBoxField name="ИспользоватьОтправкуPushУведомления" id="98">
-									<DataPath>ИспользоватьОтправкуPushУведомления</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Отправить push-уведомление</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
-									<ContextMenu name="ИспользоватьОтправкуPushУведомленияКонтекстноеМеню" id="99"/>
-									<ExtendedTooltip name="ИспользоватьОтправкуPushУведомленияРасширеннаяПодсказка" id="100"/>
-									<Events>
-										<Event name="OnChange">ИспользоватьОтправкуPushУведомленияПриИзменении</Event>
-									</Events>
-								</CheckBoxField>
-								<InputField name="ДатаИВремяОтправкиPushУведомления" id="95">
-									<DataPath>Объект.ДатаИВремяОтправкиPushУведомления</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Дата и время отправки</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДатаИВремяОтправкиPushУведомленияКонтекстноеМеню" id="96"/>
-									<ExtendedTooltip name="ДатаИВремяОтправкиPushУведомленияРасширеннаяПодсказка" id="97"/>
-									<Events>
-										<Event name="OnChange">ДатаИВремяОтправкиPushУведомленияПриИзменении</Event>
-									</Events>
-								</InputField>
-								<CheckBoxField name="УведомлениеИспользоватьHTMLСтраницу" id="19">
-									<DataPath>ИспользоватьПодробнуюНовость</DataPath>
-									<Visible>false</Visible>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Добавить подробное описание</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
-									<ContextMenu name="УведомлениеИспользоватьHTMLСтраницуКонтекстноеМеню" id="20"/>
-									<ExtendedTooltip name="УведомлениеИспользоватьHTMLСтраницуРасширеннаяПодсказка" id="21"/>
-								</CheckBoxField>
-							</ChildItems>
-						</UsualGroup>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<Width>41</Width>
+							<Height>3</Height>
+							<VerticalStretch>false</VerticalStretch>
+							<MultiLine>true</MultiLine>
+							<ContextMenu name="УведомлениеСообщениеКонтекстноеМеню" id="9"/>
+							<ExtendedTooltip name="УведомлениеСообщениеРасширеннаяПодсказка" id="10"/>
+							<Events>
+								<Event name="OnChange">УведомлениеСообщениеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<Button name="Получатели" id="101">
+							<Type>Hyperlink</Type>
+							<CommandName>Form.Command.ИзменитьПолучателей</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Получатели новости</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ПолучателиРасширеннаяПодсказка" id="102"/>
+						</Button>
+						<CheckBoxField name="ИспользоватьОтправкуPushУведомления" id="98">
+							<DataPath>ИспользоватьОтправкуPushУведомления</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Отправить push-уведомление</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ИспользоватьОтправкуPushУведомленияКонтекстноеМеню" id="99"/>
+							<ExtendedTooltip name="ИспользоватьОтправкуPushУведомленияРасширеннаяПодсказка" id="100"/>
+							<Events>
+								<Event name="OnChange">ИспользоватьОтправкуPushУведомленияПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<InputField name="ДатаИВремяОтправкиPushУведомления" id="95">
+							<DataPath>Объект.ДатаИВремяОтправкиPushУведомления</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата и время отправки</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДатаИВремяОтправкиPushУведомленияКонтекстноеМеню" id="96"/>
+							<ExtendedTooltip name="ДатаИВремяОтправкиPushУведомленияРасширеннаяПодсказка" id="97"/>
+							<Events>
+								<Event name="OnChange">ДатаИВремяОтправкиPushУведомленияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="УведомлениеИспользоватьHTMLСтраницу" id="19">
+							<DataPath>ИспользоватьПодробнуюНовость</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Добавить подробное описание</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="УведомлениеИспользоватьHTMLСтраницуКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="УведомлениеИспользоватьHTMLСтраницуРасширеннаяПодсказка" id="21"/>
+							<Events>
+								<Event name="OnChange">УведомлениеИспользоватьHTMLСтраницуПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
 						<UsualGroup name="ГруппаНастройкаПодробнойНовости" id="22">
 							<Title>
 								<v8:item>
@@ -232,7 +199,6 @@
 											<v8:content>Уведомление содержание страницы действия</v8:content>
 										</v8:item>
 									</Title>
-									<CommandSource>Item.ПодробнаяНовость</CommandSource>
 									<ExtendedTooltip name="УведомлениеСодержаниеСтраницыДействияРасширеннаяПодсказка" id="28"/>
 									<ChildItems>
 										<ButtonGroup name="Группа45" id="29">
@@ -405,10 +371,12 @@
 									<TitleTextColor>style:ПрошедшееСобытие</TitleTextColor>
 									<TitleLocation>None</TitleLocation>
 									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>60</Width>
-									<MaxWidth>60</MaxWidth>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>18</Height>
+									<AutoMaxHeight>false</AutoMaxHeight>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
 									<ContextMenu name="ПодробнаяНовостьКонтекстноеМеню" id="86"/>
 									<ExtendedTooltip name="ПодробнаяНовостьРасширеннаяПодсказка" id="87"/>
 								</FormattedDocumentField>
@@ -436,6 +404,7 @@
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="92"/>
 			<ChildItems>
 				<Button name="СохранитьНовость" id="93">
@@ -524,7 +493,6 @@
 				</v8:item>
 			</Title>
 			<Action>ЗаписатьИЗакрыть</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВставитьКартинку" id="3">
 			<Title>

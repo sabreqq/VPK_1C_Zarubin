@@ -24,7 +24,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -34,7 +33,12 @@
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.КомандаОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаКомандаОКРасширеннаяПодсказка" id="26"/>
+				<ExtendedTooltip name="ФормаКомандаОКExtendedTooltip" id="26"/>
+			</Button>
+			<Button name="ФормаКомандаОтмена" id="16">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.КомандаОтмена</CommandName>
+				<ExtendedTooltip name="ФормаКомандаОтменаExtendedTooltip" id="27"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -63,16 +67,24 @@
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
 			</CommandSet>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
 			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="ИсторияНаименованийКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="ИсторияНаименованийКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
 				<ChildItems>
-					<Button name="ФормаУдалить" id="73">
+					<Button name="КнопкаДобавить" id="59">
 						<Type>CommandBarButton</Type>
-						<Representation>Picture</Representation>
+						<CommandName>Form.Item.ИсторияНаименований.StandardCommand.Add</CommandName>
+						<ExtendedTooltip name="КнопкаДобавитьРасширеннаяПодсказка" id="60"/>
+					</Button>
+					<Button name="КнопкаУдалить" id="61">
+						<Type>CommandBarButton</Type>
 						<CommandName>Form.Item.ИсторияНаименований.StandardCommand.Delete</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаУдалитьРасширеннаяПодсказка" id="74"/>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="КнопкаУдалитьРасширеннаяПодсказка" id="62"/>
 					</Button>
 				</ChildItems>
 			</AutoCommandBar>
@@ -137,6 +149,7 @@
 				<InputField name="ИсторияНаименованийНаименованиеПолное" id="66">
 					<DataPath>ИсторияНаименований.НаименованиеПолное</DataPath>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="ИсторияНаименованийНаименованиеПолноеКонтекстноеМеню" id="67"/>
@@ -255,7 +268,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -267,21 +280,22 @@
 			<Action>КомандаОК</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="КомандаОтмена" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить изменения и закрыть форму</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаОтмена</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="ИсторияНаименований">
-			<Type/>
-		</Parameter>
-		<Parameter name="ТекущееНаименованиеПолное">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-	</Parameters>
 </Form>

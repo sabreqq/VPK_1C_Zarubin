@@ -11,16 +11,6 @@
 	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Печать" id="47">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-				<CommandName>Form.Command.Печать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="48"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -55,7 +45,6 @@
 		<Table name="ЭтикеткиИЦенники" id="6">
 			<Representation>List</Representation>
 			<ReadOnly>true</ReadOnly>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -102,19 +91,16 @@
 			<ChildItems>
 				<PictureField name="ЭтикеткиИЦенникиНапечатано" id="49">
 					<DataPath>ЭтикеткиИЦенники.Напечатано</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Напечатано</v8:content>
-						</v8:item>
-					</Title>
+					<TitleLocation>None</TitleLocation>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
 					<Width>1</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ValuesPicture>
-						<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
+						<xr:Ref>CommonPicture.Успешно</xr:Ref>
 						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</ValuesPicture>
+					<FileDragMode>AsFile</FileDragMode>
 					<ContextMenu name="ЭтикеткиИЦенникиНапечатаноКонтекстноеМеню" id="50"/>
 					<ExtendedTooltip name="ЭтикеткиИЦенникиНапечатаноРасширеннаяПодсказка" id="51"/>
 				</PictureField>
@@ -140,9 +126,6 @@
 							<TitleLocation>None</TitleLocation>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
-							<Border width="1">
-								<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-							</Border>
 							<FileDragMode>AsFile</FileDragMode>
 							<ContextMenu name="ЭтикеткиИЦенникиТипМакетаКонтекстноеМеню" id="26"/>
 							<ExtendedTooltip name="ЭтикеткиИЦенникиТипМакетаРасширеннаяПодсказка" id="27"/>
@@ -179,10 +162,33 @@
 			</ChildItems>
 		</Table>
 		<CommandBar name="Группа1" id="52">
-			<HorizontalStretch>false</HorizontalStretch>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 			<HorizontalLocation>Right</HorizontalLocation>
 			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="53"/>
+			<ChildItems>
+				<Button name="Печать" id="47">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Печать</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="48"/>
+				</Button>
+				<Button name="Закрыть" id="58">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="59"/>
+				</Button>
+				<Button name="Справка" id="56">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="57"/>
+				</Button>
+			</ChildItems>
 		</CommandBar>
 	</ChildItems>
 	<Attributes>
@@ -333,7 +339,6 @@
 			<Action>Печать</Action>
 			<Representation>Text</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>

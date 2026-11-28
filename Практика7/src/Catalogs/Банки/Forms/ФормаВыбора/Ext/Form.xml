@@ -3,20 +3,37 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаПодобратьИзКлассификатора" id="21">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
+				<ExtendedTooltip name="ФормаПодобратьИзКлассификатораExtendedTooltip" id="22"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="37">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="38"/>
+			</Button>
+			<Button name="ФормаСправка" id="39">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="40"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<Table name="Список" id="7">
-			<Representation>Tree</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<ChoiceMode>true</ChoiceMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
 			<FileDragMode>AsFile</FileDragMode>
@@ -28,7 +45,9 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<SearchStringLocation>CommandBar</SearchStringLocation>
+			<ViewStatusLocation>Top</ViewStatusLocation>
+			<SearchControlLocation>CommandBar</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -45,15 +64,9 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="8"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="9">
-				<ChildItems>
-					<Button name="ПодобратьИзКлассификатора" id="21">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
-						<ExtendedTooltip name="ПодобратьИзКлассификатораРасширеннаяПодсказка" id="22"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="23"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="23"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="28">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -84,44 +97,34 @@
 			<ChildItems>
 				<LabelField name="Код" id="12">
 					<DataPath>Список.Code</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>12</Width>
 					<ContextMenu name="КодКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="24"/>
 				</LabelField>
 				<LabelField name="Наименование" id="10">
 					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>30</Width>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="25"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="25"/>
 				</LabelField>
 				<LabelField name="КоррСчет" id="14">
 					<DataPath>Список.КоррСчет</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="КоррСчетКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="КоррСчетРасширеннаяПодсказка" id="26"/>
+					<ExtendedTooltip name="КоррСчетExtendedTooltip" id="26"/>
 				</LabelField>
 				<LabelField name="Город" id="16">
 					<DataPath>Список.Город</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="ГородКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="ГородРасширеннаяПодсказка" id="27"/>
+					<ExtendedTooltip name="ГородExtendedTooltip" id="27"/>
 				</LabelField>
 				<InputField name="Ссылка" id="41">
 					<DataPath>Список.Ref</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="42"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="43"/>
 				</InputField>
@@ -151,6 +154,22 @@
 						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
 					</dcsset:order>
 					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">РучноеИзменение</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">3</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветТекста</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">style:СкрытыйВариантОтчетаЦвет</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
 					</dcsset:conditionalAppearance>
@@ -180,13 +199,7 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ПодобратьИзКлассификатора</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="СписокНайденныхБанков">
-			<Type>
-				<v8:Type>v8:ValueListType</v8:Type>
-			</Type>
-		</Parameter>
-	</Parameters>
 </Form>

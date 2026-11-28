@@ -5,13 +5,15 @@
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<ShowTitle>false</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="390d5e4b-e732-4c88-8748-9e211a416984">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="9cc34712-da5f-4faa-a653-343d2085fbe8">ПередЗаписью</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="c1bc0d3e-d35e-4207-a06b-ece68ed25314">ПриЗаписиНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ГруппаШапкаФормы" id="706">
@@ -41,6 +43,46 @@
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаИсторияИПредставлениеРасширеннаяПодсказка" id="711"/>
+					<ChildItems>
+						<Button name="УстановитьГрафик" id="708">
+							<Type>UsualButton</Type>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<CommandName>Form.Command.УстановитьГрафик</CommandName>
+							<ExtendedTooltip name="УстановитьГрафикРасширеннаяПодсказка" id="709"/>
+						</Button>
+						<LabelField name="ПолеПредставлениеГрафика" id="727">
+							<DataPath>ПредставлениеГрафика</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>График</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<TextColor>style:ПоясняющийТекст</TextColor>
+							<BackColor>style:FormBackColor</BackColor>
+							<ContextMenu name="ПолеПредставлениеГрафикаКонтекстноеМеню" id="728"/>
+							<ExtendedTooltip name="ПолеПредставлениеГрафикаРасширеннаяПодсказка" id="729"/>
+							<Events>
+								<Event name="Click">ПолеПредставлениеГрафикаНажатие</Event>
+							</Events>
+						</LabelField>
+						<Button name="ФормаИстория" id="694">
+							<Type>UsualButton</Type>
+							<Width>10</Width>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<CommandName>Form.Command.История</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>История</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ФормаИсторияРасширеннаяПодсказка" id="695"/>
+						</Button>
+					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
@@ -92,8 +134,6 @@
 											<v8:content>Год</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>7</Width>
 									<MaxWidth>5</MaxWidth>
 									<SpinButton>true</SpinButton>
@@ -104,7 +144,7 @@
 										</v8:item>
 									</EditFormat>
 									<ContextMenu name="НомерТекущегоГодаКонтекстноеМеню" id="4"/>
-									<ExtendedTooltip name="НомерТекущегоГодаРасширеннаяПодсказка" id="357"/>
+									<ExtendedTooltip name="НомерТекущегоГодаExtendedTooltip" id="357"/>
 									<Events>
 										<Event name="OnChange">НомерТекущегоГодаПриИзменении</Event>
 										<Event name="Tuning">НомерТекущегоГодаРегулирование</Event>
@@ -133,7 +173,7 @@
 											<v8:content>Шапка подменю</v8:content>
 										</v8:item>
 									</Title>
-									<Width>18</Width>
+									<Width>13</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ExtendedTooltip name="ГруппаШапкаПодменюРасширеннаяПодсказка" id="731"/>
 									<ChildItems>
@@ -145,113 +185,142 @@
 												</v8:item>
 											</Title>
 											<ExtendedTooltip name="ГруппаПодменюРасширеннаяПодсказка" id="733"/>
+											<ChildItems>
+												<Button name="ГруппаПодменюИзменитьРасписание" id="734">
+													<Type>CommandBarButton</Type>
+													<CommandName>Form.Command.ИзменитьРасписание</CommandName>
+													<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ГруппаПодменюИзменитьРасписаниеРасширеннаяПодсказка" id="735"/>
+												</Button>
+												<Button name="ГруппаПодменюОчиститьРасписание" id="736">
+													<Type>CommandBarButton</Type>
+													<CommandName>Form.Command.ОчиститьРасписание</CommandName>
+													<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ГруппаПодменюОчиститьРасписаниеРасширеннаяПодсказка" id="737"/>
+												</Button>
+												<ButtonGroup name="ГруппаОтклонения" id="744">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отклонения</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ГруппаОтклоненияРасширеннаяПодсказка" id="745"/>
+													<ChildItems>
+														<Button name="ОчиститьОтклоненияЗаПериод" id="750">
+															<Type>CommandBarButton</Type>
+															<CommandName>Form.Command.ОчиститьОтклоненияЗаПериод</CommandName>
+															<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+															<ExtendedTooltip name="ОчиститьОтклоненияЗаПериодРасширеннаяПодсказка" id="751"/>
+														</Button>
+														<Button name="ОчиститьОтклонения" id="742">
+															<Type>CommandBarButton</Type>
+															<CommandName>Form.Command.ОчиститьОтклонения</CommandName>
+															<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+															<ExtendedTooltip name="ОчиститьОтклоненияРасширеннаяПодсказка" id="743"/>
+														</Button>
+													</ChildItems>
+												</ButtonGroup>
+											</ChildItems>
 										</Popup>
+										<Button name="ОбновитьГрафик" id="760">
+											<Type>CommandBarButton</Type>
+											<CommandName>Form.Command.ОбновитьГрафик</CommandName>
+											<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+											<ExtendedTooltip name="ОбновитьГрафикРасширеннаяПодсказка" id="761"/>
+										</Button>
+									</ChildItems>
+								</CommandBar>
+								<CommandBar name="ГруппаКоманднаяПанель1" id="725">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Командная панель</v8:content>
+										</v8:item>
+									</Title>
+									<HorizontalStretch>false</HorizontalStretch>
+									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+									<HorizontalLocation>Right</HorizontalLocation>
+									<CommandSource>Form</CommandSource>
+									<ExtendedTooltip name="ГруппаКоманднаяПанель1РасширеннаяПодсказка" id="726"/>
+									<ChildItems>
+										<ButtonGroup name="ГруппаДействия" id="688">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Действия</v8:content>
+												</v8:item>
+											</Title>
+											<Representation>Compact</Representation>
+											<ExtendedTooltip name="ГруппаДействияРасширеннаяПодсказка" id="689"/>
+											<ChildItems>
+												<Button name="ИзменитьРасписание" id="682">
+													<Type>CommandBarButton</Type>
+													<Representation>Picture</Representation>
+													<CommandName>Form.Command.ИзменитьРасписание</CommandName>
+													<Picture>
+														<xr:Ref>StdPicture.Change</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ИзменитьРасписаниеРасширеннаяПодсказка" id="683"/>
+												</Button>
+												<Button name="ОчиститьРасписание" id="684">
+													<Type>CommandBarButton</Type>
+													<Representation>Picture</Representation>
+													<CommandName>Form.Command.ОчиститьРасписание</CommandName>
+													<Picture>
+														<xr:Ref>StdPicture.InputFieldClear</xr:Ref>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
+													</Picture>
+													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ОчиститьРасписаниеРасширеннаяПодсказка" id="685"/>
+												</Button>
+												<ButtonGroup name="ФормаГруппаОтклонения" id="748">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Форма группа отклонения</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ФормаГруппаОтклоненияРасширеннаяПодсказка" id="749"/>
+													<ChildItems>
+														<Button name="ФормаОчиститьОтклоненияЗаПериод" id="752">
+															<Type>CommandBarButton</Type>
+															<CommandName>Form.Command.ОчиститьОтклоненияЗаПериод</CommandName>
+															<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+															<ExtendedTooltip name="ФормаОчиститьОтклоненияЗаПериодРасширеннаяПодсказка" id="753"/>
+														</Button>
+														<Button name="ФормаОчиститьОтклонения" id="746">
+															<Type>CommandBarButton</Type>
+															<CommandName>Form.Command.ОчиститьОтклонения</CommandName>
+															<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+															<ExtendedTooltip name="ФормаОчиститьОтклоненияРасширеннаяПодсказка" id="747"/>
+														</Button>
+													</ChildItems>
+												</ButtonGroup>
+												<Button name="ФормаОбновитьГрафик" id="762">
+													<Type>CommandBarButton</Type>
+													<CommandName>Form.Command.ОбновитьГрафик</CommandName>
+													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+													<ExtendedTooltip name="ФормаОбновитьГрафикРасширеннаяПодсказка" id="763"/>
+												</Button>
+											</ChildItems>
+										</ButtonGroup>
 									</ChildItems>
 								</CommandBar>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
-				<CommandBar name="ГруппаКоманднаяПанель" id="771">
+				<CommandBar name="ГруппаКоманднаяПанель" id="686">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа командная панель</v8:content>
+							<v8:content>Командная панель</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа командная панель</v8:content>
-						</v8:item>
-					</ToolTip>
-					<CommandSource>Item.РасписаниеПоГрафику</CommandSource>
-					<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="772"/>
-					<ChildItems>
-						<Button name="ОбновитьГрафик" id="760">
-							<Type>CommandBarButton</Type>
-							<Representation>PictureAndText</Representation>
-							<CommandName>Form.Command.ОбновитьГрафик</CommandName>
-							<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-							<ExtendedTooltip name="ОбновитьГрафикРасширеннаяПодсказка" id="761"/>
-						</Button>
-						<Button name="УстановитьГрафик" id="708">
-							<Type>CommandBarButton</Type>
-							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-							<CommandName>Form.Command.УстановитьГрафик</CommandName>
-							<ExtendedTooltip name="УстановитьГрафикРасширеннаяПодсказка" id="709"/>
-						</Button>
-						<Button name="ГруппаПодменюИзменитьРасписание" id="734">
-							<Type>CommandBarButton</Type>
-							<Representation>PictureAndText</Representation>
-							<CommandName>Form.Command.ИзменитьРасписание</CommandName>
-							<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-							<ExtendedTooltip name="ГруппаПодменюИзменитьРасписаниеРасширеннаяПодсказка" id="735"/>
-						</Button>
-						<Button name="ГруппаПодменюОчиститьРасписание" id="736">
-							<Type>CommandBarButton</Type>
-							<Representation>PictureAndText</Representation>
-							<CommandName>Form.Command.ОчиститьРасписание</CommandName>
-							<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-							<ExtendedTooltip name="ГруппаПодменюОчиститьРасписаниеРасширеннаяПодсказка" id="737"/>
-						</Button>
-						<ButtonGroup name="ГруппаОтклонения" id="744">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Отклонения</v8:content>
-								</v8:item>
-							</Title>
-							<ExtendedTooltip name="ГруппаОтклоненияРасширеннаяПодсказка" id="745"/>
-							<ChildItems>
-								<Button name="ОчиститьОтклоненияЗаПериод" id="750">
-									<Type>CommandBarButton</Type>
-									<Representation>PictureAndText</Representation>
-									<CommandName>Form.Command.ОчиститьОтклоненияЗаПериод</CommandName>
-									<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-									<ExtendedTooltip name="ОчиститьОтклоненияЗаПериодРасширеннаяПодсказка" id="751"/>
-								</Button>
-								<Button name="ОчиститьОтклонения" id="742">
-									<Type>CommandBarButton</Type>
-									<Representation>PictureAndText</Representation>
-									<CommandName>Form.Command.ОчиститьОтклонения</CommandName>
-									<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-									<ExtendedTooltip name="ОчиститьОтклоненияРасширеннаяПодсказка" id="743"/>
-								</Button>
-							</ChildItems>
-						</ButtonGroup>
-						<ButtonGroup name="ГруппаИсторияТакси" id="773">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа история такси</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа история такси</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ExtendedTooltip name="ГруппаИсторияТаксиРасширеннаяПодсказка" id="774"/>
-							<ChildItems>
-								<Button name="ФормаИстория" id="694">
-									<Type>CommandBarButton</Type>
-									<Width>10</Width>
-									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-									<CommandName>Form.Command.История</CommandName>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>История</v8:content>
-										</v8:item>
-									</Title>
-									<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-									<ExtendedTooltip name="ФормаИсторияРасширеннаяПодсказка" id="695"/>
-								</Button>
-							</ChildItems>
-						</ButtonGroup>
-					</ChildItems>
+					<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="687"/>
 				</CommandBar>
 				<SpreadSheetDocumentField name="РасписаниеПоГрафику" id="639">
 					<DataPath>РасписаниеПоГрафику</DataPath>
@@ -303,7 +372,6 @@
 						<ExcludedCommand>FindPrevious</ExcludedCommand>
 						<ExcludedCommand>FixTable</ExcludedCommand>
 						<ExcludedCommand>Font</ExcludedCommand>
-						<ExcludedCommand>FormattedString</ExcludedCommand>
 						<ExcludedCommand>GoToCell</ExcludedCommand>
 						<ExcludedCommand>Group</ExcludedCommand>
 						<ExcludedCommand>HeaderFooter</ExcludedCommand>
@@ -362,8 +430,6 @@
 						<ExcludedCommand>Undo</ExcludedCommand>
 						<ExcludedCommand>Ungroup</ExcludedCommand>
 					</CommandSet>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Protection>true</Protection>
 					<SelectionShowMode>WhenActive</SelectionShowMode>
 					<Edit>true</Edit>
@@ -433,25 +499,6 @@
 				</SpreadSheetDocumentField>
 			</ChildItems>
 		</UsualGroup>
-		<LabelField name="ПолеПредставлениеГрафика" id="727">
-			<DataPath>ПредставлениеГрафика</DataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>График</v8:content>
-				</v8:item>
-			</Title>
-			<TitleLocation>Left</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<AutoMaxWidth>false</AutoMaxWidth>
-			<HorizontalStretch>true</HorizontalStretch>
-			<ContextMenu name="ПолеПредставлениеГрафикаКонтекстноеМеню" id="728"/>
-			<ExtendedTooltip name="ПолеПредставлениеГрафикаРасширеннаяПодсказка" id="729"/>
-			<Events>
-				<Event name="Click">ПолеПредставлениеГрафикаНажатие</Event>
-			</Events>
-		</LabelField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -1696,7 +1743,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Редактировать расписание</v8:content>
+					<v8:content>Редактировать расписание выделенного периода</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1717,7 +1764,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Очистить расписание</v8:content>
+					<v8:content>Очистить расписание выделенного периода</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1771,7 +1818,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить все отклонения</v8:content>
+					<v8:content>Удалить все отклонения за год</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1787,7 +1834,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить отклонения</v8:content>
+					<v8:content>Удалить отклонения выделенного периода</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>

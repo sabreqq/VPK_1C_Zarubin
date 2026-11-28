@@ -3,21 +3,8 @@
 	<Width>20</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаВыбрать" id="33">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Item.Символы.StandardCommand.Choose</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="34"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -26,7 +13,6 @@
 		<Table name="Символы" id="10">
 			<Representation>List</Representation>
 			<ReadOnly>true</ReadOnly>
-			<ChoiceMode>true</ChoiceMode>
 			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
@@ -50,6 +36,7 @@
 				<ExtendedTooltip name="СимволыСтрокаПоискаРасширеннаяПодсказка" id="16"/>
 			</SearchStringAddition>
 			<ViewStatusAddition name="СимволыСостояниеПросмотра" id="17">
+				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>Символы</Item>
 					<Type>ViewStatusRepresentation</Type>
@@ -66,7 +53,6 @@
 				<ExtendedTooltip name="СимволыУправлениеПоискомРасширеннаяПодсказка" id="22"/>
 			</SearchControlAddition>
 			<Events>
-				<Event name="ValueChoice">СимволыВыборЗначения</Event>
 				<Event name="Selection">СимволыВыбор</Event>
 				<Event name="OnActivateRow">СимволыПриАктивизацииСтроки</Event>
 			</Events>
@@ -81,6 +67,32 @@
 				</InputField>
 			</ChildItems>
 		</Table>
+		<CommandBar name="КоманднаяПанель" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>false</HorizontalStretch>
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="4"/>
+			<ChildItems>
+				<Button name="ОК" id="1">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<CommandName>Form.Command.ОК</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="2"/>
+				</Button>
+				<Button name="Отмена" id="8">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Cancel</CommandName>
+					<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="9"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="СимволыСписокЗначений" id="1">
@@ -93,7 +105,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="ВыбранныйСимвол" id="2">
 			<Title>
@@ -111,4 +122,21 @@
 			</Type>
 		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="ОК" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОК</Action>
+		</Command>
+	</Commands>
 </Form>

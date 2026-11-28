@@ -2,9 +2,7 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<VerticalSpacing>Double</VerticalSpacing>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -23,6 +21,7 @@
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnWriteAtServer">ПриЗаписиНаСервере</Event>
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -56,174 +55,118 @@
 						</v8:item>
 					</InputHint>
 					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="24"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ГруппаГоризонтальная" id="66">
+		<UsualGroup name="ДанныеПоставщика" id="14">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа горизонтальная</v8:content>
+					<v8:content>Данные поставщика</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа горизонтальная</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>HorizontalIfPossible</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаГоризонтальнаяРасширеннаяПодсказка" id="67"/>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ДанныеПоставщикаРасширеннаяПодсказка" id="25"/>
 			<ChildItems>
-				<UsualGroup name="ДанныеПоставщика" id="14">
+				<InputField name="Владелец" id="5">
+					<DataPath>Объект.Owner</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Данные поставщика</v8:content>
+							<v8:content>Поставщик</v8:content>
 						</v8:item>
 					</Title>
-					<HorizontalStretch>false</HorizontalStretch>
-					<Group>Vertical</Group>
-					<VerticalSpacing>Single</VerticalSpacing>
-					<Behavior>Usual</Behavior>
-					<Representation>WeakSeparation</Representation>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="ДанныеПоставщикаРасширеннаяПодсказка" id="25"/>
-					<ChildItems>
-						<InputField name="Владелец" id="5">
-							<DataPath>Объект.Owner</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Поставщик</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMarkIncomplete>true</AutoMarkIncomplete>
-							<ContextMenu name="ВладелецКонтекстноеМеню" id="6"/>
-							<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="26"/>
-						</InputField>
-						<InputField name="Наименование" id="3">
-							<DataPath>Объект.Description</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="23"/>
-						</InputField>
-						<InputField name="Артикул" id="18">
-							<DataPath>Объект.Артикул</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="АртикулКонтекстноеМеню" id="19"/>
-							<ExtendedTooltip name="АртикулРасширеннаяПодсказка" id="27"/>
-						</InputField>
-						<InputField name="ИД" id="16">
-							<DataPath>Объект.Идентификатор</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="ИДКонтекстноеМеню" id="17"/>
-							<ExtendedTooltip name="ИДРасширеннаяПодсказка" id="28"/>
-						</InputField>
-						<UsualGroup name="ГруппаОбеспечение" id="50">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Обеспечение</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>NormalSeparation</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ThroughAlign>Use</ThroughAlign>
-							<ExtendedTooltip name="ГруппаОбеспечениеРасширеннаяПодсказка" id="51"/>
-							<ChildItems>
-								<InputField name="СрокПополнения" id="47">
-									<DataPath>Объект.СрокПополнения</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Width>10</Width>
-									<ChoiceButton>true</ChoiceButton>
-									<ContextMenu name="СрокПополненияКонтекстноеМеню" id="48"/>
-									<ExtendedTooltip name="СрокПополненияРасширеннаяПодсказка" id="49"/>
-								</InputField>
-								<InputField name="Остаток" id="44">
-									<DataPath>ОстатокУПоставщика</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Остаток</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Width>10</Width>
-									<ContextMenu name="ОстатокКонтекстноеМеню" id="45"/>
-									<ExtendedTooltip name="ОстатокРасширеннаяПодсказка" id="46"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="СоответствиеНоменклатуре" id="15">
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ВладелецКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="ВладелецExtendedTooltip" id="26"/>
+				</InputField>
+				<InputField name="Наименование" id="3">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="23"/>
+				</InputField>
+				<InputField name="Артикул" id="18">
+					<DataPath>Объект.Артикул</DataPath>
+					<ContextMenu name="АртикулКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="АртикулExtendedTooltip" id="27"/>
+				</InputField>
+				<InputField name="ИД" id="16">
+					<DataPath>Объект.Идентификатор</DataPath>
+					<ContextMenu name="ИДКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ИДExtendedTooltip" id="28"/>
+				</InputField>
+				<UsualGroup name="ГруппаОбеспечение" id="50">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Соответствие номенклатуре</v8:content>
+							<v8:content>Обеспечение</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<VerticalSpacing>Single</VerticalSpacing>
 					<Behavior>Usual</Behavior>
-					<Representation>WeakSeparation</Representation>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="СоответствиеНоменклатуреРасширеннаяПодсказка" id="29"/>
+					<Representation>NormalSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ThroughAlign>Use</ThroughAlign>
+					<ExtendedTooltip name="ГруппаОбеспечениеРасширеннаяПодсказка" id="51"/>
 					<ChildItems>
-						<InputField name="Номенклатура" id="9">
-							<DataPath>Объект.Номенклатура</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMarkIncomplete>true</AutoMarkIncomplete>
-							<ContextMenu name="НоменклатураКонтекстноеМеню" id="10"/>
-							<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="30"/>
+						<InputField name="СрокПополнения" id="47">
+							<DataPath>Объект.СрокПополнения</DataPath>
+							<Width>10</Width>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="СрокПополненияКонтекстноеМеню" id="48"/>
+							<ExtendedTooltip name="СрокПополненияРасширеннаяПодсказка" id="49"/>
 						</InputField>
-						<InputField name="Характеристика" id="20">
-							<DataPath>Объект.Характеристика</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<CreateButton>false</CreateButton>
-							<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="21"/>
-							<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="31"/>
+						<InputField name="Остаток" id="44">
+							<DataPath>ОстатокУПоставщика</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Остаток</v8:content>
+								</v8:item>
+							</Title>
+							<Width>10</Width>
+							<ContextMenu name="ОстатокКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ОстатокРасширеннаяПодсказка" id="46"/>
 						</InputField>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ДобавлениеДопРеквизитов" id="52">
+		<UsualGroup name="СоответствиеНоменклатуре" id="15">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавление доп реквизитов</v8:content>
+					<v8:content>Соответствие номенклатуре</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AlwaysHorizontal</Group>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ДобавлениеДопРеквизитовРасширеннаяПодсказка" id="53"/>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="СоответствиеНоменклатуреРасширеннаяПодсказка" id="29"/>
 			<ChildItems>
-				<Button name="ДобавитьДополнительныйРеквизит" id="42">
-					<Type>Hyperlink</Type>
-					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-					<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
-					<ShapeRepresentation>None</ShapeRepresentation>
-					<ButtonImportance>Supplementary</ButtonImportance>
-					<ExtendedTooltip name="ДобавитьДополнительныйРеквизитРасширеннаяПодсказка" id="43"/>
-				</Button>
+				<InputField name="Номенклатура" id="9">
+					<DataPath>Объект.Номенклатура</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="НоменклатураКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="НоменклатураExtendedTooltip" id="30"/>
+				</InputField>
+				<InputField name="Характеристика" id="20">
+					<DataPath>Объект.Характеристика</DataPath>
+					<CreateButton>false</CreateButton>
+					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ХарактеристикаExtendedTooltip" id="31"/>
+				</InputField>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаДополнительныеРеквизиты" id="38">
@@ -238,6 +181,35 @@
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаДополнительныеРеквизитыРасширеннаяПодсказка" id="39"/>
+		</UsualGroup>
+		<UsualGroup name="ДобавлениеДопРеквизитов" id="52">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавление доп реквизитов</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ДобавлениеДопРеквизитовРасширеннаяПодсказка" id="53"/>
+			<ChildItems>
+				<LabelDecoration name="ДопРеквизитыРастяжение" id="54">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>40</MaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="ДопРеквизитыРастяжениеКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="ДопРеквизитыРастяжениеРасширеннаяПодсказка" id="56"/>
+				</LabelDecoration>
+				<Button name="ДобавитьДополнительныйРеквизит" id="42">
+					<Type>UsualButton</Type>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
+					<ShapeRepresentation>None</ShapeRepresentation>
+					<ButtonImportance>Supplementary</ButtonImportance>
+					<ExtendedTooltip name="ДобавитьДополнительныйРеквизитРасширеннаяПодсказка" id="43"/>
+				</Button>
+			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
 	<Attributes>

@@ -59,8 +59,18 @@
 	ВзаиморасчетыСБюджетомОбороты.СуммаРасход КАК СуммаРасход,
 	ВзаиморасчетыСБюджетомОбороты.Регистратор КАК Регистратор
 ИЗ
-	РегистрНакопления.РасчетыПоНалогам.Обороты(&amp;ПериодН, &amp;ПериодК, Авто, ВидНалога В (&amp;ВидыНалогов)) КАК
-		ВзаиморасчетыСБюджетомОбороты</query>
+	РегистрНакопления.РасчетыПоНалогам.Обороты(
+			&amp;ПериодН,
+			&amp;ПериодК,
+			Авто,
+			СрокУплаты В
+				(ВЫБРАТЬ
+					КалендарьПодготовкиОтчетности.ДатаОкончанияСобытия
+				ИЗ
+					Справочник.КалендарьПодготовкиОтчетности КАК КалендарьПодготовкиОтчетности
+				ГДЕ
+					КалендарьПодготовкиОтчетности.Задача В ИЕРАРХИИ (&amp;ЗадачиКалендаря)
+					И КалендарьПодготовкиОтчетности.ДатаНачалаДокументов &gt;= &amp;ПериодН)) КАК ВзаиморасчетыСБюджетомОбороты</query>
 	</dataSet>
 	<totalField>
 		<dataPath>СуммаРасход</dataPath>
@@ -138,6 +148,28 @@
 		<availableAsField>false</availableAsField>
 	</parameter>
 	<parameter>
+		<name>ЗадачиКалендаря</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Задачи календаря</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ЗадачиКалендаряПодготовкиОтчетности</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.АУСН</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.НДФЛ</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Патент</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.ПФРиФСС</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Прочее</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Росстат</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.УСН</value>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.ФСРАР</value>
+		<useRestriction>true</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<parameter>
 		<name>ПериодК</name>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
@@ -155,44 +187,6 @@
 		<useRestriction>true</useRestriction>
 		<expression>КОНЕЦПЕРИОДА(&amp;Период.ДатаОкончания,"ДЕНЬ")</expression>
 		<availableAsField>false</availableAsField>
-	</parameter>
-	<parameter>
-		<name>ВидыНалогов</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Виды налогов</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ВидыНалогов</v8:Type>
-		</valueType>
-		<value xsi:nil="true"/>
-		<useRestriction>false</useRestriction>
-		<expression>ОтчетыУНФВызовСервера.СписокВидовНалоговПоЗадачамКалендаря(&amp;ЗадачиКалендаря, &amp;Период.ДатаНачала) </expression>
-		<valueListAllowed>true</valueListAllowed>
-	</parameter>
-	<parameter>
-		<name>ЗадачиКалендаря</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>ЗадачиКалендаря1</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ЗадачиКалендаряПодготовкиОтчетности</v8:Type>
-		</valueType>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.АУСН</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.НДФЛ</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Патент</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.ПФРиФСС</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Прочее</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.Росстат</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.УСН</value>
-		<value xsi:type="dcscor:DesignTimeValue">Справочник.ЗадачиКалендаряПодготовкиОтчетности.ФСРАР</value>
-		<useRestriction>true</useRestriction>
-		<valueListAllowed>true</valueListAllowed>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Основной</dcsset:name>
@@ -257,7 +251,18 @@
 					<dcscor:parameter>ПериодН</dcscor:parameter>
 					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
 				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ЗадачиКалендаря</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:use>false</dcscor:use>

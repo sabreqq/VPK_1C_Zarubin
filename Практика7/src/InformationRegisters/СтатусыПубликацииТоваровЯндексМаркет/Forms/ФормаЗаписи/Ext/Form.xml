@@ -16,9 +16,25 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="ОтправитьНаМодерацию" id="96">
+			<Button name="ПолучитьРекомендацию" id="90">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ПолучитьРекомендацию</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Получить рекомендацию</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Receive recommendation</v8:content>
+					</v8:item>
+				</Title>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ПолучитьРекомендациюРасширеннаяПодсказка" id="91"/>
+			</Button>
+			<Button name="ОтправитьНаМодерацию" id="96">
+				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ОтправитьНаМодерацию</CommandName>
 				<Title>
 					<v8:item>
@@ -30,21 +46,47 @@
 						<v8:content>Send to moderation</v8:content>
 					</v8:item>
 				</Title>
-				<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ОтправитьНаМодерациюРасширеннаяПодсказка" id="97"/>
 			</Button>
-			<Button name="ФормаСправка" id="155">
+			<Button name="УтвердитьРекомендацию" id="94">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="156"/>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.УтвердитьРекомендацию</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.ВыполненоУспешно</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Утвердить рекомендацию</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Approve recommendation</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="УтвердитьРекомендациюРасширеннаяПодсказка" id="95"/>
 			</Button>
-			<Button name="ФормаИзменитьФорму" id="141">
+			<Button name="ОтклонитьРекомендацию" id="92">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="142"/>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ОтклонитьРекомендацию</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.КонтактнаяИнформацияНеактуально</xr:Ref>
+					<xr:LoadTransparent>false</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отклонить рекомендацию</v8:content>
+					</v8:item>
+					<v8:item>
+						<v8:lang>en</v8:lang>
+						<v8:content>Reject recommendation</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ОтклонитьРекомендациюРасширеннаяПодсказка" id="93"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -53,6 +95,56 @@
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="Группа1" id="115">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="116"/>
+			<ChildItems>
+				<LabelField name="Статус" id="4">
+					<DataPath>Запись.Статус</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус публикации</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Publication status</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текущий статус публикации</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Current publication status</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>None</ToolTipRepresentation>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+					<Width>50</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Font ref="style:ЖирныйШрифтБЭД" kind="StyleItem"/>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="6"/>
+				</LabelField>
+				<LabelField name="УчетнаяЗаписьМаркетплейса" id="112">
+					<DataPath>Запись.УчетнаяЗаписьМаркетплейса</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleLocation>None</TitleLocation>
+					<HorizontalAlign>Right</HorizontalAlign>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Width>50</Width>
+					<ContextMenu name="УчетнаяЗаписьМаркетплейсаКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="УчетнаяЗаписьМаркетплейсаРасширеннаяПодсказка" id="114"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="73">
 			<Title>
 				<v8:item>
@@ -70,10 +162,9 @@
 					<v8:content>Header group</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Group>AlwaysHorizontal</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
+			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="74"/>
 			<ChildItems>
@@ -88,17 +179,17 @@
 							<v8:content>Group dimensions</v8:content>
 						</v8:item>
 					</Title>
-					<HorizontalStretch>false</HorizontalStretch>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
-					<Representation>None</Representation>
+					<Representation>WeakSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаИзмеренияРасширеннаяПодсказка" id="76"/>
 					<ChildItems>
 						<InputField name="Номенклатура" id="43">
 							<DataPath>Запись.Номенклатура</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<TitleLocation>None</TitleLocation>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<Width>15</Width>
 							<AutoMarkIncomplete>true</AutoMarkIncomplete>
 							<InputHint>
 								<v8:item>
@@ -118,8 +209,8 @@
 						</InputField>
 						<InputField name="Характеристика" id="46">
 							<DataPath>Запись.Характеристика</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<TitleLocation>None</TitleLocation>
+							<MarkRequiredComplete>false</MarkRequiredComplete>
 							<AutoMarkIncomplete>false</AutoMarkIncomplete>
 							<ChoiceParameterLinks>
 								<xr:Link>
@@ -144,62 +235,161 @@
 								<Event name="OnChange">ХарактеристикаПриИзменении</Event>
 							</Events>
 						</InputField>
-						<InputField name="ИдентификаторПубликации" id="1">
-							<DataPath>Запись.ИдентификаторПубликации</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Идентификатор публикации (shop SKU)</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Publication ID (SKU shop)</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Идентификатор товара магазина (shop SKU)</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>en</v8:lang>
-									<v8:content>Store (shop SKU) goods ID is specified on the left</v8:content>
-								</v8:item>
-							</ToolTip>
-							<WarningOnEditRepresentation>Show</WarningOnEditRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="ИдентификаторПубликацииКонтекстноеМеню" id="2"/>
-							<ExtendedTooltip name="ИдентификаторПубликацииРасширеннаяПодсказка" id="3"/>
-						</InputField>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="Группа3" id="153">
-					<Group>Vertical</Group>
-					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="154"/>
+				<InputField name="ИдентификаторПубликации" id="1">
+					<DataPath>Запись.ИдентификаторПубликации</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Идентификатор публикации (shop SKU)</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Publication ID (SKU shop)</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Слева указан идентификатор товара магазина (shop SKU)</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Store (shop SKU) goods ID is specified on the left</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<WarningOnEditRepresentation>Show</WarningOnEditRepresentation>
+					<HorizontalStretch>false</HorizontalStretch>
+					<Font ref="style:ЖирныйШрифтБЭД" kind="StyleItem"/>
+					<ContextMenu name="ИдентификаторПубликацииКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="ИдентификаторПубликацииРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЕслиСоздание" id="54">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа если создание</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group if creation</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group if creation</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЕслиСозданиеРасширеннаяПодсказка" id="55"/>
+			<ChildItems>
+				<LabelDecoration name="ПодсказкаЯЗнаюSKU" id="65">
+					<Width>78</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:ОбразецНастройкиКолонтитуловЦвет</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подсказка я знаю SKU</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Tooltip I know SKU</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПодсказкаЯЗнаюSKUКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ПодсказкаЯЗнаюSKUРасширеннаяПодсказка" id="67"/>
+				</LabelDecoration>
+				<LabelDecoration name="ДекорацияЯЗнаюSKU" id="56">
+					<Visible>false</Visible>
+					<Width>65</Width>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Я знаю SKU на Яндекс Маркет для этого товара</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>I know Yandex.Market SKU for this item</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияЯЗнаюSKUКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ДекорацияЯЗнаюSKUРасширеннаяПодсказка" id="58"/>
+					<Events>
+						<Event name="Click">ДекорацияЯЗнаюSKUНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="ДекорацияЯНеЗнаюSKU" id="59">
+					<Visible>false</Visible>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Я не знаю SKU на Яндекс Маркет для этого товара</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>I do not know Yandex.Market SKU for this item</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияЯНеЗнаюSKUКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="ДекорацияЯНеЗнаюSKUРасширеннаяПодсказка" id="61"/>
+					<Events>
+						<Event name="Click">ДекорацияЯНеЗнаюНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<UsualGroup name="ГруппаЯНеЗнаюSKU" id="107">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Я не знаю SKU</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>I do not know SKU</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="9" kind="StyleItem"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group I do not know SKU</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>false</HorizontalStretch>
+					<Group>HorizontalIfPossible</Group>
+					<ChildrenAlign>ItemsLeftTitlesRight</ChildrenAlign>
+					<Behavior>PopUp</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ГруппаЯНеЗнаюSKUРасширеннаяПодсказка" id="108"/>
 					<ChildItems>
-						<InputField name="УчетнаяЗаписьМаркетплейса" id="112">
-							<DataPath>Запись.УчетнаяЗаписьМаркетплейса</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<EditMode>EnterOnInput</EditMode>
-							<MarkRequiredComplete>false</MarkRequiredComplete>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="УчетнаяЗаписьМаркетплейсаКонтекстноеМеню" id="113"/>
-							<ExtendedTooltip name="УчетнаяЗаписьМаркетплейсаРасширеннаяПодсказка" id="114"/>
-						</InputField>
-						<InputField name="ДатаУстановкиЦены" id="109">
-							<DataPath>Запись.ДатаУстановкиЦены</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<WarningOnEditRepresentation>DontShow</WarningOnEditRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ChoiceButton>false</ChoiceButton>
-							<ContextMenu name="ДатаУстановкиЦеныКонтекстноеМеню" id="110"/>
-							<ExtendedTooltip name="ДатаУстановкиЦеныРасширеннаяПодсказка" id="111"/>
-						</InputField>
+						<LabelDecoration name="ПодсказкаЯНеЗнаюSKU" id="62">
+							<Width>78</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:ОбразецНастройкиКолонтитуловЦвет</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Если Вы не знаете SKU товара на Маркете, получите информацию о рекомендованных связях - проверьте информацию о товаре на закладке ""Данные товара"", при необходимости дозаполните недостающую информацию и нажмите кнопку ""Получить рекомендацию"". Все поля на закладке ""Данные товара"" необязательны, но рекомендованы к заполнению - подробное описание свойств товара увеличит вероятность подбора правильной рекомендации. Дождитесь результатного статуса, после смены статуса переходите к проверке и утверждению рекомендованной связи.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>If you do not know the Market item SKU, receive the information on recommended links - check the item information on the "Goods data" tab and, if necessary, fill in the missing data, then click "Receive recommendation". All fields on the "Goods data" tab are optional, but recommended for filling - items with detailed property descriptions are more likely to have the right recommendation. Wait for the result status, and after the status change, proceed to the recommended link check and approval.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодсказкаЯНеЗнаюSKUКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="ПодсказкаЯНеЗнаюSKUРасширеннаяПодсказка" id="64"/>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -262,8 +452,6 @@
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="ПредставлениеТовараКонтекстноеМеню" id="11"/>
 							<ExtendedTooltip name="ПредставлениеТовараРасширеннаяПодсказка" id="12">
@@ -296,8 +484,6 @@
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="ТоварнаяКатегорияКонтекстноеМеню" id="29"/>
 							<ExtendedTooltip name="ТоварнаяКатегорияРасширеннаяПодсказка" id="30">
@@ -323,59 +509,71 @@ Yandex.Market (it is not a sales price).</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="БазоваяЦенаКонтекстноеМеню" id="71"/>
 							<ExtendedTooltip name="БазоваяЦенаРасширеннаяПодсказка" id="72">
 								<AutoMaxWidth>false</AutoMaxWidth>
 								<GroupHorizontalAlign>Left</GroupHorizontalAlign>
 							</ExtendedTooltip>
 						</InputField>
-						<UsualGroup name="Группа1" id="149">
+						<InputField name="СправочнаяИнформация" id="79">
+							<DataPath>ДопИнфо</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Свойства товара заполняются по справочным данным о номенклатуре. Категория заполняется из источника согласно настройкам. Базовая цена заполняется по данным базового прайс-листа, указанного в настройках. Базовая цена не является ценой продажи.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Goods properties are filled in based on the item master data. The category is filled in from the source according to the settings. The base price is filled in based on the base price list specified in the settings. The base price is not a sales price.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>None</ToolTipRepresentation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<MultiLine>true</MultiLine>
+							<ContextMenu name="СправочнаяИнформацияКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="СправочнаяИнформацияРасширеннаяПодсказка" id="81">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
+						</InputField>
+						<UsualGroup name="Группа2" id="117">
 							<Group>AlwaysHorizontal</Group>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="150"/>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="118"/>
 							<ChildItems>
-								<InputField name="СправочнаяИнформация" id="79">
-									<DataPath>ДопИнфо</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<TitleLocation>None</TitleLocation>
-									<ToolTip>
+								<Button name="КнопкаОбновитьПредставлениеТовара" id="119">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.КнопкаОбновитьПредставлениеТовара</CommandName>
+									<ExtendedTooltip name="КнопкаОбновитьПредставлениеТовараРасширеннаяПодсказка" id="120"/>
+								</Button>
+								<LabelDecoration name="ПодсказкаДопИнфо" id="104">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Свойства товара заполняются по справочным данным о номенклатуре. Категория заполняется из источника согласно настройкам. Базовая цена заполняется по данным базового прайс-листа, указанного в настройках. Базовая цена не является ценой продажи.</v8:content>
+											<v8:content>Свойства товара заполняются по справочным данным о номенклатуре. Категория заполняется из источника согласно настройкам.</v8:content>
 										</v8:item>
 										<v8:item>
 											<v8:lang>en</v8:lang>
-											<v8:content>Goods properties are filled in based on the item master data. The category is filled in from the source according to the settings. The base price is filled in based on the base price list specified in the settings. The base price is not a sales price.</v8:content>
+											<v8:content>Goods properties are filled in based on the item master data. The category is filled in from the source according to the settings. The base price is filled in based on the base price list specified in the settings. The base price is used as a descriptive goods property (it is not a sales price).</v8:content>
 										</v8:item>
-									</ToolTip>
-									<ToolTipRepresentation>None</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>true</HorizontalStretch>
-									<MultiLine>true</MultiLine>
-									<ContextMenu name="СправочнаяИнформацияКонтекстноеМеню" id="80"/>
-									<ExtendedTooltip name="СправочнаяИнформацияРасширеннаяПодсказка" id="81">
-										<AutoMaxWidth>false</AutoMaxWidth>
-									</ExtendedTooltip>
-								</InputField>
-								<Button name="КомандыДанныеТовара" id="151">
-									<Type>UsualButton</Type>
-									<Representation>Picture</Representation>
-									<CommandName>Form.Command.КомандыДанныеТовара</CommandName>
-									<BackColor>style:FormBackColor</BackColor>
-									<Picture>
-										<xr:Ref>CommonPicture.Дополнительно</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</Picture>
-									<ShapeRepresentation>None</ShapeRepresentation>
-									<ExtendedTooltip name="КомандыДанныеТовараРасширеннаяПодсказка" id="152"/>
-								</Button>
+									</Title>
+									<ContextMenu name="ПодсказкаДопИнфоКонтекстноеМеню" id="105"/>
+									<ExtendedTooltip name="ПодсказкаДопИнфоРасширеннаяПодсказка" id="106"/>
+								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
+						<InputField name="ДатаУстановкиЦены" id="109">
+							<DataPath>Запись.ДатаУстановкиЦены</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<WarningOnEditRepresentation>DontShow</WarningOnEditRepresentation>
+							<ChoiceButton>false</ChoiceButton>
+							<ContextMenu name="ДатаУстановкиЦеныКонтекстноеМеню" id="110"/>
+							<ExtendedTooltip name="ДатаУстановкиЦеныРасширеннаяПодсказка" id="111"/>
+						</InputField>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаДанныеСвязи" id="68">
@@ -399,238 +597,214 @@ Yandex.Market (it is not a sales price).</v8:content>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаДанныеСвязиРасширеннаяПодсказка" id="69"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаКолонки" id="143">
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Double</HorizontalSpacing>
-							<Representation>None</Representation>
+						<InputField name="ИдентификаторТовараПлощадки" id="13">
+							<DataPath>Запись.ИдентификаторТовараПлощадки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Идентификатор Яндекс Маркет (market SKU)</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Yandex.Market ID (market SKU)</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ИдентификаторТовараПлощадкиКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ИдентификаторТовараПлощадкиРасширеннаяПодсказка" id="15">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
+						</InputField>
+						<InputField name="НаименованиеТовараПлощадки" id="16">
+							<DataPath>Запись.НаименованиеТовараПлощадки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Наименование Яндекс Маркет</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Yandex.Market name</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="НаименованиеТовараПлощадкиКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="НаименованиеТовараПлощадкиРасширеннаяПодсказка" id="18">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
+						</InputField>
+						<InputField name="НаименованиеМоделиПлощадки" id="22">
+							<DataPath>Запись.НаименованиеМоделиПлощадки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Модель Яндекс Маркет</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Yandex.Market model</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="НаименованиеМоделиПлощадкиКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="НаименованиеМоделиПлощадкиРасширеннаяПодсказка" id="24">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
+						</InputField>
+						<InputField name="НаименованиеКатегорииПлощадки" id="19">
+							<DataPath>Запись.НаименованиеКатегорииПлощадки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Категория Яндекс Маркет</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Yandex.Market category</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Top</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="НаименованиеКатегорииПлощадкиКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="НаименованиеКатегорииПлощадкиРасширеннаяПодсказка" id="21">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
+						</InputField>
+						<UsualGroup name="ГруппаГиперссылка" id="85">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа гиперссылка</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Group hyperlink</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаКолонкиРасширеннаяПодсказка" id="144"/>
+							<ExtendedTooltip name="ГруппаГиперссылкаРасширеннаяПодсказка" id="86">
+								<AutoMaxWidth>false</AutoMaxWidth>
+							</ExtendedTooltip>
 							<ChildItems>
-								<UsualGroup name="ГруппаКолонка1" id="145">
-									<HorizontalStretch>false</HorizontalStretch>
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаКолонка1РасширеннаяПодсказка" id="146"/>
-									<ChildItems>
-										<InputField name="ИдентификаторТовараПлощадки" id="13">
-											<DataPath>Запись.ИдентификаторТовараПлощадки</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Идентификатор Яндекс Маркет (market SKU)</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Yandex.Market ID (market SKU)</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>Top</TitleLocation>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="ИдентификаторТовараПлощадкиКонтекстноеМеню" id="14"/>
-											<ExtendedTooltip name="ИдентификаторТовараПлощадкиРасширеннаяПодсказка" id="15">
-												<AutoMaxWidth>false</AutoMaxWidth>
-											</ExtendedTooltip>
-										</InputField>
-										<InputField name="НаименованиеТовараПлощадки" id="16">
-											<DataPath>Запись.НаименованиеТовараПлощадки</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Наименование Яндекс Маркет</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Yandex.Market name</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>Top</TitleLocation>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="НаименованиеТовараПлощадкиКонтекстноеМеню" id="17"/>
-											<ExtendedTooltip name="НаименованиеТовараПлощадкиРасширеннаяПодсказка" id="18">
-												<AutoMaxWidth>false</AutoMaxWidth>
-											</ExtendedTooltip>
-										</InputField>
-										<InputField name="ПредставлениеТовара1" id="121">
-											<DataPath>Запись.ПредставлениеТовара</DataPath>
-											<TitleLocation>Top</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="ПредставлениеТовара1КонтекстноеМеню" id="122"/>
-											<ExtendedTooltip name="ПредставлениеТовара1РасширеннаяПодсказка" id="123"/>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ГруппаКолонка2" id="147">
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаКолонка2РасширеннаяПодсказка" id="148"/>
-									<ChildItems>
-										<InputField name="НаименованиеКатегорииПлощадки" id="19">
-											<DataPath>Запись.НаименованиеКатегорииПлощадки</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Категория Яндекс Маркет</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Yandex.Market category</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>Top</TitleLocation>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="НаименованиеКатегорииПлощадкиКонтекстноеМеню" id="20"/>
-											<ExtendedTooltip name="НаименованиеКатегорииПлощадкиРасширеннаяПодсказка" id="21">
-												<AutoMaxWidth>false</AutoMaxWidth>
-											</ExtendedTooltip>
-										</InputField>
-										<InputField name="НаименованиеМоделиПлощадки" id="22">
-											<DataPath>Запись.НаименованиеМоделиПлощадки</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Модель Яндекс Маркет</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Yandex.Market model</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>Top</TitleLocation>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="НаименованиеМоделиПлощадкиКонтекстноеМеню" id="23"/>
-											<ExtendedTooltip name="НаименованиеМоделиПлощадкиРасширеннаяПодсказка" id="24">
-												<AutoMaxWidth>false</AutoMaxWidth>
-											</ExtendedTooltip>
-										</InputField>
-										<UsualGroup name="ГруппаГиперссылка" id="85">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа гиперссылка</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Group hyperlink</v8:content>
-												</v8:item>
-											</Title>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Заполняется автоматически. Возможно ручное редактирование.</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>en</v8:lang>
-													<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<Group>AlwaysHorizontal</Group>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаГиперссылкаРасширеннаяПодсказка" id="86">
-												<AutoMaxWidth>false</AutoMaxWidth>
-											</ExtendedTooltip>
-											<ChildItems>
-												<InputField name="ГиперссылкаНаРекомендованныеТовар" id="31">
-													<DataPath>Запись.ГиперссылкаНаРекомендованныеТовар</DataPath>
-													<ReadOnly>true</ReadOnly>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Гиперссылка на пример товара</v8:content>
-														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Goods example hyperlink</v8:content>
-														</v8:item>
-													</Title>
-													<TitleLocation>Top</TitleLocation>
-													<ToolTip>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
-														</v8:item>
-														<v8:item>
-															<v8:lang>en</v8:lang>
-															<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
-														</v8:item>
-													</ToolTip>
-													<ToolTipRepresentation>None</ToolTipRepresentation>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
-													<AutoMaxWidth>false</AutoMaxWidth>
-													<OpenButton>true</OpenButton>
-													<ContextMenu name="ГиперссылкаНаРекомендованныеТоварКонтекстноеМеню" id="32"/>
-													<ExtendedTooltip name="ГиперссылкаНаРекомендованныеТоварРасширеннаяПодсказка" id="33">
-														<AutoMaxWidth>false</AutoMaxWidth>
-													</ExtendedTooltip>
-													<Events>
-														<Event name="Opening">ГиперссылкаНаРекомендованныеТоварОткрытие</Event>
-													</Events>
-												</InputField>
-											</ChildItems>
-										</UsualGroup>
-									</ChildItems>
-								</UsualGroup>
+								<InputField name="ГиперссылкаНаРекомендованныеТовар" id="31">
+									<DataPath>Запись.ГиперссылкаНаРекомендованныеТовар</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Гиперссылка на пример товара</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Goods example hyperlink</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Top</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заполняется автоматически, если получены рекомендации. Возможно ручное редактирование.</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Filled in automatically if the recommendations are received. Manual editing is available.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>None</ToolTipRepresentation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ГиперссылкаНаРекомендованныеТоварКонтекстноеМеню" id="32"/>
+									<ExtendedTooltip name="ГиперссылкаНаРекомендованныеТоварРасширеннаяПодсказка" id="33">
+										<AutoMaxWidth>false</AutoMaxWidth>
+									</ExtendedTooltip>
+								</InputField>
+								<LabelDecoration name="ПерейтиПоСсылке" id="87">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Перейти</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Navigate</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="ПерейтиПоСсылкеКонтекстноеМеню" id="88"/>
+									<ExtendedTooltip name="ПерейтиПоСсылкеРасширеннаяПодсказка" id="89"/>
+									<Events>
+										<Event name="Click">ПерейтиПоСсылкеНажатие</Event>
+									</Events>
+								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
+						<InputField name="ПредставлениеТовара1" id="121">
+							<DataPath>Запись.ПредставлениеТовара</DataPath>
+							<TitleLocation>Top</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ПредставлениеТовара1КонтекстноеМеню" id="122"/>
+							<ExtendedTooltip name="ПредставлениеТовара1РасширеннаяПодсказка" id="123"/>
+						</InputField>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаОписаниеОшибки" id="41">
@@ -658,8 +832,6 @@ Yandex.Market (it is not a sales price).</v8:content>
 							<DataPath>Запись.ОписаниеОшибки</DataPath>
 							<ReadOnly>true</ReadOnly>
 							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<AutoMaxHeight>false</AutoMaxHeight>
 							<HorizontalStretch>true</HorizontalStretch>
@@ -671,6 +843,23 @@ Yandex.Market (it is not a sales price).</v8:content>
 				</Page>
 			</ChildItems>
 		</Pages>
+		<LabelDecoration name="СообщениеОНедоступности" id="82">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>#808080</TextColor>
+			<Font ref="style:NormalTextFont" height="8" kind="StyleItem"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В текущем статусе публикации редактирование данных о связи товаров недоступно</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>In the current publication status, you cannot edit goods link data</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="СообщениеОНедоступностиКонтекстноеМеню" id="83"/>
+			<ExtendedTooltip name="СообщениеОНедоступностиРасширеннаяПодсказка" id="84"/>
+		</LabelDecoration>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Запись" id="1">
@@ -701,6 +890,29 @@ Yandex.Market (it is not a sales price).</v8:content>
 		</Attribute>
 	</Attributes>
 	<Commands>
+		<Command name="ПолучитьРекомендацию" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Receive recommendation</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Receive a recommendation</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПолучитьРекомендацию</Action>
+		</Command>
 		<Command name="ОтправитьНаМодерацию" id="2">
 			<Title>
 				<v8:item>
@@ -723,7 +935,52 @@ Yandex.Market (it is not a sales price).</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОтправитьНаМодерацию</Action>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="УтвердитьРекомендацию" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Утвердить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Approve recommendation</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Утвердить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Approve the recommendation</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УтвердитьРекомендацию</Action>
+		</Command>
+		<Command name="ОтклонитьРекомендацию" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Reject recommendation</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить рекомендацию</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Reject the recommendation</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтклонитьРекомендацию</Action>
 		</Command>
 		<Command name="КнопкаОбновитьПредставлениеТовара" id="5">
 			<Title>
@@ -744,22 +1001,6 @@ Yandex.Market (it is not a sales price).</v8:content>
 			</Picture>
 			<Action>КнопкаОбновитьПредставлениеТовара</Action>
 			<Representation>Picture</Representation>
-		</Command>
-		<Command name="КомандыДанныеТовара" id="1">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды данные товара</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды данные товара</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>КомандыДанныеТовара</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
 </Form>

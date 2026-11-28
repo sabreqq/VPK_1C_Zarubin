@@ -9,10 +9,39 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаВыбрать" id="26">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Выбрать</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="27"/>
+			</Button>
+			<ButtonGroup name="ФормаГруппаОтметка" id="28">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа отметка</v8:content>
+					</v8:item>
+				</Title>
+				<Representation>Compact</Representation>
+				<ExtendedTooltip name="ФормаГруппаОтметкаРасширеннаяПодсказка" id="29"/>
+				<ChildItems>
+					<Button name="ФормаОтметитьВсе" id="30">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтметитьВсе</CommandName>
+						<ExtendedTooltip name="ФормаОтметитьВсеРасширеннаяПодсказка" id="31"/>
+					</Button>
+					<Button name="ФормаСнятьВсе" id="32">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьВсе</CommandName>
+						<ExtendedTooltip name="ФормаСнятьВсеРасширеннаяПодсказка" id="33"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -20,17 +49,15 @@
 	<ChildItems>
 		<Table name="ДеревоВидовЦен" id="1">
 			<Representation>Tree</Representation>
-			<CommandBarLocation>Top</CommandBarLocation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<ChangeRowSet>false</ChangeRowSet>
 			<ChangeRowOrder>false</ChangeRowOrder>
 			<Width>50</Width>
 			<Height>12</Height>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Row</RowSelectionMode>
 			<Header>false</Header>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
-			<RowActionsShowType>DontShow</RowActionsShowType>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
 			<FileDragMode>AsFile</FileDragMode>
@@ -41,26 +68,8 @@
 					<v8:content>Дерево видов цен</v8:content>
 				</v8:item>
 			</Title>
-			<CommandSet>
-				<ExcludedCommand>Change</ExcludedCommand>
-			</CommandSet>
-			<ShowCommandBar>true</ShowCommandBar>
 			<ContextMenu name="ДеревоВидовЦенКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="ДеревоВидовЦенКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="ФормаОтметитьВсе" id="47">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ОтметитьВсе</CommandName>
-						<ExtendedTooltip name="ФормаОтметитьВсеРасширеннаяПодсказка" id="48"/>
-					</Button>
-					<Button name="ФормаСнятьВсе" id="49">
-						<Type>CommandBarButton</Type>
-						<Representation>Picture</Representation>
-						<CommandName>Form.Command.СнятьВсе</CommandName>
-						<ExtendedTooltip name="ФормаСнятьВсеРасширеннаяПодсказка" id="50"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
+			<AutoCommandBar name="ДеревоВидовЦенКоманднаяПанель" id="3"/>
 			<ExtendedTooltip name="ДеревоВидовЦенРасширеннаяПодсказка" id="4"/>
 			<SearchStringAddition name="ДеревоВидовЦенСтрокаПоиска" id="5">
 				<AdditionSource>
@@ -87,13 +96,15 @@
 				<ExtendedTooltip name="ДеревоВидовЦенУправлениеПоискомРасширеннаяПодсказка" id="13"/>
 			</SearchControlAddition>
 			<ChildItems>
-				<CheckBoxField name="ДеревоВидовЦенПометка" id="43">
+				<CheckBoxField name="ДеревоВидовЦенПометка" id="14">
 					<DataPath>ДеревоВидовЦен.Пометка</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>CheckBox</CheckBoxType>
-					<ContextMenu name="ДеревоВидовЦенПометкаКонтекстноеМеню" id="44"/>
-					<ExtendedTooltip name="ДеревоВидовЦенПометкаРасширеннаяПодсказка" id="45"/>
+					<EditMode>Directly</EditMode>
+					<ShowInHeader>false</ShowInHeader>
+					<ContextMenu name="ДеревоВидовЦенПометкаКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ДеревоВидовЦенПометкаРасширеннаяПодсказка" id="16"/>
+					<Events>
+						<Event name="OnChange">ДеревоВидовЦенПометкаПриИзменении</Event>
+					</Events>
 				</CheckBoxField>
 				<InputField name="ДеревоВидовЦенПредставление" id="23">
 					<DataPath>ДеревоВидовЦен.Представление</DataPath>
@@ -105,14 +116,6 @@
 				</InputField>
 			</ChildItems>
 		</Table>
-		<Button name="ФормаВыбрать" id="26">
-			<Type>UsualButton</Type>
-			<DefaultButton>true</DefaultButton>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-			<CommandName>Form.Command.Выбрать</CommandName>
-			<ButtonImportance>Main</ButtonImportance>
-			<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="27"/>
-		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ДеревоВидовЦен" id="1">

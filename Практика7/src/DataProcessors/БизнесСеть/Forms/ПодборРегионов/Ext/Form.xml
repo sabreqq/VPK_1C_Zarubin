@@ -11,13 +11,34 @@
 	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<Button name="ФормаВыбрать" id="53">
+			<Button name="ФормаВыбрать" id="26">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Item.Список.StandardCommand.Choose</CommandName>
+				<CommandName>Form.Command.Выбрать</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="54"/>
+				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="27"/>
 			</Button>
+			<ButtonGroup name="ФормаГруппаПометок" id="32">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Группа пометок</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппаПометокРасширеннаяПодсказка" id="33"/>
+				<ChildItems>
+					<Button name="ФормаУстановитьПометки" id="28">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьПометки</CommandName>
+						<ExtendedTooltip name="ФормаУстановитьПометкиРасширеннаяПодсказка" id="29"/>
+					</Button>
+					<Button name="ФормаСнятьПометки" id="30">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьПометки</CommandName>
+						<ExtendedTooltip name="ФормаСнятьПометкиРасширеннаяПодсказка" id="31"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -27,11 +48,7 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
-			<ChoiceMode>true</ChoiceMode>
-			<MultipleChoice>true</MultipleChoice>
-			<SelectionMode>SingleRow</SelectionMode>
-			<RowSelectionMode>Row</RowSelectionMode>
-			<Header>false</Header>
+			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
 			<EnableStartDrag>true</EnableStartDrag>
@@ -56,32 +73,15 @@
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>OutputList</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
+				<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
 			</CommandSet>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<Autofill>false</Autofill>
-				<ChildItems>
-					<SearchStringAddition name="СтрокаПоиска" id="41">
-						<AdditionSource>
-							<Item>Список</Item>
-							<Type>SearchStringRepresentation</Type>
-						</AdditionSource>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Строка поиска</v8:content>
-							</v8:item>
-						</Title>
-						<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="42"/>
-						<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="43"/>
-					</SearchStringAddition>
-				</ChildItems>
-			</AutoCommandBar>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
 				<AdditionSource>
@@ -108,13 +108,21 @@
 				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="13"/>
 			</SearchControlAddition>
 			<Events>
-				<Event name="ValueChoice">СписокВыборЗначения</Event>
 				<Event name="Selection">СписокВыбор</Event>
 			</Events>
 			<ChildItems>
+				<CheckBoxField name="СписокПометка" id="14">
+					<DataPath>Список.Пометка</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<ContextMenu name="СписокПометкаКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СписокПометкаРасширеннаяПодсказка" id="16"/>
+				</CheckBoxField>
 				<InputField name="СписокПредставление" id="17">
 					<DataPath>Список.Представление</DataPath>
-					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
 					<Width>15</Width>
 					<TextEdit>false</TextEdit>
 					<ContextMenu name="СписокПредставлениеКонтекстноеМеню" id="18"/>
@@ -122,7 +130,8 @@
 				</InputField>
 				<InputField name="СписокОписание" id="23">
 					<DataPath>Список.Описание</DataPath>
-					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
 					<Width>15</Width>
 					<TextEdit>false</TextEdit>
 					<ContextMenu name="СписокОписаниеКонтекстноеМеню" id="24"/>
@@ -227,4 +236,52 @@
 			</Type>
 		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="Выбрать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Выбрать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УстановитьПометки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить пометки</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьПометки</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьПометки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять пометки</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьПометки</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
 </Form>

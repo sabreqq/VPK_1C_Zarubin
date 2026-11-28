@@ -9,15 +9,31 @@
 		<ExcludedCommand>LevelUp</ExcludedCommand>
 		<ExcludedCommand>Refresh</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="ФормаСоздать" id="105">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Create</CommandName>
-				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="106"/>
-			</Button>
+			<ButtonGroup name="Создать" id="65">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="66"/>
+				<ChildItems>
+					<Button name="ФормаСоздать" id="31">
+						<Type>CommandBarButton</Type>
+						<Representation>Picture</Representation>
+						<CommandName>Form.StandardCommand.Create</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="32"/>
+					</Button>
+					<Button name="ФормаСоздатьГруппу" id="35">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.StandardCommand.CreateFolder</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьГруппуРасширеннаяПодсказка" id="36"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 			<Popup name="РежимПросмотра" id="49">
 				<Title>
 					<v8:item>
@@ -51,6 +67,18 @@
 					</Button>
 				</ChildItems>
 			</Popup>
+			<Button name="ФормаНайтиПоШтрихкоду" id="57">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.Command.НайтиПоШтрихкоду</CommandName>
+				<ExtendedTooltip name="ФормаНайтиПоШтрихкодуРасширеннаяПодсказка" id="58"/>
+			</Button>
+			<Button name="ФормаОтменитьФильтр" id="59">
+				<Type>CommandBarButton</Type>
+				<Enabled>false</Enabled>
+				<CommandName>Form.Command.ОтменитьФильтр</CommandName>
+				<ExtendedTooltip name="ФормаОтменитьФильтрРасширеннаяПодсказка" id="60"/>
+			</Button>
 			<Button name="ФормаНайти" id="43">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
@@ -66,7 +94,7 @@
 			<Button name="ФормаПоказатьМножественноеВыделение" id="47">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
-				<CommandName>0</CommandName>
+				<CommandName>Form.StandardCommand.ShowMultipleSelection</CommandName>
 				<ExtendedTooltip name="ФормаПоказатьМножественноеВыделениеРасширеннаяПодсказка" id="48"/>
 			</Button>
 			<ButtonGroup name="Синхронизация" id="63">
@@ -187,7 +215,7 @@
 					<PictureSize>Proportionally</PictureSize>
 					<Picture>
 						<xr:Ref>CommonPicture.НетСоединенияМП</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</Picture>
 					<ContextMenu name="ДекорацияНетСоединения1КонтекстноеМеню" id="88"/>
 					<ExtendedTooltip name="ДекорацияНетСоединения1РасширеннаяПодсказка" id="89"/>
@@ -234,7 +262,7 @@
 					<PictureSize>Proportionally</PictureSize>
 					<Picture>
 						<xr:Ref>CommonPicture.СинхронизацияВыполняетсяМП</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</Picture>
 					<FileDragMode>AsFile</FileDragMode>
 					<ContextMenu name="ДекорацияСинхронизация1КонтекстноеМеню" id="72"/>
@@ -243,8 +271,8 @@
 			</ChildItems>
 		</UsualGroup>
 		<Table name="Список" id="3">
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
 			<VerticalLinesBWA>false</VerticalLinesBWA>
@@ -257,13 +285,9 @@
 			<RowPictureDataPath>Список.ИдексКартинки</RowPictureDataPath>
 			<RowsPicture>
 				<xr:Ref>CommonPicture.ТоварыИУслугиМП</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</RowsPicture>
-			<CommandSet>
-				<ExcludedCommand>Create</ExcludedCommand>
-			</CommandSet>
 			<RefreshRequest>PullFromTop</RefreshRequest>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -305,35 +329,7 @@
 				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
-				<ChildItems>
-					<ButtonGroup name="СписокГруппа1" id="110">
-						<ExtendedTooltip name="СписокГруппа1РасширеннаяПодсказка" id="111"/>
-						<ChildItems>
-							<Button name="ФормаНайтиПоШтрихкоду" id="57">
-								<Type>CommandBarButton</Type>
-								<Representation>PictureAndText</Representation>
-								<CommandName>Form.Command.НайтиПоШтрихкоду</CommandName>
-								<Picture>
-									<xr:Ref>CommonPicture.РМКПоискПоШтрихкоду</xr:Ref>
-									<xr:LoadTransparent>false</xr:LoadTransparent>
-								</Picture>
-								<ExtendedTooltip name="ФормаНайтиПоШтрихкодуРасширеннаяПодсказка" id="58"/>
-							</Button>
-							<Button name="ФормаОтменитьФильтр" id="59">
-								<Type>CommandBarButton</Type>
-								<Enabled>false</Enabled>
-								<CommandName>Form.Command.ОтменитьФильтр</CommandName>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Отменить</v8:content>
-									</v8:item>
-								</Title>
-								<ExtendedTooltip name="ФормаОтменитьФильтрРасширеннаяПодсказка" id="60"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
@@ -371,23 +367,13 @@
 							<v8:content>Строки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="СтрокиРасширеннаяПодсказка" id="25"/>
 					<ChildItems>
 						<LabelField name="Наименование" id="16">
 							<DataPath>Список.Наименование</DataPath>
 							<DefaultItem>true</DefaultItem>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Наименование</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>1</Width>
-							<Font ref="style:TitleLevel3" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 						</LabelField>
@@ -399,13 +385,11 @@
 								</v8:item>
 							</Title>
 							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="Строка2РасширеннаяПодсказка" id="20"/>
 							<ChildItems>
 								<LabelField name="Артикул" id="26">
 									<DataPath>Список.Артикул</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<Width>12</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<TextColor>#808080</TextColor>
@@ -417,11 +401,11 @@
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Остаток</v8:content>
+											<v8:content>Текущий остаток</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<TitleLocation>None</TitleLocation>
+									<ShowInHeader>false</ShowInHeader>
 									<HorizontalStretch>false</HorizontalStretch>
 									<Format>
 										<v8:item>
@@ -500,141 +484,6 @@
 		ПО ТоварыМПИзменения.Ссылка = СправочникТовары.Ссылка
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ОстаткиТоваровМП.Остатки КАК ОстаткиТоваровОстатки
 		ПО СправочникТовары.Ссылка = ОстаткиТоваровОстатки.Товар</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КартинкаСсылка</dcssch:dataPath>
-					<dcssch:field>КартинкаСсылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТекущийОстаток</dcssch:dataPath>
-					<dcssch:field>ТекущийОстаток</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Текущий остаток</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
-					<dcssch:field>ЭтоГруппа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительнаяИнформация</dcssch:dataPath>
-					<dcssch:field>ДополнительнаяИнформация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Картинка</dcssch:dataPath>
-					<dcssch:field>Картинка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НомерКартинки</dcssch:dataPath>
-					<dcssch:field>НомерКартинки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НужноПолучитьКартинкуССервера</dcssch:dataPath>
-					<dcssch:field>НужноПолучитьКартинкуССервера</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СтавкаНДС</dcssch:dataPath>
-					<dcssch:field>СтавкаНДС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Вид</dcssch:dataPath>
-					<dcssch:field>Вид</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Спецификация</dcssch:dataPath>
-					<dcssch:field>Спецификация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СтавкаНалога</dcssch:dataPath>
-					<dcssch:field>СтавкаНалога</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Узел</dcssch:dataPath>
-					<dcssch:field>Узел</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Родитель</dcssch:dataPath>
-					<dcssch:field>Родитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Артикул</dcssch:dataPath>
-					<dcssch:field>Артикул</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Поставщик</dcssch:dataPath>
-					<dcssch:field>Поставщик</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдексКартинки</dcssch:dataPath>
-					<dcssch:field>ИдексКартинки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Идекс картинки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Штрихкод</dcssch:dataPath>
-					<dcssch:field>Штрихкод</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СинхронизацияВключенаМП</dcssch:dataPath>
-					<dcssch:field>СинхронизацияВключенаМП</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Синхронизация включена МП</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Товар</dcssch:dataPath>
-					<dcssch:field>Товар</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>Период</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Период</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:dateTime</v8:Type>
-						<v8:DateQualifiers>
-							<v8:DateFractions>DateTime</v8:DateFractions>
-						</v8:DateQualifiers>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
-					<dcssch:useRestriction>false</dcssch:useRestriction>
-				</Parameter>
 				<MainTable>Catalog.ТоварыМП</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -700,7 +549,6 @@
 							</dcsset:appearance>
 						</dcsset:item>
 						<dcsset:item>
-							<dcsset:use>false</dcsset:use>
 							<dcsset:selection>
 								<dcsset:item>
 									<dcsset:field>Артикул</dcsset:field>
@@ -714,7 +562,6 @@
 							</dcsset:filter>
 							<dcsset:appearance>
 								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:use>false</dcscor:use>
 									<dcscor:parameter>Текст</dcscor:parameter>
 									<dcscor:value xsi:type="xs:string">&lt;артикул&gt;</dcscor:value>
 								</dcscor:item>
@@ -788,7 +635,7 @@
 			</Title>
 			<Picture>
 				<xr:Ref>CommonPicture.ПоискПоШтрихкодуМП</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>НайтиПоШтрихкоду</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>

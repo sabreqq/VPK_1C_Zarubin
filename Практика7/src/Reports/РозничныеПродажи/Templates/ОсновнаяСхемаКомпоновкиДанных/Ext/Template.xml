@@ -805,8 +805,8 @@
 			<valueType>
 				<v8:Type>xs:decimal</v8:Type>
 				<v8:NumberQualifiers>
-					<v8:Digits>15</v8:Digits>
-					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</valueType>
@@ -842,8 +842,8 @@
 			<valueType>
 				<v8:Type>xs:decimal</v8:Type>
 				<v8:NumberQualifiers>
-					<v8:Digits>15</v8:Digits>
-					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</valueType>
@@ -866,61 +866,6 @@
 					<dcscor:value xsi:type="xs:decimal">18</dcscor:value>
 				</dcscor:item>
 			</appearance>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-			<field>ДвижениеЧекаВОткрытойСмене</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>СпособОплаты</dataPath>
-			<field>СпособОплаты</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ПолученоСБП</dataPath>
-			<field>ПолученоСБП</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Получено по СБП</v8:content>
-				</v8:item>
-			</title>
-			<valueType>
-				<v8:Type>xs:decimal</v8:Type>
-				<v8:NumberQualifiers>
-					<v8:Digits>15</v8:Digits>
-					<v8:FractionDigits>2</v8:FractionDigits>
-					<v8:AllowedSign>Any</v8:AllowedSign>
-				</v8:NumberQualifiers>
-			</valueType>
-			<appearance>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
-					<dcscor:value xsi:type="v8ui:HorizontalAlign">Right</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>Формат</dcscor:parameter>
-					<dcscor:value xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>ЧДЦ=2</v8:content>
-						</v8:item>
-					</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
-					<dcscor:value xsi:type="xs:decimal">18</dcscor:value>
-				</dcscor:item>
-			</appearance>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ОрганизацияНеИспользовать</dataPath>
-			<field>ОрганизацияНеИспользовать</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Организация не использовать</v8:content>
-				</v8:item>
-			</title>
 		</field>
 		<item xsi:type="DataSetQuery">
 			<name>РозничныеПродажи</name>
@@ -1507,23 +1452,6 @@
 					</v8:item>
 				</title>
 			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-				<field>ДвижениеЧекаВОткрытойСмене</field>
-			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ОрганизацияНеИспользовать</dataPath>
-				<field>ОрганизацияНеИспользовать</field>
-				<title xsi:type="v8:LocalStringType">
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Организация не использовать</v8:content>
-					</v8:item>
-				</title>
-				<useRestriction>
-					<condition>true</condition>
-				</useRestriction>
-			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ПродажиОбороты.Регистратор КАК Регистратор,
@@ -1648,14 +1576,11 @@
 	ПодарочныеСертификатыОбороты.СуммаПриход,
 	1
 ИЗ
-	РегистрНакопления.ПодарочныеСертификаты.Обороты(,, Авто, {Организация КАК ОрганизацияНеИспользовать}) КАК ПодарочныеСертификатыОбороты
+	РегистрНакопления.ПодарочныеСертификаты.Обороты(,, Авто,) КАК ПодарочныеСертификатыОбороты
 ГДЕ
-	ПодарочныеСертификатыОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
+	(ПодарочныеСертификатыОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
 	ИЛИ ПодарочныеСертификатыОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ПодарочныеСертификатыОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат
-{ГДЕ
-	ПодарочныеСертификатыОбороты.Регистратор.Организация.* КАК Организация,
-	ПодарочныеСертификатыОбороты.Организация КАК ОрганизацияНеИспользовать}</query>
+	ИЛИ ПодарочныеСертификатыОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат)</query>
 		</item>
 		<item xsi:type="DataSetQuery">
 			<name>Чеки</name>
@@ -1875,10 +1800,6 @@
 						<v8:content>Количество строк</v8:content>
 					</v8:item>
 				</title>
-			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-				<field>ДвижениеЧекаВОткрытойСмене</field>
 			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
@@ -2329,24 +2250,6 @@
 					</v8:item>
 				</title>
 			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-				<field>ДвижениеЧекаВОткрытойСмене</field>
-			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>СпособОплаты</dataPath>
-				<field>СпособОплаты</field>
-			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ПолученоСБП</dataPath>
-				<field>ПолученоСБП</field>
-				<title xsi:type="v8:LocalStringType">
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Получено СБП</v8:content>
-					</v8:item>
-				</title>
-			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ДенежныеСредстваВКассахККМОбороты.Регистратор КАК Регистратор,
@@ -2369,14 +2272,13 @@
 	ДенежныеСредстваВКассахККМОбороты.КассаККМ КАК КассаККМ,
 	ЕСТЬNULL(ДенежныеСредстваВКассахККМОбороты.СуммаОборот, 0) КАК ПолученоНаличными,
 	0 КАК ПолученоКартами,
-	0 КАК ПолученоСертификатами,
-	NULL КАК ПолученоСБП
+	0 КАК ПолученоСертификатами
 ИЗ
-	РегистрНакопления.ДенежныеСредстваВКассахККМ.Обороты(,, Авто,) КАК ДенежныеСредстваВКассахККМОбороты
+	РегистрНакопления.ДенежныеСредстваВКассахККМ.Обороты(, , Авто, ) КАК ДенежныеСредстваВКассахККМОбороты
 ГДЕ
-	ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат
+	(ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
+			ИЛИ ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
+			ИЛИ ДенежныеСредстваВКассахККМОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат)
 
 ОБЪЕДИНИТЬ ВСЕ
 
@@ -2401,14 +2303,13 @@
 	ОплатаПлатежнымиКартамиОбороты.ЭквайринговыйТерминал.Касса,
 	0,
 	ЕСТЬNULL(ОплатаПлатежнымиКартамиОбороты.СуммаОборот, 0),
-	0,
-	NULL
+	0
 ИЗ
-	РегистрНакопления.ОплатаПлатежнымиКартами.Обороты(,, Авто,) КАК ОплатаПлатежнымиКартамиОбороты
+	РегистрНакопления.ОплатаПлатежнымиКартами.Обороты(, , Авто, ) КАК ОплатаПлатежнымиКартамиОбороты
 ГДЕ
-	ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат
+	(ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
+			ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
+			ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат)
 
 ОБЪЕДИНИТЬ ВСЕ
 
@@ -2433,46 +2334,13 @@
 	ОплатаПодарочнымиСертификатамиОбороты.Регистратор.КассаККМ,
 	0,
 	0,
-	ЕСТЬNULL(ОплатаПодарочнымиСертификатамиОбороты.СуммаОборот, 0),
-	NULL
+	ЕСТЬNULL(ОплатаПодарочнымиСертификатамиОбороты.СуммаОборот, 0)
 ИЗ
-	РегистрНакопления.ОплатаПодарочнымиСертификатами.Обороты(,, Авто,) КАК ОплатаПодарочнымиСертификатамиОбороты
+	РегистрНакопления.ОплатаПодарочнымиСертификатами.Обороты(, , Авто, ) КАК ОплатаПодарочнымиСертификатамиОбороты
 ГДЕ
-	ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат
-
-ОБЪЕДИНИТЬ ВСЕ
-
-ВЫБРАТЬ
-	ОплатаСБПОбороты.Регистратор,
-	ОплатаСБПОбороты.ПериодСекунда,
-	ОплатаСБПОбороты.ПериодМинута,
-	ОплатаСБПОбороты.ПериодЧас,
-	ОплатаСБПОбороты.ПериодДень,
-	ОплатаСБПОбороты.ПериодНеделя,
-	ОплатаСБПОбороты.ПериодДекада,
-	ОплатаСБПОбороты.ПериодМесяц,
-	ОплатаСБПОбороты.ПериодКвартал,
-	ОплатаСБПОбороты.ПериодПолугодие,
-	ОплатаСБПОбороты.ПериодГод,
-	ОплатаСБПОбороты.Организация,
-	ОплатаСБПОбороты.Регистратор,
-	NULL,
-	ОплатаСБПОбороты.Регистратор.Подразделение,
-	ОплатаСБПОбороты.СтруктурнаяЕдиница,
-	ОплатаСБПОбороты.Регистратор.Ответственный,
-	ОплатаСБПОбороты.Регистратор.КассаККМ,
-	0,
-	NULL,
-	0,
-	ЕСТЬNULL(ОплатаСБПОбороты.СуммаОборот, 0)
-ИЗ
-	РегистрНакопления.ОплатаСБП.Обороты(,, Авто,) КАК ОплатаСБПОбороты
-ГДЕ
-	ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат</query>
+	(ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
+			ИЛИ ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
+			ИЛИ ОплатаПодарочнымиСертификатамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат)</query>
 		</item>
 	</dataSet>
 	<calculatedField>
@@ -2693,10 +2561,6 @@
 		<dataPath>СуммаБезСкидки</dataPath>
 		<expression>Сумма(СуммаБезСкидки)</expression>
 	</totalField>
-	<totalField>
-		<dataPath>ПолученоСБП</dataPath>
-		<expression>Сумма(ПолученоСБП)</expression>
-	</totalField>
 	<parameter>
 		<name>НачалоПериода</name>
 		<title xsi:type="v8:LocalStringType">
@@ -2900,9 +2764,6 @@
 					<dcsset:field>ПолученоКартами</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПолученоСБП</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:use>false</dcsset:use>
 					<dcsset:field>ПолученоСертификатами</dcsset:field>
 				</dcsset:item>
@@ -3028,10 +2889,16 @@
 					<dcsset:userSettingID>79485470-470c-420f-8c52-b68b71a8f1c5</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>39e061ee-9adc-4654-913e-9e214d2e8678</dcsset:userSettingID>
 				</dcscor:item>
@@ -3146,9 +3013,6 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ПолученоКартами</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПолученоСБП</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:use>false</dcsset:use>
@@ -3276,10 +3140,16 @@
 					<dcsset:userSettingID>8877ce97-4a4b-4fa6-99fe-9585175775c5</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>eab21ae6-31dc-4c27-b8ae-0b31a0990895</dcsset:userSettingID>
 				</dcscor:item>
@@ -3377,9 +3247,6 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ПолученоКартами</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПолученоСБП</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:use>false</dcsset:use>
@@ -3507,10 +3374,16 @@
 					<dcsset:userSettingID>65b13188-cc93-4e92-96d6-faba0bf19e3d</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>8888ddee-9075-4bce-b5f5-4b0493186419</dcsset:userSettingID>
 				</dcscor:item>
@@ -3650,9 +3523,6 @@
 					<dcsset:field>ПолученоКартами</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПолученоСБП</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:use>false</dcsset:use>
 					<dcsset:field>ПолученоСертификатами</dcsset:field>
 				</dcsset:item>
@@ -3778,10 +3648,16 @@
 					<dcsset:userSettingID>65b13188-cc93-4e92-96d6-faba0bf19e3d</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>8888ddee-9075-4bce-b5f5-4b0493186419</dcsset:userSettingID>
 				</dcscor:item>
@@ -3921,9 +3797,6 @@
 					<dcsset:field>ПолученоКартами</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПолученоСБП</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:use>false</dcsset:use>
 					<dcsset:field>ПолученоСертификатами</dcsset:field>
 				</dcsset:item>
@@ -4049,10 +3922,16 @@
 					<dcsset:userSettingID>65b13188-cc93-4e92-96d6-faba0bf19e3d</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>8888ddee-9075-4bce-b5f5-4b0493186419</dcsset:userSettingID>
 				</dcscor:item>

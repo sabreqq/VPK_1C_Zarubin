@@ -10,6 +10,7 @@
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<MobileDeviceCommandBarContent>
 		<xr:Item>
@@ -18,37 +19,8 @@
 			<xr:Value xsi:type="xs:string">ОбработкаКлиентБанкОткрытьКлиентБанк</xr:Value>
 		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<ButtonGroup name="ГлобальныеКоманды" id="56">
-				<Visible>false</Visible>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Глобальные команды</v8:content>
-					</v8:item>
-				</Title>
-				<ToolTip>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Глобальные команды</v8:content>
-					</v8:item>
-				</ToolTip>
-				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
-				<ExtendedTooltip name="ГлобальныеКомандыРасширеннаяПодсказка" id="57"/>
-				<ChildItems>
-					<Button name="ФормаОбщаяКомандаИсторияИзменений" id="67">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ИсторияИзменений</CommandName>
-						<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="68"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
-		</ChildItems>
-	</AutoCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="BeforeLoadDataFromSettingsAtServer">ПередЗагрузкойДанныхИзНастроекНаСервере</Event>
@@ -65,20 +37,18 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ОтборыРасширеннаяПодсказка" id="33"/>
+			<ExtendedTooltip name="ОтборыExtendedTooltip" id="33"/>
 			<ChildItems>
 				<InputField name="Организация" id="29" DisplayImportance="High">
 					<DataPath>Организация</DataPath>
 					<TitleLocation>Left</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>35</MaxWidth>
 					<Wrap>false</Wrap>
 					<ClearButton>true</ClearButton>
 					<OpenButton>false</OpenButton>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="30"/>
-					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="34"/>
+					<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="34"/>
 					<Events>
 						<Event name="OnChange">ОрганизацияПриИзменении</Event>
 					</Events>
@@ -90,12 +60,19 @@
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
+			<SearchStringLocation>CommandBar</SearchStringLocation>
+			<ViewStatusLocation>Top</ViewStatusLocation>
+			<SearchControlLocation>CommandBar</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -113,32 +90,53 @@
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
 				<ChildItems>
-					<ButtonGroup name="КоманднаяПанель" id="86">
+					<ButtonGroup name="ГруппаГлобальныеКоманды" id="56">
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
-								<v8:content>Командная панель</v8:content>
+								<v8:content>Глобальные команды</v8:content>
 							</v8:item>
 						</Title>
-						<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="87"/>
+						<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
+						<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="57"/>
 						<ChildItems>
-							<Button name="ОбработкаКлиентБанкОткрытьКлиентБанк" id="63">
+							<Button name="ФормаОбщаяКомандаИсторияИзменений" id="67">
 								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ОбменСБанком</CommandName>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ОбработкаКлиентБанкОткрытьКлиентБанкРасширеннаяПодсказка" id="64"/>
-							</Button>
-							<Button name="ПоказыватьНедействительных" id="65">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
+								<CommandName>CommonCommand.ИсторияИзменений</CommandName>
+								<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
 								<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="66"/>
+								<ExtendedTooltip name="ФормаОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="68"/>
 							</Button>
 						</ChildItems>
 					</ButtonGroup>
+					<Button name="СписокИзменитьФорму" id="31">
+						<Type>CommandBarButton</Type>
+						<SkipOnInput>false</SkipOnInput>
+						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+						<ExtendedTooltip name="СписокИзменитьФормуExtendedTooltip" id="35"/>
+					</Button>
+					<Button name="СписокСправка" id="32">
+						<Type>CommandBarButton</Type>
+						<SkipOnInput>false</SkipOnInput>
+						<CommandName>Form.StandardCommand.Help</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="СписокСправкаExtendedTooltip" id="36"/>
+					</Button>
+					<Button name="ОбработкаКлиентБанкОткрытьКлиентБанк" id="63">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОбменСБанком</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ОбработкаКлиентБанкОткрытьКлиентБанкРасширеннаяПодсказка" id="64"/>
+					</Button>
+					<Button name="ПоказыватьНедействительных" id="65">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="66"/>
+					</Button>
 				</ChildItems>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="37"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="37"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="47">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -166,7 +164,6 @@
 			<Events>
 				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="Наименование" id="4">
@@ -178,15 +175,11 @@
 							<v8:content>Представление</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="38"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="38"/>
 				</LabelField>
 				<InputField name="Остаток" id="69">
 					<DataPath>Список.Остаток</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>10</MaxWidth>
 					<ContextMenu name="ОстатокКонтекстноеМеню" id="70"/>
@@ -194,30 +187,24 @@
 				</InputField>
 				<LabelField name="ВалютаДенежныхСредств" id="10">
 					<DataPath>Список.ВалютаДенежныхСредств</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВалютаДенежныхСредствКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="ВалютаДенежныхСредствРасширеннаяПодсказка" id="39"/>
+					<ExtendedTooltip name="ВалютаДенежныхСредствExtendedTooltip" id="39"/>
 				</LabelField>
 				<LabelField name="НомерСчета" id="12">
 					<DataPath>Список.НомерСчета</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НомерСчетаКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="НомерСчетаРасширеннаяПодсказка" id="40"/>
+					<ExtendedTooltip name="НомерСчетаExtendedTooltip" id="40"/>
 				</LabelField>
 				<LabelField name="Банк" id="14">
 					<DataPath>Список.Банк</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="БанкКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="БанкРасширеннаяПодсказка" id="41"/>
+					<ExtendedTooltip name="БанкExtendedTooltip" id="41"/>
 				</LabelField>
 				<LabelField name="Владелец" id="8">
 					<DataPath>Список.Владелец</DataPath>
@@ -227,50 +214,40 @@
 							<v8:content>Организация</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВладелецКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="42"/>
+					<ExtendedTooltip name="ВладелецExtendedTooltip" id="42"/>
 				</LabelField>
 				<LabelField name="БанкРасчетов" id="16">
 					<DataPath>Список.БанкРасчетов</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="БанкРасчетовКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="БанкРасчетовРасширеннаяПодсказка" id="43"/>
+					<ExtendedTooltip name="БанкРасчетовExtendedTooltip" id="43"/>
 				</LabelField>
 				<LabelField name="ВидСчета" id="18">
 					<DataPath>Список.ВидСчета</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВидСчетаКонтекстноеМеню" id="19"/>
-					<ExtendedTooltip name="ВидСчетаРасширеннаяПодсказка" id="44"/>
+					<ExtendedTooltip name="ВидСчетаExtendedTooltip" id="44"/>
 				</LabelField>
 				<LabelField name="ДатаОткрытия" id="20">
 					<DataPath>Список.ДатаОткрытия</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДатаОткрытияКонтекстноеМеню" id="21"/>
-					<ExtendedTooltip name="ДатаОткрытияРасширеннаяПодсказка" id="45"/>
+					<ExtendedTooltip name="ДатаОткрытияExtendedTooltip" id="45"/>
 				</LabelField>
 				<LabelField name="ДатаЗакрытия" id="22">
 					<DataPath>Список.ДатаЗакрытия</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДатаЗакрытияКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="ДатаЗакрытияРасширеннаяПодсказка" id="46"/>
+					<ExtendedTooltip name="ДатаЗакрытияExtendedTooltip" id="46"/>
 				</LabelField>
 				<LabelField name="ПрямойОбмен" id="60">
 					<DataPath>Список.ПрямойОбмен</DataPath>
@@ -280,20 +257,8 @@
 							<v8:content>Прямой обмен</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПрямойОбменКонтекстноеМеню" id="61"/>
 					<ExtendedTooltip name="ПрямойОбменРасширеннаяПодсказка" id="62"/>
-				</LabelField>
-				<LabelField name="Ссылка" id="88">
-					<DataPath>Список.Ссылка</DataPath>
-					<UserVisible>
-						<xr:Common>false</xr:Common>
-					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="СсылкаКонтекстноеМеню" id="89"/>
-					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="90"/>
 				</LabelField>
 			</ChildItems>
 		</Table>

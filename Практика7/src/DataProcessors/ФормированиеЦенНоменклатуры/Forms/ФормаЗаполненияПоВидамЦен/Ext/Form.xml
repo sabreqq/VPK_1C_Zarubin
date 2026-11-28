@@ -10,18 +10,22 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Выбрать" id="27">
+			<Button name="ОК" id="27">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
+				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="28"/>
+				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="28"/>
+			</Button>
+			<Button name="ФормаОтмена" id="38">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="39"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -29,51 +33,37 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ДекорацияКартинка" id="43">
-			<Group>AlwaysHorizontal</Group>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="44"/>
-			<ChildItems>
-				<PictureDecoration name="ДекорацияИконка" id="45">
-					<TextColor>pal:LightBlue</TextColor>
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Декорация иконка</v8:content>
-						</v8:item>
-					</Title>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="ДекорацияИконкаКонтекстноеМеню" id="46"/>
-					<ExtendedTooltip name="ДекорацияИконкаРасширеннаяПодсказка" id="47"/>
-				</PictureDecoration>
-				<UsualGroup name="Группа16" id="48">
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="49"/>
-					<ChildItems>
-						<LabelDecoration name="ДекорацияТекст" id="50">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<Title formatted="true">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Для добавления номенклатуры в табличную часть укажите один или несколько видов цен.</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияТекстКонтекстноеМеню" id="51"/>
-							<ExtendedTooltip name="ДекорацияТекстРасширеннаяПодсказка" id="52"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
+		<PictureDecoration name="ДекорацияКартинка" id="18">
+			<Width>4</Width>
+			<Height>2</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Декорация картинка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<PictureSize>Proportionally</PictureSize>
+			<Picture>
+				<xr:Ref>CommonPicture.Информация32</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<ContextMenu name="ДекорацияКартинкаКонтекстноеМеню" id="19"/>
+			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="20">
+				<MaxWidth>80</MaxWidth>
+				<Title formatted="false">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Для добавления номенклатуры в табличную часть укажите один или несколько видов цен.</v8:content>
+					</v8:item>
+				</Title>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<InputField name="ВидыЦен" id="1">
 			<DataPath>ВидыЦен</DataPath>
-			<TitleLocation>Top</TitleLocation>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
 			<DropListButton>false</DropListButton>
 			<ChoiceButton>true</ChoiceButton>
@@ -117,7 +107,7 @@
 			<ChildItems>
 				<CheckBoxField name="ВидЗаписейРегистраКОтбору" id="35">
 					<DataPath>ВидЗаписейРегистраКОтбору</DataPath>
-					<CheckBoxType>Switcher</CheckBoxType>
+					<CheckBoxType>Tumbler</CheckBoxType>
 					<EditFormat>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -148,7 +138,6 @@
 			<ChildItems>
 				<InputField name="ОтборПоПериоду" id="13">
 					<DataPath>ОтборПоПериоду</DataPath>
-					<TitleLocation>Top</TitleLocation>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
 					<ContextMenu name="ОтборПоПериодуКонтекстноеМеню" id="14"/>
 					<ExtendedTooltip name="ОтборПоПериодуРасширеннаяПодсказка" id="15">
@@ -255,22 +244,21 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Выбрать" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>Выбрать</Action>
+			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПредварительныйПросмотр" id="3">
 			<Title>

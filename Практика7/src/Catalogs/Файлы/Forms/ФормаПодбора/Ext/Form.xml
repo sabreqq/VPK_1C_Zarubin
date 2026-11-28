@@ -10,10 +10,37 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandSet>
+		<ExcludedCommand>CancelSearch</ExcludedCommand>
+		<ExcludedCommand>Change</ExcludedCommand>
+		<ExcludedCommand>Copy</ExcludedCommand>
 		<ExcludedCommand>Create</ExcludedCommand>
 		<ExcludedCommand>CustomizeForm</ExcludedCommand>
+		<ExcludedCommand>Delete</ExcludedCommand>
+		<ExcludedCommand>Find</ExcludedCommand>
+		<ExcludedCommand>ListSettings</ExcludedCommand>
+		<ExcludedCommand>OutputList</ExcludedCommand>
+		<ExcludedCommand>Refresh</ExcludedCommand>
+		<ExcludedCommand>SetDeletionMark</ExcludedCommand>
 	</CommandSet>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="Выбрать" id="39">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.StandardCommand.Choose</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="43"/>
+			</Button>
+			<Button name="Справка" id="40">
+				<Type>CommandBarButton</Type>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="44"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -40,7 +67,7 @@
 				</v8:item>
 			</Title>
 			<Height>10</Height>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -48,10 +75,11 @@
 			<ChildItems>
 				<Table name="Папки" id="11">
 					<Representation>Tree</Representation>
+					<TitleLocation>Top</TitleLocation>
 					<CommandBarLocation>None</CommandBarLocation>
 					<ReadOnly>true</ReadOnly>
 					<SkipOnInput>false</SkipOnInput>
-					<Width>30</Width>
+					<Width>22</Width>
 					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Row</RowSelectionMode>
 					<Header>false</Header>
@@ -90,29 +118,29 @@
 					<ContextMenu name="ПапкиКонтекстноеМеню" id="12"/>
 					<AutoCommandBar name="ПапкиКоманднаяПанель" id="13"/>
 					<ExtendedTooltip name="ПапкиРасширеннаяПодсказка" id="46"/>
-					<SearchStringAddition name="ПапкиСтрокаПоиска" id="65">
+					<SearchStringAddition name="ПапкиSearchString" id="65">
 						<AdditionSource>
 							<Item>Папки</Item>
 							<Type>SearchStringRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="ПапкиСтрокаПоискаКонтекстноеМеню" id="66"/>
-						<ExtendedTooltip name="ПапкиСтрокаПоискаРасширеннаяПодсказка" id="67"/>
+						<ContextMenu name="ПапкиSearchStringContextMenu" id="66"/>
+						<ExtendedTooltip name="ПапкиSearchStringExtendedTooltip" id="67"/>
 					</SearchStringAddition>
-					<ViewStatusAddition name="ПапкиСостояниеПросмотра" id="68">
+					<ViewStatusAddition name="ПапкиViewStatus" id="68">
 						<AdditionSource>
 							<Item>Папки</Item>
 							<Type>ViewStatusRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="ПапкиСостояниеПросмотраКонтекстноеМеню" id="69"/>
-						<ExtendedTooltip name="ПапкиСостояниеПросмотраРасширеннаяПодсказка" id="70"/>
+						<ContextMenu name="ПапкиViewStatusContextMenu" id="69"/>
+						<ExtendedTooltip name="ПапкиViewStatusExtendedTooltip" id="70"/>
 					</ViewStatusAddition>
-					<SearchControlAddition name="ПапкиУправлениеПоиском" id="71">
+					<SearchControlAddition name="ПапкиSearchControl" id="71">
 						<AdditionSource>
 							<Item>Папки</Item>
 							<Type>SearchControl</Type>
 						</AdditionSource>
-						<ContextMenu name="ПапкиУправлениеПоискомКонтекстноеМеню" id="72"/>
-						<ExtendedTooltip name="ПапкиУправлениеПоискомРасширеннаяПодсказка" id="73"/>
+						<ContextMenu name="ПапкиSearchControlContextMenu" id="72"/>
+						<ExtendedTooltip name="ПапкиSearchControlExtendedTooltip" id="73"/>
 					</SearchControlAddition>
 					<Events>
 						<Event name="OnActivateRow">ПапкиПриАктивизацииСтроки</Event>
@@ -136,8 +164,6 @@
 											<v8:content>Индекс картинки</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ValuesPicture>
 										<xr:Ref>CommonPicture.Папки</xr:Ref>
 										<xr:LoadTransparent>false</xr:LoadTransparent>
@@ -154,9 +180,7 @@
 											<v8:content>Папка</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
 									<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-									<AutoEditMode>true</AutoEditMode>
 									<Wrap>false</Wrap>
 									<BorderColor>style:BorderColor</BorderColor>
 									<ContextMenu name="ПапкиНаименованиеКонтекстноеМеню" id="15"/>
@@ -169,8 +193,6 @@
 							<UserVisible>
 								<xr:Common>false</xr:Common>
 							</UserVisible>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПапкиСсылкаКонтекстноеМеню" id="59"/>
 							<ExtendedTooltip name="ПапкиСсылкаРасширеннаяПодсказка" id="60"/>
 						</LabelField>
@@ -181,7 +203,7 @@
 					<ReadOnly>true</ReadOnly>
 					<SkipOnInput>false</SkipOnInput>
 					<DefaultItem>true</DefaultItem>
-					<Width>70</Width>
+					<Width>65</Width>
 					<ChoiceMode>true</ChoiceMode>
 					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Row</RowSelectionMode>
@@ -193,7 +215,6 @@
 					<SearchStringLocation>Top</SearchStringLocation>
 					<ViewStatusLocation>None</ViewStatusLocation>
 					<SearchControlLocation>None</SearchControlLocation>
-					<ShowCommandBar>false</ShowCommandBar>
 					<AutoRefresh>false</AutoRefresh>
 					<AutoRefreshPeriod>60</AutoRefreshPeriod>
 					<Period>
@@ -214,29 +235,29 @@
 					</ContextMenu>
 					<AutoCommandBar name="СписокКоманднаяПанель" id="4"/>
 					<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="50"/>
-					<SearchStringAddition name="СписокСтрокаПоиска" id="74">
+					<SearchStringAddition name="СписокSearchString" id="74">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>SearchStringRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="75"/>
-						<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="76"/>
+						<ContextMenu name="СписокSearchStringContextMenu" id="75"/>
+						<ExtendedTooltip name="СписокSearchStringExtendedTooltip" id="76"/>
 					</SearchStringAddition>
-					<ViewStatusAddition name="СписокСостояниеПросмотра" id="77">
+					<ViewStatusAddition name="СписокViewStatus" id="77">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>ViewStatusRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="78"/>
-						<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="79"/>
+						<ContextMenu name="СписокViewStatusContextMenu" id="78"/>
+						<ExtendedTooltip name="СписокViewStatusExtendedTooltip" id="79"/>
 					</ViewStatusAddition>
-					<SearchControlAddition name="СписокУправлениеПоиском" id="80">
+					<SearchControlAddition name="СписокSearchControl" id="80">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>SearchControl</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="81"/>
-						<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="82"/>
+						<ContextMenu name="СписокSearchControlContextMenu" id="81"/>
+						<ExtendedTooltip name="СписокSearchControlExtendedTooltip" id="82"/>
 					</SearchControlAddition>
 					<Events>
 						<Event name="ValueChoice">СписокВыборЗначения</Event>
@@ -256,9 +277,7 @@
 									<DataPath>Список.ИндексКартинки</DataPath>
 									<TitleLocation>None</TitleLocation>
 									<ToolTipRepresentation>None</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
 									<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>2</Width>
 									<Height>1</Height>
 									<ValuesPicture>
@@ -281,10 +300,8 @@
 											<v8:content>Наименование</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
 									<AutoCellHeight>true</AutoCellHeight>
 									<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>20</Width>
 									<Wrap>false</Wrap>
 									<BorderColor>style:BorderColor</BorderColor>
@@ -294,9 +311,7 @@
 								<InputField name="СписокОписание" id="31">
 									<DataPath>Список.Описание</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
 									<AutoCellHeight>true</AutoCellHeight>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>15</Width>
 									<Wrap>false</Wrap>
 									<MultiLine>false</MultiLine>
@@ -307,9 +322,7 @@
 						</ColumnGroup>
 						<InputField name="СписокАвтор" id="21" DisplayImportance="Usual">
 							<DataPath>Список.Автор</DataPath>
-							<EditMode>EnterOnInput</EditMode>
 							<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>14</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Wrap>false</Wrap>
@@ -319,9 +332,7 @@
 						</InputField>
 						<InputField name="СписокДатаСоздания" id="23" DisplayImportance="Usual">
 							<DataPath>Список.ДатаСоздания</DataPath>
-							<EditMode>EnterOnInput</EditMode>
 							<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>15</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Wrap>false</Wrap>
@@ -334,8 +345,6 @@
 							<UserVisible>
 								<xr:Common>false</xr:Common>
 							</UserVisible>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>1</Width>
 							<ContextMenu name="СписокСсылкаКонтекстноеМеню" id="42"/>
 							<ExtendedTooltip name="СписокСсылкаРасширеннаяПодсказка" id="57"/>

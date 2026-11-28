@@ -9,7 +9,6 @@
 			<xr:Value xsi:type="xs:string">СписокКоманднаяПанель</xr:Value>
 		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаСинхронизировать" id="47">
@@ -44,16 +43,17 @@
 		</UsualGroup>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
-			<RowPictureDataPath>Список.НомерКартинкиСтроки</RowPictureDataPath>
+			<RowPictureDataPath>~Список.НомерКартинкиСтроки</RowPictureDataPath>
 			<RowsPicture>
 				<xr:Ref>CommonPicture.СтатусСинхронизацииТорговыеПредложения</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</RowsPicture>
 			<Title>
 				<v8:item>
@@ -61,7 +61,6 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -78,7 +77,9 @@
 			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -106,63 +107,72 @@
 			</SearchControlAddition>
 			<ChildItems>
 				<LabelField name="Наименование" id="16">
-					<DataPath>Список.Наименование</DataPath>
+					<DataPath>~Список.Наименование</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 				</LabelField>
-				<LabelField name="Состояние" id="34">
-					<DataPath>Список.Состояние</DataPath>
+				<ColumnGroup name="ГруппаСостояниеОписаниеОшибки" id="39">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Состояние</v8:content>
+							<v8:content>Состояние описание ошибки</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>10</Width>
-					<ContextMenu name="СостояниеКонтекстноеМеню" id="35"/>
-					<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="36"/>
-				</LabelField>
-				<LabelField name="ДатаСинхронизации" id="31">
-					<DataPath>Список.ДатаСинхронизации</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>8</Width>
-					<ContextMenu name="ДатаСинхронизацииКонтекстноеМеню" id="32"/>
-					<ExtendedTooltip name="ДатаСинхронизацииРасширеннаяПодсказка" id="33"/>
-				</LabelField>
-				<LabelField name="ОписаниеОшибки" id="41">
-					<DataPath>Список.ОписаниеОшибки</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoCellHeight>true</AutoCellHeight>
-					<ShowInHeader>false</ShowInHeader>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ОписаниеОшибкиКонтекстноеМеню" id="42"/>
-					<ExtendedTooltip name="ОписаниеОшибкиРасширеннаяПодсказка" id="43"/>
-				</LabelField>
+					<ExtendedTooltip name="ГруппаСостояниеОписаниеОшибкиРасширеннаяПодсказка" id="40"/>
+					<ChildItems>
+						<ColumnGroup name="ГруппаСостояние" id="37">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Состояние</v8:content>
+								</v8:item>
+							</Title>
+							<Group>InCell</Group>
+							<ExtendedTooltip name="ГруппаСостояниеРасширеннаяПодсказка" id="38"/>
+							<ChildItems>
+								<LabelField name="Состояние" id="34">
+									<DataPath>~Список.Состояние</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Состояние</v8:content>
+										</v8:item>
+									</Title>
+									<Width>10</Width>
+									<ContextMenu name="СостояниеКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="36"/>
+								</LabelField>
+								<LabelField name="ДатаСинхронизации" id="31">
+									<DataPath>~Список.ДатаСинхронизации</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>8</Width>
+									<ContextMenu name="ДатаСинхронизацииКонтекстноеМеню" id="32"/>
+									<ExtendedTooltip name="ДатаСинхронизацииРасширеннаяПодсказка" id="33"/>
+								</LabelField>
+							</ChildItems>
+						</ColumnGroup>
+						<LabelField name="ОписаниеОшибки" id="41">
+							<DataPath>~Список.ОписаниеОшибки</DataPath>
+							<AutoCellHeight>true</AutoCellHeight>
+							<ShowInHeader>false</ShowInHeader>
+							<ContextMenu name="ОписаниеОшибкиКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ОписаниеОшибкиРасширеннаяПодсказка" id="43"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
 				<LabelField name="Организация" id="19">
-					<DataPath>Список.Организация</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<DataPath>~Список.Организация</DataPath>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="21"/>
 				</LabelField>
 				<LabelField name="ВидЦены" id="25">
-					<DataPath>Список.ВидЦен</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<DataPath>~Список.ВидЦен</DataPath>
 					<ContextMenu name="ВидЦеныКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="ВидЦеныРасширеннаяПодсказка" id="27"/>
 				</LabelField>
 				<LabelField name="АдресЭлектроннойПочты" id="44">
-					<DataPath>Список.АдресЭлектроннойПочты</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<DataPath>~Список.АдресЭлектроннойПочты</DataPath>
 					<ContextMenu name="АдресЭлектроннойПочтыКонтекстноеМеню" id="45"/>
 					<ExtendedTooltip name="АдресЭлектроннойПочтыРасширеннаяПодсказка" id="46"/>
 				</LabelField>
@@ -177,7 +187,7 @@
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
 				<Field>~Список.Ref</Field>
-				<Field>Список.Ссылка</Field>
+				<Field>~Список.Ссылка</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
@@ -194,7 +204,7 @@
 	ЕСТЬNULL(СостоянияСинхронизацииТорговыеПредложения.Состояние,ЗНАЧЕНИЕ(Перечисление.СостоянияСинхронизацииТорговыеПредложения.ПустаяСсылка))  КАК Состояние,
 	СостоянияСинхронизацииТорговыеПредложения.ДатаСинхронизации КАК ДатаСинхронизации,
 	СостоянияСинхронизацииТорговыеПредложения.ОписаниеОшибки КАК ОписаниеОшибки,
-	Ложь КАК УведомлятьОЗаказах,
+	СостоянияСинхронизацииТорговыеПредложения.УведомлятьОЗаказах КАК УведомлятьОЗаказах,
 	СостоянияСинхронизацииТорговыеПредложения.АдресЭлектроннойПочты КАК АдресЭлектроннойПочты,
 	СостоянияСинхронизацииТорговыеПредложения.ДействиеСинхронизации КАК ДействиеСинхронизации,
 	ВЫБОР
@@ -210,171 +220,7 @@
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостоянияСинхронизацииТорговыеПредложения КАК СостоянияСинхронизацииТорговыеПредложения
 		ПО СправочникТорговыеПредложения.Ссылка = СостоянияСинхронизацииТорговыеПредложения.ТорговоеПредложение
 			И СправочникТорговыеПредложения.Организация = СостоянияСинхронизацииТорговыеПредложения.Организация</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьСрокиПоставки</dcssch:dataPath>
-					<dcssch:field>ПубликоватьСрокиПоставки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Организация1</dcssch:dataPath>
-					<dcssch:field>Организация1</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Организация1</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Идентификатор</dcssch:dataPath>
-					<dcssch:field>Идентификатор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыгружатьКартинки</dcssch:dataPath>
-					<dcssch:field>ВыгружатьКартинки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоличествоОпубликованных</dcssch:dataPath>
-					<dcssch:field>КоличествоОпубликованных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Отключено</dcssch:dataPath>
-					<dcssch:field>Отключено</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Хеш</dcssch:dataPath>
-					<dcssch:field>Хеш</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительноеОписание</dcssch:dataPath>
-					<dcssch:field>ДополнительноеОписание</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьЦены</dcssch:dataPath>
-					<dcssch:field>ПубликоватьЦены</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УведомлятьОЗаказах</dcssch:dataPath>
-					<dcssch:field>УведомлятьОЗаказах</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Уведомлять о заказах</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьОстатки</dcssch:dataPath>
-					<dcssch:field>ПубликоватьОстатки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьРегионыДоступностиТоваров</dcssch:dataPath>
-					<dcssch:field>ПубликоватьРегионыДоступностиТоваров</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РегионыДоставки</dcssch:dataPath>
-					<dcssch:field>РегионыДоставки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РегионыСамовывоза</dcssch:dataPath>
-					<dcssch:field>РегионыСамовывоза</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантПубликацииОстатков</dcssch:dataPath>
-					<dcssch:field>ВариантПубликацииОстатков</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьСкидкиЗаРазовыйОбъемПродаж</dcssch:dataPath>
-					<dcssch:field>ПубликоватьСкидкиЗаРазовыйОбъемПродаж</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьЦенуДоСкидки</dcssch:dataPath>
-					<dcssch:field>ПубликоватьЦенуДоСкидки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаОкончанияДействия</dcssch:dataPath>
-					<dcssch:field>ДатаОкончанияДействия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантПубликацииСкидкиЗаОпт</dcssch:dataPath>
-					<dcssch:field>ВариантПубликацииСкидкиЗаОпт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТорговоеПредложение</dcssch:dataPath>
-					<dcssch:field>ТорговоеПредложение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантПубликацииСкидки</dcssch:dataPath>
-					<dcssch:field>ВариантПубликацииСкидки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПубликоватьКратностьУпаковок</dcssch:dataPath>
-					<dcssch:field>ПубликоватьКратностьУпаковок</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НомерКартинкиСтроки</dcssch:dataPath>
-					<dcssch:field>НомерКартинкиСтроки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Номер картинки строки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаСинхронизации</dcssch:dataPath>
-					<dcssch:field>ДатаСинхронизации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Организация</dcssch:dataPath>
-					<dcssch:field>Организация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Валюта</dcssch:dataPath>
-					<dcssch:field>Валюта</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидЦен</dcssch:dataPath>
-					<dcssch:field>ВидЦен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаНачалаДействия</dcssch:dataPath>
-					<dcssch:field>ДатаНачалаДействия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Состояние</dcssch:dataPath>
-					<dcssch:field>Состояние</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Состояние</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОписаниеОшибки</dcssch:dataPath>
-					<dcssch:field>ОписаниеОшибки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АдресЭлектроннойПочты</dcssch:dataPath>
-					<dcssch:field>АдресЭлектроннойПочты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДействиеСинхронизации</dcssch:dataPath>
-					<dcssch:field>ДействиеСинхронизации</dcssch:field>
-				</Field>
-				<MainTable>InformationRegister.СостоянияСинхронизацииТорговыеПредложения</MainTable>
+				<MainTable>Catalog.ТорговыеПредложения</MainTable>
 				<ListSettings>
 					<dcsset:filter>
 						<dcsset:viewMode>Normal</dcsset:viewMode>

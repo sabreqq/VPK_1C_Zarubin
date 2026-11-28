@@ -3,8 +3,22 @@
 	<Width>80</Width>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ПоказыватьНедействительных" id="33">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
+				<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="34"/>
+			</Button>
+			<Button name="ФормаИспользоватьКакОсновной" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ИспользоватьКакОсновной</CommandName>
+				<ExtendedTooltip name="ФормаИспользоватьКакОсновнойРасширеннаяПодсказка" id="29"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -12,15 +26,20 @@
 	<ChildItems>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -34,23 +53,11 @@
 			<ShowRoot>true</ShowRoot>
 			<AllowRootChoice>false</AllowRootChoice>
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>1:02023637-7868-4a5f-8576-835a76e0c9ba</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
-				<ChildItems>
-					<Button name="ФормаИспользоватьКакОсновной" id="28">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ИспользоватьКакОсновной</CommandName>
-						<ExtendedTooltip name="ФормаИспользоватьКакОсновнойРасширеннаяПодсказка" id="29"/>
-					</Button>
-					<Button name="ПоказыватьНедействительных" id="33">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПоказыватьНедействительных</CommandName>
-						<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ПоказыватьНедействительныхРасширеннаяПодсказка" id="34"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
@@ -79,7 +86,6 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnGetDataAtServer">СписокПриПолученииДанныхНаСервере</Event>
 			</Events>
 			<ChildItems>
 				<PictureField name="ЭтоОсновной" id="30">
@@ -91,21 +97,16 @@
 						</v8:item>
 					</Title>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
 					<HeaderPicture>
-						<xr:Ref>CommonPicture.Успех24Зеленый</xr:Ref>
+						<xr:Ref>CommonPicture.ПолностьюИсправлено16</xr:Ref>
 						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</HeaderPicture>
-					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
-					<AutoEditMode>true</AutoEditMode>
-					<PictureSize>Proportionally</PictureSize>
+					<Width>2</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ValuesPicture>
-						<xr:Ref>CommonPicture.Успех24Зеленый</xr:Ref>
+						<xr:Ref>CommonPicture.ПолностьюИсправлено16</xr:Ref>
 						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</ValuesPicture>
-					<Border width="1">
-						<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-					</Border>
 					<FileDragMode>AsFile</FileDragMode>
 					<ContextMenu name="ЭтоОсновнойКонтекстноеМеню" id="31"/>
 					<ExtendedTooltip name="ЭтоОсновнойРасширеннаяПодсказка" id="32"/>
@@ -113,46 +114,11 @@
 				<LabelField name="Наименование" id="16">
 					<DataPath>Список.Наименование</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 				</LabelField>
-				<LabelField name="ЦветКалендаря" id="50">
-					<DataPath>Список.ЦветКалендаря</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content> </v8:content>
-						</v8:item>
-					</Title>
-					<TitleLocation>None</TitleLocation>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Цвет календаря</v8:content>
-						</v8:item>
-					</ToolTip>
-					<HorizontalAlign>Center</HorizontalAlign>
-					<VerticalAlign>Center</VerticalAlign>
-					<EditMode>EnterOnInput</EditMode>
-					<HeaderPicture>
-						<xr:Ref>StdPicture.AppearanceCircleYellow</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</HeaderPicture>
-					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
-					<Width>1</Width>
-					<AutoMaxWidth>false</AutoMaxWidth>
-					<MaxWidth>1</MaxWidth>
-					<ContextMenu name="ЦветКалендаряКонтекстноеМеню" id="51"/>
-					<ExtendedTooltip name="ЦветКалендаряРасширеннаяПодсказка" id="52"/>
-				</LabelField>
 				<LabelField name="ВладелецКалендаря" id="25">
 					<DataPath>Список.ВладелецКалендаря</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>40</Width>
 					<ContextMenu name="ВладелецКалендаряКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="ВладелецКалендаряРасширеннаяПодсказка" id="27"/>
@@ -162,8 +128,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КодКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="21"/>
 				</LabelField>
@@ -172,8 +136,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="24"/>
 				</LabelField>
@@ -193,7 +155,7 @@
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>false</DynamicDataRead>
+				<DynamicDataRead>true</DynamicDataRead>
 				<QueryText>ВЫБРАТЬ
 	СправочникКалендариСотрудников.Ссылка КАК Ссылка,
 	СправочникКалендариСотрудников.ПометкаУдаления КАК ПометкаУдаления,
@@ -201,8 +163,6 @@
 	СправочникКалендариСотрудников.Наименование КАК Наименование,
 	СправочникКалендариСотрудников.ВладелецКалендаря КАК ВладелецКалендаря,
 	СправочникКалендариСотрудников.Недействителен КАК Недействителен,
-	"⬤" КАК ЦветКалендаря,
-	0 КАК Личный,
 	СправочникКалендариСотрудников.Доступ.(
 		Ссылка КАК Ссылка,
 		НомерСтроки КАК НомерСтроки,
@@ -216,157 +176,6 @@
 	НЕ СправочникКалендариСотрудников.Предопределенный
 {ГДЕ
 	(СправочникКалендариСотрудников.Ссылка В (&amp;ДоступныеКалендари))}</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>backgroundColor</dcssch:dataPath>
-					<dcssch:field>backgroundColor</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>primary</dcssch:dataPath>
-					<dcssch:field>primary</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>colorId</dcssch:dataPath>
-					<dcssch:field>colorId</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>summary</dcssch:dataPath>
-					<dcssch:field>summary</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>foregroundColor</dcssch:dataPath>
-					<dcssch:field>foregroundColor</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>id</dcssch:dataPath>
-					<dcssch:field>id</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>selected</dcssch:dataPath>
-					<dcssch:field>selected</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>key</dcssch:dataPath>
-					<dcssch:field>key</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>timeZone</dcssch:dataPath>
-					<dcssch:field>timeZone</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Пользователь</dcssch:dataPath>
-					<dcssch:field>Пользователь</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СинхронизироватьСGoogle</dcssch:dataPath>
-					<dcssch:field>СинхронизироватьСGoogle</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВладелецКалендаря</dcssch:dataPath>
-					<dcssch:field>ВладелецКалендаря</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Недействителен</dcssch:dataPath>
-					<dcssch:field>Недействителен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Доступ.Ссылка</dcssch:dataPath>
-					<dcssch:field>Доступ.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Доступ.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>Доступ.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Доступ.Сотрудник</dcssch:dataPath>
-					<dcssch:field>Доступ.Сотрудник</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>Доступ</dcssch:dataPath>
-					<dcssch:field>Доступ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоОсновной</dcssch:dataPath>
-					<dcssch:field>ЭтоОсновной</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Это основной</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЦветКалендаря</dcssch:dataPath>
-					<dcssch:field>ЦветКалендаря</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Цвет календаря</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Личный</dcssch:dataPath>
-					<dcssch:field>Личный</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Личный</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Parameter>
-					<dcssch:name>ДоступныеКалендари</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Доступные календари</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.КалендариСотрудников</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>false</dcssch:useRestriction>
-					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>ОсновнойКалендарь</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Основной календарь</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.КалендариСотрудников</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
 				<MainTable>Catalog.КалендариСотрудников</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -424,14 +233,12 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>CommonPicture.Успех24</xr:Ref>
+				<xr:Ref>CommonPicture.ПолностьюИсправлено16</xr:Ref>
 				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>ИспользоватьКакОсновной</Action>
 			<Representation>TextPicture</Representation>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ПоказыватьНедействительных" id="2">
 			<Title>

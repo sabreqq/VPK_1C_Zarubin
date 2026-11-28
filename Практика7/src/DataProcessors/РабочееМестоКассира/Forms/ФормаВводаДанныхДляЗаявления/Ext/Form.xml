@@ -6,13 +6,13 @@
 			<v8:content>Заявление на возврат</v8:content>
 		</v8:item>
 	</Title>
-	<Width>60</Width>
+	<Width>55</Width>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<Customizable>false</Customizable>
-	<CommandBarLocation>None</CommandBarLocation>
+	<CommandBarLocation>Bottom</CommandBarLocation>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
 		<ExcludedCommand>Close</ExcludedCommand>
@@ -22,31 +22,49 @@
 		<ExcludedCommand>Retry</ExcludedCommand>
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 	</CommandSet>
-	<ShowCommandBar>false</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+	<ShowCommandBar>true</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1" DisplayImportance="VeryLow">
 		<HorizontalAlign>Right</HorizontalAlign>
+		<ChildItems>
+			<Button name="Отменить" id="27">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Отменить</CommandName>
+				<ExtendedTooltip name="ОтменитьРасширеннаяПодсказка" id="28"/>
+			</Button>
+			<Button name="ФормаРаспечататьЗаявлениеНаВозврат" id="14">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.РаспечататьЗаявлениеНаВозврат</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</Title>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаРаспечататьЗаявлениеНаВозвратРасширеннаяПодсказка" id="15"/>
+			</Button>
+		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ОбщаяПанельФормы" id="1">
-			<Width>60</Width>
+			<Width>55</Width>
 			<Height>20</Height>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ОбщаяПанельФормыРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
 				<UsualGroup name="СведенияОРуководителе" id="16">
-					<Width>30</Width>
+					<Width>26</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="СведенияОРуководителеРасширеннаяПодсказка" id="17"/>
 					<ChildItems>
 						<UsualGroup name="ДолжностьИОрганизация" id="29">
@@ -71,6 +89,7 @@
 										</v8:item>
 									</Title>
 									<TitleLocation>Top</TitleLocation>
+									<Width>7</Width>
 									<ClearButton>true</ClearButton>
 									<InputHint>
 										<v8:item>
@@ -82,8 +101,6 @@
 									<ExtendedTooltip name="ДолжностьРуководителяРасширеннаяПодсказка" id="20"/>
 								</InputField>
 								<LabelDecoration name="НаименованиеОрганизации" id="31">
-									<Width>15</Width>
-									<Height>1</Height>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -144,7 +161,6 @@
 								</v8:item>
 							</Title>
 							<TitleLocation>Top</TitleLocation>
-							<AutoMaxWidth>false</AutoMaxWidth>
 							<ClearButton>true</ClearButton>
 							<InputHint>
 								<v8:item>
@@ -158,7 +174,6 @@
 						<InputField name="ДатаРождения" id="8">
 							<DataPath>ДатаРождения</DataPath>
 							<TitleLocation>Top</TitleLocation>
-							<Width>15</Width>
 							<ChoiceButton>false</ChoiceButton>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="9"/>
@@ -171,7 +186,8 @@
 				</UsualGroup>
 				<InputField name="УдостоверениеЛичности" id="11">
 					<DataPath>УдостоверениеЛичности</DataPath>
-					<AutoMaxWidth>false</AutoMaxWidth>
+					<Width>55</Width>
+					<HorizontalStretch>true</HorizontalStretch>
 					<MultiLine>true</MultiLine>
 					<ExtendedEdit>true</ExtendedEdit>
 					<ClearButton>false</ClearButton>
@@ -184,52 +200,6 @@
 					<ContextMenu name="УдостоверениеЛичностиКонтекстноеМеню" id="12"/>
 					<ExtendedTooltip name="УдостоверениеЛичностиРасширеннаяПодсказка" id="13"/>
 				</InputField>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаКоманднаяПанель" id="39" DisplayImportance="VeryHigh">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель</v8:content>
-				</v8:item>
-			</Title>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-			<Group>AlwaysHorizontal</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="40"/>
-			<ChildItems>
-				<CommandBar name="ГруппаКоманднаяПанельКнопки" id="41">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа командная панель кнопки</v8:content>
-						</v8:item>
-					</Title>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ExtendedTooltip name="ГруппаКоманднаяПанельКнопкиРасширеннаяПодсказка" id="42"/>
-					<ChildItems>
-						<Button name="Отменить" id="27">
-							<Type>CommandBarButton</Type>
-							<CommandName>Form.Command.Отменить</CommandName>
-							<ExtendedTooltip name="ОтменитьРасширеннаяПодсказка" id="28"/>
-						</Button>
-						<Button name="ФормаРаспечататьЗаявлениеНаВозврат" id="14">
-							<Type>CommandBarButton</Type>
-							<DefaultButton>true</DefaultButton>
-							<CommandName>Form.Command.РаспечататьЗаявлениеНаВозврат</CommandName>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Печать</v8:content>
-								</v8:item>
-							</Title>
-							<ButtonImportance>Main</ButtonImportance>
-							<ExtendedTooltip name="ФормаРаспечататьЗаявлениеНаВозвратРасширеннаяПодсказка" id="15"/>
-						</Button>
-					</ChildItems>
-				</CommandBar>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -336,13 +306,7 @@
 					<v8:content>Распечатать заявление на возврат</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Shortcut>Ctrl+Shift+P</Shortcut>
-			<Picture>
-				<xr:Ref>StdPicture.PrintImmediately</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>РаспечататьЗаявлениеНаВозврат</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 		<Command name="Отменить" id="2">
 			<Title>

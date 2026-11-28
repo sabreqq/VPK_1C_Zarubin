@@ -10,25 +10,8 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<CommandSet>
-		<ExcludedCommand>ChangeHistory</ExcludedCommand>
-		<ExcludedCommand>Create</ExcludedCommand>
-	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="СписокСоздатьНовыйЭлемент1" id="70">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.СоздатьНовыйЭлемент</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Создать</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="СписокСоздатьНовыйЭлемент1РасширеннаяПодсказка" id="71"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
@@ -58,9 +41,7 @@
 							<v8:content>Единицы измерения (упаковки)</v8:content>
 						</v8:item>
 					</Title>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<TitleLocation>Left</TitleLocation>
 					<RadioButtonType>Tumbler</RadioButtonType>
 					<ColumnsCount>2</ColumnsCount>
 					<EqualColumnsWidth>true</EqualColumnsWidth>
@@ -115,8 +96,6 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
 					<ClearButton>false</ClearButton>
@@ -137,14 +116,80 @@
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
+		<CommandBar name="КоманднаяПанель" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<CommandSource>Item.Список</CommandSource>
+			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="44"/>
+			<ChildItems>
+				<Button name="СписокСоздатьНовыйЭлемент" id="53">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.СоздатьНовыйЭлемент</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Создать</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СписокСоздатьНовыйЭлементРасширеннаяПодсказка" id="54"/>
+				</Button>
+				<Button name="СписокСкопировать" id="55">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Item.Список.StandardCommand.Copy</CommandName>
+					<ExtendedTooltip name="СписокСкопироватьРасширеннаяПодсказка" id="56"/>
+				</Button>
+				<ButtonGroup name="ГруппаКопирование" id="31">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Копирование</v8:content>
+						</v8:item>
+					</Title>
+					<Representation>Compact</Representation>
+					<ExtendedTooltip name="ГруппаКопированиеРасширеннаяПодсказка" id="32"/>
+					<ChildItems>
+						<Button name="СкопироватьОт" id="33">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.СкопироватьОт</CommandName>
+							<ExtendedTooltip name="СкопироватьОтРасширеннаяПодсказка" id="34"/>
+						</Button>
+						<Button name="СкопироватьДругим" id="35">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.СкопироватьДругим</CommandName>
+							<ExtendedTooltip name="СкопироватьДругимРасширеннаяПодсказка" id="36"/>
+						</Button>
+					</ChildItems>
+				</ButtonGroup>
+				<Button name="СписокОбщаяКомандаИсторияИзменений" id="57">
+					<Type>CommandBarButton</Type>
+					<CommandName>CommonCommand.ИсторияИзменений</CommandName>
+					<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+					<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+					<ExtendedTooltip name="СписокОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="58"/>
+				</Button>
+				<Button name="ФормаИзменитьФорму" id="27">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+					<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="28"/>
+				</Button>
+				<Button name="ФормаСправка" id="29">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+					<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="30"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
-			<CommandBarLocation>Top</CommandBarLocation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -161,7 +206,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>true</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -177,59 +221,7 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="СписокСоздатьНовыйЭлемент" id="53">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.СоздатьНовыйЭлемент</CommandName>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Создать</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="СписокСоздатьНовыйЭлементРасширеннаяПодсказка" id="54"/>
-					</Button>
-					<Button name="СписокСкопировать" id="55">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Item.Список.StandardCommand.Copy</CommandName>
-						<ExtendedTooltip name="СписокСкопироватьРасширеннаяПодсказка" id="56"/>
-					</Button>
-					<ButtonGroup name="ГруппаКопирование" id="31">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Копирование</v8:content>
-							</v8:item>
-						</Title>
-						<Representation>Compact</Representation>
-						<ExtendedTooltip name="ГруппаКопированиеРасширеннаяПодсказка" id="32"/>
-						<ChildItems>
-							<Button name="СкопироватьОт" id="33">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.СкопироватьОт</CommandName>
-								<ExtendedTooltip name="СкопироватьОтРасширеннаяПодсказка" id="34"/>
-							</Button>
-							<Button name="СкопироватьДругим" id="35">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.СкопироватьДругим</CommandName>
-								<ExtendedTooltip name="СкопироватьДругимРасширеннаяПодсказка" id="36"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-					<Button name="ФормаИзменитьФорму" id="27">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-						<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="28"/>
-					</Button>
-					<Button name="ФормаСправка" id="29">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.Help</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="30"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="10"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="11">
 				<AdditionSource>
@@ -265,8 +257,6 @@
 							<v8:content>Наименование</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="20"/>
 				</LabelField>
@@ -281,8 +271,6 @@
 							<v8:content>Коэффициент</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="КоэффициентКонтекстноеМеню" id="9"/>
@@ -299,8 +287,6 @@
 							<v8:content>Код</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>10</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
@@ -311,8 +297,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="38"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="39"/>
 				</LabelField>
@@ -324,8 +308,6 @@
 							<v8:content>Из категории</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЭтоКатегорияКонтекстноеМеню" id="51"/>
 					<ExtendedTooltip name="ЭтоКатегорияРасширеннаяПодсказка" id="52"/>
 				</CheckBoxField>
@@ -479,7 +461,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>СкопироватьОт</Action>
 			<Representation>TextPicture</Representation>
@@ -499,7 +481,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СоздатьНовыйЭлемент</Action>
-			<ActionPurpose>Create</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

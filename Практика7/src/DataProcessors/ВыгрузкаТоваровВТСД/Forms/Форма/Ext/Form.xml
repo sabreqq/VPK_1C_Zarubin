@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<SaveDataInSettings>UseList</SaveDataInSettings>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
@@ -15,7 +16,7 @@
 				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.SaveValues</CommandName>
 				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаСохранитьЗначенияРасширеннаяПодсказка" id="152"/>
+				<ExtendedTooltip name="ФормаСохранитьЗначенияExtendedTooltip" id="152"/>
 			</Button>
 			<Button name="ФормаВосстановитьЗначения" id="36">
 				<Type>CommandBarButton</Type>
@@ -23,26 +24,13 @@
 				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.RestoreValues</CommandName>
 				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаВосстановитьЗначенияРасширеннаяПодсказка" id="153"/>
+				<ExtendedTooltip name="ФормаВосстановитьЗначенияExtendedTooltip" id="153"/>
 			</Button>
 			<Button name="ФормаИзменитьФорму" id="53">
 				<Type>CommandBarButton</Type>
 				<Visible>false</Visible>
 				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="154"/>
-			</Button>
-			<Button name="ТоварыВыгрузитьВТСД" id="2">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<SkipOnInput>false</SkipOnInput>
-				<CommandName>Form.Command.ВыгрузитьВТСД</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ТоварыВыгрузитьВТСДРасширеннаяПодсказка" id="176"/>
-			</Button>
-			<Button name="ТоварыОчиститьДанныеВТСД" id="193">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОчиститьДанныеВТСД</CommandName>
-				<ExtendedTooltip name="ТоварыОчиститьДанныеВТСДРасширеннаяПодсказка" id="194"/>
+				<ExtendedTooltip name="ФормаИзменитьФормуExtendedTooltip" id="154"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -58,12 +46,25 @@
 					<v8:content>Вариант</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AlwaysHorizontal</Group>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаВариантРасширеннаяПодсказка" id="155"/>
+			<ExtendedTooltip name="ГруппаВариантExtendedTooltip" id="155"/>
 			<ChildItems>
+				<InputField name="Вариант" id="84">
+					<DataPath>ВариантЗаполнения</DataPath>
+					<Visible>false</Visible>
+					<Width>20</Width>
+					<ListChoiceMode>true</ListChoiceMode>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ВариантКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ВариантExtendedTooltip" id="156"/>
+					<Events>
+						<Event name="Clearing">ВариантОчистка</Event>
+						<Event name="ChoiceProcessing">ВариантОбработкаВыбора</Event>
+					</Events>
+				</InputField>
 				<UsualGroup name="Сообщение" id="122">
 					<Title>
 						<v8:item>
@@ -75,21 +76,8 @@
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="СообщениеРасширеннаяПодсказка" id="157"/>
+					<ExtendedTooltip name="СообщениеExtendedTooltip" id="157"/>
 					<ChildItems>
-						<InputField name="Вариант" id="84">
-							<DataPath>ВариантЗаполнения</DataPath>
-							<Visible>false</Visible>
-							<Width>20</Width>
-							<ListChoiceMode>true</ListChoiceMode>
-							<TextEdit>false</TextEdit>
-							<ContextMenu name="ВариантКонтекстноеМеню" id="85"/>
-							<ExtendedTooltip name="ВариантРасширеннаяПодсказка" id="156"/>
-							<Events>
-								<Event name="Clearing">ВариантОчистка</Event>
-								<Event name="ChoiceProcessing">ВариантОбработкаВыбора</Event>
-							</Events>
-						</InputField>
 						<InputField name="Выгрузка" id="125">
 							<DataPath>Документ</DataPath>
 							<ReadOnly>true</ReadOnly>
@@ -100,88 +88,140 @@
 								</v8:item>
 							</Title>
 							<ContextMenu name="ВыгрузкаКонтекстноеМеню" id="126"/>
-							<ExtendedTooltip name="ВыгрузкаРасширеннаяПодсказка" id="158"/>
+							<ExtendedTooltip name="ВыгрузкаExtendedTooltip" id="158"/>
 							<Events>
 								<Event name="OnChange">ВыгрузкаПриИзменении</Event>
 							</Events>
 						</InputField>
-						<UsualGroup name="ОтборТоваров" id="149">
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ОтборТоваров" id="149">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отбор товаров</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ОтборТоваровExtendedTooltip" id="159"/>
+					<ChildItems>
+						<InputField name="Отбор" id="48">
+							<DataPath>КомпоновщикНастроек.Settings.Filter</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Отбор товаров</v8:content>
 								</v8:item>
 							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<ClearButton>false</ClearButton>
+							<ContextMenu name="ОтборКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="ОтборExtendedTooltip" id="160"/>
+							<Events>
+								<Event name="OnChange">ОтборПриИзменении</Event>
+								<Event name="Clearing">ОтборОчистка</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ВыгружатьРеквизитыАлкогольнойПродукции" id="226">
+							<DataPath>ВыгружатьРеквизитыАлкогольнойПродукции</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ВыгружатьРеквизитыАлкогольнойПродукцииКонтекстноеМеню" id="227"/>
+							<ExtendedTooltip name="ВыгружатьРеквизитыАлкогольнойПродукцииРасширеннаяПодсказка" id="228"/>
+							<Events>
+								<Event name="OnChange">ВыгружатьРеквизитыАлкогольнойПродукцииПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<UsualGroup name="ГруппаШапка" id="136">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Цены</v8:content>
+								</v8:item>
+							</Title>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ОтборТоваровРасширеннаяПодсказка" id="159"/>
+							<Representation>WeakSeparation</Representation>
+							<ExtendedTooltip name="ГруппаШапкаExtendedTooltip" id="163"/>
 							<ChildItems>
-								<InputField name="Отбор" id="48">
-									<DataPath>КомпоновщикНастроек.Settings.Filter</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Отбор товаров</v8:content>
-										</v8:item>
-									</Title>
-									<ClearButton>false</ClearButton>
-									<ContextMenu name="ОтборКонтекстноеМеню" id="49"/>
-									<ExtendedTooltip name="ОтборРасширеннаяПодсказка" id="160"/>
-									<Events>
-										<Event name="OnChange">ОтборПриИзменении</Event>
-										<Event name="Clearing">ОтборОчистка</Event>
-									</Events>
-								</InputField>
-								<CheckBoxField name="ВыгружатьРеквизитыАлкогольнойПродукции" id="226">
-									<DataPath>ВыгружатьРеквизитыАлкогольнойПродукции</DataPath>
-									<TitleLocation>Right</TitleLocation>
-									<ContextMenu name="ВыгружатьРеквизитыАлкогольнойПродукцииКонтекстноеМеню" id="227"/>
-									<ExtendedTooltip name="ВыгружатьРеквизитыАлкогольнойПродукцииРасширеннаяПодсказка" id="228"/>
-									<Events>
-										<Event name="OnChange">ВыгружатьРеквизитыАлкогольнойПродукцииПриИзменении</Event>
-									</Events>
-								</CheckBoxField>
+								<UsualGroup name="Группа2" id="137">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2ExtendedTooltip" id="164"/>
+									<ChildItems>
+										<InputField name="ЦеныНаДату" id="138">
+											<DataPath>Объект.ЦеныНаДату</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>На дату</v8:content>
+												</v8:item>
+											</Title>
+											<Width>14</Width>
+											<ContextMenu name="ЦеныНаДатуКонтекстноеМеню" id="139"/>
+											<ExtendedTooltip name="ЦеныНаДатуExtendedTooltip" id="165"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа3" id="140">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3ExtendedTooltip" id="166"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаЛево" id="141">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Лево</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаЛевоExtendedTooltip" id="167"/>
+										</UsualGroup>
+										<UsualGroup name="ГруппаПраво" id="144">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Право</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПравоExtendedTooltip" id="169"/>
+											<ChildItems>
+												<InputField name="ВидЦены" id="147">
+													<DataPath>Объект.ВидЦены</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>По виду цены</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Left</TitleLocation>
+													<Width>14</Width>
+													<HorizontalStretch>false</HorizontalStretch>
+													<OpenButton>false</OpenButton>
+													<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
+													<ContextMenu name="ВидЦеныКонтекстноеМеню" id="148"/>
+													<ExtendedTooltip name="ВидЦеныExtendedTooltip" id="171"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ГруппаШапка" id="136">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Цены</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="163"/>
-					<ChildItems>
-						<InputField name="ЦеныНаДату" id="138">
-							<DataPath>Объект.ЦеныНаДату</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>На дату</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ЦеныНаДатуКонтекстноеМеню" id="139"/>
-							<ExtendedTooltip name="ЦеныНаДатуРасширеннаяПодсказка" id="165"/>
-						</InputField>
-						<InputField name="ВидЦены" id="147">
-							<DataPath>Объект.ВидЦены</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>По виду цены</v8:content>
-								</v8:item>
-							</Title>
-							<OpenButton>false</OpenButton>
-							<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
-							<ContextMenu name="ВидЦеныКонтекстноеМеню" id="148"/>
-							<ExtendedTooltip name="ВидЦеныРасширеннаяПодсказка" id="171"/>
-						</InputField>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -197,12 +237,11 @@
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаТоварыДляВыгрузкиРасширеннаяПодсказка" id="172"/>
+			<ExtendedTooltip name="ГруппаТоварыДляВыгрузкиExtendedTooltip" id="172"/>
 			<ChildItems>
 				<Table name="Товары" id="21">
 					<ChangeRowSet>false</ChangeRowSet>
 					<ChangeRowOrder>false</ChangeRowOrder>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -222,9 +261,13 @@
 						<ExcludedCommand>MoveDown</ExcludedCommand>
 						<ExcludedCommand>MoveUp</ExcludedCommand>
 						<ExcludedCommand>OutputList</ExcludedCommand>
+						<ExcludedCommand>SelectAll</ExcludedCommand>
 						<ExcludedCommand>SortListAsc</ExcludedCommand>
 						<ExcludedCommand>SortListDesc</ExcludedCommand>
 					</CommandSet>
+					<SearchStringLocation>None</SearchStringLocation>
+					<ViewStatusLocation>None</ViewStatusLocation>
+					<SearchControlLocation>None</SearchControlLocation>
 					<RowFilter xsi:nil="true"/>
 					<ContextMenu name="ТоварыКонтекстноеМеню" id="22"/>
 					<AutoCommandBar name="ТоварыКоманднаяПанель" id="23">
@@ -236,7 +279,22 @@
 										<v8:content>Товары группа</v8:content>
 									</v8:item>
 								</Title>
-								<ExtendedTooltip name="ТоварыГруппаРасширеннаяПодсказка" id="175"/>
+								<ExtendedTooltip name="ТоварыГруппаExtendedTooltip" id="175"/>
+								<ChildItems>
+									<Button name="ТоварыВыгрузитьВТСД" id="2">
+										<Type>CommandBarButton</Type>
+										<DefaultButton>true</DefaultButton>
+										<SkipOnInput>false</SkipOnInput>
+										<CommandName>Form.Command.ВыгрузитьВТСД</CommandName>
+										<ButtonImportance>Main</ButtonImportance>
+										<ExtendedTooltip name="ТоварыВыгрузитьВТСДРасширеннаяПодсказка" id="176"/>
+									</Button>
+									<Button name="ТоварыОчиститьДанныеВТСД" id="193">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОчиститьДанныеВТСД</CommandName>
+										<ExtendedTooltip name="ТоварыОчиститьДанныеВТСДРасширеннаяПодсказка" id="194"/>
+									</Button>
+								</ChildItems>
 							</ButtonGroup>
 							<Popup name="ГруппаУстановить" id="111">
 								<Visible>false</Visible>
@@ -246,7 +304,7 @@
 										<v8:content>Установить для выделенных строк</v8:content>
 									</v8:item>
 								</Title>
-								<ExtendedTooltip name="ГруппаУстановитьРасширеннаяПодсказка" id="174"/>
+								<ExtendedTooltip name="ГруппаУстановитьExtendedTooltip" id="174"/>
 							</Popup>
 							<Button name="ЗаполнитьТовары" id="34">
 								<Type>CommandBarButton</Type>
@@ -254,13 +312,13 @@
 								<CommandName>Form.Command.ЗаполнитьТовары</CommandName>
 								<Picture>
 									<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
-									<xr:LoadTransparent>false</xr:LoadTransparent>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
 								</Picture>
 								<ExtendedTooltip name="ЗаполнитьТоварыРасширеннаяПодсказка" id="173"/>
 							</Button>
 						</ChildItems>
 					</AutoCommandBar>
-					<ExtendedTooltip name="ТоварыРасширеннаяПодсказка" id="177"/>
+					<ExtendedTooltip name="ТоварыExtendedTooltip" id="177"/>
 					<SearchStringAddition name="ТоварыСтрокаПоиска" id="184">
 						<AdditionSource>
 							<Item>Товары</Item>
@@ -289,6 +347,13 @@
 						<Event name="Selection">ТоварыВыбор</Event>
 					</Events>
 					<ChildItems>
+						<LabelField name="ТоварыНомерСтроки" id="195">
+							<DataPath>Объект.Товары.LineNumber</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ТоварыНомерСтрокиКонтекстноеМеню" id="196"/>
+							<ExtendedTooltip name="ТоварыНомерСтрокиРасширеннаяПодсказка" id="197"/>
+						</LabelField>
 						<ColumnGroup name="ТоварыОсновные" id="198">
 							<Title>
 								<v8:item>
@@ -305,7 +370,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыШтрихкодКонтекстноеМеню" id="31"/>
-									<ExtendedTooltip name="ТоварыШтрихкодРасширеннаяПодсказка" id="178"/>
+									<ExtendedTooltip name="ТоварыШтрихкодExtendedTooltip" id="178"/>
 								</InputField>
 								<InputField name="ТоварыНоменклатура" id="26">
 									<DataPath>Объект.Товары.Номенклатура</DataPath>
@@ -313,7 +378,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыНоменклатураКонтекстноеМеню" id="27"/>
-									<ExtendedTooltip name="ТоварыНоменклатураРасширеннаяПодсказка" id="179"/>
+									<ExtendedTooltip name="ТоварыНоменклатураExtendedTooltip" id="179"/>
 								</InputField>
 								<InputField name="ТоварыХарактеристика" id="28">
 									<DataPath>Объект.Товары.Характеристика</DataPath>
@@ -321,7 +386,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыХарактеристикаКонтекстноеМеню" id="29"/>
-									<ExtendedTooltip name="ТоварыХарактеристикаРасширеннаяПодсказка" id="180"/>
+									<ExtendedTooltip name="ТоварыХарактеристикаExtendedTooltip" id="180"/>
 								</InputField>
 								<InputField name="ТоварыУпаковка" id="32">
 									<DataPath>Объект.Товары.Упаковка</DataPath>
@@ -329,14 +394,15 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыУпаковкаКонтекстноеМеню" id="33"/>
-									<ExtendedTooltip name="ТоварыУпаковкаРасширеннаяПодсказка" id="181"/>
+									<ExtendedTooltip name="ТоварыУпаковкаExtendedTooltip" id="181"/>
 								</InputField>
 								<InputField name="ТоварыКоличество" id="133">
 									<DataPath>Объект.Товары.Количество</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
+									<Width>10</Width>
 									<ContextMenu name="ТоварыКоличествоКонтекстноеМеню" id="134"/>
-									<ExtendedTooltip name="ТоварыКоличествоРасширеннаяПодсказка" id="183"/>
+									<ExtendedTooltip name="ТоварыКоличествоExtendedTooltip" id="183"/>
 								</InputField>
 								<InputField name="ТоварыЦена" id="131">
 									<DataPath>Объект.Товары.Цена</DataPath>
@@ -345,7 +411,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ТоварыЦенаКонтекстноеМеню" id="132"/>
-									<ExtendedTooltip name="ТоварыЦенаРасширеннаяПодсказка" id="182"/>
+									<ExtendedTooltip name="ТоварыЦенаExtendedTooltip" id="182"/>
 								</InputField>
 							</ChildItems>
 						</ColumnGroup>
@@ -659,7 +725,6 @@
 				<Item>FunctionalOption.ИспользоватьПодключаемоеОборудование</Item>
 			</FunctionalOptions>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="ЗаполнитьТовары" id="3">
 			<Title>

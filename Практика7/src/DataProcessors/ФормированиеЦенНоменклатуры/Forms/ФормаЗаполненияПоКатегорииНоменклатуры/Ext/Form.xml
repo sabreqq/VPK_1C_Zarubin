@@ -10,18 +10,22 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Выбрать" id="34">
+			<Button name="ОК" id="34">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
+				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="35"/>
+				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="35"/>
+			</Button>
+			<Button name="ФормаОтмена" id="54">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="55"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -29,60 +33,37 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ДекорацияКартинка" id="60">
-			<ToolTip>
+		<PictureDecoration name="ДекорацияКартинка" id="27">
+			<Width>4</Width>
+			<Height>2</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Декорация картинка</v8:content>
 				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AlwaysHorizontal</Group>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="61"/>
-			<ChildItems>
-				<PictureDecoration name="ДекорацияИконка" id="62">
-					<TextColor>pal:LightBlue</TextColor>
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Декорация иконка</v8:content>
-						</v8:item>
-					</Title>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="ДекорацияИконкаКонтекстноеМеню" id="63"/>
-					<ExtendedTooltip name="ДекорацияИконкаРасширеннаяПодсказка" id="64"/>
-				</PictureDecoration>
-				<UsualGroup name="Группа16" id="65">
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="66"/>
-					<ChildItems>
-						<LabelDecoration name="ДекорацияТекст" id="67">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<HorizontalStretch>true</HorizontalStretch>
-							<Title formatted="true">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>&lt;font Almarai&gt;&lt;fontsize 12&gt;Выберите категории номенклатуры.&lt;/&gt;&lt;/&gt;
-&lt;font Almarai&gt;&lt;fontsize 12&gt;Запасы из указанных категорий будут выбраны для установки новых цен.&lt;/&gt;&lt;/&gt;&lt;font Almarai&gt;&lt;fontsize 12&gt; &lt;/&gt;&lt;/&gt;</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияТекстКонтекстноеМеню" id="68"/>
-							<ExtendedTooltip name="ДекорацияТекстРасширеннаяПодсказка" id="69"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
+			</Title>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<PictureSize>Proportionally</PictureSize>
+			<Picture>
+				<xr:Ref>CommonPicture.Информация32</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<ContextMenu name="ДекорацияКартинкаКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="29">
+				<Title formatted="false">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Выберите категории номенклатуры.
+Запасы из указанных категорий будут отобраны для установки новых цен. </v8:content>
+					</v8:item>
+				</Title>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<Table name="КатегорииНоменклатуры" id="38">
 			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
@@ -97,8 +78,6 @@
 					<v8:content>Категории номенклатуры</v8:content>
 				</v8:item>
 			</Title>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
-			<SearchControlLocation>CommandBar</SearchControlLocation>
 			<ContextMenu name="КатегорииНоменклатурыКонтекстноеМеню" id="39"/>
 			<AutoCommandBar name="КатегорииНоменклатурыКоманднаяПанель" id="40"/>
 			<ExtendedTooltip name="КатегорииНоменклатурыРасширеннаяПодсказка" id="41"/>
@@ -201,16 +180,21 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Выбрать" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
-			<Action>Выбрать</Action>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПредварительныйПросмотр" id="2">
 			<Title>

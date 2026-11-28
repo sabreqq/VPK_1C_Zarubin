@@ -2,20 +2,10 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаВыбратьИзТекущегоСписка" id="148">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.ВыбратьИзТекущегоСписка</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьИзТекущегоСпискаРасширеннаяПодсказка" id="149"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
-		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -28,9 +18,6 @@
 			</Title>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
 			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="29"/>
-			<Events>
-				<Event name="OnCurrentPageChange">СтраницыПриСменеСтраницы</Event>
-			</Events>
 			<ChildItems>
 				<Page name="СтраницаЗагружено" id="30">
 					<Title>
@@ -40,14 +27,25 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаЗагруженоРасширеннаяПодсказка" id="31"/>
 					<ChildItems>
+						<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>User settings group</v8:content>
+								</v8:item>
+							</Title>
+							<VerticalStretch>false</VerticalStretch>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+						</UsualGroup>
 						<Table name="Список" id="3">
 							<Representation>List</Representation>
-							<CommandBarLocation>Top</CommandBarLocation>
-							<ReadOnly>true</ReadOnly>
 							<DefaultItem>true</DefaultItem>
 							<ChangeRowSet>false</ChangeRowSet>
 							<RowSelectionMode>Cell</RowSelectionMode>
@@ -59,7 +57,6 @@
 								<xr:Ref>CommonPicture.НаличиеРеквизита</xr:Ref>
 								<xr:LoadTransparent>false</xr:LoadTransparent>
 							</RowsPicture>
-							<ShowCommandBar>true</ShowCommandBar>
 							<AutoRefresh>false</AutoRefresh>
 							<AutoRefreshPeriod>60</AutoRefreshPeriod>
 							<Period>
@@ -73,9 +70,19 @@
 							<ShowRoot>false</ShowRoot>
 							<AllowRootChoice>false</AllowRootChoice>
 							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 							<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-							<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+							<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="ВыбратьИзСправочника" id="67">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ВыбратьИзСправочника</CommandName>
+										<ExtendedTooltip name="ВыбратьИзСправочникаРасширеннаяПодсказка" id="68"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
 							<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 							<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 								<AdditionSource>
@@ -104,10 +111,9 @@
 							<Events>
 								<Event name="ValueChoice">СписокВыборЗначения</Event>
 								<Event name="Selection">СписокВыбор</Event>
-								<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
 							</Events>
 							<ChildItems>
-								<LabelField name="СписокКодТНВЭД" id="16">
+								<LabelField name="КодТНВЭД" id="16">
 									<DataPath>Список.КодТНВЭД</DataPath>
 									<DefaultItem>true</DefaultItem>
 									<Title>
@@ -116,31 +122,24 @@
 											<v8:content>Код</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="СписокКодТНВЭДКонтекстноеМеню" id="17"/>
-									<ExtendedTooltip name="СписокКодТНВЭДРасширеннаяПодсказка" id="18"/>
+									<ContextMenu name="КодТНВЭДКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="КодТНВЭДРасширеннаяПодсказка" id="18"/>
 								</LabelField>
-								<LabelField name="СписокНаименованиеПолное" id="25">
+								<LabelField name="НаименованиеПолное" id="25">
 									<DataPath>Список.НаименованиеПолное</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Наименование полное</v8:content>
+											<v8:content>Наименование</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoCellHeight>true</AutoCellHeight>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="СписокНаименованиеПолноеКонтекстноеМеню" id="26"/>
-									<ExtendedTooltip name="СписокНаименованиеПолноеРасширеннаяПодсказка" id="27"/>
+									<ContextMenu name="НаименованиеПолноеКонтекстноеМеню" id="26"/>
+									<ExtendedTooltip name="НаименованиеПолноеРасширеннаяПодсказка" id="27"/>
 								</LabelField>
-								<LabelField name="СписокВидПродукции" id="22">
+								<LabelField name="ВидПродукцииИС" id="22">
 									<DataPath>Список.ВидПродукции</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="СписокВидПродукцииКонтекстноеМеню" id="23"/>
-									<ExtendedTooltip name="СписокВидПродукцииРасширеннаяПодсказка" id="24"/>
+									<ContextMenu name="ВидПродукцииИСКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ВидПродукцииИСРасширеннаяПодсказка" id="24"/>
 								</LabelField>
 							</ChildItems>
 						</Table>
@@ -151,109 +150,150 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Классификатор</v8:content>
+							<v8:content>Онлайн-классификатор</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаКлассификаторРасширеннаяПодсказка" id="33"/>
 					<ChildItems>
-						<Table name="Классификатор" id="103">
+						<UsualGroup name="ГруппаОтборы" id="101">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отборы</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="102"/>
+							<ChildItems>
+								<InputField name="ВидПродукции" id="90">
+									<DataPath>ВидПродукции</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>28</MaxWidth>
+									<ListChoiceMode>true</ListChoiceMode>
+									<TextEdit>false</TextEdit>
+									<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+									<ContextMenu name="ВидПродукцииКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="ВидПродукцииРасширеннаяПодсказка" id="92"/>
+									<Events>
+										<Event name="OnChange">ВидПродукцииПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="Организация" id="93">
+									<DataPath>Организация</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>28</MaxWidth>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>&lt;любая организация&gt;</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="94"/>
+									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="95"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаШапкаСтраницаПоиска" id="65">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа шапка страница поиска</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаШапкаСтраницаПоискаРасширеннаяПодсказка" id="66"/>
+							<ChildItems>
+								<Button name="ВыбратьИзКлассификатора" id="61">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ВыбратьИзКлассификатора</CommandName>
+									<ExtendedTooltip name="ВыбратьИзКлассификатораРасширеннаяПодсказка" id="62"/>
+								</Button>
+								<Button name="НайтиКодыТНВЭД" id="63">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<CommandName>Form.Command.НайтиКодыТНВЭД</CommandName>
+									<Picture>
+										<xr:Ref>StdPicture.SyncContents</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="НайтиКодыТНВЭДРасширеннаяПодсказка" id="64"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="КодыТНВЭДОнлайн" id="39">
+							<Representation>List</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
 							<ReadOnly>true</ReadOnly>
-							<ChangeRowSet>false</ChangeRowSet>
-							<ChoiceMode>true</ChoiceMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-							<DataPath>Классификатор</DataPath>
-							<RowPictureDataPath>Классификатор.Загружен</RowPictureDataPath>
+							<DataPath>КодыТНВЭДОнлайн</DataPath>
+							<RowPictureDataPath>КодыТНВЭДОнлайн.ЕстьВБазе</RowPictureDataPath>
 							<RowsPicture>
 								<xr:Ref>CommonPicture.НаличиеРеквизита</xr:Ref>
 								<xr:LoadTransparent>false</xr:LoadTransparent>
 							</RowsPicture>
-							<AutoRefresh>false</AutoRefresh>
-							<AutoRefreshPeriod>60</AutoRefreshPeriod>
-							<Period>
-								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
-								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
-								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
-							</Period>
-							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
-							<RestoreCurrentRow>false</RestoreCurrentRow>
-							<TopLevelParent xsi:nil="true"/>
-							<ShowRoot>true</ShowRoot>
-							<AllowRootChoice>false</AllowRootChoice>
-							<UpdateOnDataChange>Auto</UpdateOnDataChange>
-							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
-							<ContextMenu name="КлассификаторКонтекстноеМеню" id="105"/>
-							<AutoCommandBar name="КлассификаторКоманднаяПанель" id="104">
-								<ChildItems>
-									<Button name="КлассификаторВыбрать" id="131">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Item.Классификатор.StandardCommand.Choose</CommandName>
-										<ExtendedTooltip name="КлассификаторВыбратьРасширеннаяПодсказка" id="132"/>
-									</Button>
-								</ChildItems>
-							</AutoCommandBar>
-							<ExtendedTooltip name="КлассификаторРасширеннаяПодсказка" id="106"/>
-							<SearchStringAddition name="КлассификаторСтрокаПоиска" id="107">
+							<CommandSet>
+								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>Change</ExcludedCommand>
+								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>Delete</ExcludedCommand>
+								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>MoveDown</ExcludedCommand>
+								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
+								<ExcludedCommand>SortListAsc</ExcludedCommand>
+								<ExcludedCommand>SortListDesc</ExcludedCommand>
+							</CommandSet>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="КодыТНВЭДОнлайнКонтекстноеМеню" id="41"/>
+							<AutoCommandBar name="КодыТНВЭДОнлайнКоманднаяПанель" id="40"/>
+							<ExtendedTooltip name="КодыТНВЭДОнлайнРасширеннаяПодсказка" id="42"/>
+							<SearchStringAddition name="КодыТНВЭДОнлайнСтрокаПоиска" id="43">
 								<AdditionSource>
-									<Item>Классификатор</Item>
+									<Item>КодыТНВЭДОнлайн</Item>
 									<Type>SearchStringRepresentation</Type>
 								</AdditionSource>
-								<ContextMenu name="КлассификаторСтрокаПоискаКонтекстноеМеню" id="108"/>
-								<ExtendedTooltip name="КлассификаторСтрокаПоискаРасширеннаяПодсказка" id="109"/>
+								<ContextMenu name="КодыТНВЭДОнлайнСтрокаПоискаКонтекстноеМеню" id="44"/>
+								<ExtendedTooltip name="КодыТНВЭДОнлайнСтрокаПоискаРасширеннаяПодсказка" id="45"/>
 							</SearchStringAddition>
-							<ViewStatusAddition name="КлассификаторСостояниеПросмотра" id="113">
+							<ViewStatusAddition name="КодыТНВЭДОнлайнСостояниеПросмотра" id="49">
 								<AdditionSource>
-									<Item>Классификатор</Item>
+									<Item>КодыТНВЭДОнлайн</Item>
 									<Type>ViewStatusRepresentation</Type>
 								</AdditionSource>
-								<ContextMenu name="КлассификаторСостояниеПросмотраКонтекстноеМеню" id="114"/>
-								<ExtendedTooltip name="КлассификаторСостояниеПросмотраРасширеннаяПодсказка" id="115"/>
+								<ContextMenu name="КодыТНВЭДОнлайнСостояниеПросмотраКонтекстноеМеню" id="50"/>
+								<ExtendedTooltip name="КодыТНВЭДОнлайнСостояниеПросмотраРасширеннаяПодсказка" id="51"/>
 							</ViewStatusAddition>
-							<SearchControlAddition name="КлассификаторУправлениеПоиском" id="110">
+							<SearchControlAddition name="КодыТНВЭДОнлайнУправлениеПоиском" id="46">
 								<AdditionSource>
-									<Item>Классификатор</Item>
+									<Item>КодыТНВЭДОнлайн</Item>
 									<Type>SearchControl</Type>
 								</AdditionSource>
-								<ContextMenu name="КлассификаторУправлениеПоискомКонтекстноеМеню" id="111"/>
-								<ExtendedTooltip name="КлассификаторУправлениеПоискомРасширеннаяПодсказка" id="112"/>
+								<ContextMenu name="КодыТНВЭДОнлайнУправлениеПоискомКонтекстноеМеню" id="47"/>
+								<ExtendedTooltip name="КодыТНВЭДОнлайнУправлениеПоискомРасширеннаяПодсказка" id="48"/>
 							</SearchControlAddition>
 							<Events>
-								<Event name="ValueChoice">КлассификаторВыборЗначения</Event>
-								<Event name="Selection">КлассификаторВыбор</Event>
-								<Event name="OnActivateRow">КлассификаторПриАктивизацииСтроки</Event>
+								<Event name="ValueChoice">КодыТНВЭДОнлайнВыборЗначения</Event>
+								<Event name="Selection">КодыТНВЭДОнлайнВыбор</Event>
 							</Events>
 							<ChildItems>
-								<InputField name="КлассификаторКод" id="116">
-									<DataPath>Классификатор.Код</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="КлассификаторКодКонтекстноеМеню" id="117"/>
-									<ExtendedTooltip name="КлассификаторКодРасширеннаяПодсказка" id="118"/>
+								<InputField name="КодыТНВЭДОнлайнКодТНВЭД" id="52">
+									<DataPath>КодыТНВЭДОнлайн.КодТНВЭД</DataPath>
+									<ContextMenu name="КодыТНВЭДОнлайнКодТНВЭДКонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="КодыТНВЭДОнлайнКодТНВЭДРасширеннаяПодсказка" id="54"/>
 								</InputField>
-								<InputField name="КлассификаторНаименованиеПолное" id="125">
-									<DataPath>Классификатор.НаименованиеПолное</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoCellHeight>true</AutoCellHeight>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="КлассификаторНаименованиеПолноеКонтекстноеМеню" id="126"/>
-									<ExtendedTooltip name="КлассификаторНаименованиеПолноеРасширеннаяПодсказка" id="127"/>
-								</InputField>
-								<InputField name="КлассификаторВидПродукции" id="122">
-									<DataPath>Классификатор.ВидПродукции</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="КлассификаторВидПродукцииКонтекстноеМеню" id="123"/>
-									<ExtendedTooltip name="КлассификаторВидПродукцииРасширеннаяПодсказка" id="124"/>
-								</InputField>
-								<InputField name="КлассификаторКодЧЗ" id="133">
-									<DataPath>Классификатор.КодЧЗ</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="КлассификаторКодЧЗКонтекстноеМеню" id="134"/>
-									<ExtendedTooltip name="КлассификаторКодЧЗРасширеннаяПодсказка" id="135"/>
+								<InputField name="КодыТНВЭДОнлайнНаименованиеПолное" id="55">
+									<DataPath>КодыТНВЭДОнлайн.НаименованиеПолное</DataPath>
+									<ContextMenu name="КодыТНВЭДОнлайнНаименованиеПолноеКонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="КодыТНВЭДОнлайнНаименованиеПолноеРасширеннаяПодсказка" id="57"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -284,7 +324,7 @@
 	КодыТНВЭДИСМП.ВидПродукции КАК ВидПродукции,
 	КодыТНВЭДИСМП.НаименованиеПолное Как НаименованиеПолное,
 	Неопределено Как КодТНВЭДСсылка,
-	0 КАК Сопоставлено
+	Истина КАК Сопоставлено
 ИЗ
 	РегистрСведений.КодыТНВЭДИСМП КАК КодыТНВЭДИСМП</QueryText>
 				<Field xsi:type="dcssch:DataSetFieldField">
@@ -319,13 +359,106 @@
 						</v8:item>
 					</dcssch:title>
 				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьВидПродукции</dcssch:dataPath>
-					<dcssch:field>УдалитьВидПродукции</dcssch:field>
-				</Field>
 				<MainTable>InformationRegister.КодыТНВЭДИСМП</MainTable>
 				<ListSettings/>
 			</Settings>
+		</Attribute>
+		<Attribute name="ВидПродукции" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид продукции</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КодыТНВЭДОнлайн" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Коды ТНВЭДОнлайн</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="КодТНВЭД" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>10</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НаименованиеПолное" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование полное</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕстьВБазе" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в базе</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>1</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Организация" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:TypeSet>cfg:DefinedType.Организация</v8:TypeSet>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимВыбора" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим выбора</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
 		</Attribute>
 		<Attribute name="ВозвращатьСсылкуНаЭлементКлассификатора" id="9">
 			<Title>
@@ -338,178 +471,9 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="Классификатор" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Классификатор</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:DynamicList</v8:Type>
-			</Type>
-			<UseAlways>
-				<Field>Классификатор.ВидПродукции</Field>
-				<Field>Классификатор.Загружен</Field>
-				<Field>Классификатор.Код</Field>
-				<Field>Классификатор.НаименованиеПолное</Field>
-			</UseAlways>
-			<Settings xsi:type="DynamicList">
-				<ManualQuery>true</ManualQuery>
-				<DynamicDataRead>true</DynamicDataRead>
-				<QueryText>ВЫБРАТЬ
-	ТНВЭДПоВидамПродукцииИС.Код,
-	ТНВЭДПоВидамПродукцииИС.КодЧЗ,
-	ТНВЭДПоВидамПродукцииИС.Ссылка,
-	ТНВЭДПоВидамПродукцииИС.ПометкаУдаления,
-	ТНВЭДПоВидамПродукцииИС.ВидПродукции,
-	ТНВЭДПоВидамПродукцииИС.НаименованиеПолное,
-	ВЫБОР
-		КОГДА КодыТНВЭДИСМП.КодТНВЭД ЕСТЬ NULL
-			ТОГДА 0
-		ИНАЧЕ 1
-	КОНЕЦ КАК Загружен
-ИЗ
-	Справочник.ТНВЭДПоВидамПродукцииИС КАК ТНВЭДПоВидамПродукцииИС
-		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КодыТНВЭДИСМП КАК КодыТНВЭДИСМП
-		ПО ТНВЭДПоВидамПродукцииИС.Код = КодыТНВЭДИСМП.КодТНВЭД
-		И ТНВЭДПоВидамПродукцииИС.ВидПродукции = КодыТНВЭДИСМП.ВидПродукции
-		ВНУТРЕННЕЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
-			ЗначенияЭлементовКонструктора.ВидПродукции КАК ВидПродукции
-		ИЗ
-			РегистрСведений.ЗначенияЭлементовКонструктораВидовПродукцииИС КАК ЗначенияЭлементовКонструктора
-				ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗначенияПользователяЭлементовКонструктораВидовПродукцииИС КАК
-					ЗначенияПользователяЭлементовКонструктора
-				ПО ЗначенияЭлементовКонструктора.ЭлементКонструктора = ЗначенияПользователяЭлементовКонструктора.ЭлементКонструктора
-				И ЗначенияЭлементовКонструктора.ВидПродукции = ЗначенияПользователяЭлементовКонструктора.ВидПродукции
-		ГДЕ
-			ЗначенияЭлементовКонструктора.ЭлементКонструктора = ЗНАЧЕНИЕ(Справочник.ЭлементыКонструктораВидовПродукцииИС.ВидыПродукцииГИСМТ)
-			И ЗначенияПользователяЭлементовКонструктора.ЭлементКонструктора ЕСТЬ NULL
-
-		ОБЪЕДИНИТЬ
-
-		ВЫБРАТЬ
-			ЗначенияПользователяЭлементовКонструктора.ВидПродукции
-		ИЗ
-			РегистрСведений.ЗначенияПользователяЭлементовКонструктораВидовПродукцииИС КАК
-				ЗначенияПользователяЭлементовКонструктора
-		ГДЕ
-			ЗначенияПользователяЭлементовКонструктора.ЭлементКонструктора = ЗНАЧЕНИЕ(Справочник.ЭлементыКонструктораВидовПродукцииИС.ВидыПродукцииГИСМТ)
-			И НЕ ЗначенияПользователяЭлементовКонструктора.ПометкаУдаления) КАК ЗначенияВидыПродукции
-		ПО ТНВЭДПоВидамПродукцииИС.ВидПродукции = ЗначенияВидыПродукции.ВидПродукции
-ГДЕ
-	ДЛИНАСТРОКИ(ТНВЭДПоВидамПродукцииИС.Код) = 10
-	И ТНВЭДПоВидамПродукцииИС.Статус &lt;&gt; ЗНАЧЕНИЕ(Перечисление.СтатусыКлассификаторовВидовПродукцииИС.Архивный)</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидПродукции</dcssch:dataPath>
-					<dcssch:field>ВидПродукции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеПолное</dcssch:dataPath>
-					<dcssch:field>НаименованиеПолное</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Загружен</dcssch:dataPath>
-					<dcssch:field>Загружен</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Загружен</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодЧЗ</dcssch:dataPath>
-					<dcssch:field>КодЧЗ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Идентификатор</dcssch:dataPath>
-					<dcssch:field>Идентификатор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Статус</dcssch:dataPath>
-					<dcssch:field>Статус</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаИзменения</dcssch:dataPath>
-					<dcssch:field>ДатаИзменения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ХешСумма</dcssch:dataPath>
-					<dcssch:field>ХешСумма</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ХешСуммаПоставляемыхДанных</dcssch:dataPath>
-					<dcssch:field>ХешСуммаПоставляемыхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<MainTable>Catalog.ТНВЭДПоВидамПродукцииИС</MainTable>
-				<ListSettings>
-					<dcsset:filter>
-						<dcsset:viewMode>Normal</dcsset:viewMode>
-						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
-					</dcsset:filter>
-					<dcsset:order>
-						<dcsset:viewMode>Normal</dcsset:viewMode>
-						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
-					</dcsset:order>
-					<dcsset:conditionalAppearance>
-						<dcsset:viewMode>Normal</dcsset:viewMode>
-						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
-					</dcsset:conditionalAppearance>
-					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
-					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
-				</ListSettings>
-			</Settings>
-		</Attribute>
-		<Attribute name="РежимВыбора" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Режим выбора</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЭтоИнтерфейс85" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это интерфейс85</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="ВыбратьИзТекущегоСписка" id="1">
+		<Command name="ВыбратьИзКлассификатора" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -519,20 +483,47 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать из текущего списка</v8:content>
+					<v8:content>Выбрать из классификатора</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>ВыбратьИзТекущегоСписка</Action>
-			<ActionPurpose>Finish</ActionPurpose>
+			<Action>ВыбратьИзКлассификатора</Action>
+			<CurrentRowUse>Use</CurrentRowUse>
+		</Command>
+		<Command name="НайтиКодыТНВЭД" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти</v8:content>
+				</v8:item>
+			</Title>
+			<Action>НайтиКодыТНВЭД</Action>
+		</Command>
+		<Command name="ВыбратьИзСправочника" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать из справочника</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыбратьИзСправочника</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
 	<Parameters>
-		<Parameter name="ВидПродукцииТоварнаяГруппа">
-			<Type/>
-		</Parameter>
-		<Parameter name="ВозвращатьСсылкуНаЭлементКлассификатора">
+		<Parameter name="ВидПродукции">
 			<Type>
-				<v8:Type>xs:boolean</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
+			</Type>
+		</Parameter>
+		<Parameter name="Организация">
+			<Type>
+				<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
 			</Type>
 		</Parameter>
 	</Parameters>

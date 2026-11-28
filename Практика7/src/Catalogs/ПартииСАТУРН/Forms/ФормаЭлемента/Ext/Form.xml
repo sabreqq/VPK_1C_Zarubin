@@ -5,7 +5,6 @@
 	<CommandSet>
 		<ExcludedCommand>Copy</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -24,7 +23,6 @@
 	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
-		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -48,13 +46,27 @@
 				<LabelField name="Статус" id="55">
 					<DataPath>Объект.Статус</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СтатусКонтекстноеМеню" id="56"/>
 					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="57"/>
 				</LabelField>
+				<CheckBoxField name="ТребуетсяЗагрузка" id="58">
+					<DataPath>Объект.ТребуетсяЗагрузка</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ТребуетсяЗагрузкаКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ТребуетсяЗагрузкаРасширеннаяПодсказка" id="60"/>
+				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
 		<Pages name="Страницы" id="69">
 			<Title>
 				<v8:item>
@@ -76,20 +88,15 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОсновноеРасширеннаяПодсказка" id="72"/>
 					<ChildItems>
-						<LabelField name="Наименование" id="4">
-							<DataPath>Объект.Description</DataPath>
+						<InputField name="Идентификатор" id="52">
+							<DataPath>Объект.Идентификатор</DataPath>
 							<ReadOnly>true</ReadOnly>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<UseCopy>true</UseCopy>
-							<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
-						</LabelField>
+							<ContextMenu name="ИдентификаторКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="54"/>
+						</InputField>
 						<UsualGroup name="ДанныеПартии" id="61">
 							<Title>
 								<v8:item>
@@ -99,74 +106,101 @@
 							</Title>
 							<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 							<Group>Vertical</Group>
+							<Behavior>Collapsible</Behavior>
 							<ControlRepresentation>Button</ControlRepresentation>
-							<ShowTitle>true</ShowTitle>
+							<Representation>None</Representation>
 							<ExtendedTooltip name="ДанныеПартииРасширеннаяПодсказка" id="62"/>
 							<ChildItems>
-								<LabelField name="ПАТ" id="13">
+								<InputField name="ПАТ" id="13">
 									<DataPath>Объект.ПАТ</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<Hiperlink>true</Hiperlink>
 									<ContextMenu name="ПАТКонтекстноеМеню" id="14"/>
 									<ExtendedTooltip name="ПАТРасширеннаяПодсказка" id="15"/>
-								</LabelField>
-								<LabelField name="УпаковочнаяЕдиница" id="34">
+								</InputField>
+								<InputField name="УпаковочнаяЕдиница" id="34">
 									<DataPath>Объект.УпаковочнаяЕдиница</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<Hiperlink>true</Hiperlink>
 									<ContextMenu name="УпаковочнаяЕдиницаКонтекстноеМеню" id="35"/>
 									<ExtendedTooltip name="УпаковочнаяЕдиницаРасширеннаяПодсказка" id="36"/>
-								</LabelField>
-								<LabelField name="ТипИзмеряемойВеличиныСАТУРН" id="236">
+								</InputField>
+								<InputField name="ТипИзмеряемойВеличиныСАТУРН" id="236">
 									<DataPath>Объект.ТипИзмеряемойВеличиныСАТУРН</DataPath>
 									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Hiperlink>true</Hiperlink>
 									<ContextMenu name="ТипИзмеряемойВеличиныСАТУРНКонтекстноеМеню" id="237"/>
 									<ExtendedTooltip name="ТипИзмеряемойВеличиныСАТУРНРасширеннаяПодсказка" id="238"/>
 									<Events>
 										<Event name="OnChange">ТипИзмеряемойВеличиныСАТУРНПриИзменении</Event>
 									</Events>
-								</LabelField>
-								<LabelField name="НомерПартии" id="31">
-									<DataPath>Объект.ТорговоеНаименование</DataPath>
+								</InputField>
+								<InputField name="НомерПартии" id="31">
+									<DataPath>Объект.НомерПартии</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<UseCopy>true</UseCopy>
 									<ContextMenu name="НомерПартииКонтекстноеМеню" id="32"/>
 									<ExtendedTooltip name="НомерПартииРасширеннаяПодсказка" id="33"/>
-								</LabelField>
+								</InputField>
 								<UsualGroup name="ГруппаДаты" id="63">
-									<Group>Vertical</Group>
+									<Group>AlwaysHorizontal</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
 									<ExtendedTooltip name="ГруппаДатыРасширеннаяПодсказка" id="64"/>
 									<ChildItems>
-										<LabelField name="ДатаПроизводства" id="19">
+										<InputField name="ДатаПроизводства" id="19">
 											<DataPath>Объект.ДатаПроизводства</DataPath>
 											<ReadOnly>true</ReadOnly>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
-											<UseCopy>true</UseCopy>
 											<ContextMenu name="ДатаПроизводстваКонтекстноеМеню" id="20"/>
 											<ExtendedTooltip name="ДатаПроизводстваРасширеннаяПодсказка" id="21"/>
-										</LabelField>
-										<LabelField name="СрокГодности" id="22">
+										</InputField>
+										<InputField name="СрокГодности" id="22">
 											<DataPath>Объект.СрокГодности</DataPath>
 											<ReadOnly>true</ReadOnly>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
-											<UseCopy>true</UseCopy>
 											<ContextMenu name="СрокГодностиКонтекстноеМеню" id="23"/>
 											<ExtendedTooltip name="СрокГодностиРасширеннаяПодсказка" id="24"/>
-										</LabelField>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаТехническиеРеквизиты" id="39">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Технические реквизиты</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Group>Vertical</Group>
+							<Behavior>Collapsible</Behavior>
+							<Collapsed>true</Collapsed>
+							<ControlRepresentation>Button</ControlRepresentation>
+							<Representation>WeakSeparation</Representation>
+							<ExtendedTooltip name="ГруппаТехническиеРеквизитыРасширеннаяПодсказка" id="40"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаГоризонтальныйПодвал" id="44">
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаГоризонтальныйПодвалРасширеннаяПодсказка" id="45"/>
+									<ChildItems>
+										<InputField name="ДатаСоздания" id="28">
+											<DataPath>Объект.ДатаСоздания</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<ContextMenu name="ДатаСозданияКонтекстноеМеню" id="29"/>
+											<ExtendedTooltip name="ДатаСозданияРасширеннаяПодсказка" id="30"/>
+										</InputField>
 									</ChildItems>
 								</UsualGroup>
 							</ChildItems>
@@ -181,68 +215,42 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаСвойстваПартииРасширеннаяПодсказка" id="123"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаСвойствоПартииНоменклатура" id="400">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа свойство партии номенклатура</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа свойство партии номенклатура</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>AlwaysHorizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСвойствоПартииНоменклатураРасширеннаяПодсказка" id="401"/>
-							<ChildItems>
-								<InputField name="Номенклатура" id="146">
-									<DataPath>Номенклатура</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<MaxWidth>28</MaxWidth>
-									<ContextMenu name="НоменклатураКонтекстноеМеню" id="147"/>
-									<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="148"/>
-									<Events>
-										<Event name="OnChange">НоменклатураПриИзменении</Event>
-										<Event name="StartChoice">НоменклатураНачалоВыбора</Event>
-									</Events>
-								</InputField>
-								<InputField name="Характеристика" id="149">
-									<DataPath>Характеристика</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<MaxWidth>28</MaxWidth>
-									<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="150"/>
-									<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="151"/>
-									<Events>
-										<Event name="OnChange">ХарактеристикаПриИзменении</Event>
-										<Event name="StartChoice">ХарактеристикаНачалоВыбора</Event>
-									</Events>
-								</InputField>
-								<InputField name="Серия" id="152">
-									<DataPath>Серия</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<MaxWidth>28</MaxWidth>
-									<ContextMenu name="СерияКонтекстноеМеню" id="153"/>
-									<ExtendedTooltip name="СерияРасширеннаяПодсказка" id="154"/>
-									<Events>
-										<Event name="OnChange">СерияПриИзменении</Event>
-										<Event name="StartChoice">СерияНачалоВыбора</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
+						<InputField name="Номенклатура" id="146">
+							<DataPath>Номенклатура</DataPath>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>28</MaxWidth>
+							<ContextMenu name="НоменклатураКонтекстноеМеню" id="147"/>
+							<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="148"/>
+							<Events>
+								<Event name="OnChange">НоменклатураПриИзменении</Event>
+								<Event name="StartChoice">НоменклатураНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="Характеристика" id="149">
+							<DataPath>Характеристика</DataPath>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>28</MaxWidth>
+							<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="150"/>
+							<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="151"/>
+							<Events>
+								<Event name="OnChange">ХарактеристикаПриИзменении</Event>
+								<Event name="StartChoice">ХарактеристикаНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="Серия" id="152">
+							<DataPath>Серия</DataPath>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>28</MaxWidth>
+							<ContextMenu name="СерияКонтекстноеМеню" id="153"/>
+							<ExtendedTooltip name="СерияРасширеннаяПодсказка" id="154"/>
+							<Events>
+								<Event name="OnChange">СерияПриИзменении</Event>
+								<Event name="StartChoice">СерияНачалоВыбора</Event>
+							</Events>
+						</InputField>
 						<Table name="Остатки" id="347">
 							<TitleLocation>Auto</TitleLocation>
 							<ReadOnly>true</ReadOnly>
@@ -310,22 +318,16 @@
 											<v8:content>Организация</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиОрганизацияСАТУРНКонтекстноеМеню" id="322"/>
 									<ExtendedTooltip name="ОстаткиОрганизацияСАТУРНРасширеннаяПодсказка" id="323"/>
 								</InputField>
 								<InputField name="ОстаткиМестоХранения" id="324">
 									<DataPath>Остатки.МестоХранения</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиМестоХраненияКонтекстноеМеню" id="325"/>
 									<ExtendedTooltip name="ОстаткиМестоХраненияРасширеннаяПодсказка" id="326"/>
 								</InputField>
 								<InputField name="ОстаткиПАТ" id="327">
 									<DataPath>Остатки.ПАТ</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиПАТКонтекстноеМеню" id="328"/>
 									<ExtendedTooltip name="ОстаткиПАТРасширеннаяПодсказка" id="329"/>
 								</InputField>
@@ -337,7 +339,6 @@
 										</v8:item>
 									</Title>
 									<Group>InCell</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ДоступныйОстатокВЕдиницахСАТУРНРасширеннаяПодсказка" id="331"/>
 									<ChildItems>
 										<InputField name="ОстаткиДоступныйОстаток" id="332">
@@ -348,71 +349,29 @@
 													<v8:content>Доступный остаток, кг/л</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ОстаткиДоступныйОстатокКонтекстноеМеню" id="333"/>
 											<ExtendedTooltip name="ОстаткиДоступныйОстатокРасширеннаяПодсказка" id="334"/>
 										</InputField>
 										<InputField name="ОстаткиТипИзмеряемойВеличины" id="335">
 											<DataPath>Остатки.ТипИзмеряемойВеличины</DataPath>
 											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ОстаткиТипИзмеряемойВеличиныКонтекстноеМеню" id="336"/>
 											<ExtendedTooltip name="ОстаткиТипИзмеряемойВеличиныРасширеннаяПодсказка" id="337"/>
 										</InputField>
 									</ChildItems>
 								</ColumnGroup>
-								<ColumnGroup name="ДоступныйОстатокВУпаковкахСАТУРН" id="360">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Остаток</v8:content>
-										</v8:item>
-									</Title>
-									<Group>InCell</Group>
-									<ShowTitle>true</ShowTitle>
-									<ExtendedTooltip name="ДоступныйОстатокВУпаковкахСАТУРНРасширеннаяПодсказка" id="361"/>
-									<ChildItems>
-										<InputField name="ОстаткиДоступныйОстатокВУпаковкахСатурн" id="362">
-											<DataPath>Остатки.ДоступныйОстатокВУпаковкахСатурн</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Доступный остаток, упак.</v8:content>
-												</v8:item>
-											</Title>
-											<TextSize>Enlarged</TextSize>
-											<ContextMenu name="ОстаткиДоступныйОстатокВУпаковкахСатурнКонтекстноеМеню" id="363"/>
-											<ExtendedTooltip name="ОстаткиДоступныйОстатокВУпаковкахСатурнРасширеннаяПодсказка" id="364"/>
-										</InputField>
-										<InputField name="ОстаткиУпаковкаСатурн" id="365">
-											<DataPath>Остатки.УпаковкаСатурн</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<TextSize>Enlarged</TextSize>
-											<ContextMenu name="ОстаткиУпаковкаСатурнКонтекстноеМеню" id="366"/>
-											<ExtendedTooltip name="ОстаткиУпаковкаСатурнРасширеннаяПодсказка" id="367"/>
-										</InputField>
-									</ChildItems>
-								</ColumnGroup>
 								<InputField name="ОстаткиДоступныйОстатокУпаковок" id="338">
 									<DataPath>Остатки.ДоступныйОстатокУпаковок</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиДоступныйОстатокУпаковокКонтекстноеМеню" id="339"/>
 									<ExtendedTooltip name="ОстаткиДоступныйОстатокУпаковокРасширеннаяПодсказка" id="340"/>
 								</InputField>
 								<InputField name="ОстаткиДатаПроизводства" id="341">
 									<DataPath>Остатки.ДатаПроизводства</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиДатаПроизводстваКонтекстноеМеню" id="342"/>
 									<ExtendedTooltip name="ОстаткиДатаПроизводстваРасширеннаяПодсказка" id="343"/>
 								</InputField>
 								<InputField name="ОстаткиСрокГодности" id="344">
 									<DataPath>Остатки.СрокГодности</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОстаткиСрокГодностиКонтекстноеМеню" id="345"/>
 									<ExtendedTooltip name="ОстаткиСрокГодностиРасширеннаяПодсказка" id="346"/>
 								</InputField>
@@ -420,8 +379,6 @@
 						</Table>
 						<LabelField name="СопоставлениеПредставление" id="155">
 							<DataPath>СопоставлениеПредставление</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="СопоставлениеПредставлениеКонтекстноеМеню" id="156"/>
 							<ExtendedTooltip name="СопоставлениеПредставлениеРасширеннаяПодсказка" id="157"/>
@@ -439,7 +396,6 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ГруппаДеревоПартийРасширеннаяПодсказка" id="190"/>
 					<ChildItems>
@@ -484,30 +440,22 @@
 								<InputField name="ДеревоПартийПартия" id="204">
 									<DataPath>ДеревоПартий.Партия</DataPath>
 									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДеревоПартийПартияКонтекстноеМеню" id="205"/>
 									<ExtendedTooltip name="ДеревоПартийПартияРасширеннаяПодсказка" id="206"/>
 								</InputField>
 								<InputField name="ДеревоПартийПартияУпаковочнаяЕдиница" id="230">
 									<DataPath>ДеревоПартий.Партия.УпаковочнаяЕдиница</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДеревоПартийПартияУпаковочнаяЕдиницаКонтекстноеМеню" id="231"/>
 									<ExtendedTooltip name="ДеревоПартийПартияУпаковочнаяЕдиницаРасширеннаяПодсказка" id="232"/>
 								</InputField>
 								<InputField name="ДеревоПартийПартияДатаСоздания" id="207">
 									<DataPath>ДеревоПартий.Партия.ДатаСоздания</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДеревоПартийПартияДатаСозданияКонтекстноеМеню" id="208"/>
 									<ExtendedTooltip name="ДеревоПартийПартияДатаСозданияРасширеннаяПодсказка" id="209"/>
 								</InputField>
 								<InputField name="ДеревоПартийПАТ" id="233">
 									<DataPath>ДеревоПартий.ПАТ</DataPath>
 									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДеревоПартийПАТКонтекстноеМеню" id="234"/>
 									<ExtendedTooltip name="ДеревоПартийПАТРасширеннаяПодсказка" id="235"/>
 								</InputField>
@@ -515,8 +463,6 @@
 									<DataPath>ДеревоПартий.КоличествоСАТУРН</DataPath>
 									<Visible>false</Visible>
 									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДеревоПартийКоличествоСАТУРНКонтекстноеМеню" id="211"/>
 									<ExtendedTooltip name="ДеревоПартийКоличествоСАТУРНРасширеннаяПодсказка" id="212"/>
 								</InputField>
@@ -528,30 +474,23 @@
 										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ДеревоПартийКолонкиСопоставленияРасширеннаяПодсказка" id="214"/>
 									<ChildItems>
 										<InputField name="ДеревоПартийНоменклатура" id="215">
 											<DataPath>ДеревоПартий.Номенклатура</DataPath>
 											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДеревоПартийНоменклатураКонтекстноеМеню" id="216"/>
 											<ExtendedTooltip name="ДеревоПартийНоменклатураРасширеннаяПодсказка" id="217"/>
 										</InputField>
 										<InputField name="ДеревоПартийХарактеристика" id="218">
 											<DataPath>ДеревоПартий.Характеристика</DataPath>
 											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДеревоПартийХарактеристикаКонтекстноеМеню" id="219"/>
 											<ExtendedTooltip name="ДеревоПартийХарактеристикаРасширеннаяПодсказка" id="220"/>
 										</InputField>
 										<InputField name="ДеревоПартийСерия" id="221">
 											<DataPath>ДеревоПартий.Серия</DataPath>
 											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДеревоПартийСерияКонтекстноеМеню" id="222"/>
 											<ExtendedTooltip name="ДеревоПартийСерияРасширеннаяПодсказка" id="223"/>
 										</InputField>
@@ -559,8 +498,6 @@
 											<DataPath>ДеревоПартий.Количество</DataPath>
 											<Visible>false</Visible>
 											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДеревоПартийКоличествоКонтекстноеМеню" id="225"/>
 											<ExtendedTooltip name="ДеревоПартийКоличествоРасширеннаяПодсказка" id="226"/>
 										</InputField>
@@ -568,8 +505,6 @@
 											<DataPath>ДеревоПартий.ЕдиницаИзмерения</DataPath>
 											<Visible>false</Visible>
 											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДеревоПартийЕдиницаИзмеренияКонтекстноеМеню" id="228"/>
 											<ExtendedTooltip name="ДеревоПартийЕдиницаИзмеренияРасширеннаяПодсказка" id="229"/>
 										</InputField>
@@ -577,84 +512,6 @@
 								</ColumnGroup>
 							</ChildItems>
 						</Table>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаТехническаяИнформация" id="398">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Техническая информация</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Страница техническая информация</v8:content>
-						</v8:item>
-					</ToolTip>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="СтраницаТехническаяИнформацияРасширеннаяПодсказка" id="399"/>
-					<ChildItems>
-						<LabelField name="Идентификатор" id="52">
-							<DataPath>Объект.Идентификатор</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<UseCopy>true</UseCopy>
-							<ContextMenu name="ИдентификаторКонтекстноеМеню" id="53"/>
-							<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="54"/>
-						</LabelField>
-						<UsualGroup name="ГруппаТехническиеРеквизиты" id="39">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Технические реквизиты</v8:content>
-								</v8:item>
-							</Title>
-							<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаТехническиеРеквизитыРасширеннаяПодсказка" id="40"/>
-							<ChildItems>
-								<UsualGroup name="ГруппаГоризонтальныйПодвал" id="44">
-									<Group>AlwaysHorizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаГоризонтальныйПодвалРасширеннаяПодсказка" id="45"/>
-									<ChildItems>
-										<LabelField name="ДатаСоздания" id="28">
-											<DataPath>Объект.ДатаСоздания</DataPath>
-											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<UseCopy>true</UseCopy>
-											<ContextMenu name="ДатаСозданияКонтекстноеМеню" id="29"/>
-											<ExtendedTooltip name="ДатаСозданияРасширеннаяПодсказка" id="30"/>
-										</LabelField>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<LabelField name="ТребуетсяЗагрузка" id="58">
-							<DataPath>Объект.ТребуетсяЗагрузка</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Format>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Л=ru_RU; БЛ=Нет; БИ=Да</v8:content>
-								</v8:item>
-							</Format>
-							<UseCopy>true</UseCopy>
-							<ContextMenu name="ТребуетсяЗагрузкаКонтекстноеМеню" id="59"/>
-							<ExtendedTooltip name="ТребуетсяЗагрузкаРасширеннаяПодсказка" id="60"/>
-						</LabelField>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -1113,27 +970,19 @@
 	Остатки.Партия                                 КАК Партия,
 	МАКСИМУМ(Остатки.КоличествоСАТУРНОстаток)                КАК Остаток,
 	МАКСИМУМ(Остатки.ВОбработкеСАТУРНОстаток)                КАК ВОбработке,
-	МАКСИМУМ(Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) КАК ДоступныйОстаток,
+	МАКСИМУМ(Остатки.КоличествоСАТУРНОстаток - Остатки.ВОбработкеСАТУРНОстаток) КАК ДоступныйОстаток,
 	МАКСИМУМ(ВЫБОР
 		КОГДА &amp;ТипИзмеряемойВеличины = ЗНАЧЕНИЕ(Перечисление.ТипыИзмеряемыхВеличинСАТУРН.ПустаяСсылка)
 			И &amp;КоэффициентВес &lt;&gt; &amp;КоэффициентОбъем
 			ТОГДА 0
 		КОГДА СписокПартииСАТУРН.ТипИзмеряемойВеличиныСАТУРН = ЗНАЧЕНИЕ(Перечисление.ТипыИзмеряемыхВеличинСАТУРН.Вес)
-			ТОГДА (Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентВес
+			ТОГДА (Остатки.КоличествоСАТУРНОстаток - Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентВес
 		КОГДА СписокПартииСАТУРН.ТипИзмеряемойВеличиныСАТУРН = ЗНАЧЕНИЕ(Перечисление.ТипыИзмеряемыхВеличинСАТУРН.Объем)
-			ТОГДА (Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентОбъем
+			ТОГДА (Остатки.КоличествоСАТУРНОстаток - Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентОбъем
 		КОГДА &amp;ТипИзмеряемойВеличины = ЗНАЧЕНИЕ(Перечисление.ТипыИзмеряемыхВеличинСАТУРН.Вес)
-			ТОГДА (Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентВес
-		ИНАЧЕ (Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентОбъем
+			ТОГДА (Остатки.КоличествоСАТУРНОстаток - Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентВес
+		ИНАЧЕ (Остатки.КоличествоСАТУРНОстаток - Остатки.ВОбработкеСАТУРНОстаток) * &amp;КоэффициентОбъем
 	КОНЕЦ)                                          КАК ДоступныйОстатокУпаковок,
-	МАКСИМУМ(Остатки.Партия.УпаковочнаяЕдиница) КАК УпаковкаСатурн,
-	МАКСИМУМ(Остатки.КоличествоСАТУРНОстаток + Остатки.ВОбработкеСАТУРНОстаток) /
-	МАКСИМУМ(ВЫБОР
-		КОГДА ЕСТЬNULL(Остатки.Партия.УпаковочнаяЕдиница.КоличествоСАТУРН, 0) = 0
-			ТОГДА 1
-		ИНАЧЕ
-			Остатки.Партия.УпаковочнаяЕдиница.КоличествоСАТУРН
-		КОНЕЦ) КАК ДоступныйОстатокВУпаковкахСатурн,
 	МАКСИМУМ(МестаХраненияПартийСАТУРН.ОрганизацияСАТУРН)    КАК ОрганизацияСАТУРН,
 	МАКСИМУМ(МестаХраненияПартийСАТУРН.МестоХранения)        КАК МестоХранения,
 	МАКСИМУМ(КлассификаторОрганизацийСАТУРН.Контрагент)      КАК КонтрагентОрганизация,
@@ -1158,6 +1007,14 @@
 СГРУППИРОВАТЬ ПО
 	Остатки.Партия
 </QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КоличествоСАТУРНОстаток</dcssch:dataPath>
+					<dcssch:field>КоличествоСАТУРНОстаток</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВОбработкеСАТУРНОстаток</dcssch:dataPath>
+					<dcssch:field>ВОбработкеСАТУРНОстаток</dcssch:field>
+				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Партия</dcssch:dataPath>
 					<dcssch:field>Партия</dcssch:field>
@@ -1186,7 +1043,7 @@
 					<dcssch:title xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Доступный остаток в упаковках 1С</v8:content>
+							<v8:content>Доступный остаток упаковок</v8:content>
 						</v8:item>
 					</dcssch:title>
 				</Field>
@@ -1233,28 +1090,6 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>ОКПД2</dcssch:dataPath>
 					<dcssch:field>ОКПД2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УпаковкаСатурн</dcssch:dataPath>
-					<dcssch:field>УпаковкаСатурн</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДоступныйОстатокВУпаковкахСатурн</dcssch:dataPath>
-					<dcssch:field>ДоступныйОстатокВУпаковкахСатурн</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Доступный остаток в упаковках сатурн</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоличествоСАТУРНОстаток</dcssch:dataPath>
-					<dcssch:field>КоличествоСАТУРНОстаток</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВОбработкеСАТУРНОстаток</dcssch:dataPath>
-					<dcssch:field>ВОбработкеСАТУРНОстаток</dcssch:field>
 				</Field>
 				<Parameter>
 					<dcssch:name>Период</dcssch:name>

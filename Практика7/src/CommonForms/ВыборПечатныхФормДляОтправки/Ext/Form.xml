@@ -9,57 +9,43 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
+	<MobileDeviceCommandBarContent>
+		<xr:Item>
+			<xr:Presentation/>
+			<xr:CheckState>0</xr:CheckState>
+			<xr:Value xsi:type="xs:string">КоманднаяПанель</xr:Value>
+		</xr:Item>
+	</MobileDeviceCommandBarContent>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаВыбрать" id="19">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="20"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ФорматыВложений" id="46">
+		<UsualGroup name="ГруппаПечатныеФормы" id="23">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Форматы вложений</v8:content>
+					<v8:content>Выберите печатные формы</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Форматы вложений</v8:content>
-				</v8:item>
-			</ToolTip>
 			<Group>Vertical</Group>
-			<VerticalSpacing>Half</VerticalSpacing>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
-			<ExtendedTooltip name="ФорматыВложенийРасширеннаяПодсказка" id="47"/>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаПечатныеФормыРасширеннаяПодсказка" id="24"/>
 			<ChildItems>
 				<Table name="ПечатныеФормы" id="3">
 					<Representation>List</Representation>
-					<CommandBarLocation>None</CommandBarLocation>
 					<ChangeRowSet>false</ChangeRowSet>
 					<ChangeRowOrder>false</ChangeRowOrder>
-					<SelectionMode>SingleRow</SelectionMode>
+					<RowSelectionMode>Cell</RowSelectionMode>
 					<Header>false</Header>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
 					<VerticalLinesBWA>false</VerticalLinesBWA>
-					<RowActionsShowType>DontShow</RowActionsShowType>
 					<FileDragMode>AsFile</FileDragMode>
 					<DataPath>ПечатныеФормы</DataPath>
 					<RowPictureDataPath>ПечатныеФормы.Picture</RowPictureDataPath>
@@ -72,21 +58,21 @@
 					<CommandSet>
 						<ExcludedCommand>Add</ExcludedCommand>
 						<ExcludedCommand>Change</ExcludedCommand>
-						<ExcludedCommand>CheckAll</ExcludedCommand>
 						<ExcludedCommand>Copy</ExcludedCommand>
+						<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 						<ExcludedCommand>Delete</ExcludedCommand>
 						<ExcludedCommand>EndEdit</ExcludedCommand>
 						<ExcludedCommand>MoveDown</ExcludedCommand>
 						<ExcludedCommand>MoveUp</ExcludedCommand>
 						<ExcludedCommand>Pickup</ExcludedCommand>
-						<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
+						<ExcludedCommand>SelectAll</ExcludedCommand>
 						<ExcludedCommand>SortListAsc</ExcludedCommand>
 						<ExcludedCommand>SortListDesc</ExcludedCommand>
-						<ExcludedCommand>UncheckAll</ExcludedCommand>
 					</CommandSet>
-					<ShowCommandBar>false</ShowCommandBar>
 					<ContextMenu name="ПечатныеФормыКонтекстноеМеню" id="4"/>
-					<AutoCommandBar name="ПечатныеФормыКоманднаяПанель" id="5"/>
+					<AutoCommandBar name="ПечатныеФормыКоманднаяПанель" id="5">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
 					<ExtendedTooltip name="ПечатныеФормыРасширеннаяПодсказка" id="6"/>
 					<SearchStringAddition name="ПечатныеФормыСтрокаПоиска" id="7">
 						<AdditionSource>
@@ -113,12 +99,18 @@
 						<ExtendedTooltip name="ПечатныеФормыУправлениеПоискомРасширеннаяПодсказка" id="15"/>
 					</SearchControlAddition>
 					<ChildItems>
-						<CheckBoxField name="ПечатныеФормыПометка" id="49">
+						<CheckBoxField name="ПечатныеФормыПометка" id="28">
 							<DataPath>ПечатныеФормы.Check</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Пометка</v8:content>
+								</v8:item>
+							</Title>
 							<EditMode>EnterOnInput</EditMode>
-							<CheckBoxType>CheckBox</CheckBoxType>
-							<ContextMenu name="ПечатныеФормыПометкаКонтекстноеМеню" id="50"/>
-							<ExtendedTooltip name="ПечатныеФормыПометкаРасширеннаяПодсказка" id="51"/>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПечатныеФормыПометкаКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ПечатныеФормыПометкаРасширеннаяПодсказка" id="30"/>
 						</CheckBoxField>
 						<InputField name="ПечатныеФормыПредставление" id="25">
 							<DataPath>ПечатныеФормы.Presentation</DataPath>
@@ -138,14 +130,7 @@
 				</Table>
 				<LabelField name="ПредставлениеФорматаВложений" id="31">
 					<DataPath>ПредставлениеФорматаВложений</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Формат вложений</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<TitleLocation>None</TitleLocation>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<HorizontalStretch>true</HorizontalStretch>
 					<Hiperlink>true</Hiperlink>
@@ -157,14 +142,30 @@
 				</LabelField>
 			</ChildItems>
 		</UsualGroup>
-		<CheckBoxField name="ПодписьИПечать" id="36">
-			<DataPath>ПодписьИПечать</DataPath>
-			<TitleLocation>Right</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="ПодписьИПечатьКонтекстноеМеню" id="37"/>
-			<ExtendedTooltip name="ПодписьИПечатьРасширеннаяПодсказка" id="38"/>
-		</CheckBoxField>
+		<CommandBar name="КоманднаяПанель" id="34">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="35"/>
+			<ChildItems>
+				<Button name="ФормаВыбрать" id="19">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Выбрать</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="20"/>
+				</Button>
+				<Button name="ФормаОтмена" id="21">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Cancel</CommandName>
+					<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="22"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ПечатныеФормы" id="1">
@@ -180,6 +181,18 @@
 			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="ОбъектыОтправки" id="2">
+			<Type/>
+		</Attribute>
+		<Attribute name="АдресКомандПечати" id="3">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПараметрыОтправки" id="5">
 			<Type/>
 		</Attribute>
 		<Attribute name="ВыбранныеФорматыСохранения" id="6">
@@ -214,6 +227,9 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ДополнительныеПараметрыПечати" id="9">
+			<Type/>
+		</Attribute>
 		<Attribute name="ИмяМенеджераОбъекта" id="10">
 			<Type>
 				<v8:Type>xs:string</v8:Type>
@@ -237,6 +253,12 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="Вложения" id="13">
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription"/>
+		</Attribute>
 		<Attribute name="ПереводитьИменаФайловВТранслит" id="14">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
@@ -244,6 +266,9 @@
 			<Save>
 				<Field>ПереводитьИменаФайловВТранслит</Field>
 			</Save>
+		</Attribute>
+		<Attribute name="СообщенияПользователю" id="4">
+			<Type/>
 		</Attribute>
 		<Attribute name="Подписать" id="15">
 			<Title>
@@ -254,32 +279,6 @@
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ПодписьИПечать" id="16">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Подпись и печать</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ИмяФормыОбъектаПечати" id="17">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Имя формы объекта печати</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 	</Attributes>
@@ -299,7 +298,6 @@
 			</ToolTip>
 			<Action>Выбрать</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>

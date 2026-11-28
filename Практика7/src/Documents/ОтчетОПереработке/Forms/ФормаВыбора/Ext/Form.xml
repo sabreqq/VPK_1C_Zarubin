@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаВажныеКоманды" id="70">
@@ -39,7 +38,7 @@
 						</Title>
 						<Picture>
 							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
+							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
 						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="83"/>
@@ -71,54 +70,23 @@
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
-			<ButtonGroup name="ГруппаГлобальныеКоманды" id="107">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Глобальные команды</v8:content>
-					</v8:item>
-				</Title>
-				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
-				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="108"/>
-				<ChildItems>
-					<Popup name="ПодменюЗаполнить" id="126">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Заполнение</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="127"/>
-					</Popup>
-					<Button name="ОбщаяКомандаИсторияИзменений" id="118">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ИсторияИзменений</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="119"/>
-					</Button>
-					<Button name="ОбщаяКомандаДополнительныеСведенияКоманднаяПанель" id="120">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ДополнительныеСведенияКоманднаяПанель</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ОбщаяКомандаДополнительныеСведенияКоманднаяПанельРасширеннаяПодсказка" id="121"/>
-					</Button>
-					<Button name="ОбщаяКомандаОтчетПоДвижениям" id="122">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ОтчетПоДвижениям</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ОбщаяКомандаОтчетПоДвижениямРасширеннаяПодсказка" id="123"/>
-					</Button>
-					<Button name="ОбщаяКомандаСтруктураПодчиненности" id="124">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<ExtendedTooltip name="ОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="125"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
+			<Button name="ФормаОбщаяКомандаСтруктураПодчиненности" id="68">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
+				<DataPath>Items.Список.CurrentData.Ref</DataPath>
+				<ExtendedTooltip name="ФормаОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="69"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="64">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="65"/>
+			</Button>
+			<Button name="ФормаСправка" id="66">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="67"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -127,11 +95,11 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<ChoiceMode>true</ChoiceMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -145,7 +113,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -191,8 +158,6 @@
 				<LabelField name="Дата" id="4">
 					<DataPath>Список.Date</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>10</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Format>
@@ -206,8 +171,6 @@
 				</LabelField>
 				<LabelField name="Номер" id="6">
 					<DataPath>Список.Number</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
@@ -215,8 +178,7 @@
 				</LabelField>
 				<LabelField name="Контрагент" id="10">
 					<DataPath>Список.Контрагент</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<ContextMenu name="КонтрагентКонтекстноеМеню" id="11"/>
 					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="49"/>
 				</LabelField>
@@ -225,8 +187,7 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<ContextMenu name="ДоговорКонтекстноеМеню" id="13"/>
 					<ExtendedTooltip name="ДоговорРасширеннаяПодсказка" id="52"/>
 				</LabelField>
@@ -238,13 +199,10 @@
 						</v8:item>
 					</Title>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаСуммаРасширеннаяПодсказка" id="63"/>
 					<ChildItems>
 						<LabelField name="СуммаДокумента" id="30">
 							<DataPath>Список.СуммаДокумента</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<ContextMenu name="СуммаДокументаКонтекстноеМеню" id="31"/>
 							<ExtendedTooltip name="СуммаДокументаРасширеннаяПодсказка" id="50"/>
@@ -252,8 +210,6 @@
 						<LabelField name="ВалютаДокумента" id="20">
 							<DataPath>Список.ВалютаДокумента</DataPath>
 							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ВалютаДокументаКонтекстноеМеню" id="21"/>
 							<ExtendedTooltip name="ВалютаДокументаРасширеннаяПодсказка" id="51"/>
 						</LabelField>
@@ -261,8 +217,7 @@
 				</ColumnGroup>
 				<LabelField name="СтруктурнаяЕдиница" id="16">
 					<DataPath>Список.СтруктурнаяЕдиница</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<ContextMenu name="СтруктурнаяЕдиницаКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="СтруктурнаяЕдиницаРасширеннаяПодсказка" id="54"/>
 				</LabelField>
@@ -271,8 +226,7 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<ContextMenu name="ЯчейкаКонтекстноеМеню" id="19"/>
 					<ExtendedTooltip name="ЯчейкаРасширеннаяПодсказка" id="55"/>
 				</LabelField>
@@ -281,8 +235,7 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="9"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="48"/>
 				</LabelField>
@@ -291,8 +244,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЗаказКонтекстноеМеню" id="15"/>
 					<ExtendedTooltip name="ЗаказРасширеннаяПодсказка" id="53"/>
 				</LabelField>
@@ -301,8 +252,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПодразделениеКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="ПодразделениеРасширеннаяПодсказка" id="58"/>
 				</LabelField>
@@ -311,8 +260,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="33"/>
 					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="59"/>
 				</LabelField>
@@ -321,8 +268,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="60"/>
 				</LabelField>
@@ -331,8 +276,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="АвторКонтекстноеМеню" id="35"/>
 					<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="61"/>
 				</LabelField>
@@ -371,12 +314,71 @@
 	<CommandInterface>
 		<CommandBar>
 			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>4</Index>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>1</Index>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>2</Index>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<Index>3</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
 				<Command>CommonCommand.СозданиеСвязанныхОбъектов</Command>
 				<Type>Auto</Type>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>
 					<xr:Common>false</xr:Common>
 				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>5</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>3</Index>
 			</Item>
 			<Item>
 				<Command>CommonCommand.ОтчетПоДвижениям</Command>
@@ -402,36 +404,6 @@
 				<Type>Auto</Type>
 				<CommandGroup>FormCommandBarImportant</CommandGroup>
 				<Index>4</Index>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-			<Item>
-				<Command>CommonCommand.СвязанныеДокументы</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormCommandBarImportant</CommandGroup>
-				<Index>5</Index>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-			<Item>
-				<Command>CommonCommand.ДополнительныеСведенияКоманднаяПанель</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormCommandBarImportant</CommandGroup>
-				<Index>6</Index>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-			<Item>
-				<Command>CommonCommand.ИсторияИзменений</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormCommandBarImportant</CommandGroup>
-				<Index>7</Index>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>
 					<xr:Common>false</xr:Common>

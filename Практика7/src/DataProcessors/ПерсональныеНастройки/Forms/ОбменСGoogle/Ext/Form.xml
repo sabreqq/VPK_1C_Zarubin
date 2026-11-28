@@ -9,9 +9,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -21,7 +18,6 @@
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
-			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаОбменСGoogleРасширеннаяПодсказка" id="10"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаСинхронизацияСGoogle" id="11">
@@ -31,40 +27,58 @@
 							<v8:content>Синхронизация с google</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
+					<Group>AlwaysHorizontal</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаСинхронизацияСGoogleРасширеннаяПодсказка" id="12"/>
 					<ChildItems>
-						<CheckBoxField name="СинхронизацияКалендаряGoogle" id="1">
-							<DataPath>СинхронизацияКалендаряGoogle</DataPath>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="СинхронизацияКалендаряGoogleКонтекстноеМеню" id="2"/>
-							<ExtendedTooltip name="СинхронизацияКалендаряGoogleРасширеннаяПодсказка" id="3">
-								<Title formatted="false">
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>При включении будет выполняться автоматическая двусторонняя синхронизация событий в программе с календарем Google.
+						<UsualGroup name="Группа1" id="13">
+							<Width>43</Width>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="14"/>
+							<ChildItems>
+								<CheckBoxField name="СинхронизацияКалендаряGoogle" id="1">
+									<DataPath>СинхронизацияКалендаряGoogle</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ContextMenu name="СинхронизацияКалендаряGoogleКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="СинхронизацияКалендаряGoogleРасширеннаяПодсказка" id="3">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>При включении будет выполняться автоматическая двусторонняя синхронизация событий в программе с календарем Google.
 
 Созданные в программе события с типами "Телефонный звонок", "Личная встреча" и "Прочее" будут передаваться в календарь Google. Добавленные записи календаря в Google будут также отображаться в 1С:УНФ.
 
 Синхронизация происходит только по тем событиям, в которых указан календарь сотрудника с включенным признаком "Синхронизировать с Google".</v8:content>
-									</v8:item>
-								</Title>
-							</ExtendedTooltip>
-							<Events>
-								<Event name="OnChange">СинхронизацияКалендаряGoogleПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<Button name="СинхронизироватьКалендарьGoogle" id="4">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.СинхронизироватьКалендарьGoogle</CommandName>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
-							<ExtendedTooltip name="СинхронизироватьКалендарьGoogleРасширеннаяПодсказка" id="5"/>
-						</Button>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+									<Events>
+										<Event name="OnChange">СинхронизацияКалендаряGoogleПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа2" id="15">
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="16"/>
+							<ChildItems>
+								<Button name="СинхронизироватьКалендарьGoogle" id="4">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СинхронизироватьКалендарьGoogle</CommandName>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ExtendedTooltip name="СинхронизироватьКалендарьGoogleРасширеннаяПодсказка" id="5"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 				<InputField name="ИдентификацияПриложенияGoogle" id="6">
@@ -75,13 +89,13 @@
 							<v8:content>Идентификация приложения Google</v8:content>
 						</v8:item>
 					</Title>
+					<TitleLocation>Top</TitleLocation>
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>70</MaxWidth>
 					<Height>4</Height>
+					<AutoMaxHeight>false</AutoMaxHeight>
 					<MaxHeight>7</MaxHeight>
-					<HorizontalStretch>true</HorizontalStretch>
 					<MultiLine>true</MultiLine>
 					<InputHint>
 						<v8:item>
@@ -91,6 +105,7 @@
 					</InputHint>
 					<ContextMenu name="ИдентификацияПриложенияGoogleКонтекстноеМеню" id="7"/>
 					<ExtendedTooltip name="ИдентификацияПриложенияGoogleРасширеннаяПодсказка" id="8">
+						<AutoMaxWidth>false</AutoMaxWidth>
 						<Title formatted="true">
 							<v8:item>
 								<v8:lang>ru</v8:lang>

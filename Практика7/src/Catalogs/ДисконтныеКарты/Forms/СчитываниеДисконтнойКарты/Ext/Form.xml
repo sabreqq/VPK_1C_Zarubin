@@ -4,45 +4,11 @@
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowCommandBar>true</ShowCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
-		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Назад" id="64">
-				<Type>CommandBarButton</Type>
-				<Representation>PictureAndText</Representation>
-				<SkipOnInput>false</SkipOnInput>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-				<CommandName>Form.Command.Назад</CommandName>
-				<ExtendedTooltip name="НазадРасширеннаяПодсказка" id="94"/>
-			</Button>
-			<Button name="Готово" id="71">
-				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
-				<DefaultButton>true</DefaultButton>
-				<SkipOnInput>false</SkipOnInput>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-				<CommandName>Form.Command.Далее</CommandName>
-				<Picture>
-					<xr:Ref>StdPicture.GoForward</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Готово</v8:content>
-					</v8:item>
-				</Title>
-				<ToolTipRepresentation>Balloon</ToolTipRepresentation>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ГотовоРасширеннаяПодсказка" id="100"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
@@ -59,9 +25,8 @@
 					<v8:content>Страницы</v8:content>
 				</v8:item>
 			</Title>
-			<VerticalStretch>true</VerticalStretch>
 			<PagesRepresentation>None</PagesRepresentation>
-			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="79"/>
+			<ExtendedTooltip name="СтраницыExtendedTooltip" id="79"/>
 			<ChildItems>
 				<Page name="ГруппаСчитываниеДисконтнойКарты" id="8">
 					<Title>
@@ -71,129 +36,104 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<VerticalSpacing>Double</VerticalSpacing>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ГруппаСчитываниеДисконтнойКартыРасширеннаяПодсказка" id="80"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПодсказкаПоискаДК" id="315">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка поиска ДК</v8:content>
-								</v8:item>
-							</Title>
+						<LabelField name="НадписьСчитываниеДисконтнойКарты" id="77">
+							<DataPath>НадписьСчитываниеДисконтнойКарты</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>4</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<VerticalStretch>false</VerticalStretch>
+							<TextColor>style:ПоясняющийТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ContextMenu name="НадписьСчитываниеДисконтнойКартыКонтекстноеМеню" id="78"/>
+							<ExtendedTooltip name="НадписьСчитываниеДисконтнойКартыРасширеннаяПодсказка" id="81"/>
+						</LabelField>
+						<RadioButtonField name="РежимСчитыванияКарты" id="168">
+							<DataPath>РежимСчитыванияКарты</DataPath>
+							<SkipOnInput>true</SkipOnInput>
+							<TitleLocation>None</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка поиска ДК</v8:content>
+									<v8:content>Ввести данные для поиска дисконтной карты, в т.ч. просканировав карту сканером</v8:content>
 								</v8:item>
 							</ToolTip>
-							<Group>AlwaysHorizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПодсказкаПоискаДКРасширеннаяПодсказка" id="316"/>
-						</UsualGroup>
-						<UsualGroup name="Группа6" id="365">
-							<Group>Vertical</Group>
+							<RadioButtonType>RadioButtons</RadioButtonType>
+							<ColumnsCount>1</ColumnsCount>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Ввод данных карты для поиска</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">СчитываниеКарты</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="РежимСчитыванияКартыКонтекстноеМеню" id="169"/>
+							<ExtendedTooltip name="РежимСчитыванияКартыРасширеннаяПодсказка" id="170"/>
+							<Events>
+								<Event name="OnChange">РежимСчитыванияКартыПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<UsualGroup name="ГруппаКодКарты" id="59">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> Код карты</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="366"/>
+							<ExtendedTooltip name="ГруппаКодКартыExtendedTooltip" id="82"/>
 							<ChildItems>
-								<RadioButtonField name="РежимСчитыванияКарты" id="168">
-									<DataPath>РежимСчитыванияКарты</DataPath>
-									<SkipOnInput>true</SkipOnInput>
-									<TitleLocation>None</TitleLocation>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Ввести данные для поиска дисконтной карты, в т.ч. просканировав карту сканером</v8:content>
-										</v8:item>
-									</ToolTip>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<RadioButtonType>RadioButtons</RadioButtonType>
-									<ColumnsCount>1</ColumnsCount>
-									<ChoiceList>
-										<xr:Item>
-											<xr:Presentation/>
-											<xr:CheckState>0</xr:CheckState>
-											<xr:Value xsi:type="FormChoiceListDesTimeValue">
-												<Presentation>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Ввод данных карты для поиска</v8:content>
-													</v8:item>
-												</Presentation>
-												<Value xsi:type="xs:string">СчитываниеКарты</Value>
-											</xr:Value>
-										</xr:Item>
-									</ChoiceList>
-									<ContextMenu name="РежимСчитыванияКартыКонтекстноеМеню" id="169"/>
-									<ExtendedTooltip name="РежимСчитыванияКартыРасширеннаяПодсказка" id="170"/>
+								<LabelDecoration name="ОтступТипКода" id="177">
+									<Width>2</Width>
+									<ContextMenu name="ОтступТипКодаКонтекстноеМеню" id="178"/>
+									<ExtendedTooltip name="ОтступТипКодаРасширеннаяПодсказка" id="179"/>
+								</LabelDecoration>
+								<InputField name="ТипКода" id="57">
+									<DataPath>ТипКода</DataPath>
+									<Width>4</Width>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="ТипКодаКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="ТипКодаExtendedTooltip" id="83"/>
 									<Events>
-										<Event name="OnChange">РежимСчитыванияКартыПриИзменении</Event>
+										<Event name="OnChange">ТипКодаПриИзменении</Event>
+										<Event name="Clearing">ТипКодаОчистка</Event>
 									</Events>
-								</RadioButtonField>
-								<UsualGroup name="ГруппаКодКарты" id="59">
-									<Title>
+								</InputField>
+								<InputField name="КодКарты" id="31">
+									<DataPath>КодКарты</DataPath>
+									<DefaultItem>true</DefaultItem>
+									<TitleLocation>None</TitleLocation>
+									<ContextMenu name="КодКартыКонтекстноеМеню" id="32"/>
+									<ExtendedTooltip name="КодКартыExtendedTooltip" id="84"/>
+								</InputField>
+								<InputField name="НомерТелефона" id="165">
+									<DataPath>НомерТелефона</DataPath>
+									<Visible>false</Visible>
+									<TitleLocation>None</TitleLocation>
+									<Width>15</Width>
+									<InputHint>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content> Код карты</v8:content>
+											<v8:content>+79234567890 или 89234567890</v8:content>
 										</v8:item>
-									</Title>
-									<Group>AlwaysHorizontal</Group>
-									<HorizontalAlign>Left</HorizontalAlign>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаКодКартыРасширеннаяПодсказка" id="82"/>
-									<ChildItems>
-										<LabelDecoration name="ОтступТипКода" id="177">
-											<Width>1</Width>
-											<HorizontalStretch>false</HorizontalStretch>
-											<ContextMenu name="ОтступТипКодаКонтекстноеМеню" id="178"/>
-											<ExtendedTooltip name="ОтступТипКодаРасширеннаяПодсказка" id="179"/>
-										</LabelDecoration>
-										<InputField name="ТипКода" id="57">
-											<DataPath>ТипКода</DataPath>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<Width>15</Width>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>15</MaxWidth>
-											<TextEdit>false</TextEdit>
-											<ContextMenu name="ТипКодаКонтекстноеМеню" id="58"/>
-											<ExtendedTooltip name="ТипКодаРасширеннаяПодсказка" id="83"/>
-											<Events>
-												<Event name="OnChange">ТипКодаПриИзменении</Event>
-												<Event name="Clearing">ТипКодаОчистка</Event>
-											</Events>
-										</InputField>
-										<InputField name="КодКарты" id="31">
-											<DataPath>КодКарты</DataPath>
-											<DefaultItem>true</DefaultItem>
-											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ContextMenu name="КодКартыКонтекстноеМеню" id="32"/>
-											<ExtendedTooltip name="КодКартыРасширеннаяПодсказка" id="84"/>
-										</InputField>
-										<InputField name="НомерТелефона" id="165">
-											<DataPath>НомерТелефона</DataPath>
-											<Visible>false</Visible>
-											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>+79234567890 или 89234567890</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="НомерТелефонаКонтекстноеМеню" id="166"/>
-											<ExtendedTooltip name="НомерТелефонаРасширеннаяПодсказка" id="167"/>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
+									</InputHint>
+									<ContextMenu name="НомерТелефонаКонтекстноеМеню" id="166"/>
+									<ExtendedTooltip name="НомерТелефонаРасширеннаяПодсказка" id="167"/>
+								</InputField>
 							</ChildItems>
 						</UsualGroup>
 						<RadioButtonField name="РежимСчитыванияКартыОчиститьКарту" id="174">
@@ -206,8 +146,6 @@
 									<v8:content>Если дисконтную карта в документе введена ошибочно, выберите вариант "очистить дисконтную карту" для того чтобы отменить скидки по этой карте.</v8:content>
 								</v8:item>
 							</ToolTip>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<RadioButtonType>RadioButtons</RadioButtonType>
 							<ColumnsCount>1</ColumnsCount>
 							<ChoiceList>
@@ -231,6 +169,11 @@
 								<Event name="OnChange">РежимСчитыванияКартыПриИзменении</Event>
 							</Events>
 						</RadioButtonField>
+						<LabelDecoration name="ДекорацияОтступ" id="44">
+							<VerticalStretch>true</VerticalStretch>
+							<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ДекорацияОтступExtendedTooltip" id="85"/>
+						</LabelDecoration>
 					</ChildItems>
 				</Page>
 				<Page name="ГруппаВыборДисконтнойКарты" id="21">
@@ -250,35 +193,27 @@
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ГруппаВыборДисконтнойКартыРасширеннаяПодсказка" id="86"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПодсказкаВыбораДК" id="338">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка выбора ДК</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка выбора ДК</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>AlwaysHorizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПодсказкаВыбораДКРасширеннаяПодсказка" id="339"/>
-						</UsualGroup>
+						<LabelField name="НадписьВыборДисконтнойКарты" id="75">
+							<DataPath>НадписьВыборДисконтнойКарты</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>3</Height>
+							<VerticalStretch>false</VerticalStretch>
+							<TextColor>style:ПоясняющийТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ContextMenu name="НадписьВыборДисконтнойКартыКонтекстноеМеню" id="76"/>
+							<ExtendedTooltip name="НадписьВыборДисконтнойКартыРасширеннаяПодсказка" id="87"/>
+						</LabelField>
 						<Table name="НайденныеДисконтныеКарты" id="24">
 							<Representation>List</Representation>
 							<CommandBarLocation>None</CommandBarLocation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
-							<HeightInTableRows>3</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
-							<Footer>true</Footer>
+							<Height>4</Height>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
-							<InitialRowActivation>Activate</InitialRowActivation>
-							<RowActionsShowType>DontShow</RowActionsShowType>
 							<EnableStartDrag>true</EnableStartDrag>
 							<EnableDrag>true</EnableDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -292,11 +227,8 @@
 							<SearchStringLocation>None</SearchStringLocation>
 							<ViewStatusLocation>None</ViewStatusLocation>
 							<SearchControlLocation>None</SearchControlLocation>
-							<ShowCommandBar>false</ShowCommandBar>
 							<RowFilter xsi:nil="true"/>
-							<ContextMenu name="НайденныеДисконтныеКартыКонтекстноеМеню" id="25">
-								<Autofill>false</Autofill>
-							</ContextMenu>
+							<ContextMenu name="НайденныеДисконтныеКартыКонтекстноеМеню" id="25"/>
 							<AutoCommandBar name="НайденныеДисконтныеКартыКоманднаяПанель" id="26"/>
 							<ExtendedTooltip name="НайденныеДисконтныеКартыРасширеннаяПодсказка" id="88"/>
 							<SearchStringAddition name="НайденныеДисконтныеКартыСтрокаПоиска" id="104">
@@ -354,7 +286,6 @@
 					</ChildItems>
 				</Page>
 				<Page name="ГруппаСозданиеКонтрагента" id="229">
-					<Visible>false</Visible>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -372,47 +303,34 @@
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ГруппаСозданиеКонтрагентаРасширеннаяПодсказка" id="230"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПодсказкаСозданияДК" id="322">
-							<Title>
+						<LabelDecoration name="ДекорацияПодсказкаСозданиеЮрлица1" id="250">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>52</MaxWidth>
+							<TextColor>style:ТекстВторостепеннойНадписи</TextColor>
+							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка создания ДК</v8:content>
+									<v8:content>Для регистрации именной дисконтной карты, выданной физическому лицу, потребуется ввести следующую информацию о ее владельце:</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа подсказка создания ДК</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>AlwaysHorizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПодсказкаСозданияДКРасширеннаяПодсказка" id="323"/>
-						</UsualGroup>
+							<ContextMenu name="ДекорацияПодсказкаСозданиеЮрлица1КонтекстноеМеню" id="251"/>
+							<ExtendedTooltip name="ДекорацияПодсказкаСозданиеЮрлица1РасширеннаяПодсказка" id="252"/>
+						</LabelDecoration>
 						<InputField name="СозданиеПокупателяФИО" id="231">
 							<DataPath>СозданиеПокупателяФИО</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Имя и фамилия</v8:content>
+									<v8:content>ФИО</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
 							<AutoMarkIncomplete>true</AutoMarkIncomplete>
 							<ContextMenu name="СозданиеПокупателяФИОКонтекстноеМеню" id="232"/>
 							<ExtendedTooltip name="СозданиеПокупателяФИОРасширеннаяПодсказка" id="233"/>
 						</InputField>
 						<InputField name="СозданиеПокупателяТелефон" id="237">
 							<DataPath>СозданиеПокупателяТелефон</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Телефон</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ChoiceButton>true</ChoiceButton>
 							<ContextMenu name="СозданиеПокупателяТелефонКонтекстноеМеню" id="238"/>
 							<ExtendedTooltip name="СозданиеПокупателяТелефонРасширеннаяПодсказка" id="239"/>
@@ -428,31 +346,31 @@
 									<v8:content>E-mail</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СозданиеПокупателяEMailКонтекстноеМеню" id="235"/>
 							<ExtendedTooltip name="СозданиеПокупателяEMailРасширеннаяПодсказка" id="236"/>
 						</InputField>
 						<InputField name="СозданиеПокупателяДатаРождения" id="240">
 							<DataPath>СозданиеПокупателяДатаРождения</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Дата рождения</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СозданиеПокупателяДатаРожденияКонтекстноеМеню" id="241"/>
 							<ExtendedTooltip name="СозданиеПокупателяДатаРожденияРасширеннаяПодсказка" id="242"/>
 						</InputField>
 						<UsualGroup name="Группа1" id="248">
-							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
 							<Group>HorizontalIfPossible</Group>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="249"/>
 							<ChildItems>
+								<LabelDecoration name="Декорация1" id="255">
+									<Width>10</Width>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content> </v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="256"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="257"/>
+								</LabelDecoration>
 								<Button name="СоздатьЮрлицо" id="253">
 									<Type>Hyperlink</Type>
 									<CommandName>Form.Command.СоздатьЮрлицо</CommandName>
@@ -475,39 +393,19 @@
 							<v8:content>Создание дисконтной карты</v8:content>
 						</v8:item>
 					</Title>
-					<VerticalStretch>true</VerticalStretch>
 					<Group>Vertical</Group>
 					<ShowTitle>false</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ГруппаСозданиеДисконтнойКартыРасширеннаяПодсказка" id="114"/>
 					<ChildItems>
-						<UsualGroup name="Группа3" id="296">
-							<Width>40</Width>
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="297"/>
-							<ChildItems>
-								<InputField name="Наименование" id="130">
-									<DataPath>Объект.Description</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="НаименованиеКонтекстноеМеню" id="131"/>
-									<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="132"/>
-								</InputField>
-								<InputField name="Код" id="133">
-									<DataPath>Объект.Code</DataPath>
-									<UserVisible>
-										<xr:Common>false</xr:Common>
-									</UserVisible>
-									<Enabled>false</Enabled>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Width>10</Width>
-									<ContextMenu name="КодКонтекстноеМеню" id="134"/>
-									<ExtendedTooltip name="КодРасширеннаяПодсказка" id="135"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
+						<InputField name="Код" id="133">
+							<DataPath>Объект.Code</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<ContextMenu name="КодКонтекстноеМеню" id="134"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="135"/>
+						</InputField>
 						<InputField name="ВидДисконтнойКарты" id="115">
 							<DataPath>Объект.Owner</DataPath>
 							<Title>
@@ -516,8 +414,10 @@
 									<v8:content>Вид дисконтной карты</v8:content>
 								</v8:item>
 							</Title>
+							<TitleLocation>Left</TitleLocation>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<MaxWidth>50</MaxWidth>
 							<ContextMenu name="ВидДисконтнойКартыКонтекстноеМеню" id="116"/>
 							<ExtendedTooltip name="ВидДисконтнойКартыРасширеннаяПодсказка" id="117"/>
 							<Events>
@@ -525,7 +425,6 @@
 							</Events>
 						</InputField>
 						<UsualGroup name="ГруппаВладелецКарты" id="138">
-							<Visible>false</Visible>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -540,25 +439,19 @@
 							<ChildItems>
 								<CheckBoxField name="ЭтоИменнаяКарта" id="118">
 									<DataPath>Объект.Owner.ЭтоИменнаяКарта</DataPath>
-									<Visible>false</Visible>
-									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>CheckBox</CheckBoxType>
 									<ContextMenu name="ЭтоИменнаяКартаКонтекстноеМеню" id="119"/>
 									<ExtendedTooltip name="ЭтоИменнаяКартаРасширеннаяПодсказка" id="120"/>
 								</CheckBoxField>
 								<InputField name="ВладелецКарты" id="121">
 									<DataPath>Объект.ВладелецКарты</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<MaxWidth>41</MaxWidth>
 									<ContextMenu name="ВладелецКартыКонтекстноеМеню" id="122"/>
 									<ExtendedTooltip name="ВладелецКартыРасширеннаяПодсказка" id="123"/>
 									<Events>
 										<Event name="OnChange">ВладелецКартыПриИзменении</Event>
 									</Events>
 								</InputField>
-								<UsualGroup name="СогласиеНаОбработкуПД" id="305">
+								<UsualGroup name="СогласиеНаОбработкуПД" id="258">
 									<Visible>false</Visible>
 									<Title>
 										<v8:item>
@@ -572,10 +465,52 @@
 											<v8:content>Согласие на обработку ПД</v8:content>
 										</v8:item>
 									</ToolTip>
-									<HorizontalStretch>false</HorizontalStretch>
-									<Group>AlwaysHorizontal</Group>
+									<Group>HorizontalIfPossible</Group>
+									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="СогласиеНаОбработкуПДРасширеннаяПодсказка" id="306"/>
+									<ExtendedTooltip name="СогласиеНаОбработкуПДРасширеннаяПодсказка" id="259"/>
+									<ChildItems>
+										<LabelDecoration name="СогласиеНаОбработкуПДОтступ" id="263">
+											<Width>13</Width>
+											<ContextMenu name="СогласиеНаОбработкуПДОтступКонтекстноеМеню" id="264"/>
+											<ExtendedTooltip name="СогласиеНаОбработкуПДОтступРасширеннаяПодсказка" id="265"/>
+										</LabelDecoration>
+										<PictureDecoration name="ДекорацияПредупреждениеСогласие" id="266">
+											<MaxWidth>4</MaxWidth>
+											<Height>1</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация предупреждение согласие</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Необходимо получить согласие на обработку персональных данных</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
+											<PictureSize>Proportionally</PictureSize>
+											<Picture>
+												<xr:Ref>CommonPicture.ВажнаяИнформация32</xr:Ref>
+												<xr:LoadTransparent>false</xr:LoadTransparent>
+											</Picture>
+											<ContextMenu name="ДекорацияПредупреждениеСогласиеКонтекстноеМеню" id="267"/>
+											<ExtendedTooltip name="ДекорацияПредупреждениеСогласиеРасширеннаяПодсказка" id="268">
+												<HorizontalStretch>true</HorizontalStretch>
+												<GroupVerticalAlign>Center</GroupVerticalAlign>
+												<TitleHeight>2</TitleHeight>
+											</ExtendedTooltip>
+										</PictureDecoration>
+										<Button name="ПечатьСогласияНаОбработкуПерсональныхДанных" id="269">
+											<Type>UsualButton</Type>
+											<Representation>Picture</Representation>
+											<CommandName>Form.Command.ПечатьСогласияНаОбработкуПерсональныхДанных</CommandName>
+											<ExtendedTooltip name="ПечатьСогласияНаОбработкуПерсональныхДанныхРасширеннаяПодсказка" id="270"/>
+										</Button>
+									</ChildItems>
 								</UsualGroup>
 								<UsualGroup name="ГруппаНомерТелефонаВладельцаКарты" id="183">
 									<Title>
@@ -584,6 +519,7 @@
 											<v8:content>Номер телефона владельца карты</v8:content>
 										</v8:item>
 									</Title>
+									<VerticalStretch>false</VerticalStretch>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
@@ -591,12 +527,17 @@
 									<ExtendedTooltip name="ГруппаНомерТелефонаВладельцаКартыРасширеннаяПодсказка" id="184"/>
 									<ChildItems>
 										<UsualGroup name="Группа2" id="224">
-											<Group>Vertical</Group>
+											<Group>HorizontalIfPossible</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="225"/>
 											<ChildItems>
+												<LabelDecoration name="ГруппаСписокНомеровТелефонаОтступ" id="207">
+													<Width>13</Width>
+													<ContextMenu name="ГруппаСписокНомеровТелефонаОтступКонтекстноеМеню" id="208"/>
+													<ExtendedTooltip name="ГруппаСписокНомеровТелефонаОтступРасширеннаяПодсказка" id="209"/>
+												</LabelDecoration>
 												<UsualGroup name="ГруппаСписокНомеровТелефона" id="205">
 													<Title>
 														<v8:item>
@@ -610,20 +551,81 @@
 													<ShowTitle>false</ShowTitle>
 													<ExtendedTooltip name="ГруппаСписокНомеровТелефонаРасширеннаяПодсказка" id="206"/>
 													<ChildItems>
+														<UsualGroup name="ГруппаНомерТелефонаКонтактнаяИнформация" id="188">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Номер телефона контактная информация</v8:content>
+																</v8:item>
+															</Title>
+															<Width>22</Width>
+															<Height>2</Height>
+															<HorizontalStretch>false</HorizontalStretch>
+															<Group>HorizontalIfPossible</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ГруппаНомерТелефонаКонтактнаяИнформацияРасширеннаяПодсказка" id="189"/>
+														</UsualGroup>
 														<UsualGroup name="ГруппаНомерТелефонаОшибкаНеправильныйНомер" id="193">
+															<Visible>false</Visible>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
 																	<v8:content>Номер телефона ошибка неправильный номер</v8:content>
 																</v8:item>
 															</Title>
+															<Width>6</Width>
 															<Group>AlwaysHorizontal</Group>
 															<Behavior>Usual</Behavior>
 															<Representation>None</Representation>
 															<ShowTitle>false</ShowTitle>
 															<ExtendedTooltip name="ГруппаНомерТелефонаОшибкаНеправильныйНомерРасширеннаяПодсказка" id="194"/>
+															<ChildItems>
+																<PictureDecoration name="ДекорацияОшибкаНомерТелефонаНеправильныйНомер" id="190">
+																	<MaxWidth>4</MaxWidth>
+																	<Height>1</Height>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Декорация ошибка номер телефона неправильный номер</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ToolTip>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Номер телефона владельца карты не совпадает с тем, по которому осуществлялся поиск</v8:content>
+																		</v8:item>
+																	</ToolTip>
+																	<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+																	<GroupVerticalAlign>Center</GroupVerticalAlign>
+																	<PictureSize>Proportionally</PictureSize>
+																	<Picture>
+																		<xr:Ref>CommonPicture.ВниманиеЖелтоБелое</xr:Ref>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
+																	</Picture>
+																	<ContextMenu name="ДекорацияОшибкаНомерТелефонаНеправильныйНомерКонтекстноеМеню" id="191"/>
+																	<ExtendedTooltip name="ДекорацияОшибкаНомерТелефонаНеправильныйНомерРасширеннаяПодсказка" id="192">
+																		<GroupVerticalAlign>Center</GroupVerticalAlign>
+																		<TitleHeight>2</TitleHeight>
+																	</ExtendedTooltip>
+																</PictureDecoration>
+																<Button name="ОшибкаНеправильныйНомерИсправить" id="214">
+																	<Type>Hyperlink</Type>
+																	<TitleHeight>2</TitleHeight>
+																	<CommandName>Form.Command.ОшибкаНеправильныйНомерИсправить</CommandName>
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Добавить номер</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ExtendedTooltip name="ОшибкаНеправильныйНомерИсправитьРасширеннаяПодсказка" id="215"/>
+																</Button>
+															</ChildItems>
 														</UsualGroup>
 														<UsualGroup name="ГруппаНомерТелефонаОшибкаНетТелефона" id="195">
+															<Visible>false</Visible>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -635,8 +637,50 @@
 															<Representation>None</Representation>
 															<ShowTitle>false</ShowTitle>
 															<ExtendedTooltip name="ГруппаНомерТелефонаОшибкаНетТелефонаРасширеннаяПодсказка" id="196"/>
+															<ChildItems>
+																<PictureDecoration name="ДекорацияОшибкаНомерНетТелефона" id="197">
+																	<Height>1</Height>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Декорация ошибка номер телефона</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ToolTip>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>В контактной информации  владельца карты не указан номер телефона. Найти карту по номеру не удастся.</v8:content>
+																		</v8:item>
+																	</ToolTip>
+																	<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+																	<GroupVerticalAlign>Center</GroupVerticalAlign>
+																	<PictureSize>Proportionally</PictureSize>
+																	<Picture>
+																		<xr:Ref>CommonPicture.ВниманиеЖелтоБелое</xr:Ref>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
+																	</Picture>
+																	<ContextMenu name="ДекорацияОшибкаНомерНетТелефонаКонтекстноеМеню" id="198"/>
+																	<ExtendedTooltip name="ДекорацияОшибкаНомерНетТелефонаРасширеннаяПодсказка" id="199">
+																		<GroupVerticalAlign>Center</GroupVerticalAlign>
+																		<TitleHeight>2</TitleHeight>
+																	</ExtendedTooltip>
+																</PictureDecoration>
+																<Button name="ОшибкаНетТелефонаИсправить" id="212">
+																	<Type>Hyperlink</Type>
+																	<TitleHeight>2</TitleHeight>
+																	<CommandName>Form.Command.ОшибкаНетТелефонаИсправить</CommandName>
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Добавить номер</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ExtendedTooltip name="ОшибкаНетТелефонаИсправитьРасширеннаяПодсказка" id="213"/>
+																</Button>
+															</ChildItems>
 														</UsualGroup>
 														<UsualGroup name="ГруппаНомерТелефонаОшибкаДругойКонтрагент" id="200">
+															<Visible>false</Visible>
 															<Title>
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
@@ -648,153 +692,281 @@
 															<Representation>None</Representation>
 															<ShowTitle>false</ShowTitle>
 															<ExtendedTooltip name="ГруппаНомерТелефонаОшибкаДругойКонтрагентРасширеннаяПодсказка" id="201"/>
+															<ChildItems>
+																<PictureDecoration name="ДекорацияОшибкаНомерДругойКонтрагент" id="226">
+																	<Height>1</Height>
+																	<HorizontalStretch>true</HorizontalStretch>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Декорация ошибка другой контрагент</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ToolTip>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Владелец карты не совпадает с контрагентом документа. Созданная карта не будет применена к документу.</v8:content>
+																		</v8:item>
+																	</ToolTip>
+																	<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+																	<GroupVerticalAlign>Center</GroupVerticalAlign>
+																	<PictureSize>Proportionally</PictureSize>
+																	<Picture>
+																		<xr:Ref>CommonPicture.ВниманиеЖелтоБелое</xr:Ref>
+																		<xr:LoadTransparent>false</xr:LoadTransparent>
+																	</Picture>
+																	<ContextMenu name="ДекорацияОшибкаНомерДругойКонтрагентКонтекстноеМеню" id="227"/>
+																	<ExtendedTooltip name="ДекорацияОшибкаНомерДругойКонтрагентРасширеннаяПодсказка" id="228">
+																		<GroupVerticalAlign>Center</GroupVerticalAlign>
+																		<TitleHeight>2</TitleHeight>
+																	</ExtendedTooltip>
+																</PictureDecoration>
+																<Button name="ОшибкаДругойКонтрагентИсправить" id="210">
+																	<Type>Hyperlink</Type>
+																	<TitleHeight>2</TitleHeight>
+																	<CommandName>Form.Command.ОшибкаДругойКонтрагентИсправить</CommandName>
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Изменить владельца</v8:content>
+																		</v8:item>
+																	</Title>
+																	<ExtendedTooltip name="ОшибкаДругойКонтрагентИсправитьРасширеннаяПодсказка" id="211"/>
+																</Button>
+															</ChildItems>
 														</UsualGroup>
 													</ChildItems>
 												</UsualGroup>
-												<UsualGroup name="ГруппаНомерТелефонаКонтактнаяИнформация" id="188">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Номер телефона контактная информация</v8:content>
-														</v8:item>
-													</Title>
-													<Width>25</Width>
-													<Height>3</Height>
-													<HorizontalStretch>false</HorizontalStretch>
-													<VerticalStretch>false</VerticalStretch>
-													<Group>HorizontalIfPossible</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаНомерТелефонаКонтактнаяИнформацияРасширеннаяПодсказка" id="189"/>
-												</UsualGroup>
 											</ChildItems>
 										</UsualGroup>
 									</ChildItems>
 								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="Группа4" id="298">
-							<Group>AlwaysHorizontal</Group>
+						<InputField name="КодКартыШтрихкод" id="124">
+							<DataPath>Объект.КодКартыШтрихкод</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="КодКартыШтрихкодКонтекстноеМеню" id="125"/>
+							<ExtendedTooltip name="КодКартыШтрихкодРасширеннаяПодсказка" id="126"/>
+							<Events>
+								<Event name="OnChange">КодКартыШтрихкодПриИзменении</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="ГруппаСкопироватьШК" id="160">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Скопировать ШК</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="299"/>
+							<ExtendedTooltip name="ГруппаСкопироватьШКРасширеннаяПодсказка" id="161"/>
 							<ChildItems>
-								<UsualGroup name="Группа5" id="300">
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<United>false</United>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="301"/>
-									<ChildItems>
-										<InputField name="КодКартыМагнитный" id="127">
-											<DataPath>Объект.КодКартыМагнитный</DataPath>
-											<Visible>false</Visible>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="КодКартыМагнитныйКонтекстноеМеню" id="128"/>
-											<ExtendedTooltip name="КодКартыМагнитныйРасширеннаяПодсказка" id="129"/>
-											<Events>
-												<Event name="OnChange">КодКартыМагнитныйПриИзменении</Event>
-											</Events>
-										</InputField>
-										<UsualGroup name="ГруппаСкопироватьШК" id="160">
-											<Visible>false</Visible>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Скопировать ШК</v8:content>
-												</v8:item>
-											</Title>
-											<GroupVerticalAlign>Center</GroupVerticalAlign>
-											<Group>AlwaysHorizontal</Group>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаСкопироватьШКРасширеннаяПодсказка" id="161"/>
-											<ChildItems>
-												<Button name="СкопироватьМКвШК" id="142">
-													<Type>UsualButton</Type>
-													<Representation>PictureAndText</Representation>
-													<CommandName>Form.Command.СкопироватьМКвШК</CommandName>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Скопировать значение</v8:content>
-														</v8:item>
-													</Title>
-													<ExtendedTooltip name="СкопироватьМКвШКРасширеннаяПодсказка" id="143"/>
-												</Button>
-												<Button name="СкопироватьШКвМК" id="140">
-													<Type>UsualButton</Type>
-													<Representation>PictureAndText</Representation>
-													<CommandName>Form.Command.СкопироватьШКвМК</CommandName>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Скопировать значение</v8:content>
-														</v8:item>
-													</Title>
-													<ExtendedTooltip name="СкопироватьШКвМКРасширеннаяПодсказка" id="141"/>
-												</Button>
-											</ChildItems>
-										</UsualGroup>
-										<InputField name="КодКартыШтрихкод" id="124">
-											<DataPath>Объект.КодКартыШтрихкод</DataPath>
-											<Visible>false</Visible>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="КодКартыШтрихкодКонтекстноеМеню" id="125"/>
-											<ExtendedTooltip name="КодКартыШтрихкодРасширеннаяПодсказка" id="126"/>
-											<Events>
-												<Event name="OnChange">КодКартыШтрихкодПриИзменении</Event>
-											</Events>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
+								<Button name="СкопироватьШКвМК" id="140">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СкопироватьШКвМК</CommandName>
+									<ExtendedTooltip name="СкопироватьШКвМКРасширеннаяПодсказка" id="141"/>
+								</Button>
+								<Button name="СкопироватьМКвШК" id="142">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СкопироватьМКвШК</CommandName>
+									<ExtendedTooltip name="СкопироватьМКвШКРасширеннаяПодсказка" id="143"/>
+								</Button>
 							</ChildItems>
 						</UsualGroup>
+						<InputField name="КодКартыМагнитный" id="127">
+							<DataPath>Объект.КодКартыМагнитный</DataPath>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="КодКартыМагнитныйКонтекстноеМеню" id="128"/>
+							<ExtendedTooltip name="КодКартыМагнитныйРасширеннаяПодсказка" id="129"/>
+							<Events>
+								<Event name="OnChange">КодКартыМагнитныйПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Наименование" id="130">
+							<DataPath>Объект.Description</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<ContextMenu name="НаименованиеКонтекстноеМеню" id="131"/>
+							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="132"/>
+						</InputField>
 						<InputField name="Комментарий" id="162">
 							<DataPath>Объект.Комментарий</DataPath>
 							<TitleLocation>None</TitleLocation>
-							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-							<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MaxWidth>54</MaxWidth>
-							<Height>2</Height>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 							<AutoMaxHeight>false</AutoMaxHeight>
-							<MaxHeight>2</MaxHeight>
+							<MaxHeight>4</MaxHeight>
 							<MultiLine>true</MultiLine>
-							<ChoiceButton>true</ChoiceButton>
 							<InputHint>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Комментарий</v8:content>
 								</v8:item>
 							</InputHint>
-							<ContextMenu name="КомментарийКонтекстноеМеню" id="163">
-								<ChildItems>
-									<Button name="КомментарийКонтекстноеМенюВыбратьКомментарий" id="302">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.ВыбратьКомментарий</CommandName>
-										<ExtendedTooltip name="КомментарийКонтекстноеМенюВыбратьКомментарийРасширеннаяПодсказка" id="303"/>
-									</Button>
-								</ChildItems>
-							</ContextMenu>
+							<ContextMenu name="КомментарийКонтекстноеМеню" id="163"/>
 							<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="164"/>
-							<Events>
-								<Event name="OnChange">КомментарийПриИзменении</Event>
-								<Event name="StartChoice">КомментарийНачалоВыбора</Event>
-							</Events>
 						</InputField>
 					</ChildItems>
 				</Page>
 			</ChildItems>
 		</Pages>
+		<UsualGroup name="ГруппаКоманднаяПанель" id="60">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКоманднаяПанельExtendedTooltip" id="90"/>
+			<ChildItems>
+				<Pages name="СтраницыКнопкиНазад" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Назад</v8:content>
+						</v8:item>
+					</Title>
+					<PagesRepresentation>None</PagesRepresentation>
+					<ExtendedTooltip name="СтраницыКнопкиНазадExtendedTooltip" id="91"/>
+					<ChildItems>
+						<Page name="КнопкаНазад" id="62">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Назад</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="КнопкаНазадExtendedTooltip" id="92"/>
+							<ChildItems>
+								<CommandBar name="КоманднаяПанельНазад" id="63">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Командная панель назад</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="КоманднаяПанельНазадExtendedTooltip" id="93"/>
+									<ChildItems>
+										<Button name="Назад" id="64">
+											<Type>CommandBarButton</Type>
+											<SkipOnInput>false</SkipOnInput>
+											<CommandName>Form.Command.Назад</CommandName>
+											<ExtendedTooltip name="НазадExtendedTooltip" id="94"/>
+										</Button>
+									</ChildItems>
+								</CommandBar>
+							</ChildItems>
+						</Page>
+						<Page name="КнопкаНазадОтсутствует" id="65">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Пусто</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="КнопкаНазадОтсутствуетExtendedTooltip" id="95"/>
+							<ChildItems>
+								<LabelDecoration name="Пусто" id="66">
+									<ContextMenu name="ПустоКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="ПустоExtendedTooltip" id="96"/>
+								</LabelDecoration>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+				<Pages name="СтраницыКнопкиДалее" id="68">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Далее</v8:content>
+						</v8:item>
+					</Title>
+					<PagesRepresentation>None</PagesRepresentation>
+					<ExtendedTooltip name="СтраницыКнопкиДалееExtendedTooltip" id="97"/>
+					<ChildItems>
+						<Page name="КнопкаГотово" id="69">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Готово</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ScrollOnCompress>false</ScrollOnCompress>
+							<ExtendedTooltip name="КнопкаГотовоExtendedTooltip" id="98"/>
+							<ChildItems>
+								<CommandBar name="ГруппаКнопкиГотово" id="70">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Готово</v8:content>
+										</v8:item>
+									</Title>
+									<HorizontalLocation>Right</HorizontalLocation>
+									<ExtendedTooltip name="ГруппаКнопкиГотовоExtendedTooltip" id="99"/>
+									<ChildItems>
+										<ButtonGroup name="ГруппаВторостепенныхКнопокГотово" id="73">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Справка</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ГруппаВторостепенныхКнопокГотовоРасширеннаяПодсказка" id="102"/>
+											<ChildItems>
+												<Button name="СправкаГотово" id="74">
+													<Type>CommandBarButton</Type>
+													<SkipOnInput>true</SkipOnInput>
+													<CommandName>Form.StandardCommand.Help</CommandName>
+													<ExtendedTooltip name="СправкаГотовоExtendedTooltip" id="103"/>
+												</Button>
+												<Button name="ОтменаГотово" id="72">
+													<Type>CommandBarButton</Type>
+													<Representation>Text</Representation>
+													<SkipOnInput>true</SkipOnInput>
+													<CommandName>Form.StandardCommand.Cancel</CommandName>
+													<ExtendedTooltip name="ОтменаГотовоExtendedTooltip" id="101"/>
+												</Button>
+											</ChildItems>
+										</ButtonGroup>
+										<Button name="Готово" id="71">
+											<Type>CommandBarButton</Type>
+											<DefaultButton>true</DefaultButton>
+											<SkipOnInput>false</SkipOnInput>
+											<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+											<CommandName>Form.Command.Далее</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Готово</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTipRepresentation>Balloon</ToolTipRepresentation>
+											<ButtonImportance>Main</ButtonImportance>
+											<ExtendedTooltip name="ГотовоExtendedTooltip" id="100"/>
+										</Button>
+									</ChildItems>
+								</CommandBar>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ИспользоватьПодключаемоеОборудование" id="1">
@@ -1057,7 +1229,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>ФИО</v8:content>
+					<v8:content>Создание покупателя ФИО</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1159,24 +1331,13 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="КомандаОплаты" id="28">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команда оплаты</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="Далее" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Далее</v8:content>
+					<v8:content>Далее &gt;&gt;</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1187,13 +1348,12 @@
 			</ToolTip>
 			<Action>Далее</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="Назад" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Назад</v8:content>
+					<v8:content>&lt;&lt; Назад</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1203,13 +1363,8 @@
 				</v8:item>
 			</ToolTip>
 			<Shortcut>Ctrl+BackSpace</Shortcut>
-			<Picture>
-				<xr:Ref>StdPicture.GoBack</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>Назад</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="СоздатьНовогоПартнера" id="3">
 			<Title>
@@ -1261,7 +1416,7 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>StdPicture.MoveUp</xr:Ref>
+				<xr:Ref>StdPicture.MoveDown</xr:Ref>
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>СкопироватьШКвМК</Action>
@@ -1283,7 +1438,7 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>StdPicture.MoveDown</xr:Ref>
+				<xr:Ref>StdPicture.MoveUp</xr:Ref>
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>СкопироватьМКвШК</Action>
@@ -1399,19 +1554,6 @@
 			</Picture>
 			<Action>ПечатьСогласияНаОбработкуПерсональныхДанных</Action>
 		</Command>
-		<Command name="ВыбратьКомментарий" id="16">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить</v8:content>
-				</v8:item>
-			</Title>
-			<Picture>
-				<xr:Ref>StdPicture.Change</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ВыбратьКомментарий</Action>
-		</Command>
 	</Commands>
 	<Parameters>
 		<Parameter name="КодКарты">
@@ -1435,6 +1577,14 @@
 	</Parameters>
 	<CommandInterface>
 		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
 			<Item>
 				<Command>CommonCommand.Отчеты</Command>
 				<Type>Auto</Type>

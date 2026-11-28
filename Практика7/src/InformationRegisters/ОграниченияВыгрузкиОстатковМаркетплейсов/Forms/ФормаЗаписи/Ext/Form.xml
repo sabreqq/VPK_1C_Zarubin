@@ -2,8 +2,24 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗаписатьИЗакрыть" id="79">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.StandardCommand.WriteAndClose</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="80"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="77">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="78"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -18,8 +34,6 @@
 					<v8:content>Учетная запись</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<Width>30</Width>
 			<AutoMaxWidth>false</AutoMaxWidth>
 			<MaxWidth>30</MaxWidth>
@@ -47,35 +61,21 @@
 							<v8:content>Область действия</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>28</Width>
+					<Width>30</Width>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>30</MaxWidth>
-					<OpenButton>true</OpenButton>
 					<ContextMenu name="ОбластьДействияКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="ОбластьДействияРасширеннаяПодсказка" id="6">
-						<Title formatted="false">
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Подсказка</v8:content>
-							</v8:item>
-						</Title>
-					</ExtendedTooltip>
+					<ExtendedTooltip name="ОбластьДействияРасширеннаяПодсказка" id="6"/>
 					<Events>
 						<Event name="OnChange">ОбластьДействияПриИзменении</Event>
 					</Events>
 				</InputField>
 				<LabelField name="ТипОбластиДействия" id="16">
 					<DataPath>ТипОбластиДействия</DataPath>
-					<Visible>false</Visible>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<HorizontalStretch>true</HorizontalStretch>
-					<TextColor>style:FieldSelectionBackColor</TextColor>
+					<TextColor>style:ПоясняющийТекст</TextColor>
 					<ContextMenu name="ТипОбластиДействияКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ТипОбластиДействияРасширеннаяПодсказка" id="18"/>
 				</LabelField>
@@ -94,6 +94,11 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаОграничениеОстатковРасширеннаяПодсказка" id="54"/>
 			<ChildItems>
+				<LabelDecoration name="ДекорацияОтступ1" id="55">
+					<Width>11</Width>
+					<ContextMenu name="ДекорацияОтступ1КонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ДекорацияОтступ1РасширеннаяПодсказка" id="57"/>
+				</LabelDecoration>
 				<UsualGroup name="ГруппаОграничениеОстатковИспользование" id="24">
 					<Title>
 						<v8:item>
@@ -116,9 +121,6 @@
 								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<CheckBoxType>Switcher</CheckBoxType>
 							<ContextMenu name="ИспользуетсяКонтекстноеМеню" id="42"/>
 							<ExtendedTooltip name="ИспользуетсяРасширеннаяПодсказка" id="43"/>
 							<Events>
@@ -126,7 +128,6 @@
 							</Events>
 						</CheckBoxField>
 						<UsualGroup name="ГруппаОграничениеОстатковДетали" id="63">
-							<Enabled>false</Enabled>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -139,14 +140,7 @@
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаОграничениеОстатковДеталиРасширеннаяПодсказка" id="64"/>
 							<ChildItems>
-								<LabelDecoration name="ДекорацияОтступ1" id="55">
-									<Visible>false</Visible>
-									<Width>12</Width>
-									<ContextMenu name="ДекорацияОтступ1КонтекстноеМеню" id="56"/>
-									<ExtendedTooltip name="ДекорацияОтступ1РасширеннаяПодсказка" id="57"/>
-								</LabelDecoration>
 								<LabelDecoration name="ДекорацияОтступ2" id="44">
-									<Visible>false</Visible>
 									<Width>2</Width>
 									<ContextMenu name="ДекорацияОтступ2КонтекстноеМеню" id="45"/>
 									<ExtendedTooltip name="ДекорацияОтступ2РасширеннаяПодсказка" id="46"/>
@@ -173,17 +167,7 @@
 													<v8:content>К выгрузке доступно</v8:content>
 												</v8:item>
 											</Title>
-											<HorizontalAlign>Right</HorizontalAlign>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
-											<HorizontalStretch>false</HorizontalStretch>
-											<EditFormat>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>NF='N %'</v8:content>
-												</v8:item>
-											</EditFormat>
 											<ContextMenu name="ПроцентОстаткаКонтекстноеМеню" id="8"/>
 											<ExtendedTooltip name="ПроцентОстаткаРасширеннаяПодсказка" id="9"/>
 											<Events>
@@ -198,11 +182,7 @@
 													<v8:content>За исключением</v8:content>
 												</v8:item>
 											</Title>
-											<HorizontalAlign>Right</HorizontalAlign>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
-											<HorizontalStretch>false</HorizontalStretch>
 											<ContextMenu name="СтраховойЗапасКонтекстноеМеню" id="11"/>
 											<ExtendedTooltip name="СтраховойЗапасРасширеннаяПодсказка" id="12"/>
 											<Events>
@@ -229,7 +209,7 @@
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>от учетного количества остатка номенклатуры.</v8:content>
+													<v8:content>% от учетного количества остатка номенклатуры.</v8:content>
 												</v8:item>
 											</Title>
 											<ContextMenu name="ДекорацияЕдиницаОграниченияПроцентаОстаткаКонтекстноеМеню" id="32"/>
@@ -251,55 +231,21 @@
 							</ChildItems>
 						</UsualGroup>
 						<LabelDecoration name="ДекорацияОтступ3" id="74">
-							<Visible>false</Visible>
 							<Width>17</Width>
 							<ContextMenu name="ДекорацияОтступ3КонтекстноеМеню" id="75"/>
 							<ExtendedTooltip name="ДекорацияОтступ3РасширеннаяПодсказка" id="76"/>
 						</LabelDecoration>
-						<UsualGroup name="ГруппаИнформация" id="88">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа информация</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа информация</v8:content>
-								</v8:item>
-							</ToolTip>
-							<HorizontalStretch>true</HorizontalStretch>
-							<VerticalStretch>false</VerticalStretch>
-							<Group>AlwaysHorizontal</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<BackColor>pal:LightBlue</BackColor>
-							<ExtendedTooltip name="ГруппаИнформацияРасширеннаяПодсказка" id="89"/>
-							<ChildItems>
-								<PictureDecoration name="Декорация2" id="90">
-									<TextColor>pal:LightBlue</TextColor>
-									<PictureSize>Proportionally</PictureSize>
-									<Picture>
-										<xr:Ref>StdPicture.Information</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
-									</Picture>
-									<PictureColor>pal:LightBlue</PictureColor>
-									<ContextMenu name="Декорация2КонтекстноеМеню" id="91"/>
-									<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="92"/>
-								</PictureDecoration>
-								<LabelField name="ПредставлениеЗаписи" id="60">
-									<DataPath>Запись.ПредставлениеОграничения</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<Height>2</Height>
-									<ContextMenu name="ПредставлениеЗаписиКонтекстноеМеню" id="61"/>
-									<ExtendedTooltip name="ПредставлениеЗаписиРасширеннаяПодсказка" id="62"/>
-								</LabelField>
-							</ChildItems>
-						</UsualGroup>
+						<LabelField name="ПредставлениеЗаписи" id="60">
+							<DataPath>Запись.ПредставлениеОграничения</DataPath>
+							<TitleTextColor>style:FieldSelectionBackColor</TitleTextColor>
+							<TitleLocation>None</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>2</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<TextColor>style:FieldSelectionBackColor</TextColor>
+							<ContextMenu name="ПредставлениеЗаписиКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="ПредставлениеЗаписиРасширеннаяПодсказка" id="62"/>
+						</LabelField>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>

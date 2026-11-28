@@ -6,11 +6,11 @@
 			<v8:content>Редактирование счетов учета</v8:content>
 		</v8:item>
 	</Title>
+	<Width>44</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
@@ -23,7 +23,7 @@
 						<v8:content>Восстановить по умолчанию</v8:content>
 					</v8:item>
 				</Title>
-				<ExtendedTooltip name="ПоУмолчаниюРасширеннаяПодсказка" id="11"/>
+				<ExtendedTooltip name="ПоУмолчаниюExtendedTooltip" id="11"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -31,6 +31,13 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelDecoration name="Пояснение" id="12">
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>style:НадписьПредупрежденияЦвет</TextColor>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="14"/>
+		</LabelDecoration>
 		<UsualGroup name="ГруппаСчетовУчета" id="6">
 			<Title>
 				<v8:item>
@@ -47,8 +54,7 @@
 			<ChildItems>
 				<InputField name="СчетУчета" id="1">
 					<DataPath>СчетУчета</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ChoiceParameters>
 						<app:item name="Отбор.ТипСчета">
@@ -59,7 +65,7 @@
 						</app:item>
 					</ChoiceParameters>
 					<ContextMenu name="СчетУчетаКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="СчетУчетаРасширеннаяПодсказка" id="9"/>
+					<ExtendedTooltip name="СчетУчетаExtendedTooltip" id="9"/>
 					<Events>
 						<Event name="OnChange">СчетУчетаПриИзменении</Event>
 					</Events>
@@ -99,16 +105,4 @@
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="СчетУчета">
-			<Type>
-				<v8:Type>cfg:ChartOfAccountsRef.Управленческий</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="Ссылка">
-			<Type>
-				<v8:Type>cfg:CatalogRef.БанковскиеСчета</v8:Type>
-			</Type>
-		</Parameter>
-	</Parameters>
 </Form>

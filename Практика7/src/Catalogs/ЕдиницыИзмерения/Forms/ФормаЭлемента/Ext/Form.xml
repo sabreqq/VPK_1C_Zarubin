@@ -3,9 +3,18 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбщаяКомандаИсторияИзменений" id="30">
+				<Type>CommandBarButton</Type>
+				<CommandName>CommonCommand.ИсторияИзменений</CommandName>
+				<DataPath>Объект.Ref</DataPath>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="31"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -20,6 +29,8 @@
 			</UserVisible>
 			<EditMode>EnterOnInput</EditMode>
 			<AutoEditMode>true</AutoEditMode>
+			<Width>41</Width>
+			<HorizontalStretch>false</HorizontalStretch>
 			<Wrap>false</Wrap>
 			<DropListButton>false</DropListButton>
 			<ClearButton>false</ClearButton>
@@ -39,8 +50,7 @@
 					<v8:content>Наименование код</v8:content>
 				</v8:item>
 			</Title>
-			<Group>Vertical</Group>
-			<VerticalSpacing>Single</VerticalSpacing>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -50,6 +60,7 @@
 					<DataPath>Объект.Description</DataPath>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
+					<Width>10</Width>
 					<Wrap>false</Wrap>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="13"/>
@@ -64,7 +75,8 @@
 					</UserVisible>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<MaxWidth>10</MaxWidth>
+					<Width>10</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<Wrap>false</Wrap>
 					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
 					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="12"/>
@@ -80,8 +92,8 @@
 				</v8:item>
 			</Title>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MaxWidth>11</MaxWidth>
 			<QuickChoice>false</QuickChoice>
 			<ContextMenu name="ЕдиницаИзмеренияПоКлассификаторуКонтекстноеМеню" id="24"/>
 			<ExtendedTooltip name="ЕдиницаИзмеренияПоКлассификаторуРасширеннаяПодсказка" id="25">
@@ -104,7 +116,6 @@
 				</v8:item>
 			</Title>
 			<Group>AlwaysHorizontal</Group>
-			<HorizontalSpacing>Half</HorizontalSpacing>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -121,11 +132,12 @@
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<AutoMaxWidth>false</AutoMaxWidth>
-					<MaxWidth>36</MaxWidth>
 					<Wrap>false</Wrap>
 					<ContextMenu name="КоэффициентКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="КоэффициентРасширеннаяПодсказка" id="14"/>
+					<ExtendedTooltip name="КоэффициентРасширеннаяПодсказка" id="14">
+						<AutoMaxWidth>false</AutoMaxWidth>
+						<MaxWidth>27</MaxWidth>
+					</ExtendedTooltip>
 					<Events>
 						<Event name="OnChange">КоэффициентПриИзменении</Event>
 					</Events>
@@ -134,7 +146,6 @@
 					<Type>UsualButton</Type>
 					<Representation>Picture</Representation>
 					<CommandName>Form.Command.ИсторияИзменения</CommandName>
-					<BackColor>style:FormBackColor</BackColor>
 					<ExtendedTooltip name="ИсторияИзмененияРасширеннаяПодсказка" id="27"/>
 				</Button>
 			</ChildItems>
@@ -151,13 +162,11 @@
 			<Behavior>Collapsible</Behavior>
 			<Collapsed>true</Collapsed>
 			<ControlRepresentation>Button</ControlRepresentation>
-			<ShowTitle>false</ShowTitle>
+			<Representation>NormalSeparation</Representation>
 			<ExtendedTooltip name="ГруппаВесИОбъемРасширеннаяПодсказка" id="16"/>
 			<ChildItems>
 				<InputField name="Вес" id="17">
 					<DataPath>Вес</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВесКонтекстноеМеню" id="18"/>
 					<ExtendedTooltip name="ВесРасширеннаяПодсказка" id="19"/>
 					<Events>
@@ -166,9 +175,6 @@
 				</InputField>
 				<InputField name="Объем" id="20">
 					<DataPath>Объем</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<MaxWidth>11</MaxWidth>
 					<ContextMenu name="ОбъемКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ОбъемРасширеннаяПодсказка" id="22"/>
 					<Events>
@@ -176,17 +182,6 @@
 					</Events>
 				</InputField>
 			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ОбщаяГруппа" id="39">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Общая группа</v8:content>
-				</v8:item>
-			</Title>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ОбщаяГруппаРасширеннаяПодсказка" id="40"/>
 		</UsualGroup>
 	</ChildItems>
 	<Attributes>
@@ -247,21 +242,12 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>StdPicture.History</xr:Ref>
+				<xr:Ref>CommonPicture.ИсторияИзменений</xr:Ref>
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ИсторияИзменения</Action>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="СсылкаВладелец">
-			<Type>
-				<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
-				<v8:Type>cfg:CatalogRef.КатегорииНоменклатуры</v8:Type>
-				<v8:Type>cfg:CatalogRef.НаборыЕдиницИзмерения</v8:Type>
-			</Type>
-		</Parameter>
-	</Parameters>
 	<CommandInterface>
 		<NavigationPanel>
 			<Item>

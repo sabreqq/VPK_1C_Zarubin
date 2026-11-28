@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаОК" id="6">
@@ -12,6 +11,11 @@
 				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="7"/>
+			</Button>
+			<Button name="ФормаОтмена" id="4">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="5"/>
 			</Button>
 			<ButtonGroup name="ФормаГруппаВосстановить" id="20">
 				<Title>
@@ -24,7 +28,6 @@
 				<ChildItems>
 					<Button name="ФормаВосстановитьТекстУсловий" id="18">
 						<Type>CommandBarButton</Type>
-						<Representation>Text</Representation>
 						<CommandName>Form.Command.ВосстановитьТекстУсловий</CommandName>
 						<ExtendedTooltip name="ФормаВосстановитьТекстУсловийРасширеннаяПодсказка" id="19"/>
 					</Button>
@@ -36,37 +39,57 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаИнформацияПоУсловиям" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа информация по условиям</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаИнформацияПоУсловиямРасширеннаяПодсказка" id="9"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияИнформацияПоНовойСхеме" id="10">
+					<Width>42</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Здесь можно отредактировать текст условий, который будет выведен в печатные формы текущего документа.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеРасширеннаяПодсказка" id="12"/>
+				</LabelDecoration>
+				<PictureDecoration name="ДекорацияИнформацияПоНовойСхемеЗакрыть" id="13">
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеЗакрытьКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеЗакрытьРасширеннаяПодсказка" id="15"/>
+					<Events>
+						<Event name="Click">ДекорацияИнформацияПоНовойСхемеЗакрытьНажатие</Event>
+					</Events>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<InputField name="ТекстУсловия" id="1">
 			<DataPath>ТекстУсловий</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<AutoMaxWidth>false</AutoMaxWidth>
-			<Height>7</Height>
 			<MultiLine>true</MultiLine>
 			<ContextMenu name="ТекстУсловияКонтекстноеМеню" id="2"/>
 			<ExtendedTooltip name="ТекстУсловияРасширеннаяПодсказка" id="3"/>
 		</InputField>
-		<UsualGroup name="ГруппаКоманднаяПанельТакси" id="26">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельТаксиРасширеннаяПодсказка" id="27"/>
-		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ТекстУсловий" id="1">
@@ -101,17 +124,16 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ОК</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВосстановитьТекстУсловий" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить текст</v8:content>
+					<v8:content>Восстановить текст условий</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -125,7 +147,6 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ВосстановитьТекстУсловий</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 </Form>

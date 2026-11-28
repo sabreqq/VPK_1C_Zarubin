@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -61,10 +60,12 @@
 							<v8:content>Заполнить</v8:content>
 						</v8:item>
 					</Title>
+					<Height>2</Height>
 					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
+					<BackColor>style:ToolTipBackColor</BackColor>
 					<ExtendedTooltip name="ГруппаЗаполнитьРасширеннаяПодсказка" id="73"/>
 					<ChildItems>
 						<InputField name="ШаблонСерииНоменклатуры" id="69">
@@ -75,8 +76,6 @@
 									<v8:content>Шаблон</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>20</MaxWidth>
 							<InputHint>
@@ -108,7 +107,7 @@
 							<v8:content>Срок годности</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
+					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
@@ -116,8 +115,7 @@
 					<ChildItems>
 						<InputField name="ДатаПроизводства" id="109">
 							<DataPath>Объект.ДатаПроизводства</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<Width>14</Width>
 							<ContextMenu name="ДатаПроизводстваКонтекстноеМеню" id="110"/>
 							<ExtendedTooltip name="ДатаПроизводстваРасширеннаяПодсказка" id="111"/>
 							<Events>
@@ -126,9 +124,8 @@
 						</InputField>
 						<InputField name="ГоденДо" id="112">
 							<DataPath>Объект.ГоденДо</DataPath>
-							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<Width>13</Width>
 							<ContextMenu name="ГоденДоКонтекстноеМеню" id="113"/>
 							<ExtendedTooltip name="ГоденДоРасширеннаяПодсказка" id="114"/>
 							<Events>
@@ -147,6 +144,7 @@
 						</v8:item>
 					</Title>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="НомерСерииКонтекстноеМеню" id="2"/>
@@ -169,8 +167,6 @@
 					<ChildItems>
 						<CheckBoxField name="Продан" id="44">
 							<DataPath>Объект.Продан</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПроданКонтекстноеМеню" id="45"/>
 							<ExtendedTooltip name="ПроданРасширеннаяПодсказка" id="46"/>
 						</CheckBoxField>
@@ -178,8 +174,6 @@
 							<DataPath>ПродажаИнфо</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<GroupVerticalAlign>Center</GroupVerticalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>38</MaxWidth>
 							<Height>2</Height>
@@ -197,7 +191,6 @@
 				</UsualGroup>
 				<InputField name="Владелец" id="41">
 					<DataPath>Объект.Owner</DataPath>
-					<Visible>false</Visible>
 					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
@@ -205,8 +198,6 @@
 							<v8:content>Номенклатура</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
 					<ChoiceParameters>
 						<app:item name="Отбор.ИспользоватьСерииНоменклатуры">
@@ -236,6 +227,14 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="СтраницаДополнительныеРеквизитыРасширеннаяПодсказка" id="48"/>
 		</UsualGroup>
+		<Button name="СоздатьНовыйДопРеквизит" id="105">
+			<Type>UsualButton</Type>
+			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+			<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
+			<ShapeRepresentation>None</ShapeRepresentation>
+			<ButtonImportance>Supplementary</ButtonImportance>
+			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="106"/>
+		</Button>
 		<UsualGroup name="ГруппаRFIDГИСМ" id="79">
 			<Title>
 				<v8:item>
@@ -261,7 +260,6 @@
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
-					<ShowTitle>true</ShowTitle>
 					<ThroughAlign>Use</ThroughAlign>
 					<ExtendedTooltip name="ГруппаГИСМРасширеннаяПодсказка" id="82"/>
 					<ChildItems>
@@ -273,8 +271,6 @@
 									<v8:content>Номер ГИСМ</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="НомерКиЗГИСМКонтекстноеМеню" id="84"/>
 							<ExtendedTooltip name="НомерКиЗГИСМРасширеннаяПодсказка" id="85"/>
 						</InputField>
@@ -290,7 +286,6 @@
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
-					<ShowTitle>true</ShowTitle>
 					<ThroughAlign>Use</ThroughAlign>
 					<ExtendedTooltip name="ГруппаRFIDРасширеннаяПодсказка" id="87"/>
 					<ChildItems>
@@ -302,8 +297,6 @@
 									<v8:content>TID</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="RFIDTIDКонтекстноеМеню" id="89"/>
 							<ExtendedTooltip name="RFIDTIDРасширеннаяПодсказка" id="90"/>
 						</InputField>
@@ -315,8 +308,6 @@
 									<v8:content>User</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="RFIDUserКонтекстноеМеню" id="92"/>
 							<ExtendedTooltip name="RFIDUserРасширеннаяПодсказка" id="93"/>
 						</InputField>
@@ -328,22 +319,16 @@
 									<v8:content>EPC</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="RFIDEPCКонтекстноеМеню" id="95"/>
 							<ExtendedTooltip name="RFIDEPCРасширеннаяПодсказка" id="96"/>
 						</InputField>
 						<InputField name="НомерГИСМ" id="102">
 							<DataPath>Объект.НомерГИСМ</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="НомерГИСМКонтекстноеМеню" id="103"/>
 							<ExtendedTooltip name="НомерГИСМРасширеннаяПодсказка" id="104"/>
 						</InputField>
 						<InputField name="EPCGTIN" id="97">
 							<DataPath>Объект.EPCGTIN</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="EPCGTINКонтекстноеМеню" id="98"/>
 							<ExtendedTooltip name="EPCGTINРасширеннаяПодсказка" id="99"/>
 						</InputField>
@@ -362,40 +347,25 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<United>false</United>
-			<ShowTitle>true</ShowTitle>
 			<ExtendedTooltip name="ГруппаВЕТИСРасширеннаяПодсказка" id="118"/>
 			<ChildItems>
 				<InputField name="ПроизводительВЕТИС" id="119">
 					<DataPath>Объект.ПроизводительВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПроизводительВЕТИСКонтекстноеМеню" id="120"/>
 					<ExtendedTooltip name="ПроизводительВЕТИСРасширеннаяПодсказка" id="121"/>
 				</InputField>
 				<InputField name="ЗаписьСкладскогоЖурналаВЕТИС" id="122">
 					<DataPath>Объект.ЗаписьСкладскогоЖурналаВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЗаписьСкладскогоЖурналаВЕТИСКонтекстноеМеню" id="123"/>
 					<ExtendedTooltip name="ЗаписьСкладскогоЖурналаВЕТИСРасширеннаяПодсказка" id="124"/>
 				</InputField>
 				<InputField name="ИдентификаторПартииВЕТИС" id="125">
 					<DataPath>Объект.ИдентификаторПартииВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ИдентификаторПартииВЕТИСКонтекстноеМеню" id="126"/>
 					<ExtendedTooltip name="ИдентификаторПартииВЕТИСРасширеннаяПодсказка" id="127"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<Button name="СоздатьНовыйДопРеквизит" id="105">
-			<Type>Hyperlink</Type>
-			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-			<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
-			<ShapeRepresentation>None</ShapeRepresentation>
-			<ButtonImportance>Supplementary</ButtonImportance>
-			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="106"/>
-		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -475,28 +445,6 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Создавать ШК</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ТочностьУказанияСрокаГодностиСерии" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Точность указания срока годности серии</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:EnumRef.ТочностиУказанияСрокаГодности</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЭтоОбщаяСерияДляКатегории" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это общая серия для категории</v8:content>
 				</v8:item>
 			</Title>
 			<Type>

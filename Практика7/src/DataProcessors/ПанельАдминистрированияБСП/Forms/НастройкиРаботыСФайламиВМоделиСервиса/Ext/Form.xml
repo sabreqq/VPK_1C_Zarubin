@@ -18,13 +18,6 @@
 	</CommandSet>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Справка" id="15">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="16"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -55,14 +48,21 @@
 					<ContextMenu name="ОписаниеРазделаКонтекстноеМеню" id="11"/>
 					<ExtendedTooltip name="ОписаниеРазделаРасширеннаяПодсказка" id="12"/>
 				</LabelDecoration>
-				<CommandBar name="ГруппаСправкаТакси" id="59">
+				<CommandBar name="ГруппаСправка" id="13">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Справка</v8:content>
 						</v8:item>
 					</Title>
-					<ExtendedTooltip name="ГруппаСправкаТаксиРасширеннаяПодсказка" id="60"/>
+					<ExtendedTooltip name="ГруппаСправкаРасширеннаяПодсказка" id="14"/>
+					<ChildItems>
+						<Button name="Справка" id="15">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.Help</CommandName>
+							<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="16"/>
+						</Button>
+					</ChildItems>
 				</CommandBar>
 			</ChildItems>
 		</UsualGroup>
@@ -83,7 +83,7 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Ограничения, которые применяются для всех областей данных и имеют приоритет над настройками администраторов</v8:content>
+							<v8:content>Общие параметры для всех областей данных</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
@@ -91,6 +91,18 @@
 					<Representation>WeakSeparation</Representation>
 					<ExtendedTooltip name="ОбщиеПараметрыДляВсехОбластейДанныхРасширеннаяПодсказка" id="20"/>
 					<ChildItems>
+						<LabelDecoration name="ПояснениеОбщиеПараметрыДляВсехОбластейДанных" id="21">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:ПоясняющийТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ограничения, которое применяются для всех областей данных и имеют приоритет над настройками администраторов.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПояснениеОбщиеПараметрыДляВсехОбластейДанныхКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="ПояснениеОбщиеПараметрыДляВсехОбластейДанныхРасширеннаяПодсказка" id="23"/>
+						</LabelDecoration>
 						<UsualGroup name="ГруппаМаксимальныйРазмерФайла" id="24">
 							<Title>
 								<v8:item>
@@ -145,6 +157,18 @@
 												<Event name="OnChange">МаксимальныйРазмерФайлаПриИзменении</Event>
 											</Events>
 										</InputField>
+										<LabelDecoration name="ДекорацияМб1" id="31">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<SkipOnInput>false</SkipOnInput>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мбайт</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ДекорацияМб1КонтекстноеМеню" id="32"/>
+											<ExtendedTooltip name="ДекорацияМб1РасширеннаяПодсказка" id="33"/>
+										</LabelDecoration>
 									</ChildItems>
 								</UsualGroup>
 							</ChildItems>
@@ -185,15 +209,6 @@
 													<v8:content>Расширения, запрещенные для загрузки</v8:content>
 												</v8:item>
 											</Title>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Расширения файлов, для которых будет запрещена загрузка в папки приложения. Указываются через "пробел".</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<HorizontalStretch>true</HorizontalStretch>
 											<ContextMenu name="СписокЗапрещенныхРасширенийКонтекстноеМеню" id="39"/>
 											<ExtendedTooltip name="СписокЗапрещенныхРасширенийРасширеннаяПодсказка" id="40"/>
@@ -201,9 +216,23 @@
 												<Event name="OnChange">СписокЗапрещенныхРасширенийПриИзменении</Event>
 											</Events>
 										</InputField>
+										<LabelDecoration name="ПояснениеЗапретЗагрузкиФайловПоРасширению" id="41">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Расширения файлов, для которых будет запрещена загрузка в папки приложения.
+Указываются через "пробел".</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПояснениеЗапретЗагрузкиФайловПоРасширениюКонтекстноеМеню" id="42"/>
+											<ExtendedTooltip name="ПояснениеЗапретЗагрузкиФайловПоРасширениюРасширеннаяПодсказка" id="43"/>
+										</LabelDecoration>
 									</ChildItems>
 								</UsualGroup>
 								<UsualGroup name="ГруппаСписокРасширенийФайловOpenDocument" id="44">
+									<Visible>false</Visible>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -225,21 +254,26 @@
 													<v8:content>Расширения файлов ODF</v8:content>
 												</v8:item>
 											</Title>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Расширения файлов открытого формата документов для офисных приложений. Указываются через "пробел".</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
 											<ContextMenu name="СписокРасширенийФайловOpenDocumentКонтекстноеМеню" id="47"/>
 											<ExtendedTooltip name="СписокРасширенийФайловOpenDocumentРасширеннаяПодсказка" id="48"/>
 											<Events>
 												<Event name="OnChange">СписокРасширенийФайловOpenDocumentПриИзменении</Event>
 											</Events>
 										</InputField>
+										<LabelDecoration name="ПояснениеСписокРасширенийФайловOpenDocument" id="49">
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<TextColor>style:ПоясняющийТекст</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Расширения файлов открытого формата документов для офисных приложений.
+Указываются через "пробел".</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПояснениеСписокРасширенийФайловOpenDocumentКонтекстноеМеню" id="50"/>
+											<ExtendedTooltip name="ПояснениеСписокРасширенийФайловOpenDocumentРасширеннаяПодсказка" id="51"/>
+										</LabelDecoration>
 									</ChildItems>
 								</UsualGroup>
 							</ChildItems>
@@ -271,71 +305,6 @@
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 					<ExtendedTooltip name="ВыполнитьДедупликациюРасширеннаяПодсказка" id="55"/>
 				</Button>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаФайловыйАрхив" id="61">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Файловый архив</v8:content>
-				</v8:item>
-			</Title>
-			<Group>Vertical</Group>
-			<Representation>WeakSeparation</Representation>
-			<ExtendedTooltip name="ГруппаФайловыйАрхивРасширеннаяПодсказка" id="62"/>
-			<ChildItems>
-				<CheckBoxField name="ИспользоватьФайловыйАрхив" id="63">
-					<DataPath>НаборКонстант.ИспользоватьФайловыйАрхив</DataPath>
-					<ContextMenu name="ИспользоватьФайловыйАрхивКонтекстноеМеню" id="64"/>
-					<ExtendedTooltip name="ИспользоватьФайловыйАрхивРасширеннаяПодсказка" id="65"/>
-					<Events>
-						<Event name="OnChange">ИспользоватьФайловыйАрхивПриИзменении</Event>
-					</Events>
-				</CheckBoxField>
-				<UsualGroup name="ГруппаТекстИнформированияПользователя" id="67">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Текст информирования пользователя</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<Representation>WeakSeparation</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаТекстИнформированияПользователяРасширеннаяПодсказка" id="68"/>
-					<ChildItems>
-						<InputField name="ТекстИнформированияПользователяОНедоступностиФайлаВАрхиве" id="69">
-							<DataPath>НаборКонстант.ТекстИнформированияПользователяОНедоступностиФайлаВАрхиве</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Текст информирования пользователя</v8:content>
-								</v8:item>
-							</Title>
-							<Height>2</Height>
-							<HorizontalStretch>true</HorizontalStretch>
-							<VerticalStretch>false</VerticalStretch>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ТекстИнформированияПользователяОНедоступностиФайлаВАрхивеКонтекстноеМеню" id="70"/>
-							<ExtendedTooltip name="ТекстИнформированияПользователяОНедоступностиФайлаВАрхивеРасширеннаяПодсказка" id="71"/>
-							<Events>
-								<Event name="OnChange">ТекстИнформированияПользователяОНедоступностиФайлаВАрхивеПриИзменении</Event>
-							</Events>
-						</InputField>
-						<LabelDecoration name="ПояснениеВоВстроенномХранилищеДвоичныхДанных" id="73">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<TextColor>style:ПоясняющийТекст</TextColor>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Текст информирования пользователя в ситуации, когда недоступен файл, перенесенный в файловый архив.</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ПояснениеВоВстроенномХранилищеДвоичныхДанныхКонтекстноеМеню" id="74"/>
-							<ExtendedTooltip name="ПояснениеВоВстроенномХранилищеДвоичныхДанныхРасширеннаяПодсказка" id="75"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>

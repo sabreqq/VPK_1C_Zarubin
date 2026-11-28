@@ -3,14 +3,13 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Ввод фактического платежа: </v8:content>
+			<v8:content>Ввод фактического платежа</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -25,15 +24,15 @@
 				</Title>
 				<ExtendedTooltip name="ГруппаКнопкиРасходаДСРасширеннаяПодсказка" id="45"/>
 				<ChildItems>
-					<Button name="ФормаВвестиРасходСоСчета" id="48">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ВвестиРасходСоСчета</CommandName>
-						<ExtendedTooltip name="ФормаВвестиРасходСоСчетаРасширеннаяПодсказка" id="49"/>
-					</Button>
 					<Button name="ФормаВвестиРасходИзКассы" id="40">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ВвестиРасходИзКассы</CommandName>
 						<ExtendedTooltip name="ФормаВвестиРасходИзКассыРасширеннаяПодсказка" id="41"/>
+					</Button>
+					<Button name="ФормаВвестиРасходСоСчета" id="48">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВвестиРасходСоСчета</CommandName>
+						<ExtendedTooltip name="ФормаВвестиРасходСоСчетаРасширеннаяПодсказка" id="49"/>
 					</Button>
 				</ChildItems>
 			</ButtonGroup>
@@ -46,17 +45,15 @@
 				</Title>
 				<ExtendedTooltip name="ГруппаКнопкиПоступленияДСРасширеннаяПодсказка" id="47"/>
 				<ChildItems>
-					<Button name="ФормаВвестиПоступлениеНаСчет" id="50">
-						<Type>CommandBarButton</Type>
-						<DefaultButton>true</DefaultButton>
-						<CommandName>Form.Command.ВвестиПоступлениеНаСчет</CommandName>
-						<ButtonImportance>Main</ButtonImportance>
-						<ExtendedTooltip name="ФормаВвестиПоступлениеНаСчетРасширеннаяПодсказка" id="51"/>
-					</Button>
 					<Button name="ФормаВвестиПоступлениеВКассу" id="42">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ВвестиПоступлениеВКассу</CommandName>
 						<ExtendedTooltip name="ФормаВвестиПоступлениеВКассуРасширеннаяПодсказка" id="43"/>
+					</Button>
+					<Button name="ФормаВвестиПоступлениеНаСчет" id="50">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВвестиПоступлениеНаСчет</CommandName>
+						<ExtendedTooltip name="ФормаВвестиПоступлениеНаСчетРасширеннаяПодсказка" id="51"/>
 					</Button>
 				</ChildItems>
 			</ButtonGroup>
@@ -66,13 +63,19 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelField name="ДокументНачисления" id="29">
+			<DataPath>ДокументНачисления</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Font ref="style:LargeTextFont" kind="StyleItem"/>
+			<ContextMenu name="ДокументНачисленияКонтекстноеМеню" id="30"/>
+			<ExtendedTooltip name="ДокументНачисленияРасширеннаяПодсказка" id="31"/>
+		</LabelField>
 		<Table name="ДоговорыКредитаИЗайма" id="1">
 			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
-			<RowActionsShowType>DontShow</RowActionsShowType>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
 			<FileDragMode>AsFile</FileDragMode>
@@ -95,6 +98,8 @@
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>OutputList</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
+				<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
@@ -144,20 +149,11 @@
 			<ChildItems>
 				<CheckBoxField name="ДоговорыКредитаИЗаймаОтметка" id="26">
 					<DataPath>ДоговорыКредитаИЗайма.Отметка</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Выбран</v8:content>
-						</v8:item>
-					</Title>
+					<TitleLocation>None</TitleLocation>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>CheckBox</CheckBoxType>
 					<ContextMenu name="ДоговорыКредитаИЗаймаОтметкаКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="ДоговорыКредитаИЗаймаОтметкаРасширеннаяПодсказка" id="28"/>
-					<Events>
-						<Event name="OnChange">ДоговорыКредитаИЗаймаОтметкаПриИзменении</Event>
-					</Events>
 				</CheckBoxField>
 				<ColumnGroup name="ГруппаКонтрагентИСотрудник" id="38">
 					<Title>
@@ -168,7 +164,6 @@
 					</Title>
 					<Width>20</Width>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ShowInHeader>true</ShowInHeader>
 					<ExtendedTooltip name="ГруппаКонтрагентИСотрудникРасширеннаяПодсказка" id="39"/>
 					<ChildItems>
@@ -366,7 +361,6 @@
 			</ToolTip>
 			<Action>ВвестиРасходИзКассы</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВвестиПоступлениеВКассу" id="2">
 			<Title>
@@ -383,7 +377,6 @@
 			</ToolTip>
 			<Action>ВвестиПриходВКассу</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВвестиРасходСоСчета" id="3">
 			<Title>
@@ -400,7 +393,6 @@
 			</ToolTip>
 			<Action>ВвестиРасходСоСчета</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВвестиПоступлениеНаСчет" id="4">
 			<Title>
@@ -417,7 +409,6 @@
 			</ToolTip>
 			<Action>ВвестиПоступлениеНаСчет</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

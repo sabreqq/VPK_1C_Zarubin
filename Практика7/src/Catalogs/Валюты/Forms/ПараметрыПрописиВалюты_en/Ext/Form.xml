@@ -2,7 +2,7 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Top</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
 		<ExcludedCommand>Close</ExcludedCommand>
@@ -15,28 +15,37 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowCommandBar>true</ShowCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="ФормаПрименить" id="127">
+			<Button name="ФормаЗаписатьИЗакрыть" id="116">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Применить</CommandName>
+				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Применить</v8:content>
+						<v8:content>Записать и закрыть</v8:content>
 					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаПрименитьРасширеннаяПодсказка" id="128"/>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="117"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="118">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Записать</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Записать</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="119"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
-		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -47,7 +56,7 @@
 					<v8:content>Целая часть</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ЦелаяЧастьРасширеннаяПодсказка" id="101"/>
@@ -60,8 +69,7 @@
 							<v8:content>Один</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="ЦелаяЧастьЕдинственноеЧислоКонтекстноеМеню" id="105"/>
 					<ExtendedTooltip name="ЦелаяЧастьЕдинственноеЧислоРасширеннаяПодсказка" id="106"/>
 					<Events>
@@ -77,8 +85,7 @@
 							<v8:content>Два</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="ЦелаяЧастьМножественноеЧислоКонтекстноеМеню" id="108"/>
 					<ExtendedTooltip name="ЦелаяЧастьМножественноеЧислоРасширеннаяПодсказка" id="109"/>
 					<Events>
@@ -95,7 +102,7 @@
 					<v8:content>Дробная часть</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ДробнаяЧастьРасширеннаяПодсказка" id="103"/>
@@ -108,8 +115,7 @@
 							<v8:content>Один</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="ДробнаяЧастьЕдинственноеЧислоКонтекстноеМеню" id="111"/>
 					<ExtendedTooltip name="ДробнаяЧастьЕдинственноеЧислоРасширеннаяПодсказка" id="112"/>
 					<Events>
@@ -125,8 +131,7 @@
 							<v8:content>Два</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="ДробнаяЧастьМножественноеЧислоКонтекстноеМеню" id="114"/>
 					<ExtendedTooltip name="ДробнаяЧастьМножественноеЧислоРасширеннаяПодсказка" id="115"/>
 					<Events>
@@ -147,7 +152,7 @@
 			<Behavior>Usual</Behavior>
 			<Representation>NormalSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаЧислоРазрядовДробнойЧастиРасширеннаяПодсказка" id="95"/>
+			<ExtendedTooltip name="ГруппаЧислоРазрядовДробнойЧастиExtendedTooltip" id="95"/>
 			<ChildItems>
 				<InputField name="ДлинаДробнойЧасти" id="20">
 					<DataPath>ДлинаДробнойЧасти</DataPath>
@@ -157,9 +162,9 @@
 							<v8:content>Число разрядов дробной части</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
 					<FooterHorizontalAlign>Left</FooterHorizontalAlign>
-					<AutoEditMode>true</AutoEditMode>
+					<Width>15</Width>
+					<HorizontalStretch>false</HorizontalStretch>
 					<Wrap>false</Wrap>
 					<ListChoiceMode>true</ListChoiceMode>
 					<ChooseType>false</ChooseType>
@@ -208,7 +213,7 @@
 					</ChoiceList>
 					<BorderColor>style:BorderColor</BorderColor>
 					<ContextMenu name="ДлинаДробнойЧастиКонтекстноеМеню" id="33"/>
-					<ExtendedTooltip name="ДлинаДробнойЧастиРасширеннаяПодсказка" id="96"/>
+					<ExtendedTooltip name="ДлинаДробнойЧастиExtendedTooltip" id="96"/>
 					<Events>
 						<Event name="OnChange">ПолеВводаПриИзменении</Event>
 					</Events>
@@ -222,10 +227,10 @@
 					<v8:content>Пример прописи суммы</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
-			<ExtendedTooltip name="ГруппаПримерПрописиРасширеннаяПодсказка" id="97"/>
+			<ExtendedTooltip name="ГруппаПримерПрописиExtendedTooltip" id="97"/>
 			<ChildItems>
 				<InputField name="СуммаЧисло" id="59">
 					<DataPath>СуммаЧисло</DataPath>
@@ -235,10 +240,8 @@
 							<v8:content>Сумма</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СуммаЧислоКонтекстноеМеню" id="60"/>
-					<ExtendedTooltip name="СуммаЧислоРасширеннаяПодсказка" id="98"/>
+					<ExtendedTooltip name="СуммаЧислоExtendedTooltip" id="98"/>
 					<Events>
 						<Event name="OnChange">ПолеВводаПриИзменении</Event>
 					</Events>
@@ -252,11 +255,9 @@
 							<v8:content>Сумма прописью</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<TextEdit>false</TextEdit>
 					<ContextMenu name="СуммаПрописьюКонтекстноеМеню" id="63"/>
-					<ExtendedTooltip name="СуммаПрописьюРасширеннаяПодсказка" id="99"/>
+					<ExtendedTooltip name="СуммаПрописьюExtendedTooltip" id="99"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
@@ -371,21 +372,35 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Применить" id="2">
+		<Command name="Записать" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить</v8:content>
+					<v8:content>Записать</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить</v8:content>
+					<v8:content>Записать</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>Применить</Action>
-			<ActionPurpose>Finish</ActionPurpose>
+			<Action>Записать</Action>
+		</Command>
+		<Command name="ЗаписатьИЗакрыть" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьИЗакрыть</Action>
 		</Command>
 	</Commands>
 	<Parameters>

@@ -11,7 +11,6 @@
 		<ExcludedCommand>UndoPosting</ExcludedCommand>
 		<ExcludedCommand>Write</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoTime>CurrentOrLast</AutoTime>
 	<UsePostingMode>Auto</UsePostingMode>
 	<RepostOnWrite>true</RepostOnWrite>
@@ -26,6 +25,19 @@
 				</Title>
 				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="98"/>
 				<ChildItems>
+					<Button name="РассчитатьСебестоимость" id="155">
+						<Type>CommandBarButton</Type>
+						<Representation>Picture</Representation>
+						<CommandName>Form.Command.Рассчитать</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Пересчитать себестоимость</v8:content>
+							</v8:item>
+						</Title>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="РассчитатьСебестоимостьРасширеннаяПодсказка" id="156"/>
+					</Button>
 					<Button name="ФормаСправка" id="99">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.Справка</CommandName>
@@ -53,8 +65,6 @@
 					<v8:content>Идет получение номера...</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="НомерНеПодтвержденЦБКонтекстноеМеню" id="167"/>
 			<ExtendedTooltip name="НомерНеПодтвержденЦБРасширеннаяПодсказка" id="168"/>
 		</LabelField>
@@ -89,7 +99,6 @@
 			<Representation>List</Representation>
 			<TitleLocation>Top</TitleLocation>
 			<CommandBarLocation>Bottom</CommandBarLocation>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
 			<VerticalLinesBWA>false</VerticalLinesBWA>
@@ -115,8 +124,8 @@
 						<Representation>PictureAndText</Representation>
 						<CommandName>Form.Item.Продукция.StandardCommand.Add</CommandName>
 						<Picture>
-							<xr:Ref>CommonPicture.ДобавитьЭлементНастроек</xr:Ref>
-							<xr:LoadTransparent>false</xr:LoadTransparent>
+							<xr:Ref>CommonPicture.Добавить</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Title>
 							<v8:item>
@@ -125,20 +134,6 @@
 							</v8:item>
 						</Title>
 						<ExtendedTooltip name="ПродукцияДобавитьРасширеннаяПодсказка" id="49"/>
-					</Button>
-					<Button name="Рассчитать" id="157">
-						<Type>CommandBarButton</Type>
-						<Representation>PictureAndText</Representation>
-						<VerticalStretch>true</VerticalStretch>
-						<GroupVerticalAlign>Top</GroupVerticalAlign>
-						<CommandName>Form.Command.Рассчитать</CommandName>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Рассчитать себестоимость</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="РассчитатьРасширеннаяПодсказка" id="158"/>
 					</Button>
 				</ChildItems>
 			</AutoCommandBar>
@@ -179,8 +174,6 @@
 							<v8:content>Продукция строки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ПродукцияСтрокиРасширеннаяПодсказка" id="33"/>
 					<ChildItems>
 						<ColumnGroup name="ПродукцияСтрока1" id="162">
@@ -190,8 +183,6 @@
 									<v8:content>Продукция строка 1</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="ПродукцияСтрока1РасширеннаяПодсказка" id="163"/>
 							<ChildItems>
 								<InputField name="ПродукцияТовар" id="50">
@@ -204,6 +195,7 @@
 									</Title>
 									<TitleLocation>Top</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<AutoEditMode>true</AutoEditMode>
 									<OpenButton>true</OpenButton>
 									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
@@ -216,6 +208,7 @@
 								<InputField name="ПродукцияСпецификация" id="159">
 									<DataPath>Объект.Продукция.Спецификация</DataPath>
 									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ПродукцияСпецификацияКонтекстноеМеню" id="160"/>
 									<ExtendedTooltip name="ПродукцияСпецификацияРасширеннаяПодсказка" id="161"/>
@@ -230,7 +223,6 @@
 								</v8:item>
 							</Title>
 							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="ПродукцияСтрока2РасширеннаяПодсказка" id="38"/>
 							<ChildItems>
 								<InputField name="ПродукцияЦена" id="53">
@@ -284,7 +276,6 @@
 			<Representation>List</Representation>
 			<TitleLocation>Top</TitleLocation>
 			<CommandBarLocation>Bottom</CommandBarLocation>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
 			<VerticalLinesBWA>false</VerticalLinesBWA>
@@ -310,8 +301,8 @@
 						<Representation>PictureAndText</Representation>
 						<CommandName>Form.Item.Материалы.StandardCommand.Add</CommandName>
 						<Picture>
-							<xr:Ref>CommonPicture.ДобавитьЭлементНастроек</xr:Ref>
-							<xr:LoadTransparent>false</xr:LoadTransparent>
+							<xr:Ref>CommonPicture.Добавить</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
 						</Picture>
 						<Title>
 							<v8:item>
@@ -324,12 +315,6 @@
 					<Button name="МатериалыЗаполнитьПоСпецификации" id="164">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ЗаполнитьПоСпецификации</CommandName>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Заполнить</v8:content>
-							</v8:item>
-						</Title>
 						<ExtendedTooltip name="МатериалыЗаполнитьПоСпецификацииРасширеннаяПодсказка" id="165"/>
 					</Button>
 				</ChildItems>
@@ -371,8 +356,6 @@
 							<v8:content>Товары строки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="МатериалыСтрокиРасширеннаяПодсказка" id="115"/>
 					<ChildItems>
 						<InputField name="МатериалыТовар" id="135">
@@ -385,6 +368,7 @@
 							</Title>
 							<TitleLocation>Top</TitleLocation>
 							<EditMode>EnterOnInput</EditMode>
+							<ShowInHeader>false</ShowInHeader>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="МатериалыТоварКонтекстноеМеню" id="136"/>
 							<ExtendedTooltip name="МатериалыТоварРасширеннаяПодсказка" id="137"/>
@@ -406,7 +390,6 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="МатериалыСтрока2РасширеннаяПодсказка" id="120"/>
 							<ChildItems>
 								<InputField name="МатериалыЦена" id="138">
@@ -465,8 +448,7 @@
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ИтогиРасширеннаяПодсказка" id="63"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаСебестоимость" id="150">
@@ -477,44 +459,42 @@
 						</v8:item>
 					</Title>
 					<Group>Horizontal</Group>
-					<VerticalAlign>Top</VerticalAlign>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаСебестоимостьРасширеннаяПодсказка" id="151"/>
 					<ChildItems>
-						<InputField name="ПродукцияВсего" id="82">
+						<LabelField name="ПродукцияВсего" id="82">
 							<DataPath>Объект.Продукция.TotalСумма</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Продукция всего</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 							<ContextMenu name="ПродукцияВсегоКонтекстноеМеню" id="83"/>
 							<ExtendedTooltip name="ПродукцияВсегоРасширеннаяПодсказка" id="84"/>
-						</InputField>
+						</LabelField>
+						<Button name="Рассчитать" id="157">
+							<Type>UsualButton</Type>
+							<Representation>Picture</Representation>
+							<Width>3</Width>
+							<CommandName>Form.Command.Рассчитать</CommandName>
+							<ExtendedTooltip name="РассчитатьРасширеннаяПодсказка" id="158"/>
+						</Button>
 					</ChildItems>
 				</UsualGroup>
-				<InputField name="МатериалыВсего" id="147">
+				<LabelField name="МатериалыВсего" id="147">
 					<DataPath>Объект.Материалы.TotalСумма</DataPath>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Материалы всего</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="МатериалыВсегоКонтекстноеМеню" id="148"/>
 					<ExtendedTooltip name="МатериалыВсегоРасширеннаяПодсказка" id="149"/>
-				</InputField>
+				</LabelField>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="Заметки" id="92">
@@ -526,8 +506,7 @@
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ЗаметкиРасширеннаяПодсказка" id="93"/>
 			<ChildItems>
 				<InputField name="Комментарий" id="94">

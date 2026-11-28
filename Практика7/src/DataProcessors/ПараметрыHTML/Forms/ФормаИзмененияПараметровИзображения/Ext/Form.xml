@@ -9,26 +9,8 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаОК" id="1">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Изменить</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="2"/>
-			</Button>
-			<Button name="ПервоначальныйРазмер" id="16">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПервоначальныйРазмер</CommandName>
-				<ExtendedTooltip name="ПервоначальныйРазмерРасширеннаяПодсказка" id="17"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -36,10 +18,7 @@
 	<ChildItems>
 		<InputField name="Ширина" id="3">
 			<DataPath>ШиринаИзображения</DataPath>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<Width>22</Width>
+			<HorizontalStretch>true</HorizontalStretch>
 			<ContextMenu name="ШиринаКонтекстноеМеню" id="4"/>
 			<ExtendedTooltip name="ШиринаРасширеннаяПодсказка" id="5"/>
 			<Events>
@@ -48,10 +27,8 @@
 		</InputField>
 		<InputField name="Высота" id="8">
 			<DataPath>ВысотаИзображения</DataPath>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<Width>22</Width>
+			<Width>6</Width>
+			<HorizontalStretch>true</HorizontalStretch>
 			<ContextMenu name="ВысотаКонтекстноеМеню" id="9"/>
 			<ExtendedTooltip name="ВысотаРасширеннаяПодсказка" id="10"/>
 			<Events>
@@ -60,11 +37,39 @@
 		</InputField>
 		<CheckBoxField name="СохранятьПропорции" id="11">
 			<DataPath>СохранятьПропорции</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="СохранятьПропорцииКонтекстноеМеню" id="12"/>
 			<ExtendedTooltip name="СохранятьПропорцииРасширеннаяПодсказка" id="13"/>
 		</CheckBoxField>
+		<CommandBar name="Команды" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команды</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="КомандыРасширеннаяПодсказка" id="7"/>
+			<ChildItems>
+				<Button name="ФормаОК" id="1">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.ОК</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="2"/>
+				</Button>
+				<Button name="Отмена" id="14">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Cancel</CommandName>
+					<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="15"/>
+				</Button>
+				<Button name="ПервоначальныйРазмер" id="16">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.ПервоначальныйРазмер</CommandName>
+					<ExtendedTooltip name="ПервоначальныйРазмерРасширеннаяПодсказка" id="17"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ШиринаИзображения" id="1">
@@ -95,7 +100,7 @@
 				<v8:NumberQualifiers>
 					<v8:Digits>10</v8:Digits>
 					<v8:FractionDigits>0</v8:FractionDigits>
-					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
 			</Type>
 		</Attribute>
@@ -160,27 +165,26 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Изменить" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОК</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПервоначальныйРазмер" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить первоначальный размер</v8:content>
+					<v8:content>Первоначальный размер</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -190,7 +194,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ПервоначальныйРазмер</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

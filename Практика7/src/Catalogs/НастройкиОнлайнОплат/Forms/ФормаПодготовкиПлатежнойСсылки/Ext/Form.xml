@@ -13,24 +13,8 @@
 	<AutoURL>false</AutoURL>
 	<Group>Vertical</Group>
 	<AutoFillCheck>false</AutoFillCheck>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Справка" id="341">
-				<Type>CommandBarHyperlink</Type>
-				<Representation>Text</Representation>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Как использовать ссылку?</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="342"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -56,10 +40,26 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОсновнаяРасширеннаяПодсказка" id="280"/>
 					<ChildItems>
+						<Button name="ОтправитьСсылку" id="378">
+							<Type>UsualButton</Type>
+							<Representation>PictureAndText</Representation>
+							<DefaultButton>true</DefaultButton>
+							<Width>11</Width>
+							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+							<GroupVerticalAlign>Center</GroupVerticalAlign>
+							<CommandName>Form.Command.ОтправитьСсылку</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Отправить</v8:content>
+								</v8:item>
+							</Title>
+							<ButtonImportance>Main</ButtonImportance>
+							<ExtendedTooltip name="ОтправитьСсылкуРасширеннаяПодсказка" id="379"/>
+						</Button>
 						<UsualGroup name="ГруппаЗаголовокФормыСправка" id="343">
 							<Visible>false</Visible>
 							<Title>
@@ -121,16 +121,18 @@
 									<ExtendedTooltip name="ГруппаПояснениеОбновлениеРасширеннаяПодсказка" id="408"/>
 									<ChildItems>
 										<LabelDecoration name="ДекорацияПояснениеКФорме" id="290">
+											<Width>40</Width>
 											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>40</MaxWidth>
 											<HorizontalStretch>true</HorizontalStretch>
 											<VerticalStretch>false</VerticalStretch>
+											<TextColor>style:ПоясняющийТекст</TextColor>
 											<Title formatted="false">
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Выберите способ доставки электронного чека, сформируйте ссылку для оплаты счета и отправьте ее покупателю.</v8:content>
 												</v8:item>
 											</Title>
-											<VerticalAlign>Center</VerticalAlign>
 											<ContextMenu name="ДекорацияПояснениеКФормеКонтекстноеМеню" id="291"/>
 											<ExtendedTooltip name="ДекорацияПояснениеКФормеРасширеннаяПодсказка" id="292"/>
 											<Events>
@@ -185,6 +187,16 @@
 										</Button>
 									</ChildItems>
 								</UsualGroup>
+								<LabelDecoration name="ДекорацияСсылкаНаОплату" id="393">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ссылка на оплату:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияСсылкаНаОплатуКонтекстноеМеню" id="394"/>
+									<ExtendedTooltip name="ДекорацияСсылкаНаОплатуРасширеннаяПодсказка" id="395"/>
+								</LabelDecoration>
 								<UsualGroup name="ГруппаПолеВводаСсылки" id="316">
 									<Title>
 										<v8:item>
@@ -207,9 +219,10 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Ссылка на оплату:</v8:content>
+													<v8:content>Ссылка на оплату</v8:content>
 												</v8:item>
 											</Title>
+											<TitleLocation>None</TitleLocation>
 											<HorizontalAlign>Left</HorizontalAlign>
 											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 											<GroupVerticalAlign>Center</GroupVerticalAlign>
@@ -228,7 +241,7 @@
 											<Type>UsualButton</Type>
 											<Representation>Picture</Representation>
 											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-											<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
 											<CommandName>Form.Command.КопироватьВБуфер</CommandName>
 											<Picture>
 												<xr:Ref>CommonPicture.КатегорииКопировать</xr:Ref>
@@ -239,10 +252,10 @@
 										<Button name="ОтменитьСсылку" id="414">
 											<Type>UsualButton</Type>
 											<Representation>Picture</Representation>
-											<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+											<GroupVerticalAlign>Center</GroupVerticalAlign>
 											<CommandName>Form.Command.ОтменитьСсылку</CommandName>
 											<Picture>
-												<xr:Ref>StdPicture.Stop</xr:Ref>
+												<xr:Ref>StdPicture.AppearanceCrossIcon</xr:Ref>
 												<xr:LoadTransparent>true</xr:LoadTransparent>
 											</Picture>
 											<ExtendedTooltip name="ОтменитьСсылкуРасширеннаяПодсказка" id="415"/>
@@ -251,7 +264,7 @@
 								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаВариантОтправки" id="416">
+						<UsualGroup name="ГруппаВариантОтправки" id="352">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -263,9 +276,19 @@
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаВариантОтправкиРасширеннаяПодсказка" id="417"/>
+							<ExtendedTooltip name="ГруппаВариантОтправкиРасширеннаяПодсказка" id="353"/>
 							<ChildItems>
-								<UsualGroup name="ГруппаВариантОтправкиПереключатели" id="421">
+								<LabelDecoration name="ДекорацияОтправкаСсылки" id="396">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отправка ссылки покупателю:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияОтправкаСсылкиКонтекстноеМеню" id="397"/>
+									<ExtendedTooltip name="ДекорацияОтправкаСсылкиРасширеннаяПодсказка" id="398"/>
+								</LabelDecoration>
+								<UsualGroup name="ГруппаВариантОтправкиПереключатели" id="354">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -273,15 +296,14 @@
 										</v8:item>
 									</Title>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
-									<Group>AlwaysHorizontal</Group>
-									<HorizontalSpacing>Double</HorizontalSpacing>
+									<Group>Vertical</Group>
 									<VerticalAlign>Center</VerticalAlign>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаВариантОтправкиПереключателиРасширеннаяПодсказка" id="422"/>
+									<ExtendedTooltip name="ГруппаВариантОтправкиПереключателиРасширеннаяПодсказка" id="355"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаВариантОтправкиЭлектроннаяПочта" id="423">
+										<UsualGroup name="ГруппаВариантОтправкиЭлектроннаяПочта" id="356">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -290,11 +312,11 @@
 											</Title>
 											<ToolTipRepresentation>None</ToolTipRepresentation>
 											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
+											<United>false</United>
 											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаВариантОтправкиЭлектроннаяПочтаРасширеннаяПодсказка" id="424">
+											<ExtendedTooltip name="ГруппаВариантОтправкиЭлектроннаяПочтаРасширеннаяПодсказка" id="357">
 												<AutoMaxWidth>false</AutoMaxWidth>
 												<HorizontalStretch>false</HorizontalStretch>
 												<Title formatted="false">
@@ -306,7 +328,7 @@
 												</Title>
 											</ExtendedTooltip>
 											<ChildItems>
-												<RadioButtonField name="ВариантОтправкиЭлектроннаяПочта" id="425">
+												<RadioButtonField name="ВариантОтправкиЭлектроннаяПочта" id="358">
 													<DataPath>ВариантОтправки</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<RadioButtonType>Auto</RadioButtonType>
@@ -326,13 +348,20 @@
 															</xr:Value>
 														</xr:Item>
 													</ChoiceList>
-													<ContextMenu name="ВариантОтправкиЭлектроннаяПочтаКонтекстноеМеню" id="426"/>
-													<ExtendedTooltip name="ВариантОтправкиЭлектроннаяПочтаРасширеннаяПодсказка" id="427"/>
-													<Events>
-														<Event name="OnChange">ВариантОтправкиЭлектроннаяПочтаПриИзменении</Event>
-													</Events>
+													<ContextMenu name="ВариантОтправкиЭлектроннаяПочтаКонтекстноеМеню" id="359"/>
+													<ExtendedTooltip name="ВариантОтправкиЭлектроннаяПочтаРасширеннаяПодсказка" id="360"/>
 												</RadioButtonField>
-												<PictureDecoration name="ДекорацияКонвертОтправка" id="428">
+												<LabelDecoration name="НадписьВариантОтправкиЭлектроннаяПочта" id="382">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>E-mail</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="НадписьВариантОтправкиЭлектроннаяПочтаКонтекстноеМеню" id="383"/>
+													<ExtendedTooltip name="НадписьВариантОтправкиЭлектроннаяПочтаРасширеннаяПодсказка" id="384"/>
+												</LabelDecoration>
+												<PictureDecoration name="ДекорацияКонвертОтправка" id="361">
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -346,12 +375,36 @@
 														<xr:LoadTransparent>false</xr:LoadTransparent>
 													</Picture>
 													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияКонвертОтправкаКонтекстноеМеню" id="429"/>
-													<ExtendedTooltip name="ДекорацияКонвертОтправкаРасширеннаяПодсказка" id="430"/>
+													<ContextMenu name="ДекорацияКонвертОтправкаКонтекстноеМеню" id="362"/>
+													<ExtendedTooltip name="ДекорацияКонвертОтправкаРасширеннаяПодсказка" id="363"/>
 												</PictureDecoration>
+												<InputField name="ШаблонСообщенияЭлектроннаяПочта" id="364">
+													<DataPath>ШаблонСообщенияЭлектроннаяПочта</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<ChoiceParameters>
+														<app:item name="Отбор.ПредназначенДляЭлектронныхПисем">
+															<app:value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xs:boolean">true</Value>
+															</app:value>
+														</app:item>
+													</ChoiceParameters>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Шаблон письма</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ШаблонСообщенияЭлектроннаяПочтаКонтекстноеМеню" id="365"/>
+													<ExtendedTooltip name="ШаблонСообщенияЭлектроннаяПочтаРасширеннаяПодсказка" id="366"/>
+													<Events>
+														<Event name="OnChange">ШаблонСообщенияЭлектроннаяПочтаПриИзменении</Event>
+													</Events>
+												</InputField>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаВариантОтправкиТелефон" id="431">
+										<UsualGroup name="ГруппаВариантОтправкиТелефон" id="367">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -360,11 +413,11 @@
 											</Title>
 											<ToolTipRepresentation>None</ToolTipRepresentation>
 											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
+											<United>false</United>
 											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаВариантОтправкиТелефонРасширеннаяПодсказка" id="432">
+											<ExtendedTooltip name="ГруппаВариантОтправкиТелефонРасширеннаяПодсказка" id="368">
 												<Title formatted="false">
 													<v8:item>
 														<v8:lang>ru</v8:lang>
@@ -374,7 +427,7 @@
 												</Title>
 											</ExtendedTooltip>
 											<ChildItems>
-												<RadioButtonField name="ВариантОтправкиТелефон" id="433">
+												<RadioButtonField name="ВариантОтправкиТелефон" id="369">
 													<DataPath>ВариантОтправки</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<RadioButtonType>Auto</RadioButtonType>
@@ -394,13 +447,20 @@
 															</xr:Value>
 														</xr:Item>
 													</ChoiceList>
-													<ContextMenu name="ВариантОтправкиТелефонКонтекстноеМеню" id="434"/>
-													<ExtendedTooltip name="ВариантОтправкиТелефонРасширеннаяПодсказка" id="435"/>
-													<Events>
-														<Event name="OnChange">ВариантОтправкиТелефонПриИзменении</Event>
-													</Events>
+													<ContextMenu name="ВариантОтправкиТелефонКонтекстноеМеню" id="370"/>
+													<ExtendedTooltip name="ВариантОтправкиТелефонРасширеннаяПодсказка" id="371"/>
 												</RadioButtonField>
-												<PictureDecoration name="ДекорацияСообщенияОтправка" id="436">
+												<LabelDecoration name="НадписьВариантОтправкиТелефон" id="385">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>SMS</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="НадписьВариантОтправкиТелефонКонтекстноеМеню" id="386"/>
+													<ExtendedTooltip name="НадписьВариантОтправкиТелефонРасширеннаяПодсказка" id="387"/>
+												</LabelDecoration>
+												<PictureDecoration name="ДекорацияСообщенияОтправка" id="372">
 													<Title formatted="false">
 														<v8:item>
 															<v8:lang>ru</v8:lang>
@@ -413,204 +473,10 @@
 														<xr:LoadTransparent>false</xr:LoadTransparent>
 													</Picture>
 													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияСообщенияОтправкаКонтекстноеМеню" id="437"/>
-													<ExtendedTooltip name="ДекорацияСообщенияОтправкаРасширеннаяПодсказка" id="438"/>
+													<ContextMenu name="ДекорацияСообщенияОтправкаКонтекстноеМеню" id="373"/>
+													<ExtendedTooltip name="ДекорацияСообщенияОтправкаРасширеннаяПодсказка" id="374"/>
 												</PictureDecoration>
-											</ChildItems>
-										</UsualGroup>
-										<UsualGroup name="ГруппаВариантОтправкиТелеграм" id="439">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа вариант отправки Телеграм</v8:content>
-												</v8:item>
-											</Title>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаВариантОтправкиТелеграмРасширеннаяПодсказка" id="440">
-												<Title formatted="false">
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Будет отправлено сообщение в Телеграм  с ссылкой на заказ</v8:content>
-													</v8:item>
-												</Title>
-											</ExtendedTooltip>
-											<ChildItems>
-												<RadioButtonField name="ВариантОтправкиТелеграм" id="441">
-													<DataPath>ВариантОтправки</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<RadioButtonType>Auto</RadioButtonType>
-													<ColumnsCount>1</ColumnsCount>
-													<ChoiceList>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Telegram</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">Телеграм</Value>
-															</xr:Value>
-														</xr:Item>
-													</ChoiceList>
-													<ContextMenu name="ВариантОтправкиТелеграмКонтекстноеМеню" id="442"/>
-													<ExtendedTooltip name="ВариантОтправкиТелеграмРасширеннаяПодсказка" id="443"/>
-													<Events>
-														<Event name="OnChange">ВариантОтправкиТелеграмПриИзменении</Event>
-													</Events>
-												</RadioButtonField>
-												<PictureDecoration name="ДекорацияТелеграмОтправка" id="444">
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Декорация сообщения</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<Picture>
-														<xr:Ref>CommonPicture.ТелеграмБИП</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
-													</Picture>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияТелеграмОтправкаКонтекстноеМеню" id="445"/>
-													<ExtendedTooltip name="ДекорацияТелеграмОтправкаРасширеннаяПодсказка" id="446"/>
-												</PictureDecoration>
-											</ChildItems>
-										</UsualGroup>
-										<UsualGroup name="ГруппаВариантОтправкиWhatsApp" id="447">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа вариант отправки WhatsApp</v8:content>
-												</v8:item>
-											</Title>
-											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<HorizontalStretch>true</HorizontalStretch>
-											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаВариантОтправкиWhatsAppРасширеннаяПодсказка" id="448">
-												<Title formatted="false">
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Будет отправлено сообщение в WhatsApp  с ссылкой на заказ</v8:content>
-													</v8:item>
-												</Title>
-											</ExtendedTooltip>
-											<ChildItems>
-												<RadioButtonField name="ВариантОтправкиWhatsApp" id="449">
-													<DataPath>ВариантОтправки</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<RadioButtonType>Auto</RadioButtonType>
-													<ColumnsCount>1</ColumnsCount>
-													<ChoiceList>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>WhatsApp</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">WhatsApp</Value>
-															</xr:Value>
-														</xr:Item>
-													</ChoiceList>
-													<ContextMenu name="ВариантОтправкиWhatsAppКонтекстноеМеню" id="450"/>
-													<ExtendedTooltip name="ВариантОтправкиWhatsAppРасширеннаяПодсказка" id="451"/>
-													<Events>
-														<Event name="OnChange">ВариантОтправкиWhatsAppПриИзменении</Event>
-													</Events>
-												</RadioButtonField>
-												<PictureDecoration name="ДекорацияWhatsAppОтправка" id="452">
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Декорация WhatsApp</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<Picture>
-														<xr:Ref>CommonPicture.WhatsAppБИП</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
-													</Picture>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияWhatsAppОтправкаКонтекстноеМеню" id="453"/>
-													<ExtendedTooltip name="ДекорацияWhatsAppОтправкаРасширеннаяПодсказка" id="454"/>
-												</PictureDecoration>
-											</ChildItems>
-										</UsualGroup>
-									</ChildItems>
-								</UsualGroup>
-								<Pages name="ГруппаШаблоны" id="468">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа шаблоны</v8:content>
-										</v8:item>
-									</Title>
-									<PagesRepresentation>None</PagesRepresentation>
-									<ExtendedTooltip name="ГруппаШаблоныРасширеннаяПодсказка" id="469"/>
-									<ChildItems>
-										<Page name="ГруппаШаблонСообщенияЭлектроннаяПочта" id="470">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа шаблон сообщения электронная почта</v8:content>
-												</v8:item>
-											</Title>
-											<Group>Vertical</Group>
-											<ShowTitle>true</ShowTitle>
-											<ScrollOnCompress>false</ScrollOnCompress>
-											<ExtendedTooltip name="ГруппаШаблонСообщенияЭлектроннаяПочтаРасширеннаяПодсказка" id="471"/>
-											<ChildItems>
-												<InputField name="ШаблонСообщенияЭлектроннаяПочта" id="457">
-													<DataPath>ШаблонСообщенияЭлектроннаяПочта</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<AutoMaxWidth>false</AutoMaxWidth>
-													<ChoiceParameters>
-														<app:item name="Отбор.ПредназначенДляЭлектронныхПисем">
-															<app:value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation/>
-																<Value xsi:type="xs:boolean">true</Value>
-															</app:value>
-														</app:item>
-													</ChoiceParameters>
-													<InputHint>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Шаблон письма</v8:content>
-														</v8:item>
-													</InputHint>
-													<ContextMenu name="ШаблонСообщенияЭлектроннаяПочтаКонтекстноеМеню" id="458"/>
-													<ExtendedTooltip name="ШаблонСообщенияЭлектроннаяПочтаРасширеннаяПодсказка" id="459"/>
-												</InputField>
-											</ChildItems>
-										</Page>
-										<Page name="ГруппаШаблонСообщенияТелефон" id="475">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа шаблон сообщения телефон</v8:content>
-												</v8:item>
-											</Title>
-											<Group>Vertical</Group>
-											<ShowTitle>true</ShowTitle>
-											<ScrollOnCompress>false</ScrollOnCompress>
-											<ExtendedTooltip name="ГруппаШаблонСообщенияТелефонРасширеннаяПодсказка" id="476"/>
-											<ChildItems>
-												<InputField name="ШаблонСообщенияТелефон" id="460">
+												<InputField name="ШаблонСообщенияТелефон" id="375">
 													<DataPath>ШаблонСообщенияТелефон</DataPath>
 													<TitleLocation>None</TitleLocation>
 													<AutoMaxWidth>false</AutoMaxWidth>
@@ -628,31 +494,32 @@
 															<v8:content>Шаблон сообщения</v8:content>
 														</v8:item>
 													</InputHint>
-													<ContextMenu name="ШаблонСообщенияТелефонКонтекстноеМеню" id="461"/>
-													<ExtendedTooltip name="ШаблонСообщенияТелефонРасширеннаяПодсказка" id="462"/>
+													<ContextMenu name="ШаблонСообщенияТелефонКонтекстноеМеню" id="376"/>
+													<ExtendedTooltip name="ШаблонСообщенияТелефонРасширеннаяПодсказка" id="377"/>
+													<Events>
+														<Event name="OnChange">ШаблонСообщенияТелефонПриИзменении</Event>
+													</Events>
 												</InputField>
 											</ChildItems>
-										</Page>
-										<Page name="ГруппаДекорацияОтступ" id="480">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Группа декорация отступ</v8:content>
-												</v8:item>
-											</Title>
-											<Group>Vertical</Group>
-											<ShowTitle>true</ShowTitle>
-											<ScrollOnCompress>false</ScrollOnCompress>
-											<ExtendedTooltip name="ГруппаДекорацияОтступРасширеннаяПодсказка" id="481"/>
-											<ChildItems>
-												<LabelDecoration name="ДекорацияОтступ" id="463">
-													<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="464"/>
-													<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="465"/>
-												</LabelDecoration>
-											</ChildItems>
-										</Page>
+										</UsualGroup>
 									</ChildItems>
-								</Pages>
+								</UsualGroup>
+								<UsualGroup name="ГруппаВариантОтправкиДействия" id="380">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа вариант отправки действия</v8:content>
+										</v8:item>
+									</Title>
+									<HorizontalStretch>true</HorizontalStretch>
+									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаВариантОтправкиДействияРасширеннаяПодсказка" id="381"/>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
 						<UsualGroup name="ГруппаВариантДоставкиЧека" id="127">
@@ -691,8 +558,7 @@
 										</v8:item>
 									</Title>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
-									<Group>AlwaysHorizontal</Group>
-									<HorizontalSpacing>Double</HorizontalSpacing>
+									<Group>Vertical</Group>
 									<VerticalAlign>Center</VerticalAlign>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
@@ -708,9 +574,9 @@
 											</Title>
 											<Height>1</Height>
 											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
+											<United>false</United>
 											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаВариантДоставкиЧекаЭлектроннаяПочтаРасширеннаяПодсказка" id="130"/>
 											<ChildItems>
@@ -759,6 +625,27 @@
 													<ContextMenu name="ДекорацияКонвертКонтекстноеМеню" id="132"/>
 													<ExtendedTooltip name="ДекорацияКонвертРасширеннаяПодсказка" id="133"/>
 												</PictureDecoration>
+												<InputField name="ДоставкаЧекаЭлектроннаяПочта" id="134">
+													<DataPath>ДоставкаЧекаЭлектроннаяПочта</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ToolTipRepresentation>ShowLeft</ToolTipRepresentation>
+													<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+													<MarkRequiredComplete>false</MarkRequiredComplete>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<DropListButton>true</DropListButton>
+													<AutoMarkIncomplete>false</AutoMarkIncomplete>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Адрес электронной почты</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ДоставкаЧекаЭлектроннаяПочтаКонтекстноеМеню" id="135"/>
+													<ExtendedTooltip name="ДоставкаЧекаЭлектроннаяПочтаРасширеннаяПодсказка" id="136"/>
+													<Events>
+														<Event name="OnChange">ДоставкаЧекаЭлектроннаяПочтаПриИзменении</Event>
+													</Events>
+												</InputField>
 											</ChildItems>
 										</UsualGroup>
 										<UsualGroup name="ГруппаВариантДоставкиЧекаТелефон" id="137">
@@ -769,9 +656,9 @@
 												</v8:item>
 											</Title>
 											<Group>Horizontal</Group>
-											<HorizontalSpacing>Half</HorizontalSpacing>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
+											<United>false</United>
 											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаВариантДоставкиЧекаТелефонРасширеннаяПодсказка" id="138"/>
 											<ChildItems>
@@ -817,113 +704,79 @@
 													<ContextMenu name="ДекорацияСообщенияКонтекстноеМеню" id="140"/>
 													<ExtendedTooltip name="ДекорацияСообщенияРасширеннаяПодсказка" id="141"/>
 												</PictureDecoration>
+												<InputField name="ДоставкаЧекаТелефон" id="142">
+													<DataPath>ДоставкаЧекаТелефон</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<DropListButton>true</DropListButton>
+													<Mask>+7 (999) 999-9999</Mask>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Номер телефона</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ДоставкаЧекаТелефонКонтекстноеМеню" id="143"/>
+													<ExtendedTooltip name="ДоставкаЧекаТелефонРасширеннаяПодсказка" id="144"/>
+													<Events>
+														<Event name="OnChange">ДоставкаЧекаТелефонПриИзменении</Event>
+													</Events>
+												</InputField>
 											</ChildItems>
 										</UsualGroup>
 									</ChildItems>
 								</UsualGroup>
-								<InputField name="ДоставкаЧекаЭлектроннаяПочта" id="134">
-									<DataPath>ДоставкаЧекаЭлектроннаяПочта</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<ToolTipRepresentation>ShowLeft</ToolTipRepresentation>
-									<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<DropListButton>true</DropListButton>
-									<AutoMarkIncomplete>false</AutoMarkIncomplete>
-									<InputHint>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Адрес электронной почты</v8:content>
-										</v8:item>
-									</InputHint>
-									<ContextMenu name="ДоставкаЧекаЭлектроннаяПочтаКонтекстноеМеню" id="135"/>
-									<ExtendedTooltip name="ДоставкаЧекаЭлектроннаяПочтаРасширеннаяПодсказка" id="136"/>
-									<Events>
-										<Event name="OnChange">ДоставкаЧекаЭлектроннаяПочтаПриИзменении</Event>
-									</Events>
-								</InputField>
-								<InputField name="ДоставкаЧекаТелефон" id="142">
-									<DataPath>ДоставкаЧекаТелефон</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<DropListButton>true</DropListButton>
-									<Mask>+7 (999) 999-9999</Mask>
-									<InputHint>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Номер телефона</v8:content>
-										</v8:item>
-									</InputHint>
-									<ContextMenu name="ДоставкаЧекаТелефонКонтекстноеМеню" id="143"/>
-									<ExtendedTooltip name="ДоставкаЧекаТелефонРасширеннаяПодсказка" id="144"/>
-									<Events>
-										<Event name="OnChange">ДоставкаЧекаТелефонПриИзменении</Event>
-									</Events>
-								</InputField>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаКоманднаяПанель" id="496">
+						<CommandBar name="ГруппаПомощь" id="391">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа командная панель</v8:content>
+									<v8:content>Группа помощь</v8:content>
 								</v8:item>
 							</Title>
-							<Group>AlwaysHorizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="497"/>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<ExtendedTooltip name="ГруппаПомощьРасширеннаяПодсказка" id="392"/>
 							<ChildItems>
-								<UsualGroup name="ПанельРазделитель" id="512">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Панель разделитель</v8:content>
-										</v8:item>
-									</Title>
-									<HorizontalStretch>true</HorizontalStretch>
-									<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ПанельРазделительРасширеннаяПодсказка" id="513"/>
-									<ChildItems>
-										<LabelDecoration name="ДекорацияРазделитель" id="503">
-											<HorizontalStretch>true</HorizontalStretch>
-											<ContextMenu name="ДекорацияРазделительКонтекстноеМеню" id="504"/>
-											<ExtendedTooltip name="ДекорацияРазделительРасширеннаяПодсказка" id="505"/>
-										</LabelDecoration>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ПанельСправа" id="501">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Панель справа</v8:content>
-										</v8:item>
-									</Title>
+								<Button name="Справка" id="341">
+									<Type>CommandBarHyperlink</Type>
+									<Representation>Text</Representation>
 									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ПанельСправаРасширеннаяПодсказка" id="502"/>
-									<ChildItems>
-										<Button name="ОтправитьСсылку" id="378">
-											<Type>UsualButton</Type>
-											<Representation>Text</Representation>
-											<DefaultButton>true</DefaultButton>
-											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-											<CommandName>Form.Command.ОтправитьСсылку</CommandName>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Отправить</v8:content>
-												</v8:item>
-											</Title>
-											<ButtonImportance>Main</ButtonImportance>
-											<ExtendedTooltip name="ОтправитьСсылкуРасширеннаяПодсказка" id="379"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
+									<CommandName>Form.StandardCommand.Help</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Как использовать ссылку?</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="342"/>
+								</Button>
 							</ChildItems>
-						</UsualGroup>
+						</CommandBar>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаБуфер" id="281">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница буфер</v8:content>
+						</v8:item>
+					</Title>
+					<Group>HorizontalIfPossible</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаБуферРасширеннаяПодсказка" id="282"/>
+					<ChildItems>
+						<HTMLDocumentField name="БуферОбмена" id="274">
+							<DataPath>БуферОбмена</DataPath>
+							<Width>37</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>5</Height>
+							<AutoMaxHeight>false</AutoMaxHeight>
+							<HorizontalStretch>false</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<ContextMenu name="БуферОбменаКонтекстноеМеню" id="275"/>
+							<ExtendedTooltip name="БуферОбменаРасширеннаяПодсказка" id="276"/>
+						</HTMLDocumentField>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -1180,7 +1033,6 @@
 			</ToolTip>
 			<Action>ОтправитьСсылку</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ОбновитьСсылку" id="1">
 			<Title>

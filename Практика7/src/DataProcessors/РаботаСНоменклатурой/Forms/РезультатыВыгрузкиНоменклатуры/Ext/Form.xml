@@ -9,6 +9,8 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -16,6 +18,18 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<InputField name="Организация" id="62">
+			<DataPath>Организация</DataPath>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<BackColor>style:ФонУправляющегоПоля</BackColor>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="63"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="64"/>
+			<Events>
+				<Event name="OnChange">ОрганизацияПриИзменении</Event>
+			</Events>
+		</InputField>
 		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="3">
 			<Title>
 				<v8:item>
@@ -29,6 +43,117 @@
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="4"/>
+		</UsualGroup>
+		<UsualGroup name="КомандыФормы" id="65">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команды формы</v8:content>
+				</v8:item>
+			</Title>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КомандыФормыРасширеннаяПодсказка" id="66"/>
+			<ChildItems>
+				<CommandBar name="КомандыОтбора" id="74">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Команды отбора</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>false</HorizontalStretch>
+					<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+					<ExtendedTooltip name="КомандыОтбораРасширеннаяПодсказка" id="75"/>
+					<ChildItems>
+						<ButtonGroup name="СостоянияВыгрузки" id="43">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Состояния выгрузки</v8:content>
+								</v8:item>
+							</Title>
+							<Representation>Compact</Representation>
+							<ExtendedTooltip name="СостоянияВыгрузкиРасширеннаяПодсказка" id="44"/>
+						</ButtonGroup>
+					</ChildItems>
+				</CommandBar>
+				<UsualGroup name="ДлительнаяОперация" id="69">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Длительная операция</v8:content>
+						</v8:item>
+					</Title>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ДлительнаяОперацияРасширеннаяПодсказка" id="70"/>
+					<ChildItems>
+						<PictureDecoration name="ДлительнаяОперацияКартинка" id="71">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Длительная операция картинка</v8:content>
+								</v8:item>
+							</Title>
+							<Picture>
+								<xr:Ref>CommonPicture.ДлительнаяОперация16</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="ДлительнаяОперацияКартинкаКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="ДлительнаяОперацияКартинкаРасширеннаяПодсказка" id="73"/>
+						</PictureDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<CommandBar name="ОсновныеКоманды" id="67">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные команды</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>false</HorizontalStretch>
+					<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+					<ExtendedTooltip name="ОсновныеКомандыРасширеннаяПодсказка" id="68"/>
+					<ChildItems>
+						<Button name="ОбновитьРезультаты" id="78">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.ОбновитьРезультаты</CommandName>
+							<ExtendedTooltip name="ОбновитьРезультатыРасширеннаяПодсказка" id="79"/>
+						</Button>
+						<Button name="СписокПометитьКВыгрузке" id="49">
+							<Type>CommandBarButton</Type>
+							<Representation>PictureAndText</Representation>
+							<CommandName>Form.Command.ПометитьКВыгрузке</CommandName>
+							<ExtendedTooltip name="СписокПометитьКВыгрузкеРасширеннаяПодсказка" id="50"/>
+						</Button>
+					</ChildItems>
+				</CommandBar>
+				<CommandBar name="СтандартныеКоманды" id="76">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Стандартные команды</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalLocation>Right</HorizontalLocation>
+					<CommandSource>Item.Список</CommandSource>
+					<ExtendedTooltip name="СтандартныеКомандыРасширеннаяПодсказка" id="77"/>
+					<ChildItems>
+						<Button name="ИзменитьФорму" id="45">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+							<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="46"/>
+						</Button>
+					</ChildItems>
+				</CommandBar>
+			</ChildItems>
 		</UsualGroup>
 		<Table name="Список" id="5">
 			<Representation>List</Representation>
@@ -48,8 +173,6 @@
 				<ExcludedCommand>Create</ExcludedCommand>
 				<ExcludedCommand>Delete</ExcludedCommand>
 			</CommandSet>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
-			<SearchControlLocation>CommandBar</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -67,65 +190,17 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="6">
 				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="СписокПометитьКВыгрузкеКонтекст" id="47">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.ПометитьКВыгрузке</CommandName>
+						<ExtendedTooltip name="СписокПометитьКВыгрузкеКонтекстРасширеннаяПодсказка" id="48"/>
+					</Button>
+				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="7">
-				<ChildItems>
-					<ButtonGroup name="КомандыОтбора" id="74">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Команды отбора</v8:content>
-							</v8:item>
-						</Title>
-						<HorizontalStretch>false</HorizontalStretch>
-						<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-						<ExtendedTooltip name="КомандыОтбораРасширеннаяПодсказка" id="75"/>
-						<ChildItems>
-							<ButtonGroup name="СостоянияВыгрузки" id="43">
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Состояния выгрузки</v8:content>
-									</v8:item>
-								</Title>
-								<Representation>Compact</Representation>
-								<ExtendedTooltip name="СостоянияВыгрузкиРасширеннаяПодсказка" id="44"/>
-							</ButtonGroup>
-						</ChildItems>
-					</ButtonGroup>
-					<ButtonGroup name="ОсновныеКоманды" id="67">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Основные команды</v8:content>
-							</v8:item>
-						</Title>
-						<HorizontalStretch>false</HorizontalStretch>
-						<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-						<ExtendedTooltip name="ОсновныеКомандыРасширеннаяПодсказка" id="68"/>
-						<ChildItems>
-							<Button name="ОбновитьРезультаты" id="78">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ОбновитьРезультаты</CommandName>
-								<ExtendedTooltip name="ОбновитьРезультатыРасширеннаяПодсказка" id="79"/>
-							</Button>
-							<Button name="СписокПометитьКВыгрузке" id="49">
-								<Type>CommandBarButton</Type>
-								<Representation>PictureAndText</Representation>
-								<CommandName>Form.Command.ПометитьКВыгрузке</CommandName>
-								<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
-								<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-								<ExtendedTooltip name="СписокПометитьКВыгрузкеРасширеннаяПодсказка" id="50"/>
-							</Button>
-							<Button name="СписокКнопкаОбновить" id="91">
-								<Type>CommandBarButton</Type>
-								<Visible>false</Visible>
-								<CommandName>Form.Item.Список.StandardCommand.Refresh</CommandName>
-								<ExtendedTooltip name="СписокКнопкаОбновитьРасширеннаяПодсказка" id="92"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="8"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="9">
@@ -239,7 +314,11 @@
 	<Attributes>
 		<Attribute name="Объект" id="1">
 			<Type>
-				<v8:Type>cfg:DataProcessorObject.РаботаСНоменклатурой</v8:Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 			<MainAttribute>true</MainAttribute>
 		</Attribute>
@@ -382,11 +461,10 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:Ref>CommonPicture.ВнешняяКомпонентаДоступна</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>ПометитьКВыгрузке</Action>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
 		</Command>
 		<Command name="ОбновитьРезультаты" id="1">
 			<Title>

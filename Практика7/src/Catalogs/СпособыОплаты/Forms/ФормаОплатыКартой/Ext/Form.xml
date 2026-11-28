@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -16,47 +15,60 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="22"/>
 			</Button>
-			<ButtonGroup name="ГруппаАвтоматизированнойОплатыКартами" id="31">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Автоматизированной оплаты картами</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ГруппаАвтоматизированнойОплатыКартамиРасширеннаяПодсказка" id="32"/>
-				<ChildItems>
-					<Button name="ОплатаПлатежнымиКартамиДобавитьОплатуКартой" id="25">
-						<Type>CommandBarButton</Type>
-						<DefaultButton>true</DefaultButton>
-						<SkipOnInput>false</SkipOnInput>
-						<CommandName>Form.Command.СчитатьКарту</CommandName>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Считать карту</v8:content>
-							</v8:item>
-						</Title>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ButtonImportance>Main</ButtonImportance>
-						<ExtendedTooltip name="ОплатаПлатежнымиКартамиДобавитьОплатуКартойРасширеннаяПодсказка" id="26"/>
-					</Button>
-					<Button name="ОплатаПлатежнымиКартамиУдалитьОплатуКартой" id="27">
-						<Type>CommandBarButton</Type>
-						<DefaultButton>true</DefaultButton>
-						<SkipOnInput>false</SkipOnInput>
-						<CommandName>Form.Command.УдалитьОплатуКартой</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ButtonImportance>Main</ButtonImportance>
-						<ExtendedTooltip name="ОплатаПлатежнымиКартамиУдалитьОплатуКартойРасширеннаяПодсказка" id="28"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
+			<Button name="ФормаОтмена" id="23">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Отмена</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="24"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаАвтоматизированнойОплатыКартами" id="31">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Автоматизированной оплаты картами</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаАвтоматизированнойОплатыКартамиРасширеннаяПодсказка" id="32"/>
+			<ChildItems>
+				<Button name="ОплатаПлатежнымиКартамиДобавитьОплатуКартой" id="25" DisplayImportance="VeryHigh">
+					<Type>UsualButton</Type>
+					<SkipOnInput>false</SkipOnInput>
+					<HorizontalStretch>true</HorizontalStretch>
+					<CommandName>Form.Command.СчитатьКарту</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Считать карту</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ОплатаПлатежнымиКартамиДобавитьОплатуКартойExtendedTooltip" id="26"/>
+				</Button>
+				<Button name="ОплатаПлатежнымиКартамиУдалитьОплатуКартой" id="27" DisplayImportance="VeryHigh">
+					<Type>UsualButton</Type>
+					<SkipOnInput>false</SkipOnInput>
+					<HorizontalStretch>true</HorizontalStretch>
+					<CommandName>Form.Command.УдалитьОплатуКартой</CommandName>
+					<ExtendedTooltip name="ОплатаПлатежнымиКартамиУдалитьОплатуКартойExtendedTooltip" id="28"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Сумма" id="10">
+			<DataPath>Сумма</DataPath>
+			<HorizontalStretch>true</HorizontalStretch>
+			<DropListButton>true</DropListButton>
+			<ContextMenu name="СуммаКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="12"/>
+		</InputField>
 		<InputField name="ВидКарты" id="1">
 			<DataPath>ВидПлатежнойКарты</DataPath>
 			<Title>
@@ -65,8 +77,6 @@
 					<v8:content>Вид карты</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<DropListButton>true</DropListButton>
 			<ContextMenu name="ВидКартыКонтекстноеМеню" id="2"/>
 			<ExtendedTooltip name="ВидКартыРасширеннаяПодсказка" id="3"/>
@@ -79,8 +89,7 @@
 					<v8:content>№ карты</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<MarkRequiredComplete>false</MarkRequiredComplete>
 			<Mask>XXXX XXXX XXXX XXXX XX</Mask>
 			<AutoMarkIncomplete>false</AutoMarkIncomplete>
 			<ContextMenu name="НомерКартыКонтекстноеМеню" id="5"/>
@@ -94,8 +103,7 @@
 					<v8:content>Терминал</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
 			<AutoMarkIncomplete>true</AutoMarkIncomplete>
 			<ChoiceParameterLinks>
 				<xr:Link>
@@ -110,49 +118,43 @@
 				<Event name="OnChange">ЭквайринговыйТерминалПриИзменении</Event>
 			</Events>
 		</InputField>
-		<InputField name="КОплате" id="33">
-			<DataPath>КОплате</DataPath>
-			<ReadOnly>true</ReadOnly>
+		<UsualGroup name="ГруппаПодвал" id="16">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>К оплате</v8:content>
+					<v8:content>Подвал</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<HorizontalStretch>true</HorizontalStretch>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<Format>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ЧДЦ=2</v8:content>
-				</v8:item>
-			</Format>
-			<EditFormat>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ЧФ='Ч руб'</v8:content>
-				</v8:item>
-			</EditFormat>
-			<ContextMenu name="КОплатеКонтекстноеМеню" id="34"/>
-			<ExtendedTooltip name="КОплатеРасширеннаяПодсказка" id="35"/>
-		</InputField>
-		<InputField name="Сумма" id="10">
-			<DataPath>Сумма</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<HorizontalStretch>true</HorizontalStretch>
-			<DropListButton>true</DropListButton>
-			<EditFormat>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ЧФ='Ч руб'</v8:content>
-				</v8:item>
-			</EditFormat>
-			<ContextMenu name="СуммаКонтекстноеМеню" id="11"/>
-			<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="12"/>
-		</InputField>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ИтогиФонГруппы</BackColor>
+			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="17"/>
+			<ChildItems>
+				<LabelField name="КОплате" id="18">
+					<DataPath>КОплате</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>К оплате</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" kind="StyleItem" scale="180"/>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧДЦ=2</v8:content>
+						</v8:item>
+					</Format>
+					<Font ref="style:NormalTextFont" kind="StyleItem" scale="180"/>
+					<ContextMenu name="КОплатеКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="КОплатеРасширеннаяПодсказка" id="20"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Сумма" id="1">
@@ -289,7 +291,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -300,7 +302,22 @@
 			</ToolTip>
 			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="Отмена" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Отмена</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="СчитатьКарту" id="3">
 			<Title>
@@ -323,7 +340,6 @@
 			<Representation>Text</Representation>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="УдалитьОплатуКартой" id="4">
 			<Title>
@@ -346,7 +362,6 @@
 			<Representation>Text</Representation>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

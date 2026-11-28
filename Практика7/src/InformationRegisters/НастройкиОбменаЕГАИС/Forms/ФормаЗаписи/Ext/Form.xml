@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
@@ -32,7 +31,6 @@
 	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
-		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -53,7 +51,6 @@
 					<v8:content>Все рабочие места</v8:content>
 				</v8:item>
 			</InputHint>
-			<TextSize>Enlarged</TextSize>
 			<ContextMenu name="РабочееМестоКонтекстноеМеню" id="89"/>
 			<ExtendedTooltip name="РабочееМестоРасширеннаяПодсказка" id="90"/>
 			<Events>
@@ -73,108 +70,52 @@
 					<v8:content>Группа адрес УТМ</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Group>Vertical</Group>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаАдресУТМРасширеннаяПодсказка" id="66"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаТипСоединенияАдресУТМ" id="234">
+				<InputField name="АдресУТМ" id="4">
+					<DataPath>Запись.АдресУТМ</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>19</MaxWidth>
+					<ContextMenu name="АдресУТМКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="АдресУТМРасширеннаяПодсказка" id="6"/>
+					<Events>
+						<Event name="OnChange">АдресУТМПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ПортУТМ" id="7">
+					<DataPath>Запись.ПортУТМ</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>4</MaxWidth>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧГ=</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ПортУТМКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ПортУТМРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="OnChange">ПортУТМПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Таймаут" id="98">
+					<DataPath>Запись.Таймаут</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа тип соединения адрес УТМ</v8:content>
+							<v8:content>Таймаут (с.)</v8:content>
 						</v8:item>
 					</Title>
-					<Group>HorizontalIfPossible</Group>
-					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаТипСоединенияАдресУТМРасширеннаяПодсказка" id="235"/>
-					<ChildItems>
-						<InputField name="ИспользоватьЗащищенноеСоединение" id="231">
-							<DataPath>Запись.ИспользоватьЗащищенноеСоединение</DataPath>
-							<Visible>false</Visible>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Адрес</v8:content>
-								</v8:item>
-							</Title>
-							<TitleLocation>Left</TitleLocation>
-							<Width>5</Width>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<EditFormat>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>БЛ=HTTP; БИ=HTTPS</v8:content>
-								</v8:item>
-							</EditFormat>
-							<TextSize>Enlarged</TextSize>
-							<ContextMenu name="ИспользоватьЗащищенноеСоединениеКонтекстноеМеню" id="232"/>
-							<ExtendedTooltip name="ИспользоватьЗащищенноеСоединениеРасширеннаяПодсказка" id="233"/>
-							<Events>
-								<Event name="OnChange">ИспользоватьЗащищенноеСоединениеПриИзменении</Event>
-							</Events>
-						</InputField>
-						<InputField name="АдресУТМ" id="4">
-							<DataPath>Запись.АдресУТМ</DataPath>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MaxWidth>19</MaxWidth>
-							<TextSize>Enlarged</TextSize>
-							<ContextMenu name="АдресУТМКонтекстноеМеню" id="5"/>
-							<ExtendedTooltip name="АдресУТМРасширеннаяПодсказка" id="6"/>
-							<Events>
-								<Event name="OnChange">АдресУТМПриИзменении</Event>
-							</Events>
-						</InputField>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="Группа2" id="236">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа2</v8:content>
-						</v8:item>
-					</Title>
-					<Group>HorizontalIfPossible</Group>
-					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="237"/>
-					<ChildItems>
-						<InputField name="ПортУТМ" id="7">
-							<DataPath>Запись.ПортУТМ</DataPath>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MaxWidth>4</MaxWidth>
-							<EditFormat>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ЧГ=</v8:content>
-								</v8:item>
-							</EditFormat>
-							<TextSize>Enlarged</TextSize>
-							<ContextMenu name="ПортУТМКонтекстноеМеню" id="8"/>
-							<ExtendedTooltip name="ПортУТМРасширеннаяПодсказка" id="9"/>
-							<Events>
-								<Event name="OnChange">ПортУТМПриИзменении</Event>
-							</Events>
-						</InputField>
-						<InputField name="Таймаут" id="98">
-							<DataPath>Запись.Таймаут</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Таймаут (с.)</v8:content>
-								</v8:item>
-							</Title>
-							<TextSize>Enlarged</TextSize>
-							<ContextMenu name="ТаймаутКонтекстноеМеню" id="99"/>
-							<ExtendedTooltip name="ТаймаутРасширеннаяПодсказка" id="100"/>
-							<Events>
-								<Event name="OnChange">ТаймаутПриИзменении</Event>
-							</Events>
-						</InputField>
-					</ChildItems>
-				</UsualGroup>
+					<ContextMenu name="ТаймаутКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="ТаймаутРасширеннаяПодсказка" id="100"/>
+					<Events>
+						<Event name="OnChange">ТаймаутПриИзменении</Event>
+					</Events>
+				</InputField>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаОрганизацияЕГАИС" id="42">
@@ -204,10 +145,10 @@
 							<v8:content>Код в ФСРАР</v8:content>
 						</v8:item>
 					</Title>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>38</MaxWidth>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
-					<TextSize>Enlarged</TextSize>
 					<ContextMenu name="ИдентификаторФСРАРКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ИдентификаторФСРАРРасширеннаяПодсказка" id="22"/>
 					<Events>
@@ -588,7 +529,7 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ВыполняетсяПроверкаПодключенияКУТМРасширеннаяПодсказка" id="144"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаВыполняетсяПроверкаПодключенияКУТМ" id="125">
@@ -659,7 +600,7 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ПроверкаНеПодключенияНеВыполняласьРасширеннаяПодсказка" id="146"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаПроверкаНеПодключенияНеВыполнялась" id="133">
@@ -730,7 +671,7 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ПроверкаПодключенияКорректноРасширеннаяПодсказка" id="156"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаПодключениеНастроеноКорректно" id="115">
@@ -785,16 +726,6 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-						<LabelField name="СмТакжеНастройкиИСервис" id="228">
-							<DataPath>СмТакжеНастройкиИСервис</DataPath>
-							<TitleLocation>None</TitleLocation>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<ContextMenu name="СмТакжеНастройкиИСервисКонтекстноеМеню" id="229"/>
-							<ExtendedTooltip name="СмТакжеНастройкиИСервисРасширеннаяПодсказка" id="230"/>
-							<Events>
-								<Event name="URLProcessing">СмТакжеНастройкиИСервисОбработкаНавигационнойСсылки</Event>
-							</Events>
-						</LabelField>
 					</ChildItems>
 				</Page>
 				<Page name="НетСвязиСУТМ" id="165">
@@ -811,7 +742,7 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="НетСвязиСУТМРасширеннаяПодсказка" id="166"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаНетСвязиСУТМ" id="117">
@@ -882,7 +813,7 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="ПереданНеверныйКодФСРАРРасширеннаяПодсказка" id="168"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаПереданНеверныйКодФСРАР" id="169">
@@ -1201,28 +1132,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="СмТакжеНастройкиИСервис" id="37">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>См также настройки и сервис</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8ui:FormattedString</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="УпрощеннаяИнтеграцияБЭД" id="38">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Упрощенная интеграция БЭД</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПолучитьКодФСРАР" id="1">
@@ -1245,7 +1154,6 @@
 			<Action>ПолучитьКодФСРАР</Action>
 			<Representation>Picture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="НастроитьРасписание" id="2">
 			<Title>
@@ -1262,7 +1170,6 @@
 			</ToolTip>
 			<Action>НастроитьРасписание</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 	</Commands>
 </Form>

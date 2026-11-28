@@ -10,7 +10,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -27,6 +26,25 @@
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаНайтиРасширеннаяПодсказка" id="20"/>
+			</Button>
+			<Button name="ФормаОтмена" id="23">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="24"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="76">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="77"/>
+			</Button>
+			<Button name="ФормаСправка" id="21">
+				<Type>CommandBarButton</Type>
+				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="22"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -46,8 +64,6 @@
 			<TitleTextColor>style:ГруппаВариантовОтчетовЦвет</TitleTextColor>
 			<TitleFont ref="style:NormalTextFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 			<TitleLocation>Top</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<RadioButtonType>Tumbler</RadioButtonType>
 			<ColumnsCount>4</ColumnsCount>
 			<EqualColumnsWidth>false</EqualColumnsWidth>
@@ -108,7 +124,7 @@
 			<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>NormalSeparation</Representation>
 			<ExtendedTooltip name="ГруппаПоискПоТочномуСоответствиюРасширеннаяПодсказка" id="70"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаДанныеРегламентированногоУчета" id="67">
@@ -132,28 +148,21 @@
 					<ChildItems>
 						<InputField name="ИНН" id="1">
 							<DataPath>ИНН</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>14</Width>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<HorizontalStretch>false</HorizontalStretch>
-							<ClearButton>true</ClearButton>
 							<ContextMenu name="ИННКонтекстноеМеню" id="2"/>
 							<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="3"/>
 							<Events>
 								<Event name="OnChange">ИННПриИзменении</Event>
-								<Event name="Clearing">ИННОчистка</Event>
 								<Event name="TextEditEnd">ИННОкончаниеВводаТекста</Event>
 							</Events>
 						</InputField>
 						<InputField name="КПП" id="55">
 							<DataPath>КПП</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>10</MaxWidth>
-							<ClearButton>true</ClearButton>
 							<InputHint>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -164,22 +173,17 @@
 							<ExtendedTooltip name="КППРасширеннаяПодсказка" id="57"/>
 							<Events>
 								<Event name="OnChange">КПППриИзменении</Event>
-								<Event name="Clearing">КППОчистка</Event>
 							</Events>
 						</InputField>
 						<InputField name="ОГРН" id="7">
 							<DataPath>ОГРН</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>15</MaxWidth>
 							<HorizontalStretch>false</HorizontalStretch>
-							<ClearButton>true</ClearButton>
 							<ContextMenu name="ОГРНКонтекстноеМеню" id="8"/>
 							<ExtendedTooltip name="ОГРНРасширеннаяПодсказка" id="9"/>
 							<Events>
 								<Event name="OnChange">ОГРНПриИзменении</Event>
-								<Event name="Clearing">ОГРНОчистка</Event>
 							</Events>
 						</InputField>
 					</ChildItems>
@@ -199,9 +203,7 @@
 					<ChildItems>
 						<InputField name="Идентификатор" id="58">
 							<DataPath>Идентификатор</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ClearButton>true</ClearButton>
+							<MarkRequiredComplete>false</MarkRequiredComplete>
 							<AutoMarkIncomplete>false</AutoMarkIncomplete>
 							<InputHint>
 								<v8:item>
@@ -213,7 +215,6 @@
 							<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="60"/>
 							<Events>
 								<Event name="OnChange">ИдентификаторПриИзменении</Event>
-								<Event name="Clearing">ИдентификаторОчистка</Event>
 							</Events>
 						</InputField>
 						<InputField name="GUID" id="94">
@@ -227,9 +228,6 @@
 									<v8:content>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</v8:content>
 								</v8:item>
 							</ToolTip>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ClearButton>true</ClearButton>
 							<InputHint>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -240,7 +238,6 @@
 							<ExtendedTooltip name="GUIDРасширеннаяПодсказка" id="96"/>
 							<Events>
 								<Event name="OnChange">GUIDПриИзменении</Event>
-								<Event name="Clearing">GUIDОчистка</Event>
 							</Events>
 						</InputField>
 					</ChildItems>
@@ -257,7 +254,7 @@
 			<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>None</Representation>
 			<ExtendedTooltip name="ГруппаПоискПоПодстрокеРасширеннаяПодсказка" id="72"/>
 			<ChildItems>
 				<InputField name="ПолноеНаименование" id="10">
@@ -269,11 +266,8 @@
 						</v8:item>
 					</Title>
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>38</Width>
 					<HorizontalStretch>false</HorizontalStretch>
-					<ClearButton>true</ClearButton>
 					<InputHint>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -284,16 +278,12 @@
 					<ExtendedTooltip name="ПолноеНаименованиеРасширеннаяПодсказка" id="12"/>
 					<Events>
 						<Event name="OnChange">ПолноеНаименованиеПриИзменении</Event>
-						<Event name="Clearing">ПолноеНаименованиеОчистка</Event>
 					</Events>
 				</InputField>
 				<InputField name="ФИО" id="13">
 					<DataPath>ФИО</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>38</Width>
 					<HorizontalStretch>false</HorizontalStretch>
-					<ClearButton>true</ClearButton>
 					<InputHint>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -304,7 +294,6 @@
 					<ExtendedTooltip name="ФИОРасширеннаяПодсказка" id="15"/>
 					<Events>
 						<Event name="OnChange">ФИОПриИзменении</Event>
-						<Event name="Clearing">ФИООчистка</Event>
 					</Events>
 				</InputField>
 			</ChildItems>
@@ -319,16 +308,12 @@
 			<TitleFont ref="style:NormalTextFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>NormalSeparation</Representation>
 			<ExtendedTooltip name="ГруппаПоискПоАдресуРасширеннаяПодсказка" id="84"/>
 			<ChildItems>
 				<RadioButtonField name="ВидАдреса" id="97">
 					<DataPath>ВидАдреса</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<RadioButtonType>Tumbler</RadioButtonType>
-					<Orientation>HorizontalIfPossible</Orientation>
+					<RadioButtonType>Auto</RadioButtonType>
 					<ChoiceList>
 						<xr:Item>
 							<xr:Presentation/>
@@ -368,25 +353,14 @@
 							<v8:content>Адрес</v8:content>
 						</v8:item>
 					</Title>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<TitleLocation>Left</TitleLocation>
 					<Width>50</Width>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>50</MaxWidth>
 					<HorizontalStretch>false</HorizontalStretch>
 					<MultiLine>true</MultiLine>
 					<ChoiceButton>true</ChoiceButton>
-					<ClearButton>true</ClearButton>
-					<ContextMenu name="ПредставлениеАдресаКонтекстноеМеню" id="92">
-						<ChildItems>
-							<Button name="ВыбратьПредставлениеАдреса" id="109">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ВыбратьПредставлениеАдреса</CommandName>
-								<ExtendedTooltip name="ВыбратьПредставлениеАдресаРасширеннаяПодсказка" id="110"/>
-							</Button>
-						</ChildItems>
-					</ContextMenu>
+					<ContextMenu name="ПредставлениеАдресаКонтекстноеМеню" id="92"/>
 					<ExtendedTooltip name="ПредставлениеАдресаРасширеннаяПодсказка" id="93"/>
 					<Events>
 						<Event name="OnChange">ПредставлениеАдресаПриИзменении</Event>
@@ -589,10 +563,6 @@
 			</ToolTip>
 			<Action>ВыполнитьПоиск</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
-		<Command name="ВыбратьПредставлениеАдреса" id="2">
-			<Action>ВыбратьПредставлениеАдреса</Action>
 		</Command>
 	</Commands>
 	<Parameters>

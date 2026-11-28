@@ -3,7 +3,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
@@ -17,7 +16,7 @@
 			</Button>
 			<Button name="ФормаЗаписать" id="8">
 				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
+				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.Write</CommandName>
 				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="9"/>
 			</Button>
@@ -30,7 +29,7 @@
 				</Title>
 				<Picture>
 					<xr:Ref>CommonPicture.ЗаполнитьПоШаблону</xr:Ref>
-					<xr:LoadTransparent>false</xr:LoadTransparent>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
 				</Picture>
 				<Representation>Picture</Representation>
 				<ExtendedTooltip name="ПодменюСоздатьНаОснованииРасширеннаяПодсказка" id="45"/>
@@ -57,16 +56,6 @@
 				<Representation>Picture</Representation>
 				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="11"/>
 			</Popup>
-			<ButtonGroup name="ГруппаКомандыФормы" id="97">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Команды формы</v8:content>
-					</v8:item>
-				</Title>
-				<CommandSource>Form</CommandSource>
-				<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="98"/>
-			</ButtonGroup>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="131">
 				<Title>
 					<v8:item>
@@ -77,12 +66,16 @@
 				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
 				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="132"/>
 			</ButtonGroup>
-			<Button name="ФормаИзменитьФорму" id="155">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="156"/>
-			</Button>
+			<ButtonGroup name="ГруппаКомандыФормы" id="97">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Команды формы</v8:content>
+					</v8:item>
+				</Title>
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="98"/>
+			</ButtonGroup>
 			<Button name="ФормаСправка" id="101">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Help</CommandName>
@@ -99,314 +92,336 @@
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="Шапка" id="103">
+		<InputField name="ВидТранспортаСообщенийОбменаПоУмолчанию" id="17">
+			<DataPath>Объект.ВидТранспортаСообщенийОбменаПоУмолчанию</DataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Шапка</v8:content>
+					<v8:content>Вид транспорта файлов</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
-			<Behavior>Usual</Behavior>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="104"/>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FILE</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FTP</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<BackColor>style:ФонУправляющегоПоля</BackColor>
+			<ContextMenu name="ВидТранспортаСообщенийОбменаПоУмолчаниюКонтекстноеМеню" id="18"/>
+			<ExtendedTooltip name="ВидТранспортаСообщенийОбменаПоУмолчаниюExtendedTooltip" id="70"/>
+			<Events>
+				<Event name="OnChange">ВидТранспортаСообщенийОбменаПоУмолчаниюПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеExtendedTooltip" id="58"/>
+		</InputField>
+		<Pages name="ГруппаСтраницы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыExtendedTooltip" id="59"/>
 			<ChildItems>
-				<UsualGroup name="ЛеваяКолонкаШапки" id="117">
+				<Page name="СтраницаОсновная" id="4">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Левая колонка шапки</v8:content>
+							<v8:content>Основная</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ЛеваяКолонкаШапкиРасширеннаяПодсказка" id="118"/>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаОсновнаяExtendedTooltip" id="60"/>
 					<ChildItems>
-						<InputField name="Наименование" id="1">
-							<DataPath>Объект.Description</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="58"/>
-						</InputField>
-						<InputField name="ВидТранспортаСообщенийОбменаПоУмолчанию" id="17">
-							<DataPath>Объект.ВидТранспортаСообщенийОбменаПоУмолчанию</DataPath>
+						<UsualGroup name="Шапка" id="103">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Вид транспорта файлов</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ListChoiceMode>true</ListChoiceMode>
-							<ChoiceList>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FILE</Value>
-									</xr:Value>
-								</xr:Item>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xr:DesignTimeRef">Enum.ВидыТранспортаСообщенийОбмена.EnumValue.FTP</Value>
-									</xr:Value>
-								</xr:Item>
-							</ChoiceList>
-							<BackColor>style:ФонУправляющегоПоля</BackColor>
-							<ContextMenu name="ВидТранспортаСообщенийОбменаПоУмолчаниюКонтекстноеМеню" id="18"/>
-							<ExtendedTooltip name="ВидТранспортаСообщенийОбменаПоУмолчаниюРасширеннаяПодсказка" id="70"/>
-							<Events>
-								<Event name="OnChange">ВидТранспортаСообщенийОбменаПоУмолчаниюПриИзменении</Event>
-							</Events>
-						</InputField>
-						<UsualGroup name="ГруппаНастройкиТранспорта" id="161">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Настройки транспорта</v8:content>
+									<v8:content>Шапка</v8:content>
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ГруппаНастройкиТранспортаРасширеннаяПодсказка" id="162"/>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="104"/>
 							<ChildItems>
-								<UsualGroup name="СтраницаFTP" id="113">
+								<UsualGroup name="ЛеваяКолонкаШапки" id="117">
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="СтраницаFTPРасширеннаяПодсказка" id="114"/>
+									<ExtendedTooltip name="ЛеваяКолонкаШапкиРасширеннаяПодсказка" id="118"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаВертикальнаяГруппировка" id="125">
-											<Group>Vertical</Group>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ChildItemsWidth>LeftWide</ChildItemsWidth>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаВертикальнаяГруппировкаРасширеннаяПодсказка" id="126"/>
-											<ChildItems>
-												<UsualGroup name="ПараметрыFTPСоединения" id="157">
-													<Group>Vertical</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ChildItemsWidth>LeftWidest</ChildItemsWidth>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ПараметрыFTPСоединенияРасширеннаяПодсказка" id="158"/>
-													<ChildItems>
-														<InputField name="FTPСоединениеПуть" id="25">
-															<DataPath>Объект.FTPСоединениеПуть</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<MarkRequiredComplete>true</MarkRequiredComplete>
-															<AutoEditMode>true</AutoEditMode>
-															<AutoMarkIncomplete>true</AutoMarkIncomplete>
-															<ContextMenu name="FTPСоединениеПутьКонтекстноеМеню" id="26"/>
-															<ExtendedTooltip name="FTPСоединениеПутьРасширеннаяПодсказка" id="77"/>
-														</InputField>
-														<InputField name="FTPСоединениеПорт" id="27">
-															<DataPath>Объект.FTPСоединениеПорт</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<MarkRequiredComplete>true</MarkRequiredComplete>
-															<AutoEditMode>true</AutoEditMode>
-															<EditFormat>
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>ЧГ=0</v8:content>
-																</v8:item>
-															</EditFormat>
-															<AutoMarkIncomplete>true</AutoMarkIncomplete>
-															<ContextMenu name="FTPСоединениеПортКонтекстноеМеню" id="28"/>
-															<ExtendedTooltip name="FTPСоединениеПортРасширеннаяПодсказка" id="78"/>
-														</InputField>
-													</ChildItems>
-												</UsualGroup>
-												<UsualGroup name="ПараметрыАутентификацииFTPСоединения" id="159">
-													<Group>Vertical</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ChildItemsWidth>Equal</ChildItemsWidth>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ПараметрыАутентификацииFTPСоединенияРасширеннаяПодсказка" id="160"/>
-													<ChildItems>
-														<InputField name="FTPСоединениеПользователь" id="30">
-															<DataPath>Объект.FTPСоединениеПользователь</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<ContextMenu name="FTPСоединениеПользовательКонтекстноеМеню" id="31"/>
-															<ExtendedTooltip name="FTPСоединениеПользовательРасширеннаяПодсказка" id="80"/>
-														</InputField>
-														<InputField name="FTPСоединениеПароль" id="32">
-															<DataPath>Пароль</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<PasswordMode>true</PasswordMode>
-															<ContextMenu name="FTPСоединениеПарольКонтекстноеМеню" id="33"/>
-															<ExtendedTooltip name="FTPСоединениеПарольРасширеннаяПодсказка" id="81"/>
-															<Events>
-																<Event name="OnChange">FTPСоединениеПарольПриИзменении</Event>
-															</Events>
-														</InputField>
-													</ChildItems>
-												</UsualGroup>
-											</ChildItems>
-										</UsualGroup>
-										<InputField name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщения" id="34">
-											<DataPath>Объект.FTPСоединениеМаксимальныйДопустимыйРазмерСообщения</DataPath>
+										<Pages name="СтраницыПоВидамТранспорта" id="111">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Максимальный размер файла, КБт</v8:content>
+													<v8:content>Страницы по видам транспорта</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ChoiceButton>true</ChoiceButton>
-											<ContextMenu name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияКонтекстноеМеню" id="35"/>
-											<ExtendedTooltip name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияРасширеннаяПодсказка" id="82"/>
-										</InputField>
-										<CheckBoxField name="FTPСоединениеПассивноеСоединение" id="36">
-											<DataPath>Объект.FTPСоединениеПассивноеСоединение</DataPath>
-											<TitleLocation>Right</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ContextMenu name="FTPСоединениеПассивноеСоединениеКонтекстноеМеню" id="37"/>
-											<ExtendedTooltip name="FTPСоединениеПассивноеСоединениеРасширеннаяПодсказка" id="83"/>
-										</CheckBoxField>
-										<Button name="ПроверитьПодключениеFTP" id="38">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПроверитьПодключениеFTP</CommandName>
-											<ExtendedTooltip name="ПроверитьПодключениеFTPРасширеннаяПодсказка" id="84"/>
-										</Button>
+											<ToolTipRepresentation>None</ToolTipRepresentation>
+											<PagesRepresentation>None</PagesRepresentation>
+											<ExtendedTooltip name="СтраницыПоВидамТранспортаРасширеннаяПодсказка" id="112"/>
+											<ChildItems>
+												<Page name="СтраницаFTP" id="113">
+													<Group>Vertical</Group>
+													<ShowTitle>false</ShowTitle>
+													<ScrollOnCompress>false</ScrollOnCompress>
+													<ExtendedTooltip name="СтраницаFTPРасширеннаяПодсказка" id="114"/>
+													<ChildItems>
+														<UsualGroup name="ГруппаВертикальнаяГруппировка" id="125">
+															<Group>Horizontal</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<ChildItemsWidth>LeftWide</ChildItemsWidth>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ГруппаВертикальнаяГруппировкаРасширеннаяПодсказка" id="126"/>
+															<ChildItems>
+																<UsualGroup name="ЛеваяКолонкаВертикальнойГруппировки" id="127">
+																	<Group>Vertical</Group>
+																	<Behavior>Usual</Behavior>
+																	<Representation>None</Representation>
+																	<United>false</United>
+																	<ShowTitle>false</ShowTitle>
+																	<ExtendedTooltip name="ЛеваяКолонкаВертикальнойГруппировкиРасширеннаяПодсказка" id="128"/>
+																	<ChildItems>
+																		<InputField name="FTPСоединениеПуть" id="25">
+																			<DataPath>Объект.FTPСоединениеПуть</DataPath>
+																			<MarkRequiredComplete>true</MarkRequiredComplete>
+																			<AutoMaxWidth>false</AutoMaxWidth>
+																			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+																			<ContextMenu name="FTPСоединениеПутьКонтекстноеМеню" id="26"/>
+																			<ExtendedTooltip name="FTPСоединениеПутьExtendedTooltip" id="77"/>
+																		</InputField>
+																		<InputField name="FTPСоединениеПользователь" id="30">
+																			<DataPath>Объект.FTPСоединениеПользователь</DataPath>
+																			<AutoMaxWidth>false</AutoMaxWidth>
+																			<ContextMenu name="FTPСоединениеПользовательКонтекстноеМеню" id="31"/>
+																			<ExtendedTooltip name="FTPСоединениеПользовательExtendedTooltip" id="80"/>
+																		</InputField>
+																	</ChildItems>
+																</UsualGroup>
+																<UsualGroup name="ПраваяКолонка" id="129">
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Правая колонка</v8:content>
+																		</v8:item>
+																	</Title>
+																	<Group>Vertical</Group>
+																	<Behavior>Usual</Behavior>
+																	<Representation>None</Representation>
+																	<United>false</United>
+																	<ShowTitle>false</ShowTitle>
+																	<ExtendedTooltip name="ПраваяКолонкаРасширеннаяПодсказка" id="130"/>
+																	<ChildItems>
+																		<InputField name="FTPСоединениеПорт" id="27">
+																			<DataPath>Объект.FTPСоединениеПорт</DataPath>
+																			<MarkRequiredComplete>true</MarkRequiredComplete>
+																			<HorizontalStretch>true</HorizontalStretch>
+																			<EditFormat>
+																				<v8:item>
+																					<v8:lang>ru</v8:lang>
+																					<v8:content>ЧГ=0</v8:content>
+																				</v8:item>
+																			</EditFormat>
+																			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+																			<ContextMenu name="FTPСоединениеПортКонтекстноеМеню" id="28"/>
+																			<ExtendedTooltip name="FTPСоединениеПортExtendedTooltip" id="78"/>
+																		</InputField>
+																		<InputField name="FTPСоединениеПароль" id="32">
+																			<DataPath>Пароль</DataPath>
+																			<PasswordMode>true</PasswordMode>
+																			<ContextMenu name="FTPСоединениеПарольКонтекстноеМеню" id="33"/>
+																			<ExtendedTooltip name="FTPСоединениеПарольExtendedTooltip" id="81"/>
+																			<Events>
+																				<Event name="OnChange">FTPСоединениеПарольПриИзменении</Event>
+																			</Events>
+																		</InputField>
+																	</ChildItems>
+																</UsualGroup>
+															</ChildItems>
+														</UsualGroup>
+														<UsualGroup name="ПараметрыFTPСоединения" id="121">
+															<Group>Horizontal</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<ChildItemsWidth>LeftWidest</ChildItemsWidth>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ПараметрыFTPСоединенияРасширеннаяПодсказка" id="122"/>
+														</UsualGroup>
+														<UsualGroup name="ПараметрыАутентификацииFTPСоединения" id="123">
+															<Group>Horizontal</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<ChildItemsWidth>Equal</ChildItemsWidth>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ПараметрыАутентификацииFTPСоединенияРасширеннаяПодсказка" id="124"/>
+														</UsualGroup>
+														<InputField name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщения" id="34">
+															<DataPath>Объект.FTPСоединениеМаксимальныйДопустимыйРазмерСообщения</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Максимальный размер файла, КБт</v8:content>
+																</v8:item>
+															</Title>
+															<ChoiceButton>true</ChoiceButton>
+															<ContextMenu name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияКонтекстноеМеню" id="35"/>
+															<ExtendedTooltip name="FTPСоединениеМаксимальныйДопустимыйРазмерСообщенияExtendedTooltip" id="82"/>
+														</InputField>
+														<CheckBoxField name="FTPСоединениеПассивноеСоединение" id="36">
+															<DataPath>Объект.FTPСоединениеПассивноеСоединение</DataPath>
+															<TitleLocation>Right</TitleLocation>
+															<ContextMenu name="FTPСоединениеПассивноеСоединениеКонтекстноеМеню" id="37"/>
+															<ExtendedTooltip name="FTPСоединениеПассивноеСоединениеExtendedTooltip" id="83"/>
+														</CheckBoxField>
+														<Button name="ПроверитьПодключениеFTP" id="38">
+															<Type>UsualButton</Type>
+															<CommandName>Form.Command.ПроверитьПодключениеFTP</CommandName>
+															<ExtendedTooltip name="ПроверитьПодключениеFTPExtendedTooltip" id="84"/>
+														</Button>
+													</ChildItems>
+												</Page>
+												<Page name="СтраницаFILE" id="115">
+													<Group>Vertical</Group>
+													<ShowTitle>false</ShowTitle>
+													<ScrollOnCompress>false</ScrollOnCompress>
+													<ExtendedTooltip name="СтраницаFILEРасширеннаяПодсказка" id="116"/>
+													<ChildItems>
+														<InputField name="FILEКаталогОбменаИнформацией" id="21">
+															<DataPath>Объект.FILEКаталогОбменаИнформацией</DataPath>
+															<ChoiceButton>true</ChoiceButton>
+															<ContextMenu name="FILEКаталогОбменаИнформациейКонтекстноеМеню" id="22"/>
+															<ExtendedTooltip name="FILEКаталогОбменаИнформациейExtendedTooltip" id="73"/>
+															<Events>
+																<Event name="StartChoice">FILEКаталогОбменаИнформациейНачалоВыбора</Event>
+															</Events>
+														</InputField>
+														<Button name="ПроверитьПодключениеFILE" id="39">
+															<Type>UsualButton</Type>
+															<CommandName>Form.Command.ПроверитьПодключениеFILE</CommandName>
+															<ExtendedTooltip name="ПроверитьПодключениеFILEExtendedTooltip" id="74"/>
+														</Button>
+													</ChildItems>
+												</Page>
+											</ChildItems>
+										</Pages>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="СтраницаFILE" id="115">
+								<UsualGroup name="ПраваяКолонкаШапки" id="119">
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="СтраницаFILEРасширеннаяПодсказка" id="116"/>
+									<ExtendedTooltip name="ПраваяКолонкаШапкиРасширеннаяПодсказка" id="120"/>
 									<ChildItems>
-										<InputField name="FILEКаталогОбменаИнформацией" id="21">
-											<DataPath>Объект.FILEКаталогОбменаИнформацией</DataPath>
-											<EditMode>EnterOnInput</EditMode>
-											<MarkRequiredComplete>true</MarkRequiredComplete>
-											<AutoEditMode>true</AutoEditMode>
-											<ChoiceButton>true</ChoiceButton>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="FILEКаталогОбменаИнформациейКонтекстноеМеню" id="22"/>
-											<ExtendedTooltip name="FILEКаталогОбменаИнформациейРасширеннаяПодсказка" id="73"/>
-											<Events>
-												<Event name="StartChoice">FILEКаталогОбменаИнформациейНачалоВыбора</Event>
-											</Events>
+										<InputField name="КоличествоЭлементовВТранзакции" id="50">
+											<DataPath>Объект.КоличествоЭлементовВТранзакции</DataPath>
+											<ContextMenu name="КоличествоЭлементовВТранзакцииКонтекстноеМеню" id="51"/>
+											<ExtendedTooltip name="КоличествоЭлементовВТранзакцииExtendedTooltip" id="63"/>
 										</InputField>
-										<Button name="ПроверитьПодключениеFILE" id="39">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПроверитьПодключениеFILE</CommandName>
-											<ExtendedTooltip name="ПроверитьПодключениеFILEРасширеннаяПодсказка" id="74"/>
+										<CheckBoxField name="УдалятьУспешноЗагруженныеФайлы" id="13">
+											<DataPath>Объект.УдалятьУспешноЗагруженныеФайлы</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="УдалятьУспешноЗагруженныеФайлыКонтекстноеМеню" id="14"/>
+											<ExtendedTooltip name="УдалятьУспешноЗагруженныеФайлыExtendedTooltip" id="64"/>
+										</CheckBoxField>
+										<CheckBoxField name="ЗаменятьДанныеПриПовторнойЗагрузке" id="15">
+											<DataPath>Объект.ЗаменятьДанныеПриПовторнойЗагрузке</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ЗаменятьДанныеПриПовторнойЗагрузкеКонтекстноеМеню" id="16"/>
+											<ExtendedTooltip name="ЗаменятьДанныеПриПовторнойЗагрузкеExtendedTooltip" id="65"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИспользоватьНеСтандартныйАлгоритм" id="40">
+											<DataPath>Объект.ИспользоватьНестандартныйАлгоритм</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ИспользоватьНеСтандартныйАлгоритмКонтекстноеМеню" id="41"/>
+											<ExtendedTooltip name="ИспользоватьНеСтандартныйАлгоритмExtendedTooltip" id="66"/>
+											<Events>
+												<Event name="OnChange">ИспользоватьНеСтандартныйАлгоритмПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<UsualGroup name="ГруппаВнешняяОбработка" id="135">
+											<Visible>false</Visible>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаВнешняяОбработкаРасширеннаяПодсказка" id="136"/>
+											<ChildItems>
+												<InputField name="ВнешняяОбработка" id="137">
+													<DataPath>Объект.ВнешняяОбработка</DataPath>
+													<ToolTipRepresentation>Button</ToolTipRepresentation>
+													<ContextMenu name="ВнешняяОбработкаКонтекстноеМеню" id="138"/>
+													<ExtendedTooltip name="ВнешняяОбработкаРасширеннаяПодсказка" id="139"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<CheckBoxField name="ИспользоватьРегламентноеЗадание" id="55">
+											<DataPath>Объект.ИспользоватьРегламентноеЗадание</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ИспользоватьРегламентноеЗаданиеКонтекстноеМеню" id="56"/>
+											<ExtendedTooltip name="ИспользоватьРегламентноеЗаданиеExtendedTooltip" id="68"/>
+											<Events>
+												<Event name="OnChange">ИспользоватьРегламентноеЗаданиеПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<Button name="НастроитьРасписаниеРегламентногоЗадания" id="57">
+											<Type>Hyperlink</Type>
+											<CommandName>Form.Command.НастроитьРасписаниеРегламентногоЗадания</CommandName>
+											<ExtendedTooltip name="НастроитьРасписаниеРегламентногоЗаданияExtendedTooltip" id="69"/>
 										</Button>
 									</ChildItems>
 								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ПраваяКолонкаШапки" id="119">
+				</Page>
+				<Page name="СтраницаАлгоритмы" id="42">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Настройки загрузки</v8:content>
+							<v8:content>Алгоритм</v8:content>
 						</v8:item>
 					</Title>
-					<TitleFont ref="style:TextLevel2" kind="StyleItem"/>
 					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="ПраваяКолонкаШапкиРасширеннаяПодсказка" id="120"/>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаАлгоритмыExtendedTooltip" id="85"/>
 					<ChildItems>
-						<InputField name="КоличествоЭлементовВТранзакции" id="50">
-							<DataPath>Объект.КоличествоЭлементовВТранзакции</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="КоличествоЭлементовВТранзакцииКонтекстноеМеню" id="51"/>
-							<ExtendedTooltip name="КоличествоЭлементовВТранзакцииРасширеннаяПодсказка" id="63"/>
-						</InputField>
-						<CheckBoxField name="УдалятьУспешноЗагруженныеФайлы" id="13">
-							<DataPath>Объект.УдалятьУспешноЗагруженныеФайлы</DataPath>
-							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="УдалятьУспешноЗагруженныеФайлыКонтекстноеМеню" id="14"/>
-							<ExtendedTooltip name="УдалятьУспешноЗагруженныеФайлыРасширеннаяПодсказка" id="64"/>
-						</CheckBoxField>
-						<CheckBoxField name="ЗаменятьДанныеПриПовторнойЗагрузке" id="15">
-							<DataPath>Объект.ЗаменятьДанныеПриПовторнойЗагрузке</DataPath>
-							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="ЗаменятьДанныеПриПовторнойЗагрузкеКонтекстноеМеню" id="16"/>
-							<ExtendedTooltip name="ЗаменятьДанныеПриПовторнойЗагрузкеРасширеннаяПодсказка" id="65"/>
-						</CheckBoxField>
-						<CheckBoxField name="ИспользоватьНеСтандартныйАлгоритм" id="40">
-							<DataPath>Объект.ИспользоватьНестандартныйАлгоритм</DataPath>
-							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<CheckBoxType>Switcher</CheckBoxType>
-							<ContextMenu name="ИспользоватьНеСтандартныйАлгоритмКонтекстноеМеню" id="41"/>
-							<ExtendedTooltip name="ИспользоватьНеСтандартныйАлгоритмРасширеннаяПодсказка" id="66"/>
-							<Events>
-								<Event name="OnChange">ИспользоватьНеСтандартныйАлгоритмПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<UsualGroup name="ГруппаВнешняяОбработка" id="135">
-							<Visible>false</Visible>
-							<Group>Horizontal</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаВнешняяОбработкаРасширеннаяПодсказка" id="136"/>
-							<ChildItems>
-								<InputField name="ВнешняяОбработка" id="137">
-									<DataPath>Объект.ВнешняяОбработка</DataPath>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<MarkRequiredComplete>true</MarkRequiredComplete>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ВнешняяОбработкаКонтекстноеМеню" id="138"/>
-									<ExtendedTooltip name="ВнешняяОбработкаРасширеннаяПодсказка" id="139"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<CheckBoxField name="ИспользоватьРегламентноеЗадание" id="55">
-							<DataPath>Объект.ИспользоватьРегламентноеЗадание</DataPath>
-							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<CheckBoxType>Switcher</CheckBoxType>
-							<ContextMenu name="ИспользоватьРегламентноеЗаданиеКонтекстноеМеню" id="56"/>
-							<ExtendedTooltip name="ИспользоватьРегламентноеЗаданиеРасширеннаяПодсказка" id="68"/>
-							<Events>
-								<Event name="OnChange">ИспользоватьРегламентноеЗаданиеПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<Button name="НастроитьРасписаниеРегламентногоЗадания" id="57">
-							<Type>Hyperlink</Type>
-							<CommandName>Form.Command.НастроитьРасписаниеРегламентногоЗадания</CommandName>
-							<ExtendedTooltip name="НастроитьРасписаниеРегламентногоЗаданияРасширеннаяПодсказка" id="69"/>
-						</Button>
+						<TextDocumentField name="АлгоритмИсполнения" id="48">
+							<DataPath>Объект.АлгоритмИсполнения</DataPath>
+							<ContextMenu name="АлгоритмИсполненияКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="АлгоритмИсполненияExtendedTooltip" id="86"/>
+						</TextDocumentField>
 					</ChildItems>
-				</UsualGroup>
+				</Page>
 			</ChildItems>
-		</UsualGroup>
+		</Pages>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -522,6 +537,15 @@
 				<Command>CommonCommand.СозданиеСвязанныхОбъектов</Command>
 				<Type>Auto</Type>
 				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>
 					<xr:Common>false</xr:Common>

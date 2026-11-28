@@ -545,14 +545,6 @@
 				</dcscor:item>
 			</appearance>
 		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-			<field>ДвижениеЧекаВОткрытойСмене</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>СпособОплаты</dataPath>
-			<field>СпособОплаты</field>
-		</field>
 		<item xsi:type="DataSetQuery">
 			<name>ДенежныеСредстваВКассахККМ</name>
 			<field xsi:type="DataSetFieldField">
@@ -815,10 +807,6 @@
 						<v8:content>Внесение вал</v8:content>
 					</v8:item>
 				</title>
-			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-				<field>ДвижениеЧекаВОткрытойСмене</field>
 			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
@@ -1261,10 +1249,6 @@
 				<dataPath>ДоговорКонтрагента</dataPath>
 				<field>ДоговорКонтрагента</field>
 			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>СпособОплаты</dataPath>
-				<field>СпособОплаты</field>
-			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ОплатаПлатежнымиКартамиОбороты.Организация КАК Организация,
@@ -1304,62 +1288,11 @@
 	0 КАК ВнесениеВал,
 	0 КАК ВыемкаВал
 ИЗ
-	РегистрНакопления.ОплатаПлатежнымиКартами.Обороты(,, Авто, ЭквайринговыйТерминал.Касса
-		ССЫЛКА Справочник.КассыККМ) КАК ОплатаПлатежнымиКартамиОбороты
+	РегистрНакопления.ОплатаПлатежнымиКартами.Обороты(, , Авто, ЭквайринговыйТерминал.Касса ССЫЛКА Справочник.КассыККМ) КАК ОплатаПлатежнымиКартамиОбороты
 ГДЕ
-	ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат
-
-ОБЪЕДИНИТЬ ВСЕ
-
-ВЫБРАТЬ
-	ОплатаСБПОбороты.Организация,
-	ОплатаСБПОбороты.Регистратор.КассаККМ,
-	БанковскиеСчета.ВалютаДенежныхСредств,
-	ЗНАЧЕНИЕ(Справочник.ДоговорыКонтрагентов.ПустаяСсылка),
-	ОплатаСБПОбороты.Регистратор,
-	ОплатаСБПОбороты.ПериодСекунда,
-	ОплатаСБПОбороты.ПериодМинута,
-	ОплатаСБПОбороты.ПериодЧас,
-	ОплатаСБПОбороты.ПериодДень,
-	ОплатаСБПОбороты.ПериодНеделя,
-	ОплатаСБПОбороты.ПериодДекада,
-	ОплатаСБПОбороты.ПериодМесяц,
-	ОплатаСБПОбороты.ПериодКвартал,
-	ОплатаСБПОбороты.ПериодПолугодие,
-	ОплатаСБПОбороты.ПериодГод,
-	"",
-	"",
-	СпособыОплаты.Эквайрер,
-	ОплатаСБПОбороты.СуммаОборот,
-	ОплатаСБПОбороты.СуммаОборот,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0
-ИЗ
-	РегистрНакопления.ОплатаСБП.Обороты(,, Авто,) КАК ОплатаСБПОбороты
-		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.СпособыОплаты КАК СпособыОплаты
-			ЛЕВОЕ СОЕДИНЕНИЕ Справочник.БанковскиеСчета КАК БанковскиеСчета
-			ПО СпособыОплаты.БанковскийСчетЭквайринг = БанковскиеСчета.Ссылка
-		ПО ОплатаСБПОбороты.СпособОплаты = СпособыОплаты.Ссылка
-ГДЕ
-	ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
-	ИЛИ ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
-	ИЛИ ОплатаСБПОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат</query>
+	(ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ОтчетОРозничныхПродажах
+			ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМ
+			ИЛИ ОплатаПлатежнымиКартамиОбороты.Регистратор ССЫЛКА Документ.ЧекККМВозврат)</query>
 		</item>
 		<item xsi:type="DataSetQuery">
 			<name>ДенежныеСредстваВКассахККМОстатки</name>
@@ -1644,10 +1577,6 @@
 					</v8:item>
 				</title>
 			</field>
-			<field xsi:type="DataSetFieldField">
-				<dataPath>ДвижениеЧекаВОткрытойСмене</dataPath>
-				<field>ДвижениеЧекаВОткрытойСмене</field>
-			</field>
 			<dataSource>ИсточникДанных1</dataSource>
 			<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ДенежныеСредстваВКассахККМОстаткиИОбороты.Организация КАК Организация,
@@ -1684,8 +1613,7 @@
 	0 КАК ВыемкаВал,
 	ДенежныеСредстваВКассахККМОстаткиИОбороты.СуммаВалКонечныйОстаток КАК СуммаВалКонечныйОстаток
 ИЗ
-	РегистрНакопления.ДенежныеСредстваВКассахККМ.ОстаткиИОбороты(,, Авто, ДвиженияИГраницыПериода,) КАК
-		ДенежныеСредстваВКассахККМОстаткиИОбороты</query>
+	РегистрНакопления.ДенежныеСредстваВКассахККМ.ОстаткиИОбороты(, , Авто, Движения, ) КАК ДенежныеСредстваВКассахККМОстаткиИОбороты</query>
 		</item>
 	</dataSet>
 	<totalField>
@@ -2085,7 +2013,7 @@
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>828973f5-1f09-4ffc-80cd-9eb1ebc74adf</dcsset:userSettingID>
 				</dcscor:item>
@@ -2340,7 +2268,7 @@
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>a0875e0f-ecd3-4ad3-88db-8917aaf97915</dcsset:userSettingID>
 				</dcscor:item>
@@ -2630,7 +2558,7 @@
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>024ef994-70da-4032-a0dc-abb5a695658d</dcsset:userSettingID>
 				</dcscor:item>
@@ -2850,7 +2778,7 @@
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>МакетОформления</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">Основной</dcscor:value>
+					<dcscor:value xsi:type="xs:string">ОформлениеОтчетовБежевый</dcscor:value>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">

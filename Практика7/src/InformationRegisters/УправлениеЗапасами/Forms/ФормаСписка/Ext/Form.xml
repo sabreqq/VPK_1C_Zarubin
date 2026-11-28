@@ -3,7 +3,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаИзменитьФорму" id="35">
@@ -25,11 +24,11 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -43,7 +42,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -59,7 +57,9 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="14"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="15">
 				<AdditionSource>
@@ -89,8 +89,6 @@
 				<LabelField name="Номенклатура" id="4">
 					<DataPath>Список.Номенклатура</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="НоменклатураКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="25"/>
@@ -98,43 +96,9 @@
 				<LabelField name="Характеристика" id="6">
 					<DataPath>Список.Характеристика</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="7"/>
 					<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="26"/>
-				</LabelField>
-				<LabelField name="МинимальныйУровеньЗапаса" id="8">
-					<DataPath>Список.МинимальныйУровеньЗапаса</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Минимальный уровень</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>12</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ContextMenu name="МинимальныйУровеньЗапасаКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="МинимальныйУровеньЗапасаРасширеннаяПодсказка" id="27"/>
-				</LabelField>
-				<LabelField name="МаксимальныйУровеньЗапаса" id="10">
-					<DataPath>Список.МаксимальныйУровеньЗапаса</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Максимальный уровень</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>12</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ContextMenu name="МаксимальныйУровеньЗапасаКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="МаксимальныйУровеньЗапасаРасширеннаяПодсказка" id="28"/>
 				</LabelField>
 				<ColumnGroup name="УровеньЗапаса" id="33">
 					<Title>
@@ -144,26 +108,51 @@
 						</v8:item>
 					</Title>
 					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ShowInHeader>true</ShowInHeader>
 					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
 					<ExtendedTooltip name="УровеньЗапасаРасширеннаяПодсказка" id="34"/>
+					<ChildItems>
+						<LabelField name="МинимальныйУровеньЗапаса" id="8">
+							<DataPath>Список.МинимальныйУровеньЗапаса</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Минимальный</v8:content>
+								</v8:item>
+							</Title>
+							<Width>12</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="МинимальныйУровеньЗапасаКонтекстноеМеню" id="9"/>
+							<ExtendedTooltip name="МинимальныйУровеньЗапасаРасширеннаяПодсказка" id="27"/>
+						</LabelField>
+						<LabelField name="МаксимальныйУровеньЗапаса" id="10">
+							<DataPath>Список.МаксимальныйУровеньЗапаса</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Максимальный</v8:content>
+								</v8:item>
+							</Title>
+							<Width>12</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="МаксимальныйУровеньЗапасаКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="МаксимальныйУровеньЗапасаРасширеннаяПодсказка" id="28"/>
+						</LabelField>
+					</ChildItems>
 				</ColumnGroup>
 				<LabelField name="Организация" id="12">
 					<DataPath>Список.Организация</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="13"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="24"/>
 				</LabelField>
 				<LabelField name="Склад" id="39">
 					<DataPath>Список.Склад</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СкладКонтекстноеМеню" id="40"/>
 					<ExtendedTooltip name="СкладРасширеннаяПодсказка" id="41"/>
 				</LabelField>

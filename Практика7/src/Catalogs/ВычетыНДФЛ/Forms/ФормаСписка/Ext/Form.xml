@@ -10,11 +10,11 @@
 			<xr:Value xsi:type="xs:string">СписокКоманднаяПанель</xr:Value>
 		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
@@ -28,7 +28,9 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -44,8 +46,10 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="8"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="8"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="11">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -74,10 +78,8 @@
 				<LabelField name="Код" id="6">
 					<DataPath>Список.Code</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="9"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="9"/>
 				</LabelField>
 				<LabelField name="Наименование" id="4">
 					<DataPath>Список.ПолноеНаименование</DataPath>
@@ -87,53 +89,58 @@
 							<v8:content>Наименование</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="10"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="10"/>
 				</LabelField>
-				<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2016Года" id="22">
-					<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2016Года</DataPath>
+				<ColumnGroup name="КодыПрименяемыеВНалоговойОтчетности" id="20">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>с 2016 года</v8:content>
+							<v8:content>Представление в налоговой отчетности</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>10</Width>
-					<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2016ГодаКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2016ГодаРасширеннаяПодсказка" id="24"/>
-				</LabelField>
-				<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2015Года" id="25">
-					<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2015Года</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>в 2015 году</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>10</Width>
-					<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2015ГодаКонтекстноеМеню" id="26"/>
-					<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2015ГодаРасширеннаяПодсказка" id="27"/>
-				</LabelField>
-				<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2011Года" id="28">
-					<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2011Года</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>с 2011 по 2014  год</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>14</Width>
-					<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2011ГодаКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2011ГодаРасширеннаяПодсказка" id="30"/>
-				</LabelField>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="КодыПрименяемыеВНалоговойОтчетностиРасширеннаяПодсказка" id="21"/>
+					<ChildItems>
+						<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2016Года" id="22">
+							<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2016Года</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>с 2016 года</v8:content>
+								</v8:item>
+							</Title>
+							<Width>10</Width>
+							<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2016ГодаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2016ГодаРасширеннаяПодсказка" id="24"/>
+						</LabelField>
+						<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2015Года" id="25">
+							<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2015Года</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>за 2015 год</v8:content>
+								</v8:item>
+							</Title>
+							<Width>10</Width>
+							<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2015ГодаКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2015ГодаРасширеннаяПодсказка" id="27"/>
+						</LabelField>
+						<LabelField name="КодПрименяемыйВНалоговойОтчетностиС2011Года" id="28">
+							<DataPath>Список.КодПрименяемыйВНалоговойОтчетностиС2011Года</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>с 2011 по 2014  год</v8:content>
+								</v8:item>
+							</Title>
+							<Width>14</Width>
+							<ContextMenu name="КодПрименяемыйВНалоговойОтчетностиС2011ГодаКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="КодПрименяемыйВНалоговойОтчетностиС2011ГодаРасширеннаяПодсказка" id="30"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
 			</ChildItems>
 		</Table>
 	</ChildItems>

@@ -9,26 +9,11 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<ShowTitle>false</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаПеренестиВГрафик" id="51">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<Width>8</Width>
-				<Height>1</Height>
-				<HorizontalStretch>true</HorizontalStretch>
-				<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-				<CommandName>Form.Command.ПеренестиВШаблон</CommandName>
-				<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаПеренестиВГрафикРасширеннаяПодсказка" id="52"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -84,7 +69,7 @@
 											<v8:content>Период</v8:content>
 										</v8:item>
 									</Title>
-									<Group>Vertical</Group>
+									<Group>HorizontalIfPossible</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
@@ -95,11 +80,9 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Начало рабочего дня</v8:content>
+													<v8:content>Рабочий день с</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<SpinButton>true</SpinButton>
 											<EditFormat>
 												<v8:item>
@@ -118,11 +101,9 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Окончание рабочего дня</v8:content>
+													<v8:content>по</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<MultiLine>false</MultiLine>
 											<SpinButton>true</SpinButton>
 											<EditFormat>
@@ -156,9 +137,7 @@
 										<InputField name="ЧасовРаботы" id="68">
 											<DataPath>ЧасовРаботыСУчетомПерерывов</DataPath>
 											<DefaultItem>true</DefaultItem>
-											<HorizontalAlign>Right</HorizontalAlign>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
 											<DropListButton>false</DropListButton>
 											<ChoiceButton>false</ChoiceButton>
 											<SpinButton>true</SpinButton>
@@ -176,13 +155,10 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Перерывы (часов)</v8:content>
+													<v8:content>Перерывы(часов)</v8:content>
 												</v8:item>
 											</Title>
 											<ToolTipRepresentation>Button</ToolTipRepresentation>
-											<HorizontalAlign>Right</HorizontalAlign>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<ChoiceButton>false</ChoiceButton>
 											<SpinButton>true</SpinButton>
 											<ContextMenu name="ВремяПерерывовКонтекстноеМеню" id="43"/>
@@ -206,6 +182,34 @@
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
+				<UsualGroup name="ГруппаТекстОшибки" id="74">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<United>false</United>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаТекстОшибкиРасширеннаяПодсказка" id="75"/>
+					<ChildItems>
+						<InputField name="ТекстОшибки" id="71">
+							<DataPath>ТекстОшибки</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<MultiLine>true</MultiLine>
+							<TextEdit>false</TextEdit>
+							<TextColor>style:SpecialTextColor</TextColor>
+							<BackColor>style:FormBackColor</BackColor>
+							<BorderColor>style:FormBackColor</BorderColor>
+							<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="73"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
 				<UsualGroup name="ГруппаПерерывы" id="31">
 					<Title>
 						<v8:item>
@@ -223,9 +227,7 @@
 						<Table name="Перерывы" id="9">
 							<Representation>List</Representation>
 							<HeightInTableRows>5</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
-							<HorizontalScrollBar>DontUse</HorizontalScrollBar>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoAddIncomplete>false</AutoAddIncomplete>
 							<EnableStartDrag>true</EnableStartDrag>
@@ -317,9 +319,6 @@
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<AutoWidthInTable>None</AutoWidthInTable>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>false</HorizontalStretch>
 									<SpinButton>true</SpinButton>
 									<Format>
 										<v8:item>
@@ -344,14 +343,11 @@
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Конец перерыва</v8:content>
+											<v8:content>Окончание перерыва</v8:content>
 										</v8:item>
 									</Title>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<AutoWidthInTable>None</AutoWidthInTable>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>false</HorizontalStretch>
 									<SpinButton>true</SpinButton>
 									<Format>
 										<v8:item>
@@ -371,10 +367,67 @@
 										<Event name="OnChange">ПерерывыВремяОкончанияПриИзменении</Event>
 									</Events>
 								</InputField>
+								<InputField name="ПерерывыДлительность" id="28">
+									<DataPath>Перерывы.Длительность</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<ContextMenu name="ПерерывыДлительностьКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="ПерерывыДлительностьРасширеннаяПодсказка" id="30"/>
+								</InputField>
 							</ChildItems>
 						</Table>
 					</ChildItems>
 				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаШапка" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="59"/>
+			<ChildItems>
+				<CommandBar name="ГруппаКоманднаяПанель" id="53">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Командная панель</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalLocation>Right</HorizontalLocation>
+					<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="54"/>
+					<ChildItems>
+						<Button name="ФормаПеренестиВГрафик" id="51">
+							<Type>CommandBarButton</Type>
+							<Width>8</Width>
+							<Height>1</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+							<CommandName>Form.Command.ПеренестиВШаблон</CommandName>
+							<BackColor>style:ФонАктивногоЗначенияОтбора</BackColor>
+							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ExtendedTooltip name="ФормаПеренестиВГрафикРасширеннаяПодсказка" id="52"/>
+						</Button>
+						<Button name="ФормаЗакрыть" id="80">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.Close</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Отмена</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="81"/>
+						</Button>
+					</ChildItems>
+				</CommandBar>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -632,7 +685,6 @@
 			</ToolTip>
 			<Action>ПеренестиВСправочник</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

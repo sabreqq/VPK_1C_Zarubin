@@ -3,28 +3,11 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаЗагрузить" id="201">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Загрузить</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Далее</v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаЗагрузитьРасширеннаяПодсказка" id="202"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -76,46 +59,39 @@
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="ПредложениеПеретащитьРасширеннаяПодсказка" id="6"/>
 									<ChildItems>
-										<UsualGroup name="Группа1" id="354">
-											<Group>Vertical</Group>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ShowAsCard>true</ShowAsCard>
-											<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="355"/>
-											<ChildItems>
-												<PictureDecoration name="ПредложениеПеретащитьИзображение" id="9">
-													<HorizontalStretch>true</HorizontalStretch>
-													<VerticalStretch>true</VerticalStretch>
-													<Font ref="style:TitleLevel2" kind="StyleItem"/>
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Предложение перетащить изображение</v8:content>
-														</v8:item>
-													</Title>
-													<Hyperlink>true</Hyperlink>
-													<NonselectedPictureText>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Перетащите файлы сюда
+										<PictureDecoration name="ПредложениеПеретащитьИзображение" id="9">
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>true</VerticalStretch>
+											<TextColor>#999999</TextColor>
+											<Font ref="style:NormalTextFont" height="16" kind="StyleItem"/>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Предложение перетащить изображение</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<NonselectedPictureText>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Перетащите файлы сюда
 или
 выберите с диска</v8:content>
-														</v8:item>
-													</NonselectedPictureText>
-													<EnableDrag>true</EnableDrag>
-													<Border width="1">
-														<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
-													</Border>
-													<ContextMenu name="ПредложениеПеретащитьИзображениеКонтекстноеМеню" id="10"/>
-													<ExtendedTooltip name="ПредложениеПеретащитьИзображениеРасширеннаяПодсказка" id="11"/>
-													<Events>
-														<Event name="DragCheck">ПредложениеПеретащитьИзображениеПроверкаПеретаскивания</Event>
-														<Event name="Drag">ПредложениеПеретащитьИзображениеПеретаскивание</Event>
-														<Event name="Click">ПредложениеПеретащитьИзображениеНажатие</Event>
-													</Events>
-												</PictureDecoration>
-											</ChildItems>
-										</UsualGroup>
+												</v8:item>
+											</NonselectedPictureText>
+											<EnableDrag>true</EnableDrag>
+											<Border width="1">
+												<v8ui:style xsi:type="v8ui:ControlBorderType">Single</v8ui:style>
+											</Border>
+											<PictureColor>#999999</PictureColor>
+											<ContextMenu name="ПредложениеПеретащитьИзображениеКонтекстноеМеню" id="10"/>
+											<ExtendedTooltip name="ПредложениеПеретащитьИзображениеРасширеннаяПодсказка" id="11"/>
+											<Events>
+												<Event name="DragCheck">ПредложениеПеретащитьИзображениеПроверкаПеретаскивания</Event>
+												<Event name="Drag">ПредложениеПеретащитьИзображениеПеретаскивание</Event>
+												<Event name="Click">ПредложениеПеретащитьИзображениеНажатие</Event>
+											</Events>
+										</PictureDecoration>
 										<UsualGroup name="ГруппаПодсказка" id="308">
 											<Title>
 												<v8:item>
@@ -130,12 +106,11 @@
 												</v8:item>
 											</ToolTip>
 											<Group>AlwaysHorizontal</Group>
-											<Behavior>Usual</Behavior>
+											<Behavior>Collapsible</Behavior>
 											<Collapsed>true</Collapsed>
 											<ControlRepresentation>Button</ControlRepresentation>
 											<Representation>WeakSeparation</Representation>
 											<ShowLeftMargin>false</ShowLeftMargin>
-											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаПодсказкаРасширеннаяПодсказка" id="309"/>
 											<ChildItems>
 												<LabelDecoration name="ДекорацияПодсказкаOzon" id="310">
@@ -193,7 +168,7 @@
 											<Type>UsualButton</Type>
 											<Visible>false</Visible>
 											<Representation>PictureAndText</Representation>
-											<CommandName>Form.Command.ДобавитьВСписок</CommandName>
+											<CommandName>Form.Item.Файлы.StandardCommand.Add</CommandName>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -205,7 +180,6 @@
 										<Table name="Файлы" id="16">
 											<Representation>List</Representation>
 											<ReadOnly>true</ReadOnly>
-											<SelectionMode>SingleRow</SelectionMode>
 											<RowSelectionMode>Row</RowSelectionMode>
 											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 											<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -222,6 +196,8 @@
 												<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 												<ExcludedCommand>EndEdit</ExcludedCommand>
 												<ExcludedCommand>OutputList</ExcludedCommand>
+												<ExcludedCommand>SelectAll</ExcludedCommand>
+												<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 											</CommandSet>
 											<RowFilter xsi:nil="true"/>
 											<ContextMenu name="ФайлыКонтекстноеМеню" id="17"/>
@@ -261,7 +237,6 @@
 											<ChildItems>
 												<InputField name="ФайлыНаименование" id="29">
 													<DataPath>Файлы.Наименование</DataPath>
-													<ReadOnly>true</ReadOnly>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
 													<ContextMenu name="ФайлыНаименованиеКонтекстноеМеню" id="30"/>
@@ -269,7 +244,6 @@
 												</InputField>
 												<InputField name="ФайлыОписание" id="47">
 													<DataPath>Файлы.Описание</DataPath>
-													<ReadOnly>true</ReadOnly>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
 													<ContextMenu name="ФайлыОписаниеКонтекстноеМеню" id="48"/>
@@ -372,7 +346,6 @@
 															<ChildItems>
 																<InputField name="ЗагружаемыеФайлыOzonТекстЗаголовка" id="305">
 																	<DataPath>ЗагружаемыеФайлыOzon.ТекстЗаголовка</DataPath>
-																	<ReadOnly>true</ReadOnly>
 																	<EditMode>EnterOnInput</EditMode>
 																	<AutoEditMode>true</AutoEditMode>
 																	<ContextMenu name="ЗагружаемыеФайлыOzonТекстЗаголовкаКонтекстноеМеню" id="306"/>
@@ -389,7 +362,6 @@
 																	<ChildItems>
 																		<InputField name="ЗагружаемыеФайлыOzonОписание1" id="293">
 																			<DataPath>ЗагружаемыеФайлыOzon.Описание1</DataPath>
-																			<ReadOnly>true</ReadOnly>
 																			<EditMode>EnterOnInput</EditMode>
 																			<AutoEditMode>true</AutoEditMode>
 																			<ContextMenu name="ЗагружаемыеФайлыOzonОписание1КонтекстноеМеню" id="294"/>
@@ -397,7 +369,6 @@
 																		</InputField>
 																		<InputField name="ЗагружаемыеФайлыOzonОписание2" id="296">
 																			<DataPath>ЗагружаемыеФайлыOzon.Описание2</DataPath>
-																			<ReadOnly>true</ReadOnly>
 																			<EditMode>EnterOnInput</EditMode>
 																			<AutoEditMode>true</AutoEditMode>
 																			<ContextMenu name="ЗагружаемыеФайлыOzonОписание2КонтекстноеМеню" id="297"/>
@@ -416,7 +387,6 @@
 																	<ChildItems>
 																		<InputField name="ЗагружаемыеФайлыOzonДокумент" id="287">
 																			<DataPath>ЗагружаемыеФайлыOzon.Документ</DataPath>
-																			<ReadOnly>true</ReadOnly>
 																			<EditMode>EnterOnInput</EditMode>
 																			<AutoEditMode>true</AutoEditMode>
 																			<ContextMenu name="ЗагружаемыеФайлыOzonДокументКонтекстноеМеню" id="288"/>
@@ -424,7 +394,6 @@
 																		</InputField>
 																		<InputField name="ЗагружаемыеФайлыOzonДокументПредставление2" id="302">
 																			<DataPath>ЗагружаемыеФайлыOzon.ДокументПредставление2</DataPath>
-																			<ReadOnly>true</ReadOnly>
 																			<EditMode>EnterOnInput</EditMode>
 																			<AutoEditMode>true</AutoEditMode>
 																			<ContextMenu name="ЗагружаемыеФайлыOzonДокументПредставление2КонтекстноеМеню" id="303"/>
@@ -436,7 +405,6 @@
 														</ColumnGroup>
 														<InputField name="ЗагружаемыеФайлыOzonОписание" id="263">
 															<DataPath>ЗагружаемыеФайлыOzon.Описание</DataPath>
-															<ReadOnly>true</ReadOnly>
 															<EditMode>EnterOnInput</EditMode>
 															<AutoEditMode>true</AutoEditMode>
 															<TextColor>#C0C0C0</TextColor>
@@ -462,6 +430,45 @@
 				</Page>
 			</ChildItems>
 		</Pages>
+		<UsualGroup name="Кнопки" id="205">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кнопки</v8:content>
+				</v8:item>
+			</Title>
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КнопкиРасширеннаяПодсказка" id="206"/>
+			<ChildItems>
+				<Button name="ФормаЗакрыть" id="203">
+					<Type>UsualButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="204"/>
+				</Button>
+				<Button name="ФормаЗагрузить" id="201">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Загрузить</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Далее</v8:content>
+						</v8:item>
+					</Title>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаЗагрузитьРасширеннаяПодсказка" id="202"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Файлы" id="1">
@@ -1110,33 +1117,7 @@
 					<v8:content>Загрузить</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoForward</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>Загрузить</Action>
-			<Representation>TextPicture</Representation>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
-		<Command name="ДобавитьВСписок" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить в список</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить в список</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.CreateListItem</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ДобавитьВСписок</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 </Form>

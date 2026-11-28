@@ -9,32 +9,7 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаОткрытьПартии" id="55">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОткрытьПартии</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Партии товаров для КУДиР (последовательность)</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ФормаОткрытьПартииРасширеннаяПодсказка" id="56"/>
-			</Button>
-			<Button name="ФормаДатыИзмененныхДокументов" id="57">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ДатыИзмененныхДокументов</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Даты измененных документов</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ФормаДатыИзмененныхДокументовРасширеннаяПодсказка" id="58"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -68,37 +43,22 @@
 				</v8:item>
 			</ToolTip>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<RadioButtonType>Tumbler</RadioButtonType>
 			<ContextMenu name="СпособРасчетаПартийТоваровКонтекстноеМеню" id="43"/>
-			<ExtendedTooltip name="СпособРасчетаПартийТоваровРасширеннаяПодсказка" id="44">
-				<MaxWidth>50</MaxWidth>
-				<HorizontalStretch>true</HorizontalStretch>
-				<Title formatted="true">
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Выбор способа расчета влияет на быстродействие и возможность проверки движений по товарам для отражения расходов. Информация о расходах на товары в документах формируется:
-- при &lt;b&gt;Проведении документов&lt;/&gt; - в момент проведения первичного документа. При формировании КУДиР движения пересчитываются, если документы изменялись задним числом
-- при &lt;b&gt;Формировании КУДиР по месяцам&lt;/&gt; - при формировании КУДиР, периоды расчета делятся по месяцам. Расчет ограничен периодом первичных документов
-- при &lt;b&gt;Формировании КУДиР по всем документам&lt;/&gt; - при формировании КУДиР, учитываются документы за весь период ведения учета. Может занимать длительное время</v8:content>
-					</v8:item>
-				</Title>
-			</ExtendedTooltip>
+			<ExtendedTooltip name="СпособРасчетаПартийТоваровРасширеннаяПодсказка" id="44"/>
 			<Events>
 				<Event name="OnChange">СпособРасчетаПартийТоваровПриИзменении</Event>
 			</Events>
 		</RadioButtonField>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -115,7 +75,9 @@
 			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -145,35 +107,70 @@
 				<LabelField name="Организация" id="16">
 					<DataPath>Список.Организация</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="18"/>
 				</LabelField>
 				<LabelField name="Документ" id="19">
 					<DataPath>Список.Документ</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДокументКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="ДокументРасширеннаяПодсказка" id="21"/>
 				</LabelField>
 				<LabelField name="НачалоМесяца" id="28">
 					<DataPath>Список.НачалоМесяца</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НачалоМесяцаКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="НачалоМесяцаРасширеннаяПодсказка" id="30"/>
 				</LabelField>
 				<LabelField name="ДатаДокумента" id="31">
 					<DataPath>Список.ДатаДокумента</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДатаДокументаКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="ДатаДокументаРасширеннаяПодсказка" id="33"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
+		<UsualGroup name="ГруппаГиперссылки" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Гиперссылки</v8:content>
+				</v8:item>
+			</Title>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаГиперссылкиРасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияОткрытьПартии" id="34">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Партии товаров для КУДиР (последовательность)</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияОткрытьПартииКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ДекорацияОткрытьПартииРасширеннаяПодсказка" id="36"/>
+					<Events>
+						<Event name="Click">ДекорацияОткрытьПартииНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="ДекорацияДатыИзмененныхДокументов" id="37">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Даты измененных документов</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ДекорацияДатыИзмененныхДокументовКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ДекорацияДатыИзмененныхДокументовРасширеннаяПодсказка" id="39"/>
+					<Events>
+						<Event name="Click">ДекорацияДатыИзмененныхДокументовНажатие</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Список" id="1">
@@ -219,36 +216,4 @@
 			</Type>
 		</Attribute>
 	</Attributes>
-	<Commands>
-		<Command name="ОткрытьПартии" id="1">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Открыть партии</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Открыть партии</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьПартии</Action>
-		</Command>
-		<Command name="ДатыИзмененныхДокументов" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Даты измененных документов</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Даты измененных документов</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ДатыИзмененныхДокументов</Action>
-		</Command>
-	</Commands>
 </Form>

@@ -9,8 +9,9 @@
 		<ExcludedCommand>Create</ExcludedCommand>
 		<ExcludedCommand>Find</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -55,7 +56,6 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОформленоРасширеннаяПодсказка" id="25"/>
 					<ChildItems>
@@ -75,8 +75,8 @@
 								<InputField name="СтатусГИСМОтбор" id="97">
 									<DataPath>СтатусГИСМ</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<Width>25</Width>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
 									<ListChoiceMode>true</ListChoiceMode>
 									<ChoiceList>
@@ -160,8 +160,9 @@
 								<InputField name="ДальнейшееДействиеГИСМОтбор" id="145">
 									<DataPath>ДальнейшееДействиеГИСМ</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>30</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
 									<ListChoiceMode>true</ListChoiceMode>
 									<ChooseType>false</ChooseType>
@@ -180,10 +181,9 @@
 								<InputField name="ОрганизацияОтбор" id="117">
 									<DataPath>Организация</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<Width>20</Width>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
-									<OpenButton>false</OpenButton>
 									<InputHint>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -199,10 +199,10 @@
 								<InputField name="ОтветственныйОтбор" id="114">
 									<DataPath>Ответственный</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<Width>20</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
-									<OpenButton>false</OpenButton>
 									<InputHint>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -232,7 +232,6 @@
 						</UsualGroup>
 						<Table name="Список" id="3">
 							<Representation>List</Representation>
-							<CommandBarLocation>Top</CommandBarLocation>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<InitialTreeView>ExpandTopLevel</InitialTreeView>
 							<EnableStartDrag>true</EnableStartDrag>
@@ -245,7 +244,6 @@
 									<v8:content>Список</v8:content>
 								</v8:item>
 							</Title>
-							<ShowCommandBar>true</ShowCommandBar>
 							<AutoRefresh>false</AutoRefresh>
 							<AutoRefreshPeriod>53</AutoRefreshPeriod>
 							<Period>
@@ -263,7 +261,19 @@
 							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 							<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
 							<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+								<Autofill>false</Autofill>
 								<ChildItems>
+									<Button name="СписокСоздать" id="189">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Список.StandardCommand.Create</CommandName>
+										<ExtendedTooltip name="СписокСоздатьРасширеннаяПодсказка" id="190"/>
+									</Button>
+									<Button name="СписокСкопировать" id="193">
+										<Type>CommandBarButton</Type>
+										<Representation>Picture</Representation>
+										<CommandName>Form.Item.Список.StandardCommand.Copy</CommandName>
+										<ExtendedTooltip name="СписокСкопироватьРасширеннаяПодсказка" id="194"/>
+									</Button>
 									<Popup name="СписокГруппаВыполнить" id="129">
 										<Title>
 											<v8:item>
@@ -313,16 +323,26 @@
 												<Type>CommandBarButton</Type>
 												<CommandName>CommonCommand.ПротоколОбменаГИСМ</CommandName>
 												<DataPath>Items.Список.CurrentData.Ref</DataPath>
-												<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 												<ExtendedTooltip name="СписокОбщаяКомандаПротоколОбменаГИСМРасширеннаяПодсказка" id="186"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
-									<Button name="СписокАрхивироватьДокументы" id="223">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.АрхивироватьДокументы</CommandName>
-										<ExtendedTooltip name="СписокАрхивироватьДокументыРасширеннаяПодсказка" id="224"/>
-									</Button>
+									<ButtonGroup name="ГруппаКомандыСписка" id="120">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Команды списка</v8:content>
+											</v8:item>
+										</Title>
+										<ToolTip>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Группа команды формы</v8:content>
+											</v8:item>
+										</ToolTip>
+										<CommandSource>Item.Список</CommandSource>
+										<ExtendedTooltip name="ГруппаКомандыСпискаРасширеннаяПодсказка" id="121"/>
+									</ButtonGroup>
 									<Popup name="ПодменюОтчеты" id="215">
 										<Title>
 											<v8:item>
@@ -378,6 +398,12 @@
 											</ButtonGroup>
 										</ChildItems>
 									</Popup>
+									<Button name="СписокАрхивироватьДокументы" id="223">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.АрхивироватьДокументы</CommandName>
+										<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="СписокАрхивироватьДокументыРасширеннаяПодсказка" id="224"/>
+									</Button>
 									<Button name="СписокИзменитьФорму" id="213">
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
@@ -418,15 +444,11 @@
 							</SearchControlAddition>
 							<Events>
 								<Event name="Selection">СписокВыбор</Event>
-								<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
 								<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-								<Event name="OnHover">СписокПриНаведении</Event>
 							</Events>
 							<ChildItems>
 								<LabelField name="Номер" id="195">
 									<DataPath>Список.Number</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>10</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="НомерКонтекстноеМеню" id="196"/>
@@ -434,8 +456,6 @@
 								</LabelField>
 								<LabelField name="Дата" id="34">
 									<DataPath>Список.Date</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>9</Width>
 									<ContextMenu name="ДатаКонтекстноеМеню" id="35"/>
 									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="36"/>
@@ -448,8 +468,6 @@
 											<v8:content>Номер ГИСМ</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>11</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="НомерГИСМКонтекстноеМеню" id="50"/>
@@ -463,8 +481,6 @@
 											<v8:content>Статус</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>12</Width>
 									<ContextMenu name="СтатусГИСМКонтекстноеМеню" id="41"/>
 									<ExtendedTooltip name="СтатусГИСМРасширеннаяПодсказка" id="42"/>
@@ -477,22 +493,16 @@
 											<v8:content>Дальнейшее действие</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДальнейшееДействиеГИСМКонтекстноеМеню" id="47"/>
 									<ExtendedTooltip name="ДальнейшееДействиеГИСМРасширеннаяПодсказка" id="48"/>
 								</LabelField>
 								<LabelField name="Контрагент" id="109">
 									<DataPath>Список.Контрагент</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="КонтрагентКонтекстноеМеню" id="110"/>
 									<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="111"/>
 								</LabelField>
 								<LabelField name="Организация" id="106">
 									<DataPath>Список.Организация</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="107"/>
 									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="108"/>
 								</LabelField>
@@ -504,15 +514,11 @@
 											<v8:content>Ответственный</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОтветственныйКонтекстноеМеню" id="170"/>
 									<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="171"/>
 								</LabelField>
 								<LabelField name="Основание" id="28">
 									<DataPath>Список.Основание</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>12</Width>
 									<ContextMenu name="ОснованиеКонтекстноеМеню" id="29"/>
 									<ExtendedTooltip name="ОснованиеРасширеннаяПодсказка" id="30"/>
@@ -522,8 +528,6 @@
 									<UserVisible>
 										<xr:Common>false</xr:Common>
 									</UserVisible>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СсылкаКонтекстноеМеню" id="127"/>
 									<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="128"/>
 								</LabelField>
@@ -545,7 +549,6 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаКОформлениюРасширеннаяПодсказка" id="27"/>
 					<ChildItems>
@@ -565,8 +568,9 @@
 								<InputField name="СтатусГИСМКОформлениюОтбор" id="159">
 									<DataPath>СтатусГИСМКОформлению</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>30</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
 									<ListChoiceMode>true</ListChoiceMode>
 									<ChooseType>false</ChooseType>
@@ -611,10 +615,9 @@
 								<InputField name="ОрганизацияКОформлениюОтбор" id="204">
 									<DataPath>Организация</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<Width>20</Width>
+									<HorizontalStretch>false</HorizontalStretch>
 									<ClearButton>true</ClearButton>
-									<OpenButton>false</OpenButton>
 									<InputHint>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -639,7 +642,6 @@
 							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>WeakSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="ГруппаПользовательскихНастроекКОформлениюРасширеннаяПодсказка" id="210"/>
 						</UsualGroup>
 						<Table name="СписокКОформлению" id="52">
@@ -683,7 +685,6 @@
 									<Button name="СписокКОформлениюОформитьЗаявкуНаВыпускКиЗ" id="83">
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.Command.ОформитьЗаявкуНаВыпускКиЗ</CommandName>
-										<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 										<ExtendedTooltip name="СписокКОформлениюОформитьЗаявкуНаВыпускКиЗРасширеннаяПодсказка" id="84"/>
 									</Button>
 									<Button name="СписокКОформлениюАрхивировать" id="225">
@@ -741,8 +742,6 @@
 											<v8:content>Основание</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокКОформлениюСсылкаКонтекстноеМеню" id="173"/>
 									<ExtendedTooltip name="СписокКОформлениюСсылкаРасширеннаяПодсказка" id="174"/>
 								</LabelField>
@@ -754,8 +753,6 @@
 											<v8:content>Текущая заявка</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>14</Width>
 									<ContextMenu name="СписокКОформлениюТекущаяЗаявкаНаВыпускКиЗКонтекстноеМеню" id="66"/>
 									<ExtendedTooltip name="СписокКОформлениюТекущаяЗаявкаНаВыпускКиЗРасширеннаяПодсказка" id="67"/>
@@ -768,8 +765,6 @@
 											<v8:content>Статус</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>12</Width>
 									<ContextMenu name="СтатусГИСМКОформлениюКонтекстноеМеню" id="81"/>
 									<ExtendedTooltip name="СтатусГИСМКОформлениюРасширеннаяПодсказка" id="82"/>
@@ -782,8 +777,6 @@
 											<v8:content>Список распоряжений на оформление организация</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокКОформлениюОрганизацияКонтекстноеМеню" id="92"/>
 									<ExtendedTooltip name="СписокКОформлениюОрганизацияРасширеннаяПодсказка" id="93"/>
 								</LabelField>
@@ -795,8 +788,6 @@
 											<v8:content>Список распоряжений на оформление контрагент</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокКОформлениюКонтрагентКонтекстноеМеню" id="95"/>
 									<ExtendedTooltip name="СписокКОформлениюКонтрагентРасширеннаяПодсказка" id="96"/>
 								</LabelField>
@@ -1046,9 +1037,7 @@
 			</Picture>
 			<Action>ОформитьЗаявкуНаВыпускКиЗ</Action>
 			<Representation>TextPicture</Representation>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">СписокКОформлению</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ЗакрытьЗаявку" id="3">
 			<Title>
@@ -1070,8 +1059,6 @@
 			<Action>ЗакрытьЗаявку</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="ВыполнитьОбмен" id="8">
 			<Title>
@@ -1093,8 +1080,6 @@
 			<Action>ВыполнитьОбмен</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
 		</Command>
 		<Command name="ПередатьДанные" id="2">
 			<Title>
@@ -1116,8 +1101,6 @@
 			<Action>ПередатьДанные</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="ПодтвердитьПолучение" id="4">
 			<Title>
@@ -1139,8 +1122,6 @@
 			<Action>ПодтвердитьПолучение</Action>
 			<Representation>Picture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="Аннулировать" id="5">
 			<Title>
@@ -1162,8 +1143,6 @@
 			<Action>Аннулировать</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="АрхивироватьДокументы" id="9">
 			<Title>
@@ -1178,9 +1157,6 @@
 			</Picture>
 			<Action>АрхивироватьДокументы</Action>
 			<Representation>TextPicture</Representation>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="АрхивироватьОснования" id="10">
 			<Title>
@@ -1201,9 +1177,6 @@
 			</Picture>
 			<Action>Архивировать</Action>
 			<Representation>TextPicture</Representation>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">СписокКОформлению</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 	</Commands>
 	<Parameters>

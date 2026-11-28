@@ -3,8 +3,21 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<CommandSet>
+		<ExcludedCommand>Copy</ExcludedCommand>
+		<ExcludedCommand>Create</ExcludedCommand>
+		<ExcludedCommand>SetDeletionMark</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="СписокЗагрузитьКлассификаторы" id="34">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗагрузитьКлассификаторы</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="СписокЗагрузитьКлассификаторыРасширеннаяПодсказка" id="35"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -25,15 +38,14 @@
 		</UsualGroup>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
-			<ChangeRowSet>false</ChangeRowSet>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -51,14 +63,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
-				<ChildItems>
-					<Button name="СписокЗагрузитьКлассификаторы" id="34">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ЗагрузитьКлассификаторы</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="СписокЗагрузитьКлассификаторыРасширеннаяПодсказка" id="35"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
@@ -89,57 +94,41 @@
 				<LabelField name="Наименование" id="16">
 					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
 				</LabelField>
 				<LabelField name="ВидКлассификатора" id="19">
 					<DataPath>Список.ВидКлассификатора</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВидКлассификатораКонтекстноеМеню" id="20"/>
 					<ExtendedTooltip name="ВидКлассификатораРасширеннаяПодсказка" id="21"/>
 				</LabelField>
 				<LabelField name="ДействуетС" id="25">
 					<DataPath>Список.ДействуетС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДействуетСКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="ДействуетСРасширеннаяПодсказка" id="27"/>
 				</LabelField>
 				<LabelField name="ДействуетПо" id="28">
 					<DataPath>Список.ДействуетПо</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДействуетПоКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="ДействуетПоРасширеннаяПодсказка" id="30"/>
 				</LabelField>
 				<LabelField name="Идентификатор" id="22">
 					<DataPath>Список.Идентификатор</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ИдентификаторКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="24"/>
 				</LabelField>
-				<InputField name="РазделУчета" id="39">
-					<DataPath>Список.РазделУчета</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="РазделУчетаКонтекстноеМеню" id="40"/>
-					<ExtendedTooltip name="РазделУчетаРасширеннаяПодсказка" id="41"/>
+				<InputField name="ВидПродукции" id="39">
+					<DataPath>Список.ВидПродукции</DataPath>
+					<ContextMenu name="ВидПродукцииКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="ВидПродукцииРасширеннаяПодсказка" id="41"/>
 				</InputField>
 				<InputField name="ЕдиницаИзмерения" id="36">
 					<DataPath>Список.ЕдиницаИзмерения</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="37"/>
 					<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="38"/>
 				</InputField>
 				<LabelField name="УсловноеОбозначение" id="31">
 					<DataPath>Список.УсловноеОбозначение</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="УсловноеОбозначениеКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="УсловноеОбозначениеРасширеннаяПодсказка" id="33"/>
 				</LabelField>
@@ -148,8 +137,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="43"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="44"/>
 				</InputField>
@@ -162,9 +149,6 @@
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<MainAttribute>true</MainAttribute>
-			<UseAlways>
-				<Field>Список.Ref</Field>
-			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>false</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>
@@ -212,9 +196,6 @@
 				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>ЗагрузитьКлассификаторы</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
 		</Command>
 	</Commands>
 	<Parameters>

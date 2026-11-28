@@ -7,7 +7,6 @@
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
-	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
 	<CommandSet>
@@ -22,7 +21,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -32,9 +30,26 @@
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.Выбрать</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>ОК</v8:content>
+					</v8:item>
+				</Title>
 				<RepresentationInContextMenu>None</RepresentationInContextMenu>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="11"/>
+			</Button>
+			<Button name="ФормаОтмена" id="12">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Отмена</CommandName>
+				<RepresentationInContextMenu>None</RepresentationInContextMenu>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="13"/>
+			</Button>
+			<Button name="Справка" id="14">
+				<Type>CommandBarButton</Type>
+				<CommandName>0:39bb0fe9-771d-4dd5-8a6e-2d16984523af</CommandName>
+				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="15"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -42,93 +57,69 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаТипДС" id="19">
+		<RadioButtonField name="ТипДенежныхСредств" id="1">
+			<DataPath>ТипДенежныхСредств</DataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа тип ДС</v8:content>
+					<v8:content>Способ оплаты</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа тип ДС</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Width>40</Width>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаТипДСРасширеннаяПодсказка" id="20"/>
-			<ChildItems>
-				<RadioButtonField name="ТипДенежныхСредств" id="1">
-					<DataPath>ТипДенежныхСредств</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Способ оплаты</v8:content>
-						</v8:item>
-					</Title>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<RadioButtonType>Tumbler</RadioButtonType>
-					<ColumnsCount>3</ColumnsCount>
-					<EqualColumnsWidth>true</EqualColumnsWidth>
-					<HorizontalStretch>true</HorizontalStretch>
-					<ChoiceList>
-						<xr:Item>
-							<xr:Presentation/>
-							<xr:CheckState>0</xr:CheckState>
-							<xr:Value xsi:type="FormChoiceListDesTimeValue">
-								<Presentation>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>На счет</v8:content>
-									</v8:item>
-								</Presentation>
-								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EnumValue.Безналичные</Value>
-							</xr:Value>
-						</xr:Item>
-						<xr:Item>
-							<xr:Presentation/>
-							<xr:CheckState>0</xr:CheckState>
-							<xr:Value xsi:type="FormChoiceListDesTimeValue">
-								<Presentation>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>В кассу</v8:content>
-									</v8:item>
-								</Presentation>
-								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EnumValue.Наличные</Value>
-							</xr:Value>
-						</xr:Item>
-						<xr:Item>
-							<xr:Presentation/>
-							<xr:CheckState>0</xr:CheckState>
-							<xr:Value xsi:type="FormChoiceListDesTimeValue">
-								<Presentation>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Не определено</v8:content>
-									</v8:item>
-								</Presentation>
-								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EmptyRef</Value>
-							</xr:Value>
-						</xr:Item>
-					</ChoiceList>
-					<ContextMenu name="ТипДенежныхСредствКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="ТипДенежныхСредствРасширеннаяПодсказка" id="3"/>
-					<Events>
-						<Event name="OnChange">ТипДенежныхСредствПриИзменении</Event>
-					</Events>
-				</RadioButtonField>
-			</ChildItems>
-		</UsualGroup>
+			<TitleLocation>None</TitleLocation>
+			<RadioButtonType>Tumbler</RadioButtonType>
+			<ColumnsCount>3</ColumnsCount>
+			<EqualColumnsWidth>true</EqualColumnsWidth>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>На счет</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EnumValue.Безналичные</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>В кассу</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EnumValue.Наличные</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Не определено</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыДенежныхСредств.EmptyRef</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ТипДенежныхСредствКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ТипДенежныхСредствExtendedTooltip" id="3"/>
+			<Events>
+				<Event name="OnChange">ТипДенежныхСредствПриИзменении</Event>
+			</Events>
+		</RadioButtonField>
 		<InputField name="БанковскийСчет" id="4">
 			<DataPath>БанковскийСчет</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
 			<AutoMarkIncomplete>true</AutoMarkIncomplete>
 			<ChoiceParameters>
 				<app:item name="Отбор.ЭтоСчетОрганизации">
@@ -138,27 +129,14 @@
 					</app:value>
 				</app:item>
 			</ChoiceParameters>
-			<InputHint>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Банковский счет</v8:content>
-				</v8:item>
-			</InputHint>
 			<ContextMenu name="БанковскийСчетКонтекстноеМеню" id="5"/>
 			<ExtendedTooltip name="БанковскийСчетРасширеннаяПодсказка" id="6"/>
 		</InputField>
 		<InputField name="Касса" id="7">
 			<DataPath>Касса</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
 			<AutoMarkIncomplete>true</AutoMarkIncomplete>
-			<InputHint>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Касса</v8:content>
-				</v8:item>
-			</InputHint>
 			<ContextMenu name="КассаКонтекстноеМеню" id="8"/>
 			<ExtendedTooltip name="КассаРасширеннаяПодсказка" id="9"/>
 		</InputField>
@@ -213,7 +191,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Переместить</v8:content>
+					<v8:content>Выбрать</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -223,7 +201,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>Выбрать</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="Отмена" id="2">
 			<Title>

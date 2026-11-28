@@ -19,7 +19,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>ФизическоеЛицо</v8:content>
+					<v8:content>Сотрудник</v8:content>
 				</v8:item>
 			</title>
 			<role>
@@ -386,26 +386,6 @@
 			</v8:DateQualifiers>
 		</valueType>
 	</calculatedField>
-	<calculatedField>
-		<dataPath>Депонировано</dataPath>
-		<expression>Выбор Когда ВидДвижения = "Поступление" Тогда СуммаДвижения Иначе 0 Конец</expression>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Депонировано</v8:content>
-			</v8:item>
-		</title>
-	</calculatedField>
-	<calculatedField>
-		<dataPath>Выплачено</dataPath>
-		<expression>Выбор Когда ВидДвижения = "Выплата" Тогда СуммаДвижения Иначе 0 Конец</expression>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Выплачено</v8:content>
-			</v8:item>
-		</title>
-	</calculatedField>
 	<totalField>
 		<dataPath>СуммаДвижения</dataPath>
 		<expression>Сумма(СуммаДвижения)</expression>
@@ -413,25 +393,11 @@
 	<totalField>
 		<dataPath>ОстатокКон</dataPath>
 		<expression>ОстатокНач + Сумма(выбор когда ВидДвижения = "Поступление" тогда 1 когда ВидДвижения = "Выплата" тогда -1 иначе 0 конец * СуммаДвижения)</expression>
-		<group>Ведомость</group>
-		<group>Год</group>
-		<group>МесяцДвижения</group>
-		<group>Организация</group>
-		<group>Сотрудник</group>
-		<group>ФизическоеЛицо</group>
 	</totalField>
 	<totalField>
 		<dataPath>ДатаПоследнейВыплаты</dataPath>
 		<expression>Максимум(ДатаПоследнейВыплаты)</expression>
 		<group>МесяцДвижения</group>
-	</totalField>
-	<totalField>
-		<dataPath>Депонировано</dataPath>
-		<expression>Сумма(Депонировано)</expression>
-	</totalField>
-	<totalField>
-		<dataPath>Выплачено</dataPath>
-		<expression>Сумма(Выплачено)</expression>
 	</totalField>
 	<parameter>
 		<name>НачалоПериода</name>
@@ -572,10 +538,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ФизическоеЛицо</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>28889a76-8514-4949-9045-a888b5572826</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
@@ -954,10 +916,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ФизическоеЛицо</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>28889a76-8514-4949-9045-a888b5572826</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="xs:string">Сотрудники</dcsset:userSettingPresentation>
@@ -1807,10 +1765,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ФизическоеЛицо</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>553b0970-1e0d-4463-912d-49c501660f08</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
@@ -1821,7 +1775,6 @@
 					</dcsset:userSettingPresentation>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ВидДвижения</dcsset:left>
 					<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
 					<dcsset:right xsi:type="xs:string">Поступление</dcsset:right>
@@ -1861,91 +1814,6 @@
 					<dcscor:value xsi:type="xs:string">КнигаУчетаДепонентов</dcscor:value>
 				</dcscor:item>
 			</dcsset:dataParameters>
-			<dcsset:conditionalAppearance>
-				<dcsset:item>
-					<dcsset:selection>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле2</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле4</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле5</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле6</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле3</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле7</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле8</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле9</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле10</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле11</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле12</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле13</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле14</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле15</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле16</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле17</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле18</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле19</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле20</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле21</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле22</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле23</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле24</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле25</dcsset:field>
-						</dcsset:item>
-					</dcsset:selection>
-					<dcsset:filter/>
-					<dcsset:appearance>
-						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
-							<dcscor:value xsi:type="xs:decimal">-1</dcscor:value>
-						</dcscor:item>
-					</dcsset:appearance>
-				</dcsset:item>
-			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:use>false</dcscor:use>
@@ -1959,14 +1827,6 @@
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
 					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
-					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
-					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
 				</dcscor:item>
 			</dcsset:outputParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
@@ -2000,19 +1860,7 @@
 						<dcsset:field>Организация.НаименованиеПолное</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Депонировано</dcsset:field>
-					</dcsset:item>
-					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Выплачено</dcsset:field>
-					</dcsset:item>
-					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>ОстатокКон</dcsset:field>
-						<dcsset:lwsTitle>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Остаток</v8:content>
-							</v8:item>
-						</dcsset:lwsTitle>
+						<dcsset:field>СуммаДвижения</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
 						<dcsset:field>ПользовательскиеПоля.Поле2</dcsset:field>
@@ -2147,15 +1995,6 @@
 					<dcsset:selection>
 						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
-							<dcsset:field>Сотрудник.Код</dcsset:field>
-						</dcsset:item>
-						<dcsset:item xsi:type="dcsset:SelectedItemField">
-							<dcsset:field>ФизическоеЛицо.ФИО</dcsset:field>
-						</dcsset:item>
-						<dcsset:item xsi:type="dcsset:SelectedItemField">
-							<dcsset:field>Ведомость</dcsset:field>
-						</dcsset:item>
-						<dcsset:item xsi:type="dcsset:SelectedItemField">
 							<dcsset:field>Ведомость.ДатаПоступления</dcsset:field>
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -2166,6 +2005,12 @@
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
 							<dcsset:field>ОстатокНач</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Сотрудник.Код</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ФизическоеЛицо.ФИО</dcsset:field>
 						</dcsset:item>
 					</dcsset:selection>
 					<dcsset:outputParameters>
@@ -2185,13 +2030,6 @@
 							</dcsset:item>
 							<dcsset:item xsi:type="dcsset:GroupItemField">
 								<dcsset:field>НомерПлатежногоДокумента</dcsset:field>
-								<dcsset:groupType>Items</dcsset:groupType>
-								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
-								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
-								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
-							</dcsset:item>
-							<dcsset:item xsi:type="dcsset:GroupItemField">
-								<dcsset:field>Регистратор</dcsset:field>
 								<dcsset:groupType>Items</dcsset:groupType>
 								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
@@ -2755,10 +2593,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ФизическоеЛицо</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:viewMode>Normal</dcsset:viewMode>
 					<dcsset:userSettingID>553b0970-1e0d-4463-912d-49c501660f08</dcsset:userSettingID>
 					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
@@ -2769,7 +2603,6 @@
 					</dcsset:userSettingPresentation>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ВидДвижения</dcsset:left>
 					<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
 					<dcsset:right xsi:type="xs:string">Поступление</dcsset:right>
@@ -2809,91 +2642,6 @@
 					<dcscor:value xsi:type="xs:string">Форма0504048</dcscor:value>
 				</dcscor:item>
 			</dcsset:dataParameters>
-			<dcsset:conditionalAppearance>
-				<dcsset:item>
-					<dcsset:selection>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле2</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле4</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле5</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле6</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле3</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле7</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле8</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле9</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле10</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле11</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле12</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле13</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле14</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле15</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле16</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле17</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле18</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле19</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле20</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле21</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле22</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле23</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле24</dcsset:field>
-						</dcsset:item>
-						<dcsset:item>
-							<dcsset:field>ПользовательскиеПоля.Поле25</dcsset:field>
-						</dcsset:item>
-					</dcsset:selection>
-					<dcsset:filter/>
-					<dcsset:appearance>
-						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
-							<dcscor:value xsi:type="xs:decimal">-1</dcscor:value>
-						</dcscor:item>
-					</dcsset:appearance>
-				</dcsset:item>
-			</dcsset:conditionalAppearance>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:use>false</dcscor:use>
@@ -2907,14 +2655,6 @@
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
 					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
-					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
-					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
 				</dcscor:item>
 			</dcsset:outputParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
@@ -2951,13 +2691,7 @@
 						<dcsset:field>Организация.КодПоОКПО</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Депонировано</dcsset:field>
-					</dcsset:item>
-					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>Выплачено</dcsset:field>
-					</dcsset:item>
-					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>ОстатокКон</dcsset:field>
+						<dcsset:field>СуммаДвижения</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
 						<dcsset:field>ПользовательскиеПоля.Поле2</dcsset:field>
@@ -3127,13 +2861,6 @@
 							</dcsset:item>
 							<dcsset:item xsi:type="dcsset:GroupItemField">
 								<dcsset:field>НомерПлатежногоДокумента</dcsset:field>
-								<dcsset:groupType>Items</dcsset:groupType>
-								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
-								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
-								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
-							</dcsset:item>
-							<dcsset:item xsi:type="dcsset:GroupItemField">
-								<dcsset:field>Регистратор</dcsset:field>
 								<dcsset:groupType>Items</dcsset:groupType>
 								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>

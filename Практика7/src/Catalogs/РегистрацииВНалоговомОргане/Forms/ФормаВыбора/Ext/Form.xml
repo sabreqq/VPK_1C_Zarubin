@@ -10,20 +10,10 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Top</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowCommandBar>true</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаВыбрать" id="51">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.StandardCommand.Choose</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="52"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -32,7 +22,7 @@
 			<DataPath>Организация</DataPath>
 			<TextColor>#7A5700</TextColor>
 			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="17"/>
-			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="21"/>
+			<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="21"/>
 		</LabelField>
 		<UsualGroup name="ГруппаДополнительныеОтборы" id="39">
 			<ToolTip>
@@ -54,10 +44,12 @@
 					<v8:content>Командная панель</v8:content>
 				</v8:item>
 			</Title>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="22"/>
+			<CommandSource>Form</CommandSource>
+			<ExtendedTooltip name="ГруппаКоманднаяПанельExtendedTooltip" id="22"/>
 		</CommandBar>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<ChoiceMode>true</ChoiceMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
@@ -69,7 +61,6 @@
 			<SearchStringLocation>None</SearchStringLocation>
 			<ViewStatusLocation>None</ViewStatusLocation>
 			<SearchControlLocation>None</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -86,8 +77,10 @@
 			<UserSettingsGroup>ГруппаДополнительныеОтборы</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="23"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="23"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="30">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -116,23 +109,23 @@
 				<LabelField name="Код" id="6">
 					<DataPath>Список.Code</DataPath>
 					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="24"/>
 				</LabelField>
 				<LabelField name="Наименование" id="4">
 					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="25"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="25"/>
 				</LabelField>
 				<LabelField name="КПП" id="8">
 					<DataPath>Список.КПП</DataPath>
 					<ContextMenu name="КППКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="КППРасширеннаяПодсказка" id="26"/>
+					<ExtendedTooltip name="КППExtendedTooltip" id="26"/>
 				</LabelField>
 				<LabelField name="КодПоОКТМО" id="19">
 					<DataPath>Список.КодПоОКТМО</DataPath>
 					<ContextMenu name="КодПоОКТМОКонтекстноеМеню" id="20"/>
-					<ExtendedTooltip name="КодПоОКТМОРасширеннаяПодсказка" id="27"/>
+					<ExtendedTooltip name="КодПоОКТМОExtendedTooltip" id="27"/>
 				</LabelField>
 				<LabelField name="КодПоОКАТО" id="12">
 					<DataPath>Список.КодПоОКАТО</DataPath>
@@ -141,7 +134,7 @@
 					</UserVisible>
 					<Width>15</Width>
 					<ContextMenu name="КодПоОКАТОКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="КодПоОКАТОРасширеннаяПодсказка" id="28"/>
+					<ExtendedTooltip name="КодПоОКАТОExtendedTooltip" id="28"/>
 				</LabelField>
 				<LabelField name="Владелец" id="10">
 					<DataPath>Список.Owner</DataPath>
@@ -152,7 +145,7 @@
 						</v8:item>
 					</Title>
 					<ContextMenu name="ВладелецКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="29"/>
+					<ExtendedTooltip name="ВладелецExtendedTooltip" id="29"/>
 				</LabelField>
 			</ChildItems>
 		</Table>

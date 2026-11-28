@@ -3,34 +3,36 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаПодобратьИзКлассификатора" id="12">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Создать из классификатора
-</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ФормаПодобратьИзКлассификатораРасширеннаяПодсказка" id="13"/>
+				<ExtendedTooltip name="ФормаПодобратьИзКлассификатораExtendedTooltip" id="13"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="29"/>
+			</Button>
+			<Button name="ФормаСправка" id="30">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="31"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
-		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -44,7 +46,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -60,16 +61,8 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="СписокПодобратьИзКлассификатора" id="38">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПодобратьИзКлассификатора</CommandName>
-						<ExtendedTooltip name="СписокПодобратьИзКлассификатораРасширеннаяПодсказка" id="39"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="14"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="14"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="19">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -107,31 +100,25 @@
 							<v8:content>Код</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>7</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="СписокКодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="СписокКодРасширеннаяПодсказка" id="15"/>
+					<ExtendedTooltip name="СписокКодExtendedTooltip" id="15"/>
 				</LabelField>
 				<LabelField name="СписокНаименование" id="4">
 					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>15</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="СписокНаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="СписокНаименованиеРасширеннаяПодсказка" id="16"/>
+					<ExtendedTooltip name="СписокНаименованиеExtendedTooltip" id="16"/>
 				</LabelField>
 				<LabelField name="СписокНаименованиеПолное" id="8">
 					<DataPath>Список.НаименованиеПолное</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="СписокНаименованиеПолноеКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="СписокНаименованиеПолноеРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="СписокНаименованиеПолноеExtendedTooltip" id="17"/>
 				</LabelField>
 				<LabelField name="СписокМеждународноеСокращение" id="10">
 					<DataPath>Список.МеждународноеСокращение</DataPath>
@@ -141,11 +128,9 @@
 							<v8:content>Международное сокращение</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>1</Width>
 					<ContextMenu name="СписокМеждународноеСокращениеКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="СписокМеждународноеСокращениеРасширеннаяПодсказка" id="18"/>
+					<ExtendedTooltip name="СписокМеждународноеСокращениеExtendedTooltip" id="18"/>
 				</LabelField>
 			</ChildItems>
 		</Table>

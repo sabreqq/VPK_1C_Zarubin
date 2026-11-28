@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<HorizontalSpacing>Double</HorizontalSpacing>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
@@ -20,9 +19,8 @@
 					<v8:content>Страницы</v8:content>
 				</v8:item>
 			</Title>
-			<HorizontalStretch>true</HorizontalStretch>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
-			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="190"/>
+			<ExtendedTooltip name="СтраницыExtendedTooltip" id="190"/>
 			<ChildItems>
 				<Page name="ПравилаСинхронизацииДанных" id="22">
 					<Title>
@@ -31,35 +29,38 @@
 							<v8:content>Правила синхронизации данных</v8:content>
 						</v8:item>
 					</Title>
-					<Group>AlwaysHorizontal</Group>
-					<VerticalSpacing>Single</VerticalSpacing>
+					<Group>Vertical</Group>
+					<VerticalSpacing>Double</VerticalSpacing>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ПравилаСинхронизацииДанныхРасширеннаяПодсказка" id="191"/>
+					<ExtendedTooltip name="ПравилаСинхронизацииДанныхExtendedTooltip" id="191"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаУсловияОтправкиДанных" id="169">
+						<UsualGroup name="ГруппаАвтоматическаяСинхронизация" id="113">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Условия синхронизации данных</v8:content>
+									<v8:content>Автоматическая синхронизация</v8:content>
 								</v8:item>
 							</Title>
+							<HorizontalStretch>true</HorizontalStretch>
 							<Group>Vertical</Group>
-							<VerticalSpacing>Single</VerticalSpacing>
-							<Representation>None</Representation>
-							<ShowAsCard>true</ShowAsCard>
-							<ExtendedTooltip name="ГруппаУсловияОтправкиДанныхРасширеннаяПодсказка" id="195"/>
+							<VerticalSpacing>Double</VerticalSpacing>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаАвтоматическаяСинхронизацияExtendedTooltip" id="192"/>
 							<ChildItems>
-								<RadioButtonField name="РежимСинхронизации" id="262">
+								<RadioButtonField name="АвтоматическаяСинхронизация" id="110">
 									<DataPath>РежимСинхронизации</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Вариант синхронизации данных</v8:content>
+											<v8:content>Автоматическая синхронизация</v8:content>
 										</v8:item>
 									</Title>
-									<TitleLocation>Top</TitleLocation>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<RadioButtonType>Tumbler</RadioButtonType>
+									<TitleLocation>None</TitleLocation>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<RadioButtonType>Auto</RadioButtonType>
+									<ColumnsCount>1</ColumnsCount>
 									<ChoiceList>
 										<xr:Item>
 											<xr:Presentation/>
@@ -74,6 +75,284 @@
 												<Value xsi:type="xs:string">АвтоматическаяСинхронизация</Value>
 											</xr:Value>
 										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="АвтоматическаяСинхронизацияКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="АвтоматическаяСинхронизацияExtendedTooltip" id="193">
+										<AutoMaxWidth>false</AutoMaxWidth>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Программа автоматически отслеживает и регистрирует к отправке изменения справочников и документов в соответствии с заданными условиями синхронизации. </v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+									<Events>
+										<Event name="OnChange">АвтоматическаяСинхронизацияПриИзменении</Event>
+									</Events>
+								</RadioButtonField>
+								<UsualGroup name="ГруппаУсловияОтправкиДанных" id="169">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Условия синхронизации данных</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ExtendedTooltip name="ГруппаУсловияОтправкиДанныхExtendedTooltip" id="195"/>
+									<ChildItems>
+										<UsualGroup name="ПодгруппаУсловияОтправкиДанных" id="112">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условия отправки данных</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>NormalSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ПодгруппаУсловияОтправкиДанныхExtendedTooltip" id="196"/>
+											<ChildItems>
+												<InputField name="ДатаНачалаВыгрузкиДокументов" id="85">
+													<DataPath>Объект.ДатаНачалаВыгрузкиДокументов</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отправлять документы начиная с даты</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДатаНачалаВыгрузкиДокументовКонтекстноеМеню" id="86"/>
+													<ExtendedTooltip name="ДатаНачалаВыгрузкиДокументовExtendedTooltip" id="198"/>
+												</InputField>
+												<UsualGroup name="ГруппаОтборПоОрганизациям" id="173">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отбор по организациям</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalStretch>true</HorizontalStretch>
+													<Group>Horizontal</Group>
+													<VerticalSpacing>Single</VerticalSpacing>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаОтборПоОрганизациямExtendedTooltip" id="200"/>
+													<ChildItems>
+														<RadioButtonField name="РежимСинхронизацииОрганизаций" id="183">
+															<DataPath>РежимСинхронизацииОрганизаций</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<RadioButtonType>Auto</RadioButtonType>
+															<ColumnsCount>1</ColumnsCount>
+															<ChoiceList>
+																<xr:Item>
+																	<xr:Presentation/>
+																	<xr:CheckState>0</xr:CheckState>
+																	<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																		<Presentation>
+																			<v8:item>
+																				<v8:lang>ru</v8:lang>
+																				<v8:content>По всем организациям</v8:content>
+																			</v8:item>
+																		</Presentation>
+																		<Value xsi:type="xs:string">СинхронизироватьДанныеПоВсемОрганизациям</Value>
+																	</xr:Value>
+																</xr:Item>
+																<xr:Item>
+																	<xr:Presentation/>
+																	<xr:CheckState>0</xr:CheckState>
+																	<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																		<Presentation>
+																			<v8:item>
+																				<v8:lang>ru</v8:lang>
+																				<v8:content>Только по выбранным организациям:</v8:content>
+																			</v8:item>
+																		</Presentation>
+																		<Value xsi:type="xs:string">СинхронизироватьДанныеТолькоПоВыбраннымОрганизациям</Value>
+																	</xr:Value>
+																</xr:Item>
+															</ChoiceList>
+															<ContextMenu name="РежимСинхронизацииОрганизацийКонтекстноеМеню" id="184"/>
+															<ExtendedTooltip name="РежимСинхронизацииОрганизацийExtendedTooltip" id="201"/>
+															<Events>
+																<Event name="OnChange">РежимСинхронизацииОрганизацийПриИзменении</Event>
+															</Events>
+														</RadioButtonField>
+														<UsualGroup name="ГруппаСписокВыбранныхОрганизаций" id="176">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Список выбранных организаций</v8:content>
+																</v8:item>
+															</Title>
+															<Group>Horizontal</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<United>false</United>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ГруппаСписокВыбранныхОрганизацийExtendedTooltip" id="202"/>
+															<ChildItems>
+																<LabelDecoration name="ОткрытьФормуОтбораПоОрганизациям" id="185">
+																	<Height>1</Height>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Выбрать организации </v8:content>
+																		</v8:item>
+																	</Title>
+																	<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+																	<Hyperlink>true</Hyperlink>
+																	<ContextMenu name="ОткрытьФормуОтбораПоОрганизациямКонтекстноеМеню" id="186"/>
+																	<ExtendedTooltip name="ОткрытьФормуОтбораПоОрганизациямExtendedTooltip" id="205"/>
+																	<Events>
+																		<Event name="Click">ОткрытьФормуОтбораПоОрганизациям</Event>
+																	</Events>
+																</LabelDecoration>
+																<Button name="ОчиститьОтборПоОрганизациям" id="187">
+																	<Type>UsualButton</Type>
+																	<Representation>Picture</Representation>
+																	<Width>2</Width>
+																	<Height>1</Height>
+																	<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+																	<CommandName>Form.Command.ОчиститьОтборПоОрганизациям</CommandName>
+																	<ExtendedTooltip name="ОчиститьОтборПоОрганизациямExtendedTooltip" id="206"/>
+																</Button>
+															</ChildItems>
+														</UsualGroup>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="ГруппаОтборПоВидамДокументов" id="140">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отбор по видам документов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalStretch>true</HorizontalStretch>
+													<Group>Horizontal</Group>
+													<VerticalSpacing>Single</VerticalSpacing>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаОтборПоВидамДокументовExtendedTooltip" id="208"/>
+													<ChildItems>
+														<RadioButtonField name="РежимСинхронизацииДокументов" id="151">
+															<DataPath>РежимСинхронизацииДокументов</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<RadioButtonType>Auto</RadioButtonType>
+															<ColumnsCount>1</ColumnsCount>
+															<ChoiceList>
+																<xr:Item>
+																	<xr:Presentation/>
+																	<xr:CheckState>0</xr:CheckState>
+																	<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																		<Presentation>
+																			<v8:item>
+																				<v8:lang>ru</v8:lang>
+																				<v8:content>Все документы</v8:content>
+																			</v8:item>
+																		</Presentation>
+																		<Value xsi:type="xs:string">СинхронизироватьДанныеПоВсемДокументам</Value>
+																	</xr:Value>
+																</xr:Item>
+																<xr:Item>
+																	<xr:Presentation/>
+																	<xr:CheckState>0</xr:CheckState>
+																	<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																		<Presentation>
+																			<v8:item>
+																				<v8:lang>ru</v8:lang>
+																				<v8:content>Только выбранные виды документов:</v8:content>
+																			</v8:item>
+																		</Presentation>
+																		<Value xsi:type="xs:string">СинхронизироватьДанныеТолькоПоВыбраннымВидамДокументов</Value>
+																	</xr:Value>
+																</xr:Item>
+															</ChoiceList>
+															<ContextMenu name="РежимСинхронизацииДокументовКонтекстноеМеню" id="152"/>
+															<ExtendedTooltip name="РежимСинхронизацииДокументовExtendedTooltip" id="209"/>
+															<Events>
+																<Event name="OnChange">РежимСинхронизацииДокументовПриИзменении</Event>
+															</Events>
+														</RadioButtonField>
+														<UsualGroup name="ГруппаСписокВыбранныхВидовДокументов" id="153">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Список выбранных видов документов</v8:content>
+																</v8:item>
+															</Title>
+															<Group>Horizontal</Group>
+															<Behavior>Usual</Behavior>
+															<Representation>None</Representation>
+															<United>false</United>
+															<ShowTitle>false</ShowTitle>
+															<ExtendedTooltip name="ГруппаСписокВыбранныхВидовДокументовExtendedTooltip" id="210"/>
+															<ChildItems>
+																<LabelDecoration name="ОткрытьФормуОтбораПоВидамДокументов" id="161">
+																	<Height>1</Height>
+																	<Title formatted="false">
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Выбрать виды документов </v8:content>
+																		</v8:item>
+																	</Title>
+																	<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+																	<Hyperlink>true</Hyperlink>
+																	<ContextMenu name="ОткрытьФормуОтбораПоВидамДокументовКонтекстноеМеню" id="162"/>
+																	<ExtendedTooltip name="ОткрытьФормуОтбораПоВидамДокументовExtendedTooltip" id="213"/>
+																	<Events>
+																		<Event name="Click">ОткрытьФормуОтбораПоВидамДокументов</Event>
+																	</Events>
+																</LabelDecoration>
+																<Button name="ОчиститьОтборПоВидамДокументов" id="163">
+																	<Type>UsualButton</Type>
+																	<Representation>Picture</Representation>
+																	<Width>2</Width>
+																	<Height>1</Height>
+																	<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+																	<CommandName>Form.Command.ОчиститьОтборПоВидамДокументов</CommandName>
+																	<ExtendedTooltip name="ОчиститьОтборПоВидамДокументовExtendedTooltip" id="214"/>
+																</Button>
+															</ChildItems>
+														</UsualGroup>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаРучнаяСинхронизация" id="120">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ручная синхронизация</v8:content>
+								</v8:item>
+							</Title>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРучнаяСинхронизацияExtendedTooltip" id="215"/>
+							<ChildItems>
+								<RadioButtonField name="РучнаяСинхронизация" id="118">
+									<DataPath>РежимСинхронизации</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ручная синхронизация</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<RadioButtonType>Auto</RadioButtonType>
+									<ColumnsCount>1</ColumnsCount>
+									<ChoiceList>
 										<xr:Item>
 											<xr:Presentation/>
 											<xr:CheckState>0</xr:CheckState>
@@ -88,257 +367,39 @@
 											</xr:Value>
 										</xr:Item>
 									</ChoiceList>
-									<ContextMenu name="РежимСинхронизацииКонтекстноеМеню" id="263"/>
-									<ExtendedTooltip name="РежимСинхронизацииРасширеннаяПодсказка" id="264">
+									<ContextMenu name="РучнаяСинхронизацияКонтекстноеМеню" id="119"/>
+									<ExtendedTooltip name="РучнаяСинхронизацияExtendedTooltip" id="216">
+										<AutoMaxWidth>false</AutoMaxWidth>
 										<Title formatted="false">
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>При автоматической синхронизации программа автоматически отслеживает и регистрирует к отправке изменения справочников и документов в соответствии с заданными условиями синхронизации. 
-
-При ручной синхронизации региструет к отправке только изменения данных справочников. Отправка документов выполняется вручную, и пользователь самостоятельно определяет состав передаваемых документов. При этом контроль актуальности документов в информационной базе "Бухгалтерия предприятия" он также выполняет самостоятельно.</v8:content>
+												<v8:content>Программа автоматически региструет к отправке только изменения данных справочников. Отправка документов выполняется вручную, и пользователь самостоятельно определяет состав передаваемых документов. При этом контроль актуальности документов в информационной базе "Бухгалтерия предприятия" он также выполняет самостоятельно.</v8:content>
 											</v8:item>
 										</Title>
 									</ExtendedTooltip>
 									<Events>
-										<Event name="OnChange">РежимСинхронизацииПриИзменении</Event>
+										<Event name="OnChange">РучнаяСинхронизацияПриИзменении</Event>
 									</Events>
 								</RadioButtonField>
-								<UsualGroup name="ПодгруппаУсловияОтправкиДанных" id="112">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Условия отправки данных</v8:content>
-										</v8:item>
-									</Title>
-									<Group>Vertical</Group>
-									<VerticalSpacing>Double</VerticalSpacing>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ПодгруппаУсловияОтправкиДанныхРасширеннаяПодсказка" id="196"/>
-									<ChildItems>
-										<InputField name="ДатаНачалаВыгрузкиДокументов" id="85">
-											<DataPath>Объект.ДатаНачалаВыгрузкиДокументов</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Отправлять документы начиная с даты</v8:content>
-												</v8:item>
-											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ContextMenu name="ДатаНачалаВыгрузкиДокументовКонтекстноеМеню" id="86"/>
-											<ExtendedTooltip name="ДатаНачалаВыгрузкиДокументовРасширеннаяПодсказка" id="198"/>
-										</InputField>
-										<UsualGroup name="ГруппаОтборПоОрганизациям" id="173">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Отбор по организациям</v8:content>
-												</v8:item>
-											</Title>
-											<HorizontalStretch>true</HorizontalStretch>
-											<Group>Horizontal</Group>
-											<VerticalSpacing>Single</VerticalSpacing>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаОтборПоОрганизациямРасширеннаяПодсказка" id="200"/>
-											<ChildItems>
-												<RadioButtonField name="РежимСинхронизацииОрганизаций" id="183">
-													<DataPath>РежимСинхронизацииОрганизаций</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
-													<RadioButtonType>Auto</RadioButtonType>
-													<ColumnsCount>1</ColumnsCount>
-													<ChoiceList>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>По всем организациям</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">СинхронизироватьДанныеПоВсемОрганизациям</Value>
-															</xr:Value>
-														</xr:Item>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Только по выбранным организациям</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">СинхронизироватьДанныеТолькоПоВыбраннымОрганизациям</Value>
-															</xr:Value>
-														</xr:Item>
-													</ChoiceList>
-													<ContextMenu name="РежимСинхронизацииОрганизацийКонтекстноеМеню" id="184"/>
-													<ExtendedTooltip name="РежимСинхронизацииОрганизацийРасширеннаяПодсказка" id="201"/>
-													<Events>
-														<Event name="OnChange">РежимСинхронизацииОрганизацийПриИзменении</Event>
-													</Events>
-												</RadioButtonField>
-												<UsualGroup name="ГруппаСписокВыбранныхОрганизаций" id="176">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Список выбранных организаций</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<United>false</United>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаСписокВыбранныхОрганизацийРасширеннаяПодсказка" id="202"/>
-													<ChildItems>
-														<LabelDecoration name="ОткрытьФормуОтбораПоОрганизациям" id="185">
-															<Height>1</Height>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Выбрать организации </v8:content>
-																</v8:item>
-															</Title>
-															<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-															<Hyperlink>true</Hyperlink>
-															<ContextMenu name="ОткрытьФормуОтбораПоОрганизациямКонтекстноеМеню" id="186"/>
-															<ExtendedTooltip name="ОткрытьФормуОтбораПоОрганизациямРасширеннаяПодсказка" id="205"/>
-															<Events>
-																<Event name="Click">ОткрытьФормуОтбораПоОрганизациям</Event>
-															</Events>
-														</LabelDecoration>
-													</ChildItems>
-												</UsualGroup>
-											</ChildItems>
-										</UsualGroup>
-										<UsualGroup name="ГруппаОтборПоВидамДокументов" id="140">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Отбор по видам документов</v8:content>
-												</v8:item>
-											</Title>
-											<HorizontalStretch>true</HorizontalStretch>
-											<Group>Horizontal</Group>
-											<VerticalSpacing>Single</VerticalSpacing>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаОтборПоВидамДокументовРасширеннаяПодсказка" id="208"/>
-											<ChildItems>
-												<RadioButtonField name="РежимСинхронизацииДокументов" id="151">
-													<DataPath>РежимСинхронизацииДокументов</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
-													<RadioButtonType>Auto</RadioButtonType>
-													<ColumnsCount>1</ColumnsCount>
-													<ChoiceList>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Все документы</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">СинхронизироватьДанныеПоВсемДокументам</Value>
-															</xr:Value>
-														</xr:Item>
-														<xr:Item>
-															<xr:Presentation/>
-															<xr:CheckState>0</xr:CheckState>
-															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Только выбранные виды документов</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:string">СинхронизироватьДанныеТолькоПоВыбраннымВидамДокументов</Value>
-															</xr:Value>
-														</xr:Item>
-													</ChoiceList>
-													<ContextMenu name="РежимСинхронизацииДокументовКонтекстноеМеню" id="152"/>
-													<ExtendedTooltip name="РежимСинхронизацииДокументовРасширеннаяПодсказка" id="209"/>
-													<Events>
-														<Event name="OnChange">РежимСинхронизацииДокументовПриИзменении</Event>
-													</Events>
-												</RadioButtonField>
-												<UsualGroup name="ГруппаСписокВыбранныхВидовДокументов" id="153">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Список выбранных видов документов</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<United>false</United>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаСписокВыбранныхВидовДокументовРасширеннаяПодсказка" id="210"/>
-													<ChildItems>
-														<LabelDecoration name="ОткрытьФормуОтбораПоВидамДокументов" id="161">
-															<Height>1</Height>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Выбрать виды документов </v8:content>
-																</v8:item>
-															</Title>
-															<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-															<Hyperlink>true</Hyperlink>
-															<ContextMenu name="ОткрытьФормуОтбораПоВидамДокументовКонтекстноеМеню" id="162"/>
-															<ExtendedTooltip name="ОткрытьФормуОтбораПоВидамДокументовРасширеннаяПодсказка" id="213"/>
-															<Events>
-																<Event name="Click">ОткрытьФормуОтбораПоВидамДокументов</Event>
-															</Events>
-														</LabelDecoration>
-													</ChildItems>
-												</UsualGroup>
-											</ChildItems>
-										</UsualGroup>
-									</ChildItems>
-								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаПрочее" id="260">
+						<UsualGroup name="ГруппаАвтозачетАвансов" id="230">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Прочее</v8:content>
+									<v8:content>Автозачет авансов</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Прочее</v8:content>
-								</v8:item>
-							</ToolTip>
 							<Group>Vertical</Group>
-							<VerticalSpacing>Single</VerticalSpacing>
-							<Representation>None</Representation>
-							<ShowAsCard>true</ShowAsCard>
-							<ExtendedTooltip name="ГруппаПрочееРасширеннаяПодсказка" id="261"/>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаАвтозачетАвансовРасширеннаяПодсказка" id="231"/>
 							<ChildItems>
 								<CheckBoxField name="АвтоматическиЗачитыватьАвансы" id="227">
 									<DataPath>Объект.АвтоматическиЗачитыватьАвансы</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ContextMenu name="АвтоматическиЗачитыватьАвансыКонтекстноеМеню" id="228"/>
 									<ExtendedTooltip name="АвтоматическиЗачитыватьАвансыРасширеннаяПодсказка" id="229">
 										<AutoMaxWidth>false</AutoMaxWidth>
@@ -350,12 +411,25 @@
 										</Title>
 									</ExtendedTooltip>
 								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПереносАктовВыполненныхРабот" id="232">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Перенос актов выполненных работ</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПереносАктовВыполненныхРаботРасширеннаяПодсказка" id="233"/>
+							<ChildItems>
 								<CheckBoxField name="ПереноситьАктыКакРеализациюУслуг" id="234">
 									<DataPath>Объект.ПереноситьАктыКакРеализациюУслуг</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ContextMenu name="ПереноситьАктыКакРеализациюУслугКонтекстноеМеню" id="235"/>
 									<ExtendedTooltip name="ПереноситьАктыКакРеализациюУслугРасширеннаяПодсказка" id="236">
 										<AutoMaxWidth>false</AutoMaxWidth>
@@ -367,12 +441,25 @@
 										</Title>
 									</ExtendedTooltip>
 								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПереносЗаказовПокупателей" id="242">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Перенос заказов покупателей</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПереносЗаказовПокупателейРасширеннаяПодсказка" id="243"/>
+							<ChildItems>
 								<CheckBoxField name="ПереноситьЗаказыКакСчетаНаОплату" id="244">
 									<DataPath>Объект.ПереноситьЗаказыКакСчетаНаОплату</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<ContextMenu name="ПереноситьЗаказыКакСчетаНаОплатуКонтекстноеМеню" id="245"/>
 									<ExtendedTooltip name="ПереноситьЗаказыКакСчетаНаОплатуРасширеннаяПодсказка" id="246">
 										<AutoMaxWidth>false</AutoMaxWidth>
@@ -384,20 +471,34 @@
 										</Title>
 									</ExtendedTooltip>
 								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаОбобщенныйСклад" id="237">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Обобщенный склад</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>WeakSeparation</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОбобщенныйСкладРасширеннаяПодсказка" id="238">
+								<AutoMaxWidth>false</AutoMaxWidth>
+								<Title formatted="false">
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>При отправке документов в "Бухгалтерию предприятия" подставляется вместо складов, указанных в табличных частях документов.</v8:content>
+									</v8:item>
+								</Title>
+							</ExtendedTooltip>
+							<ChildItems>
 								<InputField name="ОбобщенныйСклад" id="239">
 									<DataPath>Объект.ОбобщенныйСклад</DataPath>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ОбобщенныйСкладКонтекстноеМеню" id="240"/>
-									<ExtendedTooltip name="ОбобщенныйСкладРасширеннаяПодсказка" id="241">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>При отправке документов в "Бухгалтерию предприятия" подставляется вместо складов, указанных в табличных частях документов.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
+									<ExtendedTooltip name="ОбобщенныйСкладРасширеннаяПодсказка" id="241"/>
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
@@ -412,7 +513,7 @@
 					</Title>
 					<Group>Vertical</Group>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СлужебныеРасширеннаяПодсказка" id="221"/>
+					<ExtendedTooltip name="СлужебныеExtendedTooltip" id="221"/>
 					<ChildItems>
 						<InputField name="Код" id="1">
 							<DataPath>Объект.Code</DataPath>
@@ -420,7 +521,7 @@
 							<AutoEditMode>true</AutoEditMode>
 							<Wrap>false</Wrap>
 							<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="222"/>
+							<ExtendedTooltip name="КодExtendedTooltip" id="222"/>
 						</InputField>
 						<InputField name="Наименование" id="3">
 							<DataPath>Объект.Description</DataPath>
@@ -428,7 +529,7 @@
 							<AutoEditMode>true</AutoEditMode>
 							<Wrap>false</Wrap>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="223"/>
+							<ExtendedTooltip name="НаименованиеExtendedTooltip" id="223"/>
 						</InputField>
 						<UsualGroup name="НомераСообщений" id="23">
 							<Title>
@@ -439,27 +540,26 @@
 							</Title>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
-							<ExtendedTooltip name="НомераСообщенийРасширеннаяПодсказка" id="224"/>
+							<Representation>NormalSeparation</Representation>
+							<ExtendedTooltip name="НомераСообщенийExtendedTooltip" id="224"/>
 							<ChildItems>
 								<InputField name="НомерПринятого" id="7">
 									<DataPath>Объект.ReceivedNo</DataPath>
 									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<Wrap>false</Wrap>
 									<ContextMenu name="НомерПринятогоКонтекстноеМеню" id="8"/>
-									<ExtendedTooltip name="НомерПринятогоРасширеннаяПодсказка" id="225"/>
+									<ExtendedTooltip name="НомерПринятогоExtendedTooltip" id="225"/>
 								</InputField>
 								<InputField name="НомерОтправленного" id="5">
 									<DataPath>Объект.SentNo</DataPath>
 									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<Wrap>false</Wrap>
 									<ContextMenu name="НомерОтправленногоКонтекстноеМеню" id="6"/>
-									<ExtendedTooltip name="НомерОтправленногоРасширеннаяПодсказка" id="226"/>
+									<ExtendedTooltip name="НомерОтправленногоExtendedTooltip" id="226"/>
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
@@ -525,6 +625,48 @@
 			<SavedData>true</SavedData>
 		</Attribute>
 	</Attributes>
+	<Commands>
+		<Command name="ОчиститьОтборПоОрганизациям" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить отбор по организациям</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить отбор по организациям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.InputFieldClear</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОчиститьОтборПоОрганизациям</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОчиститьОтборПоВидамДокументов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить отбор по видам документов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить отбор по видам документов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.InputFieldClear</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОчиститьОтборПоВидамДокументов</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
 	<Parameters>
 		<Parameter name="Настройки">
 			<Type/>

@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройка структуры каталога товаров для выгрузки на сайт</v8:content>
+			<v8:content>Настройка товаров для выгрузки на сайт</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
@@ -11,7 +11,6 @@
 	<Group>AlwaysHorizontal</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -20,23 +19,14 @@
 			<Button name="ФормаЗаписатьИЗакрыть" id="1043">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<DefaultItem>true</DefaultItem>
 				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
-				<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="1044"/>
 			</Button>
-			<Button name="ФормаИзменитьФорму" id="1091">
+			<Button name="ФормаОтмена" id="1038">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="1092"/>
-			</Button>
-			<Button name="ФормаСправка" id="1097">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="1098"/>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="1039"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -56,21 +46,218 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
+			<BackColor>style:ToolTipBackColor</BackColor>
 			<ExtendedTooltip name="ГруппаНоменклатураРасширеннаяПодсказка" id="748"/>
 			<ChildItems>
-				<UsualGroup name="ПанельКатегорииИерархия" id="824">
+				<UsualGroup name="НоменклатураОтбор" id="1047">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Категории или группы</v8:content>
+							<v8:content>Номенклатура отбор</v8:content>
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="НоменклатураОтборРасширеннаяПодсказка" id="1048"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаОтборы" id="1065">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отборы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отборы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="1066"/>
+							<ChildItems>
+								<InputField name="ОтборВыбранные" id="1051">
+									<DataPath>ОтборВыбранные</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ClearButton>true</ClearButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Выбранные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">Выбранные</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Не выбранные</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">НеВыбранные</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Все</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">Все</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отметить выбранные товары (услуги)</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ОтборВыбранныеКонтекстноеМеню" id="1052"/>
+									<ExtendedTooltip name="ОтборВыбранныеРасширеннаяПодсказка" id="1053"/>
+									<Events>
+										<Event name="Clearing">ОтборВыбранныеОчистка</Event>
+										<Event name="ChoiceProcessing">ОтборВыбранныеОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<CheckBoxField name="ТолькоДействителеные" id="1062">
+									<DataPath>ТолькоДействителеные</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ТолькоДействителеныеКонтекстноеМеню" id="1063"/>
+									<ExtendedTooltip name="ТолькоДействителеныеРасширеннаяПодсказка" id="1064"/>
+									<Events>
+										<Event name="OnChange">ТолькоДействителеныеПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="Номенклатура" id="734">
+							<Representation>List</Representation>
+							<RowSelectionMode>Cell</RowSelectionMode>
+							<InitialTreeView>ExpandTopLevel</InitialTreeView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Номенклатура</DataPath>
+							<RowPictureDataPath>Номенклатура.DefaultPicture</RowPictureDataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номенклатура</v8:content>
+								</v8:item>
+							</Title>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="НоменклатураКонтекстноеМеню" id="735"/>
+							<AutoCommandBar name="НоменклатураКоманднаяПанель" id="736">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="737"/>
+							<SearchStringAddition name="НоменклатураСтрокаПоиска" id="738">
+								<AdditionSource>
+									<Item>Номенклатура</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НоменклатураСтрокаПоискаКонтекстноеМеню" id="739"/>
+								<ExtendedTooltip name="НоменклатураСтрокаПоискаРасширеннаяПодсказка" id="740"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="НоменклатураСостояниеПросмотра" id="741">
+								<AdditionSource>
+									<Item>Номенклатура</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НоменклатураСостояниеПросмотраКонтекстноеМеню" id="742"/>
+								<ExtendedTooltip name="НоменклатураСостояниеПросмотраРасширеннаяПодсказка" id="743"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="НоменклатураУправлениеПоиском" id="744">
+								<AdditionSource>
+									<Item>Номенклатура</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="НоменклатураУправлениеПоискомКонтекстноеМеню" id="745"/>
+								<ExtendedTooltip name="НоменклатураУправлениеПоискомРасширеннаяПодсказка" id="746"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="Выбран" id="1020">
+									<DataPath>Номенклатура.Выбран</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выбран</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ВыбранКонтекстноеМеню" id="1021"/>
+									<ExtendedTooltip name="ВыбранРасширеннаяПодсказка" id="1022"/>
+								</CheckBoxField>
+								<LabelField name="НоменклатураСсылка" id="757">
+									<DataPath>Номенклатура.Ссылка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Номенклатура</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НоменклатураСсылкаКонтекстноеМеню" id="758"/>
+									<ExtendedTooltip name="НоменклатураСсылкаРасширеннаяПодсказка" id="759"/>
+								</LabelField>
+								<InputField name="ЭтоГруппа" id="790">
+									<DataPath>Номенклатура.ЭтоГруппа</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<ContextMenu name="ЭтоГруппаКонтекстноеМеню" id="791"/>
+									<ExtendedTooltip name="ЭтоГруппаРасширеннаяПодсказка" id="792"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПраваяПанель" id="824">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая панель</v8:content>
+						</v8:item>
+					</Title>
+					<Width>20</Width>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
 					<Collapsed>true</Collapsed>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="ПанельКатегорииИерархияРасширеннаяПодсказка" id="825"/>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ПраваяПанельРасширеннаяПодсказка" id="825"/>
 					<ChildItems>
 						<InputField name="ДетализацияОтбора" id="1054">
 							<DataPath>ДетализацияОтбора</DataPath>
@@ -78,13 +265,12 @@
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>На уровне групп - выгружаются все товары из групп на момент обмена.
-На уровне товаров - можно выбрать отдельные товары, которые попадут на сайт, и менять их расположение в группах</v8:content>
+									<v8:content>На уровне групп - выгружаются все товары из групп на момент обмена. На уровне товаров - можно выбрать отдельные товары, которые попадут на сайт, и менять их расположение в группах</v8:content>
 								</v8:item>
 							</ToolTip>
 							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<HorizontalStretch>true</HorizontalStretch>
 							<ListChoiceMode>true</ListChoiceMode>
-							<TextEdit>false</TextEdit>
 							<ChoiceList>
 								<xr:Item>
 									<xr:Presentation/>
@@ -143,23 +329,22 @@
 										</v8:item>
 									</ToolTip>
 									<Group>Vertical</Group>
-									<ShowTitle>true</ShowTitle>
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="ИерархияГруппыОтборРасширеннаяПодсказка" id="901"/>
 									<ChildItems>
 										<Table name="ОтборИерархия" id="902">
 											<Representation>Tree</Representation>
-											<DefaultItem>true</DefaultItem>
+											<CommandBarLocation>None</CommandBarLocation>
 											<ChangeRowSet>false</ChangeRowSet>
 											<ChangeRowOrder>false</ChangeRowOrder>
-											<MultipleChoice>true</MultipleChoice>
+											<SelectionMode>SingleRow</SelectionMode>
 											<RowSelectionMode>Row</RowSelectionMode>
+											<Header>false</Header>
 											<HorizontalScrollBar>DontUse</HorizontalScrollBar>
 											<HorizontalLinesBWA>false</HorizontalLinesBWA>
 											<VerticalLinesBWA>false</VerticalLinesBWA>
 											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 											<AutoInsertNewRow>true</AutoInsertNewRow>
-											<InitialRowActivation>Activate</InitialRowActivation>
 											<EnableStartDrag>true</EnableStartDrag>
 											<EnableDrag>true</EnableDrag>
 											<FileDragMode>AsFile</FileDragMode>
@@ -179,16 +364,19 @@
 												<ExcludedCommand>Add</ExcludedCommand>
 												<ExcludedCommand>Change</ExcludedCommand>
 												<ExcludedCommand>Copy</ExcludedCommand>
+												<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 												<ExcludedCommand>Delete</ExcludedCommand>
 												<ExcludedCommand>EndEdit</ExcludedCommand>
+												<ExcludedCommand>HierarchicalList</ExcludedCommand>
+												<ExcludedCommand>List</ExcludedCommand>
 												<ExcludedCommand>MoveDown</ExcludedCommand>
 												<ExcludedCommand>MoveUp</ExcludedCommand>
-												<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
-												<ExcludedCommand>SortListAsc</ExcludedCommand>
-												<ExcludedCommand>SortListDesc</ExcludedCommand>
+												<ExcludedCommand>Tree</ExcludedCommand>
 											</CommandSet>
-											<SearchStringLocation>CommandBar</SearchStringLocation>
-											<CurrentRowUse>SelectionPresentation</CurrentRowUse>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<CurrentRowUse>SelectionPresentationAndChoice</CurrentRowUse>
 											<ContextMenu name="ОтборИерархияКонтекстноеМеню" id="903">
 												<ChildItems>
 													<Button name="ОтборИерархияКонтекстноеМенюИерархияВключаяВложенные" id="1006">
@@ -199,16 +387,7 @@
 													</Button>
 												</ChildItems>
 											</ContextMenu>
-											<AutoCommandBar name="ОтборИерархияКоманднаяПанель" id="904">
-												<ChildItems>
-													<Button name="КомандаДобавитьГруппу" id="1153">
-														<Type>CommandBarButton</Type>
-														<Representation>Picture</Representation>
-														<CommandName>Form.Command.КомандаДобавитьГруппу</CommandName>
-														<ExtendedTooltip name="КомандаДобавитьГруппуРасширеннаяПодсказка" id="1154"/>
-													</Button>
-												</ChildItems>
-											</AutoCommandBar>
+											<AutoCommandBar name="ОтборИерархияКоманднаяПанель" id="904"/>
 											<ExtendedTooltip name="ОтборИерархияРасширеннаяПодсказка" id="905"/>
 											<SearchStringAddition name="ОтборИерархияСтрокаПоиска" id="906">
 												<AdditionSource>
@@ -240,13 +419,6 @@
 											<ChildItems>
 												<InputField name="ОтборИерархияПредставление" id="1003">
 													<DataPath>ОтборИерархия.Представление</DataPath>
-													<ReadOnly>true</ReadOnly>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Наименование</v8:content>
-														</v8:item>
-													</Title>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
 													<ContextMenu name="ОтборИерархияПредставлениеКонтекстноеМеню" id="1004"/>
@@ -264,23 +436,22 @@
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
-									<ShowTitle>true</ShowTitle>
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="КатегорииОтборРасширеннаяПодсказка" id="871"/>
 									<ChildItems>
 										<Table name="ОтборКатегории" id="872">
 											<Representation>Tree</Representation>
-											<DefaultItem>true</DefaultItem>
-											<ChangeRowSet>false</ChangeRowSet>
+											<CommandBarLocation>None</CommandBarLocation>
 											<ChangeRowOrder>false</ChangeRowOrder>
 											<Height>5</Height>
+											<SelectionMode>SingleRow</SelectionMode>
 											<RowSelectionMode>Row</RowSelectionMode>
+											<Header>false</Header>
 											<HorizontalScrollBar>DontUse</HorizontalScrollBar>
 											<HorizontalLinesBWA>false</HorizontalLinesBWA>
 											<VerticalLinesBWA>false</VerticalLinesBWA>
 											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 											<AutoInsertNewRow>true</AutoInsertNewRow>
-											<InitialRowActivation>Activate</InitialRowActivation>
 											<EnableStartDrag>true</EnableStartDrag>
 											<EnableDrag>true</EnableDrag>
 											<FileDragMode>AsFile</FileDragMode>
@@ -291,30 +462,15 @@
 													<v8:content>Отбор категории</v8:content>
 												</v8:item>
 											</Title>
-											<CommandSet>
-												<ExcludedCommand>Add</ExcludedCommand>
-												<ExcludedCommand>Change</ExcludedCommand>
-												<ExcludedCommand>Copy</ExcludedCommand>
-												<ExcludedCommand>Delete</ExcludedCommand>
-												<ExcludedCommand>EndEdit</ExcludedCommand>
-												<ExcludedCommand>MoveDown</ExcludedCommand>
-												<ExcludedCommand>MoveUp</ExcludedCommand>
-												<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
-												<ExcludedCommand>SortListAsc</ExcludedCommand>
-												<ExcludedCommand>SortListDesc</ExcludedCommand>
-											</CommandSet>
-											<SearchStringLocation>CommandBar</SearchStringLocation>
-											<CurrentRowUse>SelectionPresentation</CurrentRowUse>
-											<ContextMenu name="ОтборКатегорииКонтекстноеМеню" id="873"/>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<CurrentRowUse>SelectionPresentationAndChoice</CurrentRowUse>
+											<ContextMenu name="ОтборКатегорииКонтекстноеМеню" id="873">
+												<Autofill>false</Autofill>
+											</ContextMenu>
 											<AutoCommandBar name="ОтборКатегорииКоманднаяПанель" id="874">
-												<ChildItems>
-													<Button name="КомандаДобавитьКатегорию" id="1111">
-														<Type>CommandBarButton</Type>
-														<Representation>Picture</Representation>
-														<CommandName>Form.Command.КомандаДобавитьКатегорию</CommandName>
-														<ExtendedTooltip name="КомандаДобавитьКатегориюРасширеннаяПодсказка" id="1112"/>
-													</Button>
-												</ChildItems>
+												<Autofill>false</Autofill>
 											</AutoCommandBar>
 											<ExtendedTooltip name="ОтборКатегорииРасширеннаяПодсказка" id="875"/>
 											<SearchStringAddition name="ОтборКатегорииСтрокаПоиска" id="876">
@@ -347,13 +503,6 @@
 											<ChildItems>
 												<InputField name="ОтборКатегорииПредставление" id="997">
 													<DataPath>ОтборКатегории.Представление</DataPath>
-													<ReadOnly>true</ReadOnly>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Наименование</v8:content>
-														</v8:item>
-													</Title>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
 													<ContextMenu name="ОтборКатегорииПредставлениеКонтекстноеМеню" id="998"/>
@@ -367,236 +516,13 @@
 						</Pages>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="НоменклатураОтбор" id="1047">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Номенклатура</v8:content>
-						</v8:item>
-					</Title>
-					<Group>AlwaysHorizontal</Group>
-					<Behavior>Usual</Behavior>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="НоменклатураОтборРасширеннаяПодсказка" id="1048"/>
-					<ChildItems>
-						<UsualGroup name="Группа1" id="1103">
-							<Group>Vertical</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="1104"/>
-							<ChildItems>
-								<UsualGroup name="ГруппаОтборы" id="1065">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа отборы</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа отборы</v8:content>
-										</v8:item>
-									</ToolTip>
-									<Group>Vertical</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="1066"/>
-									<ChildItems>
-										<InputField name="ОтборВыбранные" id="1051">
-											<DataPath>ОтборВыбранные</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<ClearButton>true</ClearButton>
-											<ListChoiceMode>true</ListChoiceMode>
-											<ChoiceList>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>Выбранные</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:string">Выбранные</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>Не выбранные</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:string">НеВыбранные</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>Все</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:string">Все</Value>
-													</xr:Value>
-												</xr:Item>
-											</ChoiceList>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Отметить выбранные товары (услуги)</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ОтборВыбранныеКонтекстноеМеню" id="1052"/>
-											<ExtendedTooltip name="ОтборВыбранныеРасширеннаяПодсказка" id="1053"/>
-											<Events>
-												<Event name="Clearing">ОтборВыбранныеОчистка</Event>
-												<Event name="ChoiceProcessing">ОтборВыбранныеОбработкаВыбора</Event>
-											</Events>
-										</InputField>
-										<CheckBoxField name="ТолькоДействительные" id="1062">
-											<DataPath>ТолькоДействительные</DataPath>
-											<Visible>false</Visible>
-											<TitleLocation>Right</TitleLocation>
-											<ContextMenu name="ТолькоДействительныеКонтекстноеМеню" id="1063"/>
-											<ExtendedTooltip name="ТолькоДействительныеРасширеннаяПодсказка" id="1064"/>
-											<Events>
-												<Event name="OnChange">ТолькоДействительныеПриИзменении</Event>
-											</Events>
-										</CheckBoxField>
-									</ChildItems>
-								</UsualGroup>
-								<Table name="Номенклатура" id="734">
-									<Representation>List</Representation>
-									<ChangeRowSet>false</ChangeRowSet>
-									<RowSelectionMode>Row</RowSelectionMode>
-									<InitialTreeView>ExpandTopLevel</InitialTreeView>
-									<InitialRowActivation>Activate</InitialRowActivation>
-									<EnableStartDrag>true</EnableStartDrag>
-									<EnableDrag>true</EnableDrag>
-									<DataPath>Номенклатура</DataPath>
-									<RowPictureDataPath>Номенклатура.DefaultPicture</RowPictureDataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Номенклатура</v8:content>
-										</v8:item>
-									</Title>
-									<AutoRefresh>false</AutoRefresh>
-									<AutoRefreshPeriod>60</AutoRefreshPeriod>
-									<Period>
-										<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
-										<v8:startDate>0001-01-01T00:00:00</v8:startDate>
-										<v8:endDate>0001-01-01T00:00:00</v8:endDate>
-									</Period>
-									<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
-									<RestoreCurrentRow>false</RestoreCurrentRow>
-									<TopLevelParent xsi:nil="true"/>
-									<ShowRoot>true</ShowRoot>
-									<AllowRootChoice>false</AllowRootChoice>
-									<UpdateOnDataChange>Auto</UpdateOnDataChange>
-									<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
-									<ContextMenu name="НоменклатураКонтекстноеМеню" id="735"/>
-									<AutoCommandBar name="НоменклатураКоманднаяПанель" id="736">
-										<ChildItems>
-											<Button name="НоменклатураПоказатьНедействительные" id="1139">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.НоменклатураПоказатьНедействительные</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="НоменклатураПоказатьНедействительныеРасширеннаяПодсказка" id="1140"/>
-											</Button>
-											<Button name="КомандаДобавитьНоменклатуру" id="1107">
-												<Type>CommandBarButton</Type>
-												<Representation>Picture</Representation>
-												<CommandName>Form.Command.КомандаДобавитьНоменклатуру</CommandName>
-												<ExtendedTooltip name="КомандаДобавитьНоменклатуруРасширеннаяПодсказка" id="1108"/>
-											</Button>
-										</ChildItems>
-									</AutoCommandBar>
-									<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="737"/>
-									<SearchStringAddition name="НоменклатураСтрокаПоиска" id="738">
-										<AdditionSource>
-											<Item>Номенклатура</Item>
-											<Type>SearchStringRepresentation</Type>
-										</AdditionSource>
-										<ContextMenu name="НоменклатураСтрокаПоискаКонтекстноеМеню" id="739"/>
-										<ExtendedTooltip name="НоменклатураСтрокаПоискаРасширеннаяПодсказка" id="740"/>
-									</SearchStringAddition>
-									<ViewStatusAddition name="НоменклатураСостояниеПросмотра" id="741">
-										<AdditionSource>
-											<Item>Номенклатура</Item>
-											<Type>ViewStatusRepresentation</Type>
-										</AdditionSource>
-										<ContextMenu name="НоменклатураСостояниеПросмотраКонтекстноеМеню" id="742"/>
-										<ExtendedTooltip name="НоменклатураСостояниеПросмотраРасширеннаяПодсказка" id="743"/>
-									</ViewStatusAddition>
-									<SearchControlAddition name="НоменклатураУправлениеПоиском" id="744">
-										<AdditionSource>
-											<Item>Номенклатура</Item>
-											<Type>SearchControl</Type>
-										</AdditionSource>
-										<ContextMenu name="НоменклатураУправлениеПоискомКонтекстноеМеню" id="745"/>
-										<ExtendedTooltip name="НоменклатураУправлениеПоискомРасширеннаяПодсказка" id="746"/>
-									</SearchControlAddition>
-									<ChildItems>
-										<CheckBoxField name="Выбран" id="1020">
-											<DataPath>Номенклатура.Выбран</DataPath>
-											<Visible>false</Visible>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Выбран</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="ВыбранКонтекстноеМеню" id="1021"/>
-											<ExtendedTooltip name="ВыбранРасширеннаяПодсказка" id="1022"/>
-										</CheckBoxField>
-										<LabelField name="НоменклатураСсылка" id="757">
-											<DataPath>Номенклатура.Ссылка</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Номенклатура</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="НоменклатураСсылкаКонтекстноеМеню" id="758"/>
-											<ExtendedTooltip name="НоменклатураСсылкаРасширеннаяПодсказка" id="759"/>
-										</LabelField>
-										<InputField name="ЭтоГруппа" id="790">
-											<DataPath>Номенклатура.ЭтоГруппа</DataPath>
-											<UserVisible>
-												<xr:Common>false</xr:Common>
-											</UserVisible>
-											<ContextMenu name="ЭтоГруппаКонтекстноеМеню" id="791"/>
-											<ExtendedTooltip name="ЭтоГруппаРасширеннаяПодсказка" id="792"/>
-										</InputField>
-									</ChildItems>
-								</Table>
-							</ChildItems>
-						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
 			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаКомандыДобавленияУдаления" id="1113">
-			<GroupVerticalAlign>Center</GroupVerticalAlign>
-			<Group>Vertical</Group>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКомандыДобавленияУдаленияРасширеннаяПодсказка" id="1114"/>
 		</UsualGroup>
 		<UsualGroup name="ГруппаДеревоТоваров" id="749">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Товары и группы для выгрузки на сайт</v8:content>
+					<v8:content>Товары / Группы для обмена с сайтом</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -607,23 +533,23 @@
 			</ToolTip>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
+			<Representation>None</Representation>
+			<BackColor>style:ЦветФонаКорректногоЗначенияБИП</BackColor>
 			<ExtendedTooltip name="ГруппаДеревоТоваровРасширеннаяПодсказка" id="750"/>
 			<ChildItems>
 				<Table name="Дерево" id="768">
 					<Representation>Tree</Representation>
-					<RowSelectionMode>Row</RowSelectionMode>
+					<Width>44</Width>
+					<RowSelectionMode>Cell</RowSelectionMode>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
 					<InitialTreeView>ExpandTopLevel</InitialTreeView>
-					<InitialRowActivation>Activate</InitialRowActivation>
 					<EnableStartDrag>true</EnableStartDrag>
 					<EnableDrag>true</EnableDrag>
 					<DataPath>ДеревоНаСайте</DataPath>
 					<RowPictureDataPath>ДеревоНаСайте.Картинка</RowPictureDataPath>
 					<RowsPicture>
-						<xr:Ref>CommonPicture.ИнтеграцияСИнтернетМагазиномКаталогКоллекцияИконок</xr:Ref>
+						<xr:Abs>RowsPicture.png</xr:Abs>
 						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</RowsPicture>
 					<Title>
@@ -632,17 +558,9 @@
 							<v8:content>Дерево</v8:content>
 						</v8:item>
 					</Title>
-					<CommandSet>
-						<ExcludedCommand>Copy</ExcludedCommand>
-						<ExcludedCommand>MoveDown</ExcludedCommand>
-						<ExcludedCommand>MoveUp</ExcludedCommand>
-						<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
-						<ExcludedCommand>SortListAsc</ExcludedCommand>
-						<ExcludedCommand>SortListDesc</ExcludedCommand>
-					</CommandSet>
-					<SearchStringLocation>CommandBar</SearchStringLocation>
 					<ContextMenu name="ДеревоКонтекстноеМеню" id="769"/>
 					<AutoCommandBar name="ДеревоКоманднаяПанель" id="770">
+						<Autofill>false</Autofill>
 						<ChildItems>
 							<Button name="ДеревоДобавить" id="1045">
 								<Type>CommandBarButton</Type>
@@ -654,23 +572,28 @@
 								<Representation>Picture</Representation>
 								<CommandName>Form.Command.СвернутьВсе</CommandName>
 								<Picture>
-									<xr:Ref>StdPicture.CollapseAll</xr:Ref>
-									<xr:LoadTransparent>true</xr:LoadTransparent>
+									<xr:Ref>CommonPicture.Свернуть</xr:Ref>
+									<xr:LoadTransparent>false</xr:LoadTransparent>
 								</Picture>
 								<Title>
 									<v8:item>
 										<v8:lang>ru</v8:lang>
-										<v8:content>Свернуть все</v8:content>
+										<v8:content>Показать уровень</v8:content>
 									</v8:item>
 								</Title>
 								<ExtendedTooltip name="ДеревоСвернутьВсеРасширеннаяПодсказка" id="1009"/>
+							</Button>
+							<Button name="ДеревоПоказатьУровень" id="1016">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ПоказатьУровень</CommandName>
+								<ExtendedTooltip name="ДеревоПоказатьУровеньРасширеннаяПодсказка" id="1017"/>
 							</Button>
 							<Button name="ДеревоРазвернутьВсе" id="1010">
 								<Type>CommandBarButton</Type>
 								<CommandName>Form.Command.РазвернутьВсе</CommandName>
 								<Picture>
-									<xr:Ref>StdPicture.ExpandAll</xr:Ref>
-									<xr:LoadTransparent>true</xr:LoadTransparent>
+									<xr:Ref>CommonPicture.Развернуть</xr:Ref>
+									<xr:LoadTransparent>false</xr:LoadTransparent>
 								</Picture>
 								<Title>
 									<v8:item>
@@ -680,21 +603,16 @@
 								</Title>
 								<ExtendedTooltip name="ДеревоРазвернутьВсеРасширеннаяПодсказка" id="1011"/>
 							</Button>
-							<Button name="ДеревоПоказатьУровень" id="1016">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ПоказатьУровень</CommandName>
-								<ExtendedTooltip name="ДеревоПоказатьУровеньРасширеннаяПодсказка" id="1017"/>
-							</Button>
 							<Button name="ДеревоСортироватьСписокПоВозрастанию" id="1012">
 								<Type>CommandBarButton</Type>
 								<Representation>Picture</Representation>
-								<CommandName>0</CommandName>
+								<CommandName>Form.Item.Дерево.StandardCommand.SortListAsc</CommandName>
 								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
 								<ExtendedTooltip name="ДеревоСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="1013"/>
 							</Button>
 							<Button name="ДеревоСортироватьСписокПоУбыванию" id="1014">
 								<Type>CommandBarButton</Type>
-								<CommandName>0</CommandName>
+								<CommandName>Form.Item.Дерево.StandardCommand.SortListDesc</CommandName>
 								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
 								<ExtendedTooltip name="ДеревоСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="1015"/>
 							</Button>
@@ -755,6 +673,8 @@
 									<v8:content>Каталог</v8:content>
 								</v8:item>
 							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДеревоГруппаКаталогаКонтекстноеМеню" id="794"/>
 							<ExtendedTooltip name="ДеревоГруппаКаталогаРасширеннаяПодсказка" id="795"/>
 						</InputField>
@@ -778,6 +698,8 @@
 						</InputField>
 						<InputField name="ДеревоИдентификатор" id="787">
 							<DataPath>ДеревоНаСайте.Идентификатор</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДеревоИдентификаторКонтекстноеМеню" id="788"/>
 							<ExtendedTooltip name="ДеревоИдентификаторРасширеннаяПодсказка" id="789"/>
 						</InputField>
@@ -823,7 +745,6 @@
 	Справочник.Номенклатура КАК Номенклатура
 ГДЕ
 	Номенклатура.Ссылка В(&amp;Выбранные)
-Индексировать По Выбранные
 ;
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -851,600 +772,6 @@
 		ПО (втВыбранные.Выбранные = СправочникНоменклатура.Ссылка)
 ГДЕ
 	НЕ СправочникНоменклатура.ЭтоГруппа</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Родитель</dcssch:dataPath>
-					<dcssch:field>Родитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
-					<dcssch:field>ЭтоГруппа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоНабор</dcssch:dataPath>
-					<dcssch:field>ЭтоНабор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоНовинка</dcssch:dataPath>
-					<dcssch:field>ЭтоНовинка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ячейка</dcssch:dataPath>
-					<dcssch:field>Ячейка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидСтавкиНДС</dcssch:dataPath>
-					<dcssch:field>ВидСтавкиНДС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Выбран</dcssch:dataPath>
-					<dcssch:field>Выбран</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Выбран</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Действителен</dcssch:dataPath>
-					<dcssch:field>Действителен</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Действителен</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Артикул</dcssch:dataPath>
-					<dcssch:field>Артикул</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоэффициентЕдиницыДляОтчетов</dcssch:dataPath>
-					<dcssch:field>КоэффициентЕдиницыДляОтчетов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидМаркировки</dcssch:dataPath>
-					<dcssch:field>ВидМаркировки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВерхняяГраницаОстатков</dcssch:dataPath>
-					<dcssch:field>ВерхняяГраницаОстатков</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантПечатиНабора</dcssch:dataPath>
-					<dcssch:field>ВариантПечатиНабора</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АлкогольнаяПродукция</dcssch:dataPath>
-					<dcssch:field>АлкогольнаяПродукция</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВесПоСертификатуТовара</dcssch:dataPath>
-					<dcssch:field>ВесПоСертификатуТовара</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодВидаПодакцизногоТовара</dcssch:dataPath>
-					<dcssch:field>КодВидаПодакцизногоТовара</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Вес</dcssch:dataPath>
-					<dcssch:field>Вес</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантОграниченияСертификата</dcssch:dataPath>
-					<dcssch:field>ВариантОграниченияСертификата</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеПолное</dcssch:dataPath>
-					<dcssch:field>НаименованиеПолное</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕдиницаИзмерения</dcssch:dataPath>
-					<dcssch:field>ЕдиницаИзмерения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Весовой</dcssch:dataPath>
-					<dcssch:field>Весовой</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаборЕдиницИзмерения</dcssch:dataPath>
-					<dcssch:field>НаборЕдиницИзмерения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидАлкогольнойПродукции</dcssch:dataPath>
-					<dcssch:field>ВидАлкогольнойПродукции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидПодакцизногоТовара</dcssch:dataPath>
-					<dcssch:field>ВидПодакцизногоТовара</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Договор</dcssch:dataPath>
-					<dcssch:field>Договор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидПродукцииИС</dcssch:dataPath>
-					<dcssch:field>ВидПродукцииИС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаправлениеДеятельности</dcssch:dataPath>
-					<dcssch:field>НаправлениеДеятельности</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЗапретитьВводДробногоКоличества</dcssch:dataPath>
-					<dcssch:field>ЗапретитьВводДробногоКоличества</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АвтоматическиГенерироватьПартии</dcssch:dataPath>
-					<dcssch:field>АвтоматическиГенерироватьПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаИзменения</dcssch:dataPath>
-					<dcssch:field>ДатаИзменения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВыписыватьГарантийныйТалон</dcssch:dataPath>
-					<dcssch:field>ВыписыватьГарантийныйТалон</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьПроизводителяВЕТИСПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьПроизводителяВЕТИСПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьДатуПроизводстваСерии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьДатуПроизводстваСерии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Высота</dcssch:dataPath>
-					<dcssch:field>Высота</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КиЗГИСМ</dcssch:dataPath>
-					<dcssch:field>КиЗГИСМ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьХарактеристики</dcssch:dataPath>
-					<dcssch:field>ИспользоватьХарактеристики</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ГарантийныйСрок</dcssch:dataPath>
-					<dcssch:field>ГарантийныйСрок</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Склад</dcssch:dataPath>
-					<dcssch:field>Склад</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаОкончанияДействия</dcssch:dataPath>
-					<dcssch:field>ДатаОкончанияДействия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КиЗГИСМСпособВыпускаВОборот</dcssch:dataPath>
-					<dcssch:field>КиЗГИСМСпособВыпускаВОборот</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Длина</dcssch:dataPath>
-					<dcssch:field>Длина</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьСрокГодностиСерии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьСрокГодностиСерии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьИдентификаторПартииВЕТИСПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьИдентификаторПартииВЕТИСПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Знаменатель</dcssch:dataPath>
-					<dcssch:field>Знаменатель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕдиницаДляОтчетов</dcssch:dataPath>
-					<dcssch:field>ЕдиницаДляОтчетов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Недействителен</dcssch:dataPath>
-					<dcssch:field>Недействителен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьДатуПроизводстваПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьДатуПроизводстваПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕдиницаДляЦенников</dcssch:dataPath>
-					<dcssch:field>ЕдиницаДляЦенников</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МетодОценки</dcssch:dataPath>
-					<dcssch:field>МетодОценки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕдиницаИзмеренияДляРасчетаАкциза</dcssch:dataPath>
-					<dcssch:field>ЕдиницаИзмеренияДляРасчетаАкциза</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПрослеживаемыйТовар</dcssch:dataPath>
-					<dcssch:field>ПрослеживаемыйТовар</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Комментарий</dcssch:dataPath>
-					<dcssch:field>Комментарий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕдиницаИзмеренияСрокаГодности</dcssch:dataPath>
-					<dcssch:field>ЕдиницаИзмеренияСрокаГодности</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Изготовитель</dcssch:dataPath>
-					<dcssch:field>Изготовитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КиЗГИСМРазмер</dcssch:dataPath>
-					<dcssch:field>КиЗГИСМРазмер</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмпортнаяАлкогольнаяПродукция</dcssch:dataPath>
-					<dcssch:field>ИмпортнаяАлкогольнаяПродукция</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КиЗГИСМВид</dcssch:dataPath>
-					<dcssch:field>КиЗГИСМВид</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоэффициентПересчета</dcssch:dataPath>
-					<dcssch:field>КоэффициентПересчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИндивидуальныеНастройкиПолитикиУчетаСерий</dcssch:dataPath>
-					<dcssch:field>ИндивидуальныеНастройкиПолитикиУчетаСерий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИсключитьИзПрайсЛистов</dcssch:dataPath>
-					<dcssch:field>ИсключитьИзПрайсЛистов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Крепость</dcssch:dataPath>
-					<dcssch:field>Крепость</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодОКПД2</dcssch:dataPath>
-					<dcssch:field>КодОКПД2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьЗаписьСкладскогоЖурналаВЕТИСПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьЗаписьСкладскогоЖурналаВЕТИСПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьНаборыЕдиницИзмерения</dcssch:dataPath>
-					<dcssch:field>ИспользоватьНаборыЕдиницИзмерения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьНомерПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьНомерПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КиЗГИСМGTIN</dcssch:dataPath>
-					<dcssch:field>КиЗГИСМGTIN</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаАкцизаПоИмпорту</dcssch:dataPath>
-					<dcssch:field>СчетУчетаАкцизаПоИмпорту</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьСерииНоменклатуры</dcssch:dataPath>
-					<dcssch:field>ИспользоватьСерииНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьСрокГодностиПартии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьСрокГодностиПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьУникальныеСерии</dcssch:dataPath>
-					<dcssch:field>ИспользоватьУникальныеСерии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаЗатрат</dcssch:dataPath>
-					<dcssch:field>СчетУчетаЗатрат</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КатегорияНоменклатуры</dcssch:dataPath>
-					<dcssch:field>КатегорияНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СрокПополнения</dcssch:dataPath>
-					<dcssch:field>СрокПополнения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодМедицинскогоИзделия</dcssch:dataPath>
-					<dcssch:field>КодМедицинскогоИзделия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодТРУ</dcssch:dataPath>
-					<dcssch:field>КодТРУ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТНВЭДГИСМ</dcssch:dataPath>
-					<dcssch:field>ТНВЭДГИСМ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоличествоПериодовДействия</dcssch:dataPath>
-					<dcssch:field>КоличествоПериодовДействия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СтранаПроисхождения</dcssch:dataPath>
-					<dcssch:field>СтранаПроисхождения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НижняяГраницаОстатков</dcssch:dataPath>
-					<dcssch:field>НижняяГраницаОстатков</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Номинал</dcssch:dataPath>
-					<dcssch:field>Номинал</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НормаВремени</dcssch:dataPath>
-					<dcssch:field>НормаВремени</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьОбувнаяПродукция</dcssch:dataPath>
-					<dcssch:field>УдалитьОбувнаяПродукция</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Объем</dcssch:dataPath>
-					<dcssch:field>Объем</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОбъемДАЛ</dcssch:dataPath>
-					<dcssch:field>ОбъемДАЛ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Периодичность</dcssch:dataPath>
-					<dcssch:field>Периодичность</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПодакцизныйТовар</dcssch:dataPath>
-					<dcssch:field>ПодакцизныйТовар</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФиксированнаяСтоимость</dcssch:dataPath>
-					<dcssch:field>ФиксированнаяСтоимость</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПодконтрольнаяПродукцияВЕТИС</dcssch:dataPath>
-					<dcssch:field>ПодконтрольнаяПродукцияВЕТИС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПолитикаУчетаСерий</dcssch:dataPath>
-					<dcssch:field>ПолитикаУчетаСерий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Поставщик</dcssch:dataPath>
-					<dcssch:field>Поставщик</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
-					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПризнакПредметаРасчета</dcssch:dataPath>
-					<dcssch:field>ПризнакПредметаРасчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПриходоватьПодарочныйСертификатПриОплате</dcssch:dataPath>
-					<dcssch:field>ПриходоватьПодарочныйСертификатПриОплате</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПроверятьЗаполнениеПартий</dcssch:dataPath>
-					<dcssch:field>ПроверятьЗаполнениеПартий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПроверятьЗаполнениеХарактеристики</dcssch:dataPath>
-					<dcssch:field>ПроверятьЗаполнениеХарактеристики</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипСрокаДействия</dcssch:dataPath>
-					<dcssch:field>ТипСрокаДействия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПродаетсяВРозлив</dcssch:dataPath>
-					<dcssch:field>ПродаетсяВРозлив</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Производитель</dcssch:dataPath>
-					<dcssch:field>Производитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПроизводительИмпортерАлкогольнойПродукции</dcssch:dataPath>
-					<dcssch:field>ПроизводительИмпортерАлкогольнойПродукции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПроизвольныйНоминал</dcssch:dataPath>
-					<dcssch:field>ПроизвольныйНоминал</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПрослеживаемыйКомплект</dcssch:dataPath>
-					<dcssch:field>ПрослеживаемыйКомплект</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьСтавкаНДС</dcssch:dataPath>
-					<dcssch:field>УдалитьСтавкаНДС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РеквизитДопУпорядочиванияУНФ</dcssch:dataPath>
-					<dcssch:field>РеквизитДопУпорядочиванияУНФ</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НоменклатураГруппыЦеновыеГруппы</dcssch:dataPath>
-					<dcssch:field>НоменклатураГруппыЦеновыеГруппы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РекомендуемЗаказать</dcssch:dataPath>
-					<dcssch:field>РекомендуемЗаказать</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособОграниченияСертификата</dcssch:dataPath>
-					<dcssch:field>СпособОграниченияСертификата</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособПополнения</dcssch:dataPath>
-					<dcssch:field>СпособПополнения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособРасчетаЦеныНабора</dcssch:dataPath>
-					<dcssch:field>СпособРасчетаЦеныНабора</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипНоменклатуры</dcssch:dataPath>
-					<dcssch:field>ТипНоменклатуры</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СредствоИндивидуальнойЗащиты</dcssch:dataPath>
-					<dcssch:field>СредствоИндивидуальнойЗащиты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СрокГодности</dcssch:dataPath>
-					<dcssch:field>СрокГодности</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СрокДействияФлагаНовинка</dcssch:dataPath>
-					<dcssch:field>СрокДействияФлагаНовинка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СрокИсполненияЗаказа</dcssch:dataPath>
-					<dcssch:field>СрокИсполненияЗаказа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаДоходов</dcssch:dataPath>
-					<dcssch:field>СчетУчетаДоходов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаЗапасов</dcssch:dataPath>
-					<dcssch:field>СчетУчетаЗапасов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаНДСПоПриобретеннымЦенностям</dcssch:dataPath>
-					<dcssch:field>СчетУчетаНДСПоПриобретеннымЦенностям</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетУчетаНДСПоРеализации</dcssch:dataPath>
-					<dcssch:field>СчетУчетаНДСПоРеализации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьТабачнаяПродукция</dcssch:dataPath>
-					<dcssch:field>УдалитьТабачнаяПродукция</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТоварнаяНоменклатураВЭД</dcssch:dataPath>
-					<dcssch:field>ТоварнаяНоменклатураВЭД</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТолькоПоддержкаОстаткаПриРасчетеПотребностей</dcssch:dataPath>
-					<dcssch:field>ТолькоПоддержкаОстаткаПриРасчетеПотребностей</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТочностьУказанияСрокаГодностиСерии</dcssch:dataPath>
-					<dcssch:field>ТочностьУказанияСрокаГодностиСерии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьСпецификация</dcssch:dataPath>
-					<dcssch:field>УдалитьСпецификация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФайлКартинки</dcssch:dataPath>
-					<dcssch:field>ФайлКартинки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ХарактеристикаЦен</dcssch:dataPath>
-					<dcssch:field>ХарактеристикаЦен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЦеноваяГруппа</dcssch:dataPath>
-					<dcssch:field>ЦеноваяГруппа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЧастичноеПогашение</dcssch:dataPath>
-					<dcssch:field>ЧастичноеПогашение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Числитель</dcssch:dataPath>
-					<dcssch:field>Числитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьШиныИПокрышки</dcssch:dataPath>
-					<dcssch:field>УдалитьШиныИПокрышки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ширина</dcssch:dataPath>
-					<dcssch:field>Ширина</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Штрихкод</dcssch:dataPath>
-					<dcssch:field>Штрихкод</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоАгентскаяУслуга</dcssch:dataPath>
-					<dcssch:field>ЭтоАгентскаяУслуга</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользоватьСерииИзКатегории</dcssch:dataPath>
-					<dcssch:field>ИспользоватьСерииИзКатегории</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПодарочныйСертификатПринимаетКОплатеТолькоОрганизациеяЭмитент</dcssch:dataPath>
-					<dcssch:field>ПодарочныйСертификатПринимаетКОплатеТолькоОрганизациеяЭмитент</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПрепаратОтпускаетсяПоДокументу</dcssch:dataPath>
-					<dcssch:field>ПрепаратОтпускаетсяПоДокументу</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Операции0</dcssch:dataPath>
-					<dcssch:field>Операции0</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>Выбранные</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Выбранные</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
-					</dcssch:valueType>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
-				</Parameter>
 				<MainTable>Catalog.Номенклатура</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -1456,32 +783,6 @@
 						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
 					</dcsset:order>
 					<dcsset:conditionalAppearance>
-						<dcsset:item>
-							<dcsset:selection>
-								<dcsset:item>
-									<dcsset:field>Выбран</dcsset:field>
-								</dcsset:item>
-								<dcsset:item>
-									<dcsset:field>Ссылка</dcsset:field>
-								</dcsset:item>
-								<dcsset:item>
-									<dcsset:field>ЭтоГруппа</dcsset:field>
-								</dcsset:item>
-							</dcsset:selection>
-							<dcsset:filter>
-								<dcsset:item xsi:type="dcsset:FilterItemComparison">
-									<dcsset:left xsi:type="dcscor:Field">Действителен</dcsset:left>
-									<dcsset:comparisonType>Equal</dcsset:comparisonType>
-									<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
-								</dcsset:item>
-							</dcsset:filter>
-							<dcsset:appearance>
-								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:parameter>ЦветФона</dcscor:parameter>
-									<dcscor:value xsi:type="v8ui:Color">#FFFF00</dcscor:value>
-								</dcscor:item>
-							</dcsset:appearance>
-						</dcsset:item>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
 					</dcsset:conditionalAppearance>
@@ -1797,11 +1098,11 @@
 				</v8:NumberQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="ТолькоДействительные" id="16">
+		<Attribute name="ТолькоДействителеные" id="16">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Только действительные</v8:content>
+					<v8:content>Только действителеные</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -1955,182 +1256,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ЗаписатьИЗакрыть</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
-		</Command>
-		<Command name="КомандаДобавитьНоменклатуру" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить номенклатуру в структуру каталога</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить номенклатуру в структуру каталога</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoForward</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>КомандаДобавитьНоменклатуру</Action>
-			<Representation>Picture</Representation>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Номенклатура</AssociatedTableElementId>
-		</Command>
-		<Command name="КомандаДобавитьКатегорию" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить категорию в структуру каталога</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить категорию в структуру каталога</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoToEnd</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>КомандаДобавитьКатегорию</Action>
-			<Representation>Picture</Representation>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ОтборКатегории</AssociatedTableElementId>
-		</Command>
-		<Command name="КомандаДеревоУдалитьТекущийЭлемент" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить текущий элемент структуры каталога</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить текущий элемент структуры каталога</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoBack</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>КомандаДеревоУдалитьТекущийЭлемент</Action>
-			<Representation>Picture</Representation>
-		</Command>
-		<Command name="КомандаДеревоУдалитьВсе" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить все элементы структуры каталога</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить все элементы структуры каталога</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoToBegin</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>КомандаДеревоУдалитьВсе</Action>
-			<Representation>Picture</Representation>
-		</Command>
-		<Command name="НоменклатураПоказатьНедействительные" id="10">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Показать недействительные</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Номенклатура показать недействительные</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>НоменклатураПоказатьНедействительные</Action>
-		</Command>
-		<Command name="КомандаДобавитьГруппу" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить группу в структуру каталога</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить группу в структуру каталога</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GoToEnd</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>КомандаДобавитьГруппу</Action>
-			<Representation>Picture</Representation>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ОтборИерархия</AssociatedTableElementId>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="НастройкаИнтеграции">
-			<Type>
-				<v8:Type>cfg:CatalogRef.НастройкиИнтеграцииСИнтернетМагазином</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="ТекущаяСтрокаИдентификатор">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ИдентификаторКаталога">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ОтборГруппыКатегорииНоменклатуры">
-			<Type>
-				<v8:Type>cfg:EnumRef.ВидыОтборовНоменклатуры</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="ТаблицаКаталоговГруппы">
-			<Type/>
-		</Parameter>
-		<Parameter name="РучнаяНастройкаКаталога">
-			<Type>
-				<v8:Type>xs:decimal</v8:Type>
-				<v8:NumberQualifiers>
-					<v8:Digits>1</v8:Digits>
-					<v8:FractionDigits>0</v8:FractionDigits>
-					<v8:AllowedSign>Any</v8:AllowedSign>
-				</v8:NumberQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресНастроекСтруктурыКаталога">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-	</Parameters>
 </Form>

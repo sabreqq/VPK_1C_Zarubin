@@ -4,13 +4,57 @@
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
+			<ButtonGroup name="ГруппаГлобальныеКоманды" id="235">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Глобальные команды</v8:content>
+					</v8:item>
+				</Title>
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="236"/>
+				<ChildItems>
+					<Button name="ОбщаяКомандаСтруктураПодчиненности" id="237">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
+						<ExtendedTooltip name="ОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="238"/>
+					</Button>
+					<Popup name="ПодменюЗаполнить" id="239">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Заполнение</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="240"/>
+					</Popup>
+					<Button name="ОбщаяКомандаИсторияИзменений" id="241">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.ИсторияИзменений</CommandName>
+						<DataPath>Items.Список.CurrentData.Ref</DataPath>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="242"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 			<Button name="СписокКонтрольКассовойКниги" id="41">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.КонтрольКассовойКниги</CommandName>
-				<ExtendedTooltip name="СписокКонтрольКассовойКнигиРасширеннаяПодсказка" id="46"/>
+				<ExtendedTooltip name="СписокКонтрольКассовойКнигиExtendedTooltip" id="46"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="243">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="244"/>
+			</Button>
+			<Button name="ФормаСправка" id="245">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="246"/>
 			</Button>
 			<ButtonGroup name="ГруппаВажныеКоманды" id="247">
 				<Title>
@@ -45,7 +89,7 @@
 						</Title>
 						<Picture>
 							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
+							<xr:LoadTransparent>false</xr:LoadTransparent>
 						</Picture>
 						<Representation>Picture</Representation>
 						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="260"/>
@@ -77,39 +121,6 @@
 					</Popup>
 				</ChildItems>
 			</ButtonGroup>
-			<ButtonGroup name="ГруппаГлобальныеКоманды" id="235">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Глобальные команды</v8:content>
-					</v8:item>
-				</Title>
-				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
-				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="236"/>
-				<ChildItems>
-					<Button name="ОбщаяКомандаСтруктураПодчиненности" id="237">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
-						<ExtendedTooltip name="ОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="238"/>
-					</Button>
-					<Popup name="ПодменюЗаполнить" id="239">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Заполнение</v8:content>
-							</v8:item>
-						</Title>
-						<ExtendedTooltip name="ПодменюЗаполнитьРасширеннаяПодсказка" id="240"/>
-					</Popup>
-					<Button name="ОбщаяКомандаИсторияИзменений" id="241">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.ИсторияИзменений</CommandName>
-						<DataPath>Items.Список.CurrentData.Ref</DataPath>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="242"/>
-					</Button>
-				</ChildItems>
-			</ButtonGroup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -119,23 +130,35 @@
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаВажныеСообщения" id="428">
-			<Title>
+		<PictureDecoration name="КартинкаПодсказкаДляЗаполнения" id="269">
+			<Width>5</Width>
+			<Height>2</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа важные сообщения</v8:content>
+					<v8:content>Картинка подсказка для заполнения</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа важные сообщения</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаВажныеСообщенияРасширеннаяПодсказка" id="429"/>
-		</UsualGroup>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<Picture>
+				<xr:Ref>CommonPicture.Информация32</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<ContextMenu name="КартинкаПодсказкаДляЗаполненияКонтекстноеМеню" id="270"/>
+			<ExtendedTooltip name="КартинкаПодсказкаДляЗаполненияРасширеннаяПодсказка" id="271">
+				<AutoMaxWidth>false</AutoMaxWidth>
+				<Title formatted="true">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>В настройках системы включен "Учет по компании в целом". В этом случае, корректно заполнить листы кассовой книги по конкретной организации невозможно - движения денежных средств формируются без разделения по организациям!</v8:content>
+					</v8:item>
+				</Title>
+				<GroupVerticalAlign>Center</GroupVerticalAlign>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<UsualGroup name="ГруппаСписокИПанель" id="150">
 			<Title>
 				<v8:item>
@@ -151,12 +174,10 @@
 			<ChildItems>
 				<Table name="Список" id="1">
 					<RowSelectionMode>Cell</RowSelectionMode>
-					<InitialRowActivation>Activate</InitialRowActivation>
 					<EnableStartDrag>true</EnableStartDrag>
 					<FileDragMode>AsFile</FileDragMode>
 					<DataPath>Список</DataPath>
 					<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
-					<ShowCommandBar>auto</ShowCommandBar>
 					<AutoRefresh>false</AutoRefresh>
 					<AutoRefreshPeriod>60</AutoRefreshPeriod>
 					<Period>
@@ -170,91 +191,73 @@
 					<ShowRoot>true</ShowRoot>
 					<AllowRootChoice>false</AllowRootChoice>
 					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<UserSettingsGroup>6:02023637-7868-4a5f-8576-835a76e0c9ba</UserSettingsGroup>
 					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 					<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-					<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-					<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="47"/>
-					<SearchStringAddition name="СписокСтрокаПоиска" id="64">
+					<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СписокExtendedTooltip" id="47"/>
+					<SearchStringAddition name="СписокSearchString" id="64">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>SearchStringRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="65"/>
-						<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="66"/>
+						<ContextMenu name="СписокSearchStringContextMenu" id="65"/>
+						<ExtendedTooltip name="СписокSearchStringExtendedTooltip" id="66"/>
 					</SearchStringAddition>
-					<ViewStatusAddition name="СписокСостояниеПросмотра" id="67">
+					<ViewStatusAddition name="СписокViewStatus" id="67">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>ViewStatusRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="68"/>
-						<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="69"/>
+						<ContextMenu name="СписокViewStatusContextMenu" id="68"/>
+						<ExtendedTooltip name="СписокViewStatusExtendedTooltip" id="69"/>
 					</ViewStatusAddition>
-					<SearchControlAddition name="СписокУправлениеПоиском" id="70">
+					<SearchControlAddition name="СписокSearchControl" id="70">
 						<AdditionSource>
 							<Item>Список</Item>
 							<Type>SearchControl</Type>
 						</AdditionSource>
-						<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="71"/>
-						<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="72"/>
+						<ContextMenu name="СписокSearchControlContextMenu" id="71"/>
+						<ExtendedTooltip name="СписокSearchControlExtendedTooltip" id="72"/>
 					</SearchControlAddition>
 					<Events>
 						<Event name="Selection">СписокВыбор</Event>
 						<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
 						<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-						<Event name="OnHover">СписокПриНаведении</Event>
 					</Events>
 					<ChildItems>
 						<LabelField name="Ссылка" id="272">
 							<DataPath>Список.Ref</DataPath>
-							<UserVisible>
-								<xr:Common>false</xr:Common>
-							</UserVisible>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<Visible>false</Visible>
 							<ContextMenu name="СсылкаКонтекстноеМеню" id="273"/>
 							<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="274"/>
 						</LabelField>
 						<LabelField name="СписокНомер" id="8">
 							<DataPath>Список.Number</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<ContextMenu name="СписокНомерКонтекстноеМеню" id="9"/>
 							<ExtendedTooltip name="СписокНомерРасширеннаяПодсказка" id="49"/>
 						</LabelField>
 						<LabelField name="СписокДата" id="4">
 							<DataPath>Список.Date</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>14</Width>
-							<Format>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ДЛФ=D</v8:content>
-								</v8:item>
-							</Format>
 							<ContextMenu name="СписокДатаКонтекстноеМеню" id="5"/>
 							<ExtendedTooltip name="СписокДатаРасширеннаяПодсказка" id="48"/>
 						</LabelField>
 						<LabelField name="СписокОрганизация" id="16">
 							<DataPath>Список.Организация</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СписокОрганизацияКонтекстноеМеню" id="17"/>
 							<ExtendedTooltip name="СписокОрганизацияРасширеннаяПодсказка" id="50"/>
 						</LabelField>
 						<LabelField name="СписокКасса" id="61">
 							<DataPath>Список.Касса</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СписокКассаКонтекстноеМеню" id="62"/>
 							<ExtendedTooltip name="СписокКассаРасширеннаяПодсказка" id="63"/>
 						</LabelField>
 						<LabelField name="СписокНомераЛистов" id="14">
 							<DataPath>Список.НомераЛистов</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>11</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ContextMenu name="СписокНомераЛистовКонтекстноеМеню" id="15"/>
@@ -268,8 +271,6 @@
 									<v8:content>Начальный остаток</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>14</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ContextMenu name="СписокСуммаНачальныйОстатокКонтекстноеМеню" id="25"/>
@@ -283,8 +284,6 @@
 									<v8:content>Приход</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ContextMenu name="СписокСуммаПриходКонтекстноеМеню" id="27"/>
@@ -298,8 +297,6 @@
 									<v8:content>Расход</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ContextMenu name="СписокСуммаРасходКонтекстноеМеню" id="23"/>
@@ -313,8 +310,6 @@
 									<v8:content>Конечный остаток</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>14</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<ContextMenu name="СписокСуммаКонечныйОстатокКонтекстноеМеню" id="21"/>
@@ -328,29 +323,22 @@
 									<v8:content>Договор платежного агента</v8:content>
 								</v8:item>
 							</ToolTip>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СписокДоговорКонтрагентаКонтекстноеМеню" id="96"/>
 							<ExtendedTooltip name="СписокДоговорКонтрагентаРасширеннаяПодсказка" id="97"/>
 						</LabelField>
 						<LabelField name="СписокОтветственный" id="18">
 							<DataPath>Список.Ответственный</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СписокОтветственныйКонтекстноеМеню" id="19"/>
 							<ExtendedTooltip name="СписокОтветственныйРасширеннаяПодсказка" id="56"/>
 						</LabelField>
 						<LabelField name="СписокКомментарий" id="39">
 							<DataPath>Список.Комментарий</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Height>1</Height>
 							<ContextMenu name="СписокКомментарийКонтекстноеМеню" id="40"/>
 							<ExtendedTooltip name="СписокКомментарийРасширеннаяПодсказка" id="57"/>
 						</LabelField>
 					</ChildItems>
 				</Table>
-				<UsualGroup name="ПраваяПанель" id="301">
+				<UsualGroup name="ПраваяПанель" id="191">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -358,171 +346,71 @@
 						</v8:item>
 					</Title>
 					<HorizontalStretch>false</HorizontalStretch>
-					<Group>Vertical</Group>
+					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ShowAsCard>true</ShowAsCard>
-					<ExtendedTooltip name="ПраваяПанельРасширеннаяПодсказка" id="302"/>
+					<ExtendedTooltip name="ПраваяПанельРасширеннаяПодсказка" id="192"/>
 					<ChildItems>
-						<UsualGroup name="ПраваяПанельСвернутая" id="303">
+						<PictureDecoration name="ДекорацияРазвернутьОтборы" id="193">
 							<Visible>false</Visible>
-							<Title>
+							<Width>1</Width>
+							<VerticalStretch>true</VerticalStretch>
+							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Правая панель свернутая</v8:content>
+									<v8:content>Декорация развернуть отборы</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Правая панель свернутая</v8:content>
-								</v8:item>
-							</ToolTip>
-							<VerticalStretch>false</VerticalStretch>
-							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-							<Group>Vertical</Group>
-							<VerticalSpacing>Double</VerticalSpacing>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ПраваяПанельСвернутаяРасширеннаяПодсказка" id="304"/>
-							<ChildItems>
-								<UsualGroup name="ЗначкиФильтры" id="305">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Значки фильтры</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Значки фильтры</v8:content>
-										</v8:item>
-									</ToolTip>
-									<Group>Vertical</Group>
-									<HorizontalSpacing>None</HorizontalSpacing>
-									<VerticalSpacing>Half</VerticalSpacing>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ЗначкиФильтрыРасширеннаяПодсказка" id="306"/>
-									<ChildItems>
-										<PictureDecoration name="ЗначокФильтры" id="307">
-											<Title formatted="false">
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Значок фильтры</v8:content>
-												</v8:item>
-											</Title>
-											<Hyperlink>true</Hyperlink>
-											<Picture>
-												<xr:Ref>CommonPicture.ФильтрПустой</xr:Ref>
-												<xr:LoadTransparent>false</xr:LoadTransparent>
-											</Picture>
-											<ContextMenu name="ЗначокФильтрыКонтекстноеМеню" id="308"/>
-											<ExtendedTooltip name="ЗначокФильтрыРасширеннаяПодсказка" id="309"/>
-											<Events>
-												<Event name="Click">ЗначокФильтрыНажатие</Event>
-											</Events>
-										</PictureDecoration>
-										<UsualGroup name="ИндексыФильтры" id="310">
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Индексы фильтры</v8:content>
-												</v8:item>
-											</Title>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Индексы фильтры</v8:content>
-												</v8:item>
-											</ToolTip>
-											<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ИндексыФильтрыРасширеннаяПодсказка" id="311"/>
-											<ChildItems>
-												<PictureField name="ИндексФильтры" id="312">
-													<DataPath>КоличествоФильтровИндекс</DataPath>
-													<TitleLocation>None</TitleLocation>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
-													<HorizontalStretch>false</HorizontalStretch>
-													<VerticalStretch>false</VerticalStretch>
-													<ValuesPicture>
-														<xr:Ref>CommonPicture.КоллекцияКоличествоФильтров</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
-													</ValuesPicture>
-													<ContextMenu name="ИндексФильтрыКонтекстноеМеню" id="313"/>
-													<ExtendedTooltip name="ИндексФильтрыРасширеннаяПодсказка" id="314"/>
-													<Events>
-														<Event name="Click">ИндексФильтрыНажатие</Event>
-													</Events>
-												</PictureField>
-												<LabelDecoration name="ИндексФильтрыТакси" id="316">
-													<Visible>false</Visible>
-													<HorizontalAlign>Center</HorizontalAlign>
-													<ContextMenu name="ИндексФильтрыТаксиКонтекстноеМеню" id="317"/>
-													<ExtendedTooltip name="ИндексФильтрыТаксиРасширеннаяПодсказка" id="318"/>
-												</LabelDecoration>
-											</ChildItems>
-										</UsualGroup>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<Pages name="ПраваяПанельСтраницы" id="319">
+							<Hyperlink>true</Hyperlink>
+							<PictureSize>Proportionally</PictureSize>
+							<Zoomable>true</Zoomable>
+							<Picture>
+								<xr:Ref>CommonPicture.РазвернутьОтборы</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<FileDragMode>AsFile</FileDragMode>
+							<ContextMenu name="ДекорацияРазвернутьОтборыКонтекстноеМеню" id="194"/>
+							<ExtendedTooltip name="ДекорацияРазвернутьОтборыРасширеннаяПодсказка" id="195"/>
+							<Events>
+								<Event name="Click">СвернутьРазвернутьПанельОтборов</Event>
+							</Events>
+						</PictureDecoration>
+						<Pages name="ПраваяПанельСтраницы" id="196">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Правая панель страницы</v8:content>
 								</v8:item>
 							</Title>
-							<Width>35</Width>
+							<Width>25</Width>
 							<HorizontalStretch>false</HorizontalStretch>
-							<VerticalStretch>true</VerticalStretch>
-							<ExtendedTooltip name="ПраваяПанельСтраницыРасширеннаяПодсказка" id="320"/>
+							<PagesRepresentation>None</PagesRepresentation>
+							<ExtendedTooltip name="ПраваяПанельСтраницыРасширеннаяПодсказка" id="197"/>
 							<ChildItems>
-								<Page name="ФильтрыНастройкиИДопИнфо" id="321">
+								<Page name="ФильтрыНастройкиИДопИнфо" id="198">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Фильтры</v8:content>
+											<v8:content>Фильтры настройки и доп инфо</v8:content>
 										</v8:item>
 									</Title>
-									<Picture>
-										<xr:Ref>CommonPicture.ФильтрПустой</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</Picture>
 									<Group>Vertical</Group>
-									<ShowTitle>true</ShowTitle>
-									<TitleDataPath>КоличествоФильтров</TitleDataPath>
-									<ScrollOnCompress>true</ScrollOnCompress>
-									<ExtendedTooltip name="ФильтрыНастройкиИДопИнфоРасширеннаяПодсказка" id="322"/>
+									<ShowTitle>false</ShowTitle>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="ФильтрыНастройкиИДопИнфоРасширеннаяПодсказка" id="199"/>
 									<ChildItems>
-										<LabelField name="ПредставлениеПериодаТакси" id="323">
+										<LabelField name="ПредставлениеПериода" id="200">
 											<DataPath>ПредставлениеПериода</DataPath>
-											<Visible>false</Visible>
-											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<MaxWidth>40</MaxWidth>
-											<Hiperlink>true</Hiperlink>
-											<ContextMenu name="ПредставлениеПериодаТаксиКонтекстноеМеню" id="324"/>
-											<ExtendedTooltip name="ПредставлениеПериодаТаксиРасширеннаяПодсказка" id="325"/>
-											<Events>
-												<Event name="Click">ПредставлениеПериодаТаксиНажатие</Event>
-											</Events>
-										</LabelField>
-										<InputField name="ПредставлениеПериода" id="327">
-											<DataPath>ОтборПериод</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
 													<v8:content>Период</v8:content>
 												</v8:item>
 											</Title>
+											<TitleTextColor>style:ЦветТекстаПравойПанелиОтборов</TitleTextColor>
+											<TitleFont ref="style:NormalTextFont" height="13" kind="StyleItem"/>
 											<TitleLocation>None</TitleLocation>
 											<ToolTip>
 												<v8:item>
@@ -530,21 +418,15 @@
 													<v8:content>Отбор по дате документа</v8:content>
 												</v8:item>
 											</ToolTip>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Период: за все время</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ПредставлениеПериодаКонтекстноеМеню" id="328"/>
-											<ExtendedTooltip name="ПредставлениеПериодаРасширеннаяПодсказка" id="329"/>
+											<Hiperlink>true</Hiperlink>
+											<TextColor>style:ЦветТекстаПравойПанелиОтборов</TextColor>
+											<Font ref="style:NormalTextFont" height="11" kind="StyleItem"/>
+											<ContextMenu name="ПредставлениеПериодаКонтекстноеМеню" id="201"/>
+											<ExtendedTooltip name="ПредставлениеПериодаРасширеннаяПодсказка" id="202"/>
 											<Events>
-												<Event name="StartChoice">ПредставлениеПериодаНачалоВыбора</Event>
+												<Event name="Click">ПредставлениеПериодаНажатие</Event>
 											</Events>
-										</InputField>
+										</LabelField>
 										<UsualGroup name="ГруппаОтборы" id="203">
 											<Title>
 												<v8:item>
@@ -574,8 +456,6 @@
 														<InputField name="Организация" id="217">
 															<DataPath>Организация</DataPath>
 															<TitleLocation>None</TitleLocation>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
 															<OpenButton>false</OpenButton>
 															<CreateButton>false</CreateButton>
 															<InputHint>
@@ -609,8 +489,6 @@
 														<InputField name="Касса" id="232">
 															<DataPath>Касса</DataPath>
 															<TitleLocation>None</TitleLocation>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
 															<OpenButton>false</OpenButton>
 															<CreateButton>false</CreateButton>
 															<InputHint>
@@ -630,7 +508,7 @@
 												</UsualGroup>
 											</ChildItems>
 										</UsualGroup>
-										<UsualGroup name="ГруппаРаботаСОтборами" id="375">
+										<UsualGroup name="ГруппаРаботаСОтборами" id="275">
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
@@ -642,55 +520,71 @@
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаРаботаСОтборамиРасширеннаяПодсказка" id="376"/>
+											<ExtendedTooltip name="ГруппаРаботаСОтборамиРасширеннаяПодсказка" id="276"/>
 											<ChildItems>
-												<Button name="НастроитьОтборы" id="377">
-													<Type>UsualButton</Type>
-													<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-													<CommandName>Form.Command.НастроитьОтборы</CommandName>
-													<ShapeRepresentation>None</ShapeRepresentation>
-													<ButtonImportance>Supplementary</ButtonImportance>
-													<ExtendedTooltip name="НастроитьОтборыРасширеннаяПодсказка" id="378"/>
-												</Button>
-												<Button name="СброситьВсеОтборы" id="379">
+												<Button name="СброситьВсеОтборы" id="277">
 													<Type>UsualButton</Type>
 													<GroupHorizontalAlign>Left</GroupHorizontalAlign>
 													<CommandName>Form.Command.СброситьВсеОтборы</CommandName>
+													<TextColor>style:ДосьеВторостепеннаяНадписьЦвет</TextColor>
 													<ShapeRepresentation>None</ShapeRepresentation>
 													<ButtonImportance>Supplementary</ButtonImportance>
-													<ExtendedTooltip name="СброситьВсеОтборыРасширеннаяПодсказка" id="380"/>
+													<ExtendedTooltip name="СброситьВсеОтборыРасширеннаяПодсказка" id="278"/>
+												</Button>
+												<Button name="НастроитьОтборы" id="220">
+													<Type>UsualButton</Type>
+													<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+													<CommandName>Form.Command.НастроитьОтборы</CommandName>
+													<TextColor>style:ДосьеВторостепеннаяНадписьЦвет</TextColor>
+													<ShapeRepresentation>None</ShapeRepresentation>
+													<ButtonImportance>Supplementary</ButtonImportance>
+													<ExtendedTooltip name="НастроитьОтборыРасширеннаяПодсказка" id="221"/>
 												</Button>
 											</ChildItems>
 										</UsualGroup>
+										<PictureDecoration name="ДекорацияПустойОтступ" id="222">
+											<Width>1</Width>
+											<Height>1</Height>
+											<HorizontalStretch>false</HorizontalStretch>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="ДекорацияПустойОтступКонтекстноеМеню" id="223"/>
+											<ExtendedTooltip name="ДекорацияПустойОтступРасширеннаяПодсказка" id="224"/>
+										</PictureDecoration>
+										<UsualGroup name="КонтактнаяИнформация" id="225">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Контактная информация</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ExtendedTooltip name="КонтактнаяИнформацияРасширеннаяПодсказка" id="226"/>
+										</UsualGroup>
+										<LabelDecoration name="СвернутьОтборы" id="227">
+											<HorizontalStretch>true</HorizontalStretch>
+											<VerticalStretch>true</VerticalStretch>
+											<TextColor>style:ТекстВторостепеннойНадписи</TextColor>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>свернуть</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<HorizontalAlign>Right</HorizontalAlign>
+											<VerticalAlign>Bottom</VerticalAlign>
+											<ContextMenu name="СвернутьОтборыКонтекстноеМеню" id="228"/>
+											<ExtendedTooltip name="СвернутьОтборыРасширеннаяПодсказка" id="229"/>
+											<Events>
+												<Event name="Click">СвернутьРазвернутьПанельОтборов</Event>
+											</Events>
+										</LabelDecoration>
 									</ChildItems>
 								</Page>
 							</ChildItems>
 						</Pages>
-						<UsualGroup name="ГруппаОтступ" id="381">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Отступ</v8:content>
-								</v8:item>
-							</Title>
-							<VerticalStretch>true</VerticalStretch>
-							<Group>Horizontal</Group>
-							<HorizontalAlign>Left</HorizontalAlign>
-							<VerticalAlign>Bottom</VerticalAlign>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОтступРасширеннаяПодсказка" id="382"/>
-							<ChildItems>
-								<Button name="СвернутьПравуюПанель" id="383">
-									<Type>UsualButton</Type>
-									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-									<CommandName>Form.Command.СвернутьПравуюПанель</CommandName>
-									<ButtonImportance>Supplementary</ButtonImportance>
-									<ExtendedTooltip name="СвернутьПравуюПанельРасширеннаяПодсказка" id="384"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -983,38 +877,6 @@
 				</Column>
 			</Columns>
 		</Attribute>
-		<Attribute name="КоличествоФильтров" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Количество фильтров</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:decimal</v8:Type>
-				<v8:NumberQualifiers>
-					<v8:Digits>3</v8:Digits>
-					<v8:FractionDigits>0</v8:FractionDigits>
-					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
-				</v8:NumberQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="КоличествоФильтровИндекс" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Количество фильтров</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:decimal</v8:Type>
-				<v8:NumberQualifiers>
-					<v8:Digits>3</v8:Digits>
-					<v8:FractionDigits>0</v8:FractionDigits>
-					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
-				</v8:NumberQualifiers>
-			</Type>
-		</Attribute>
 		<ConditionalAppearance>
 			<dcsset:item>
 				<dcsset:selection>
@@ -1110,31 +972,11 @@
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
-		<Command name="СброситьВсеОтборы" id="2">
+		<Command name="НастроитьОтборы" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сбросить все</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Сбросить все фильтры</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>CommonPicture.ОчиститьФильтр</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
-			</Picture>
-			<Action>СброситьВсеОтборы</Action>
-			<Representation>TextPicture</Representation>
-		</Command>
-		<Command name="НастроитьОтборы" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>+ фильтры</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1143,32 +985,22 @@
 					<v8:content>Настроить фильтры</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>CommonPicture.ДобавитьФильтр</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
-			</Picture>
 			<Action>НастроитьОтборы</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
-		<Command name="СвернутьПравуюПанель" id="4">
+		<Command name="СброситьВсеОтборы" id="3">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Свернуть</v8:content>
+					<v8:content>сбросить все</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Свернуть правую панель</v8:content>
+					<v8:content>Сбросить все фильтры</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>CommonPicture.СвернутьПравуюПанель</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
-			</Picture>
-			<Action>СвернутьПравуюПанель</Action>
-			<Representation>TextPicture</Representation>
+			<Action>СброситьВсеОтборы</Action>
 		</Command>
 	</Commands>
 	<CommandInterface>
@@ -1177,6 +1009,15 @@
 				<Command>CommonCommand.СозданиеСвязанныхОбъектов</Command>
 				<Type>Auto</Type>
 				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
 				<DefaultVisible>false</DefaultVisible>
 				<Visible>
 					<xr:Common>false</xr:Common>

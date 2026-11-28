@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаПоказыватьНедействительную" id="30">
@@ -14,7 +13,26 @@
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ГруппаПоказыватьНедействительнуюРасширеннаяПодсказка" id="31"/>
+				<ChildItems>
+					<Button name="ПоказыватьНедействительную" id="32">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПоказыватьНедействительную</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ПоказыватьНедействительнуюРасширеннаяПодсказка" id="33"/>
+					</Button>
+				</ChildItems>
 			</ButtonGroup>
+			<Button name="ФормаИзменитьФорму" id="26">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="27"/>
+			</Button>
+			<Button name="ФормаСправка" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="29"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -23,11 +41,11 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<ChoiceMode>true</ChoiceMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -38,9 +56,9 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
+			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -57,16 +75,9 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="ПоказыватьНедействительную" id="32">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПоказыватьНедействительную</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ПоказыватьНедействительнуюРасширеннаяПодсказка" id="33"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="8"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="8"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="11">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -95,28 +106,22 @@
 				<LabelField name="Наименование" id="4">
 					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="9"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="9"/>
 				</LabelField>
 				<LabelField name="Код" id="6">
 					<DataPath>Список.Code</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="10"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="10"/>
 				</LabelField>
 				<LabelField name="Мощность" id="20">
 					<DataPath>Список.Мощность</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="МощностьКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="МощностьРасширеннаяПодсказка" id="22"/>
 				</LabelField>
@@ -125,16 +130,12 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЗначениеРесурсаКонтекстноеМеню" id="24"/>
 					<ExtendedTooltip name="ЗначениеРесурсаРасширеннаяПодсказка" id="25"/>
 				</LabelField>
 				<CheckBoxField name="Недействителен" id="34">
 					<DataPath>Список.Недействителен</DataPath>
 					<Visible>false</Visible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НедействителенКонтекстноеМеню" id="35"/>
 					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="36"/>
 				</CheckBoxField>
@@ -178,7 +179,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Показывать недействительные</v8:content>
+					<v8:content>Показывать недействительную</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>

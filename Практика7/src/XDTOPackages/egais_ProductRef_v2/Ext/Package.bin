@@ -41,11 +41,6 @@
 		<enumeration>ФАРМ</enumeration>
 		<enumeration>ЭС</enumeration>
 	</valueType>
-	<valueType name="ProductType1" base="xs:string" variety="Atomic">
-		<enumeration>ССНП</enumeration>
-		<enumeration>ССПП</enumeration>
-		<enumeration>СЛС</enumeration>
-	</valueType>
 	<valueType name="RankType" variety="Atomic" length="3">
 		<typeDef base="xs:string" variety="Atomic"/>
 		<pattern>[0-9]{3}</pattern>
@@ -164,12 +159,12 @@
 			<typeDef xsi:type="ValueType" base="xs:decimal" variety="Atomic" minInclusive="0" maxInclusive="100"/>
 		</property>
 		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ClientRef_v2" name="Producer" type="d3p1:OrgInfoReply_v2" lowerBound="0" nillable="false"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="ProductVCode" type="d3p1:NoEmptyString20" nillable="false"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="ProductVCodeDescription_" type="d3p1:NoEmptyString500" nillable="false" localName="ProductVCodeDescription "/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="Package_Type_Code" type="d3p1:packageTypeString" lowerBound="0" nillable="false"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="Package_Type_Description" type="d3p1:NoEmptyString500" lowerBound="0" nillable="false"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="Brend" type="d3p1:NoEmptyString500" lowerBound="0" nillable="false"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/Common" name="ShelfLife" type="d3p1:NoNegativeIntegerType" lowerBound="0"/>
+		<property name="ProductVCode" nillable="false">
+			<typeDef xmlns:d4p1="http://fsrar.ru/WEGAIS/Common" xsi:type="ValueType" base="d4p1:NoEmptyString" variety="Atomic" maxLength="5"/>
+		</property>
+		<property name="Package_Type_Code" lowerBound="0" nillable="false">
+			<typeDef xmlns:d4p1="http://fsrar.ru/WEGAIS/Common" xsi:type="ValueType" base="d4p1:NoEmptyString" variety="Atomic" maxLength="5"/>
+		</property>
 	</objectType>
 	<objectType name="ProductInfoRus_v2" ordered="false" sequenced="true">
 		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="UnitType" type="d3p1:WbUnitType" nillable="false"/>
@@ -193,8 +188,8 @@
 		</property>
 	</objectType>
 	<objectType name="ProductInfoTest_v2" ordered="false" sequenced="true">
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="Domestic" type="d3p1:ProductInfoRus_v2"/>
-		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="Foreign" type="d3p1:ProductInfoForeign_v2"/>
+		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="Domestic" type="d3p1:ProductInfoRus_v2" lowerBound="0"/>
+		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="Foreign" type="d3p1:ProductInfoForeign_v2" lowerBound="0"/>
 	</objectType>
 	<objectType name="ProductInfo_v2" ordered="false" sequenced="true">
 		<property xmlns:d3p1="http://fsrar.ru/WEGAIS/ProductRef_v2" name="UnitType" type="d3p1:WbUnitType" nillable="false"/>

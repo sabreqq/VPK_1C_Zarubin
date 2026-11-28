@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
@@ -12,13 +11,14 @@
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
+				<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="39"/>
 			</Button>
-			<Button name="ФормаЗаписать" id="82">
+			<Button name="ФормаЗаписать" id="40">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Write</CommandName>
-				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="83"/>
+				<CommandName>Form.Command.ЗаписатьЭлемент</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="41"/>
 			</Button>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="20">
 				<Title>
@@ -47,7 +47,6 @@
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
-		<Event name="BeforeWrite">ПередЗаписью</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
@@ -60,7 +59,7 @@
 					<v8:content>Наименование, код</v8:content>
 				</v8:item>
 			</Title>
-			<Group>Vertical</Group>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -74,7 +73,7 @@
 					<Wrap>false</Wrap>
 					<DropListButton>true</DropListButton>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="16"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="16"/>
 					<Events>
 						<Event name="AutoComplete">НаименованиеАвтоПодбор</Event>
 					</Events>
@@ -90,34 +89,15 @@
 					<HorizontalStretch>false</HorizontalStretch>
 					<Wrap>false</Wrap>
 					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="15"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="15"/>
 				</InputField>
-				<CheckBoxField name="Недействителен" id="35">
-					<DataPath>Объект.Недействителен</DataPath>
-					<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="НедействителенКонтекстноеМеню" id="36"/>
-					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="37">
-						<Title formatted="true">
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Партия, отмеченная как недействительная, скрывается из всех списков программы, но сведения о ней остаются.
-Для отображения недействительной, следует установить флаг &lt;b&gt;"Показывать недействительную&lt;/&gt;&lt;b&gt;"&lt;/&gt; в подменю &lt;b&gt;"Еще"&lt;/&gt; в списке номенклатуры.
-</v8:content>
-							</v8:item>
-						</Title>
-					</ExtendedTooltip>
-					<Events>
-						<Event name="OnChange">НедействителенПриИзменении</Event>
-					</Events>
-				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
 		<InputField name="Статус" id="7">
 			<DataPath>Объект.Статус</DataPath>
 			<EditMode>EnterOnInput</EditMode>
 			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
 			<MaxWidth>30</MaxWidth>
 			<Wrap>false</Wrap>
 			<ListChoiceMode>true</ListChoiceMode>
@@ -137,7 +117,7 @@
 				</xr:Item>
 			</ChoiceList>
 			<ContextMenu name="СтатусКонтекстноеМеню" id="8"/>
-			<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="17"/>
+			<ExtendedTooltip name="СтатусExtendedTooltip" id="17"/>
 			<Events>
 				<Event name="OnChange">СтатусПриИзменении</Event>
 			</Events>
@@ -146,8 +126,6 @@
 			<DataPath>Объект.Owner</DataPath>
 			<Visible>false</Visible>
 			<Enabled>false</Enabled>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="ВладелецКонтекстноеМеню" id="29"/>
 			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="30"/>
 		</InputField>
@@ -158,7 +136,7 @@
 			<MaxWidth>30</MaxWidth>
 			<Wrap>false</Wrap>
 			<ContextMenu name="ВладелецПартииКонтекстноеМеню" id="10"/>
-			<ExtendedTooltip name="ВладелецПартииРасширеннаяПодсказка" id="18"/>
+			<ExtendedTooltip name="ВладелецПартииExtendedTooltip" id="18"/>
 		</InputField>
 		<InputField name="НалогообложениеНДС" id="62">
 			<DataPath>Объект.НалогообложениеНДС</DataPath>
@@ -175,38 +153,8 @@
 				</v8:item>
 			</ToolTip>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="НалогообложениеНДСКонтекстноеМеню" id="63"/>
 			<ExtendedTooltip name="НалогообложениеНДСРасширеннаяПодсказка" id="64"/>
-			<Events>
-				<Event name="OnChange">НалогообложениеНДСПриИзменении</Event>
-			</Events>
-		</InputField>
-		<InputField name="СтавкаНДС" id="65">
-			<DataPath>Объект.СтавкаНДС</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ChoiceParameters>
-				<app:item name="Отбор.Расчетная">
-					<app:value xsi:type="FormChoiceListDesTimeValue">
-						<Presentation/>
-						<Value xsi:type="xs:boolean">false</Value>
-					</app:value>
-				</app:item>
-			</ChoiceParameters>
-			<InputHint>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Из карточки номенклатуры</v8:content>
-				</v8:item>
-			</InputHint>
-			<ContextMenu name="СтавкаНДСКонтекстноеМеню" id="66"/>
-			<ExtendedTooltip name="СтавкаНДСРасширеннаяПодсказка" id="67"/>
-			<Events>
-				<Event name="OnChange">СтавкаНДСПриИзменении</Event>
-			</Events>
 		</InputField>
 		<UsualGroup name="СтраницаДополнительныеРеквизиты" id="12">
 			<Title>
@@ -220,8 +168,16 @@
 			<Representation>WeakSeparation</Representation>
 			<United>false</United>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="СтраницаДополнительныеРеквизитыРасширеннаяПодсказка" id="19"/>
+			<ExtendedTooltip name="СтраницаДополнительныеРеквизитыExtendedTooltip" id="19"/>
 		</UsualGroup>
+		<Button name="СоздатьНовыйДопРеквизит" id="31">
+			<Type>UsualButton</Type>
+			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+			<CommandName>Form.Command.СоздатьНовыйДопРеквизит</CommandName>
+			<ShapeRepresentation>None</ShapeRepresentation>
+			<ButtonImportance>Supplementary</ButtonImportance>
+			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="32"/>
+		</Button>
 		<UsualGroup name="ГруппаВЕТИС" id="42">
 			<Title>
 				<v8:item>
@@ -230,65 +186,78 @@
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
-			<ShowTitle>true</ShowTitle>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ГруппаВЕТИСРасширеннаяПодсказка" id="43"/>
 			<ChildItems>
 				<InputField name="Номер" id="53">
 					<DataPath>Объект.Номер</DataPath>
 					<Visible>false</Visible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НомерКонтекстноеМеню" id="54"/>
 					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="55"/>
 				</InputField>
 				<InputField name="ДатаПроизводства" id="59">
 					<DataPath>Объект.ДатаПроизводства</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДатаПроизводстваКонтекстноеМеню" id="60"/>
 					<ExtendedTooltip name="ДатаПроизводстваРасширеннаяПодсказка" id="61"/>
 				</InputField>
 				<InputField name="ГоденДо" id="56">
 					<DataPath>Объект.ГоденДо</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ГоденДоКонтекстноеМеню" id="57"/>
 					<ExtendedTooltip name="ГоденДоРасширеннаяПодсказка" id="58"/>
 				</InputField>
 				<InputField name="ПроизводительВЕТИС" id="44">
 					<DataPath>Объект.ПроизводительВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПроизводительВЕТИСКонтекстноеМеню" id="45"/>
 					<ExtendedTooltip name="ПроизводительВЕТИСРасширеннаяПодсказка" id="46"/>
 				</InputField>
 				<InputField name="ЗаписьСкладскогоЖурналаВЕТИС" id="47">
 					<DataPath>Объект.ЗаписьСкладскогоЖурналаВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЗаписьСкладскогоЖурналаВЕТИСКонтекстноеМеню" id="48"/>
 					<ExtendedTooltip name="ЗаписьСкладскогоЖурналаВЕТИСРасширеннаяПодсказка" id="49"/>
 				</InputField>
 				<InputField name="ИдентификаторПартииВЕТИС" id="50">
 					<DataPath>Объект.ИдентификаторПартииВЕТИС</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>1</Width>
 					<ContextMenu name="ИдентификаторПартииВЕТИСКонтекстноеМеню" id="51"/>
 					<ExtendedTooltip name="ИдентификаторПартииВЕТИСРасширеннаяПодсказка" id="52"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<Button name="СоздатьНовыйДопРеквизит" id="31">
-			<Type>Hyperlink</Type>
-			<AutoMaxWidth>false</AutoMaxWidth>
-			<AutoMaxHeight>false</AutoMaxHeight>
-			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-			<CommandName>Form.Command.СоздатьНовыйДопРеквизит</CommandName>
-			<ShapeRepresentation>None</ShapeRepresentation>
-			<ButtonImportance>Supplementary</ButtonImportance>
-			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="32"/>
-		</Button>
+		<UsualGroup name="НедействительнаРастяжение" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Недействительна растяжение</v8:content>
+				</v8:item>
+			</Title>
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="НедействительнаРастяжениеРасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<CheckBoxField name="Недействителен" id="35">
+					<DataPath>Объект.Недействителен</DataPath>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<ContextMenu name="НедействителенКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="37">
+						<Title formatted="true">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Партия, отмеченная как недействительная, скрывается из всех списков программы, но сведения о ней остаются.
+Для отображения недействительной, следует установить флаг &lt;b&gt;"Показывать недействительную&lt;/&gt;&lt;b&gt;"&lt;/&gt; в подменю &lt;b&gt;"Еще"&lt;/&gt; в списке номенклатуры.
+</v8:content>
+							</v8:item>
+						</Title>
+					</ExtendedTooltip>
+					<Events>
+						<Event name="OnChange">НедействителенПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -364,9 +333,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СоздатьНовыйДопРеквизит</Action>
-			<FunctionalOptions>
-				<Item>FunctionalOption.ИспользоватьДополнительныеРеквизитыИСведения</Item>
-			</FunctionalOptions>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ЗаписатьИЗакрыть" id="2">
@@ -384,7 +350,22 @@
 			</ToolTip>
 			<Action>ЗаписатьИЗакрыть</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="ЗаписатьЭлемент" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать элемент</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьЭлемент</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ДобавитьДополнительныйРеквизит" id="4">
 			<Title>

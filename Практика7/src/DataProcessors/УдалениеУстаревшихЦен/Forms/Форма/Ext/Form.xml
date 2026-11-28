@@ -2,10 +2,18 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаУдалитьЦены" id="38">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<DefaultItem>true</DefaultItem>
+				<CommandName>Form.Command.УдалитьЦены</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаУдалитьЦеныРасширеннаяПодсказка" id="39"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -28,7 +36,6 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаНастройкаРасширеннаяПодсказка" id="32"/>
 					<ChildItems>
@@ -44,20 +51,42 @@
 							<Representation>WeakSeparation</Representation>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="46"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияОтборы" id="42">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Применимо ко всем видам цен</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="ДекорацияОтборыКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="ДекорацияОтборыРасширеннаяПодсказка" id="44"/>
+									<Events>
+										<Event name="Click">ДекорацияОтборыНажатие</Event>
+									</Events>
+								</LabelDecoration>
+								<PictureDecoration name="ДекорацияОчиститьОтбор" id="47">
+									<Enabled>false</Enabled>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Очистить отбор</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<Picture>
+										<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="ДекорацияОчиститьОтборКонтекстноеМеню" id="48"/>
+									<ExtendedTooltip name="ДекорацияОчиститьОтборРасширеннаяПодсказка" id="49"/>
+									<Events>
+										<Event name="Click">ДекорацияОчиститьОтборНажатие</Event>
+									</Events>
+								</PictureDecoration>
+							</ChildItems>
 						</UsualGroup>
-						<InputField name="ВидыЦен" id="58">
-							<DataPath>ВидыЦен</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Виды цен</v8:content>
-								</v8:item>
-							</Title>
-							<ClearButton>true</ClearButton>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ВидыЦенКонтекстноеМеню" id="59"/>
-							<ExtendedTooltip name="ВидыЦенРасширеннаяПодсказка" id="60"/>
-						</InputField>
 						<RadioButtonField name="СпособОчисткиЦен0" id="50">
 							<DataPath>СпособОчисткиЦен</DataPath>
 							<TitleLocation>None</TitleLocation>
@@ -142,20 +171,13 @@
 								</LabelDecoration>
 								<InputField name="МинимальноеКоличествоЦенНоменклатуры" id="7">
 									<DataPath>МинимальноеКоличествоЦенНоменклатуры</DataPath>
-									<TitleLocation>Top</TitleLocation>
+									<TitleLocation>Left</TitleLocation>
 									<Width>4</Width>
 									<SpinButton>true</SpinButton>
-									<EditFormat>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>NF='N цен'</v8:content>
-										</v8:item>
-									</EditFormat>
 									<ContextMenu name="МинимальноеКоличествоЦенНоменклатурыКонтекстноеМеню" id="8"/>
 									<ExtendedTooltip name="МинимальноеКоличествоЦенНоменклатурыРасширеннаяПодсказка" id="9"/>
 								</InputField>
 								<LabelDecoration name="ДекорацияЗаписей" id="12">
-									<Visible>false</Visible>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -226,7 +248,6 @@
 								</LabelDecoration>
 								<InputField name="ПериодДействующихЦен" id="23">
 									<DataPath>ПериодДействующихЦен</DataPath>
-									<TitleLocation>Top</TitleLocation>
 									<ToolTipRepresentation>Button</ToolTipRepresentation>
 									<ContextMenu name="ПериодДействующихЦенКонтекстноеМеню" id="24"/>
 									<ExtendedTooltip name="ПериодДействующихЦенРасширеннаяПодсказка" id="25">
@@ -244,15 +265,6 @@
 				</Page>
 			</ChildItems>
 		</Pages>
-		<Button name="ФормаУдалитьЦены" id="38">
-			<Type>UsualButton</Type>
-			<DefaultButton>true</DefaultButton>
-			<DefaultItem>true</DefaultItem>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-			<CommandName>Form.Command.УдалитьЦены</CommandName>
-			<ButtonImportance>Main</ButtonImportance>
-			<ExtendedTooltip name="ФормаУдалитьЦеныРасширеннаяПодсказка" id="39"/>
-		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">

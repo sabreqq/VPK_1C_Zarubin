@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -64,6 +63,7 @@
 					<v8:content>Наименование код</v8:content>
 				</v8:item>
 			</Title>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -71,8 +71,6 @@
 			<ChildItems>
 				<InputField name="Наименование" id="33">
 					<DataPath>Объект.Description</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="34"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="35"/>
 				</InputField>
@@ -81,9 +79,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>12</Width>
 					<ContextMenu name="КодКонтекстноеМеню" id="37"/>
 					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="38"/>
 				</InputField>
@@ -91,8 +86,6 @@
 		</UsualGroup>
 		<InputField name="Периодичность" id="41">
 			<DataPath>Объект.Периодичность</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="ПериодичностьКонтекстноеМеню" id="42"/>
 			<ExtendedTooltip name="ПериодичностьРасширеннаяПодсказка" id="43"/>
 		</InputField>
@@ -104,21 +97,66 @@
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
-			<ShowTitle>true</ShowTitle>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
 			<ExtendedTooltip name="ПланированиеПродажРасширеннаяПодсказка" id="65"/>
 			<ChildItems>
-				<InputField name="ИзмерениеПланирования" id="44">
+				<RadioButtonField name="ИзмерениеПланирования" id="44">
 					<DataPath>Объект.ИзмерениеПланирования</DataPath>
+					<TitleLocation>Left</TitleLocation>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<RadioButtonType>Auto</RadioButtonType>
+					<ColumnsCount>2</ColumnsCount>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Категория номенклатуры</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ИзмеренияПланирования.EnumValue.КатегорияНоменклатуры</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Группа номенклатуры</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ИзмеренияПланирования.EnumValue.ГруппаНоменклатуры</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ИзмеренияПланирования.EnumValue.Номенклатура</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ИзмеренияПланирования.EnumValue.Менеджер</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
 					<ContextMenu name="ИзмерениеПланированияКонтекстноеМеню" id="45"/>
 					<ExtendedTooltip name="ИзмерениеПланированияРасширеннаяПодсказка" id="46"/>
 					<Events>
 						<Event name="OnChange">ИзмерениеПланированияПриИзменении</Event>
 					</Events>
-				</InputField>
+				</RadioButtonField>
 				<UsualGroup name="Дополнительно" id="72">
 					<Title>
 						<v8:item>
@@ -126,23 +164,19 @@
 							<v8:content>Дополнительно</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
+					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
-					<Representation>NormalSeparation</Representation>
+					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ДополнительноРасширеннаяПодсказка" id="73"/>
 					<ChildItems>
 						<CheckBoxField name="ПланироватьКоличество" id="66">
 							<DataPath>Объект.ПланироватьКоличество</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПланироватьКоличествоКонтекстноеМеню" id="67"/>
 							<ExtendedTooltip name="ПланироватьКоличествоРасширеннаяПодсказка" id="68"/>
 						</CheckBoxField>
 						<CheckBoxField name="ДетализироватьДоЗаказа" id="58">
 							<DataPath>Объект.ДетализироватьДоЗаказа</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДетализироватьДоЗаказаКонтекстноеМеню" id="59"/>
 							<ExtendedTooltip name="ДетализироватьДоЗаказаРасширеннаяПодсказка" id="60"/>
 						</CheckBoxField>
@@ -152,26 +186,10 @@
 		</UsualGroup>
 		<InputField name="Комментарий" id="74">
 			<DataPath>Объект.Комментарий</DataPath>
-			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<TitleLocation>Left</TitleLocation>
 			<Height>2</Height>
 			<ChoiceButton>true</ChoiceButton>
-			<InputHint>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Комментарий</v8:content>
-				</v8:item>
-			</InputHint>
-			<ContextMenu name="КомментарийКонтекстноеМеню" id="75">
-				<ChildItems>
-					<Button name="КомментарийКонтекстноеМенюИзменитьКомментарий" id="94">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ИзменитьКомментарий</CommandName>
-						<ExtendedTooltip name="КомментарийКонтекстноеМенюИзменитьКомментарийРасширеннаяПодсказка" id="95"/>
-					</Button>
-				</ChildItems>
-			</ContextMenu>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="75"/>
 			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="76"/>
 			<Events>
 				<Event name="StartChoice">КомментарийНачалоВыбора</Event>
@@ -190,25 +208,4 @@
 			<Type/>
 		</Attribute>
 	</Attributes>
-	<Commands>
-		<Command name="ИзменитьКомментарий" id="1">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить комментарий</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Change</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ИзменитьКомментарий</Action>
-		</Command>
-	</Commands>
 </Form>

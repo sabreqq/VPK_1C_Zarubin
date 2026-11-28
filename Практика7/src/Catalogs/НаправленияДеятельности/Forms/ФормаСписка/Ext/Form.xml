@@ -3,7 +3,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="33">
@@ -16,6 +15,17 @@
 				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
 				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="34"/>
 			</ButtonGroup>
+			<Button name="ФормаИзменитьФорму" id="29">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="30"/>
+			</Button>
+			<Button name="ФормаСправка" id="31">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="32"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -23,11 +33,10 @@
 	</Events>
 	<ChildItems>
 		<Table name="Список" id="1">
-			<Representation>Tree</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -41,7 +50,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -58,7 +66,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="14"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="14"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="20">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -85,7 +93,6 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="СписокНаименование" id="4">
@@ -97,10 +104,8 @@
 							<v8:content>Наименование</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокНаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="СписокНаименованиеРасширеннаяПодсказка" id="15"/>
+					<ExtendedTooltip name="СписокНаименованиеExtendedTooltip" id="15"/>
 				</LabelField>
 				<LabelField name="СписокКод" id="6">
 					<DataPath>Список.Code</DataPath>
@@ -113,10 +118,8 @@
 							<v8:content>Код</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКодКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="СписокКодРасширеннаяПодсказка" id="16"/>
+					<ExtendedTooltip name="СписокКодExtendedTooltip" id="16"/>
 				</LabelField>
 				<LabelField name="СписокСчетУчетаВыручкиОтПродаж" id="8">
 					<DataPath>Список.СчетУчетаВыручкиОтПродаж</DataPath>
@@ -129,10 +132,8 @@
 							<v8:content>Выручка от продаж</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСчетУчетаВыручкиОтПродажКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="СписокСчетУчетаВыручкиОтПродажРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="СписокСчетУчетаВыручкиОтПродажExtendedTooltip" id="17"/>
 				</LabelField>
 				<LabelField name="СписокСчетУчетаСебестоимостиПродаж" id="10">
 					<DataPath>Список.СчетУчетаСебестоимостиПродаж</DataPath>
@@ -145,30 +146,16 @@
 							<v8:content>Себестоимость продаж</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСчетУчетаСебестоимостиПродажКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="СписокСчетУчетаСебестоимостиПродажРасширеннаяПодсказка" id="18"/>
+					<ExtendedTooltip name="СписокСчетУчетаСебестоимостиПродажExtendedTooltip" id="18"/>
 				</LabelField>
 				<LabelField name="СписокСчетУчетаПрибыли" id="12">
 					<DataPath>Список.СчетУчетаПрибыли</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСчетУчетаПрибылиКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="СписокСчетУчетаПрибылиРасширеннаяПодсказка" id="19"/>
-				</LabelField>
-				<LabelField name="Ссылка" id="41">
-					<DataPath>Список.Ref</DataPath>
-					<UserVisible>
-						<xr:Common>false</xr:Common>
-					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="СсылкаКонтекстноеМеню" id="42"/>
-					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="43"/>
+					<ExtendedTooltip name="СписокСчетУчетаПрибылиExtendedTooltip" id="19"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
@@ -179,9 +166,6 @@
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<MainAttribute>true</MainAttribute>
-			<UseAlways>
-				<Field>Список.Ref</Field>
-			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>false</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>

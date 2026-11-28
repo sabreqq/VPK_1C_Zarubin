@@ -9,9 +9,31 @@
 		<ExcludedCommand>LevelUp</ExcludedCommand>
 		<ExcludedCommand>Refresh</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
+			<ButtonGroup name="Создать" id="63">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Создать</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="64"/>
+				<ChildItems>
+					<Button name="ФормаСоздать" id="43">
+						<Type>CommandBarButton</Type>
+						<Representation>Picture</Representation>
+						<CommandName>Form.StandardCommand.Create</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="44"/>
+					</Button>
+					<Button name="ФормаСоздатьГруппу" id="45">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.StandardCommand.CreateFolder</CommandName>
+						<ExtendedTooltip name="ФормаСоздатьГруппуРасширеннаяПодсказка" id="46"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 			<Popup name="РежимПросмотра" id="49">
 				<Title>
 					<v8:item>
@@ -60,7 +82,7 @@
 			<Button name="ФормаПоказатьМножественноеВыделение" id="61">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
-				<CommandName>0</CommandName>
+				<CommandName>Form.StandardCommand.ShowMultipleSelection</CommandName>
 				<ExtendedTooltip name="ФормаПоказатьМножественноеВыделениеРасширеннаяПодсказка" id="62"/>
 			</Button>
 			<ButtonGroup name="Синхронизация" id="47">
@@ -181,7 +203,7 @@
 					<PictureSize>Proportionally</PictureSize>
 					<Picture>
 						<xr:Ref>CommonPicture.НетСоединенияМП</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</Picture>
 					<ContextMenu name="ДекорацияНетСоединения1КонтекстноеМеню" id="86"/>
 					<ExtendedTooltip name="ДекорацияНетСоединения1РасширеннаяПодсказка" id="87"/>
@@ -228,7 +250,7 @@
 					<PictureSize>Proportionally</PictureSize>
 					<Picture>
 						<xr:Ref>CommonPicture.СинхронизацияВыполняетсяМП</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</Picture>
 					<FileDragMode>AsFile</FileDragMode>
 					<ContextMenu name="ДекорацияСинхронизация1КонтекстноеМеню" id="75"/>
@@ -237,8 +259,8 @@
 			</ChildItems>
 		</UsualGroup>
 		<Table name="Список" id="3">
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
 			<VerticalLinesBWA>false</VerticalLinesBWA>
@@ -250,7 +272,7 @@
 			<RowPictureDataPath>Список.ИдексКартинки</RowPictureDataPath>
 			<RowsPicture>
 				<xr:Ref>CommonPicture.СостояниеКонтрагентаМП</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</RowsPicture>
 			<Title>
 				<v8:item>
@@ -259,7 +281,6 @@
 				</v8:item>
 			</Title>
 			<RefreshRequest>PullFromTop</RefreshRequest>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -276,7 +297,9 @@
 			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
 				<AdditionSource>
@@ -313,16 +336,12 @@
 							<v8:content>Строки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="СтрокиРасширеннаяПодсказка" id="23"/>
 					<ChildItems>
 						<LabelField name="Наименование" id="16">
 							<DataPath>Список.Наименование</DataPath>
 							<DefaultItem>true</DefaultItem>
 							<VerticalAlign>Bottom</VerticalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>1</Width>
 							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="17"/>
@@ -330,24 +349,19 @@
 						</LabelField>
 						<LabelField name="Адрес" id="32">
 							<DataPath>Список.Адрес</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<ShowInHeader>false</ShowInHeader>
 							<ContextMenu name="АдресКонтекстноеМеню" id="33"/>
 							<ExtendedTooltip name="АдресРасширеннаяПодсказка" id="34"/>
 						</LabelField>
 						<LabelField name="АдресЭП" id="35">
 							<DataPath>Список.АдресЭП</DataPath>
-							<EditMode>EnterOnInput</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="АдресЭПКонтекстноеМеню" id="36"/>
 							<ExtendedTooltip name="АдресЭПРасширеннаяПодсказка" id="37"/>
 						</LabelField>
 						<LabelField name="ДополнительнаяИнформация" id="38">
 							<DataPath>~Список.ДополнительнаяИнформация</DataPath>
-							<EditMode>EnterOnInput</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДополнительнаяИнформацияКонтекстноеМеню" id="39"/>
 							<ExtendedTooltip name="ДополнительнаяИнформацияРасширеннаяПодсказка" id="40"/>
 						</LabelField>
@@ -359,7 +373,6 @@
 								</v8:item>
 							</Title>
 							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ExtendedTooltip name="Строка2РасширеннаяПодсказка" id="25"/>
 							<ChildItems>
 								<LabelField name="НомерТелефона" id="29">
@@ -370,9 +383,8 @@
 											<v8:content>Номер телефона</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<ShowInFooter>false</ShowInFooter>
-									<AutoEditMode>true</AutoEditMode>
 									<HorizontalStretch>false</HorizontalStretch>
 									<TextColor>#808080</TextColor>
 									<ContextMenu name="НомерТелефонаКонтекстноеМеню" id="30"/>
@@ -384,14 +396,7 @@
 										<xr:Common>false</xr:Common>
 										<xr:Value name="Role.ПолныеПрава">true</xr:Value>
 									</UserVisible>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Долг</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<HorizontalStretch>false</HorizontalStretch>
 									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
 									<ContextMenu name="СуммаОстатокКонтекстноеМеню" id="27"/>
@@ -459,109 +464,6 @@
 		ПО КонтрагентыМПИзменения.Ссылка = СправочникКонтрагенты.Ссылка
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ВзаиморасчетыСКонтрагентамиМП.Остатки КАК ВзаиморасчетыСКонтрагентамиОстатки
 		ПО СправочникКонтрагенты.Ссылка = ВзаиморасчетыСКонтрагентамиОстатки.Контрагент</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительнаяИнформация</dcssch:dataPath>
-					<dcssch:field>ДополнительнаяИнформация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоГруппа</dcssch:dataPath>
-					<dcssch:field>ЭтоГруппа</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Узел</dcssch:dataPath>
-					<dcssch:field>Узел</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Родитель</dcssch:dataPath>
-					<dcssch:field>Родитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НомерТелефона</dcssch:dataPath>
-					<dcssch:field>НомерТелефона</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Номер телефона</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АдресЭП</dcssch:dataPath>
-					<dcssch:field>АдресЭП</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Адрес</dcssch:dataPath>
-					<dcssch:field>Адрес</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СуммаОстаток</dcssch:dataPath>
-					<dcssch:field>СуммаОстаток</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдексКартинки</dcssch:dataPath>
-					<dcssch:field>ИдексКартинки</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Идекс картинки</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СинхронизацияВключенаМП</dcssch:dataPath>
-					<dcssch:field>СинхронизацияВключенаМП</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Синхронизация включена МП</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Контрагент</dcssch:dataPath>
-					<dcssch:field>Контрагент</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>Период</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Период</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:dateTime</v8:Type>
-						<v8:DateQualifiers>
-							<v8:DateFractions>DateTime</v8:DateFractions>
-						</v8:DateQualifiers>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
-					<dcssch:useRestriction>false</dcssch:useRestriction>
-				</Parameter>
 				<MainTable>Catalog.КонтрагентыМП</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -592,12 +494,7 @@
 								</dcscor:item>
 								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 									<dcscor:parameter>Текст</dcscor:parameter>
-									<dcscor:value xsi:type="v8:LocalStringType">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>нет долгов</v8:content>
-										</v8:item>
-									</dcscor:value>
+									<dcscor:value xsi:type="xs:string">&lt;нет долгов&gt;</dcscor:value>
 								</dcscor:item>
 							</dcsset:appearance>
 						</dcsset:item>
@@ -621,6 +518,56 @@
 								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 									<dcscor:parameter>Видимость</dcscor:parameter>
 									<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>НомерТелефона</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СуммаОстаток</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ПометкаУдаления</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветТекста</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+								</dcscor:item>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:use>false</dcscor:use>
+									<dcscor:parameter>Шрифт</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Font" ref="style:LargeTextFont" kind="StyleItem"/>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>НомерТелефона</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">НомерТелефона</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>Текст</dcscor:parameter>
+									<dcscor:value xsi:type="xs:string">&lt;телефон&gt;</dcscor:value>
 								</dcscor:item>
 							</dcsset:appearance>
 						</dcsset:item>

@@ -22,28 +22,48 @@
 	</CommandSet>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<Button name="ФормаПечатьКопииЧека" id="117">
+			<Button name="ФормаЗакрыть" id="37">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПечатьКопииЧека</CommandName>
-				<ExtendedTooltip name="ФормаПечатьКопииЧекаРасширеннаяПодсказка" id="118"/>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="38"/>
 			</Button>
-			<Button name="ФормаОтправить" id="113">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОтправитьНаПочту</CommandName>
-				<ExtendedTooltip name="ФормаОтправитьРасширеннаяПодсказка" id="114"/>
-			</Button>
-			<Button name="ФормаСохранитьPDF" id="102">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.СохранитьPDF</CommandName>
-				<ShapeRepresentation>None</ShapeRepresentation>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ButtonImportance>Supplementary</ButtonImportance>
-				<ExtendedTooltip name="ФормаСохранитьPDFРасширеннаяПодсказка" id="103"/>
-			</Button>
+			<Popup name="Дополнительно" id="115">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Дополнительно</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Дополнительно</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ДополнительноРасширеннаяПодсказка" id="116"/>
+				<ChildItems>
+					<Button name="ФормаПечатьКопииЧека" id="117">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПечатьКопииЧека</CommandName>
+						<ExtendedTooltip name="ФормаПечатьКопииЧекаРасширеннаяПодсказка" id="118"/>
+					</Button>
+					<Button name="ФормаСохранитьPDF" id="102">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СохранитьPDF</CommandName>
+						<ExtendedTooltip name="ФормаСохранитьPDFРасширеннаяПодсказка" id="103"/>
+					</Button>
+					<Button name="ФормаОтправить" id="113">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтправитьНаПочту</CommandName>
+						<ExtendedTooltip name="ФормаОтправитьРасширеннаяПодсказка" id="114"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 			<Button name="ФормаСообщениеВТехПоддержку" id="191">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.СообщениеВТехПоддержку</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаСообщениеВТехПоддержкуРасширеннаяПодсказка" id="192"/>
 			</Button>
 		</ChildItems>
@@ -53,7 +73,6 @@
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
-		<Event name="URLProcessing">ОбработкаНавигационнойСсылки</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ГруппаШапка" id="106">
@@ -119,35 +138,38 @@
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
 			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="40"/>
 			<ChildItems>
-				<Page name="Основное" id="229">
+				<Page name="Основное" id="41">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Основное</v8:content>
 						</v8:item>
 					</Title>
-					<HorizontalStretch>false</HorizontalStretch>
-					<Group>AlwaysHorizontal</Group>
-					<ExtendedTooltip name="ОсновноеРасширеннаяПодсказка" id="230"/>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ОсновноеРасширеннаяПодсказка" id="42"/>
 					<ChildItems>
-						<UsualGroup name="ОсновноеЛевая" id="231">
+						<InputField name="Дата" id="4">
+							<DataPath>Запись.Дата</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<UsualGroup name="ГруппаДокумент" id="54">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Основное левая</v8:content>
+									<v8:content>Группа документ</v8:content>
 								</v8:item>
 							</Title>
-							<United>false</United>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ОсновноеЛеваяРасширеннаяПодсказка" id="232"/>
+							<ThroughAlign>Use</ThroughAlign>
+							<ExtendedTooltip name="ГруппаДокументРасширеннаяПодсказка" id="55"/>
 							<ChildItems>
-								<InputField name="Дата" id="4">
-									<DataPath>Запись.Дата</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
-									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
-								</InputField>
 								<InputField name="ТипДокумента" id="51">
 									<DataPath>Запись.ТипДокумента</DataPath>
 									<ReadOnly>true</ReadOnly>
@@ -163,20 +185,60 @@
 									<ContextMenu name="ТипРасчетаКонтекстноеМеню" id="14"/>
 									<ExtendedTooltip name="ТипРасчетаРасширеннаяПодсказка" id="15"/>
 								</InputField>
-								<InputField name="Организация" id="85">
-									<DataPath>Запись.Организация</DataPath>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ФискальныйПризнак" id="48">
+							<DataPath>Запись.ФискальныйПризнак</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ФискальныйПризнакКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="ФискальныйПризнакРасширеннаяПодсказка" id="50"/>
+						</InputField>
+						<UsualGroup name="ГруппаККТ" id="56">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ККТ</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ThroughAlign>Use</ThroughAlign>
+							<ExtendedTooltip name="ГруппаККТРасширеннаяПодсказка" id="57"/>
+							<ChildItems>
+								<InputField name="НомерСменыККМ" id="19">
+									<DataPath>Запись.НомерСменыККМ</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="86"/>
-									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="87"/>
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="НомерСменыККМКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="НомерСменыККМРасширеннаяПодсказка" id="21"/>
 								</InputField>
-								<InputField name="ТорговыйОбъект" id="88">
-									<DataPath>Запись.ТорговыйОбъект</DataPath>
+								<InputField name="НомерЧекаККМ" id="16">
+									<DataPath>Запись.НомерЧекаККМ</DataPath>
 									<ReadOnly>true</ReadOnly>
 									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="ТорговыйОбъектКонтекстноеМеню" id="89"/>
-									<ExtendedTooltip name="ТорговыйОбъектРасширеннаяПодсказка" id="90"/>
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="НомерЧекаККМКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="НомерЧекаККМРасширеннаяПодсказка" id="18"/>
 								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаФН" id="58">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ФН</v8:content>
+								</v8:item>
+							</Title>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаФНРасширеннаяПодсказка" id="59"/>
+							<ChildItems>
 								<InputField name="ЗаводскойНомерФН" id="31">
 									<DataPath>Запись.ЗаводскойНомерФН</DataPath>
 									<ReadOnly>true</ReadOnly>
@@ -191,101 +253,73 @@
 									<ContextMenu name="РегистрационныйНомерККТКонтекстноеМеню" id="35"/>
 									<ExtendedTooltip name="РегистрационныйНомерККТРасширеннаяПодсказка" id="36"/>
 								</InputField>
-								<InputField name="АдресСайтаПроверки" id="28">
-									<DataPath>Запись.АдресСайтаПроверки</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="АдресСайтаПроверкиКонтекстноеМеню" id="29"/>
-									<ExtendedTooltip name="АдресСайтаПроверкиРасширеннаяПодсказка" id="30"/>
-								</InputField>
-								<InputField name="ДополнительныйРеквизит" id="80">
-									<DataPath>Запись.ДополнительныйРеквизит</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="ДополнительныйРеквизитКонтекстноеМеню" id="81"/>
-									<ExtendedTooltip name="ДополнительныйРеквизитРасширеннаяПодсказка" id="82"/>
-								</InputField>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ОсновноеПравая" id="233">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Основное правая</v8:content>
-								</v8:item>
-							</Title>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ОсновноеПраваяРасширеннаяПодсказка" id="234"/>
-							<ChildItems>
-								<InputField name="ФискальныйПризнак" id="48">
-									<DataPath>Запись.ФискальныйПризнак</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="ФискальныйПризнакКонтекстноеМеню" id="49"/>
-									<ExtendedTooltip name="ФискальныйПризнакРасширеннаяПодсказка" id="50"/>
-								</InputField>
-								<InputField name="НомерЧекаККМ" id="16">
-									<DataPath>Запись.НомерЧекаККМ</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>true</HorizontalStretch>
-									<ContextMenu name="НомерЧекаККМКонтекстноеМеню" id="17"/>
-									<ExtendedTooltip name="НомерЧекаККМРасширеннаяПодсказка" id="18"/>
-								</InputField>
-								<InputField name="НомерСменыККМ" id="19">
-									<DataPath>Запись.НомерСменыККМ</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<HorizontalStretch>true</HorizontalStretch>
-									<ContextMenu name="НомерСменыККМКонтекстноеМеню" id="20"/>
-									<ExtendedTooltip name="НомерСменыККМРасширеннаяПодсказка" id="21"/>
-								</InputField>
-								<InputField name="Сумма" id="22">
-									<DataPath>Запись.Сумма</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="СуммаКонтекстноеМеню" id="23"/>
-									<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="24"/>
-								</InputField>
-								<InputField name="ОплатаНаличные" id="60">
-									<DataPath>Запись.ОплатаНаличные</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<ContextMenu name="ОплатаНаличныеКонтекстноеМеню" id="61"/>
-									<ExtendedTooltip name="ОплатаНаличныеРасширеннаяПодсказка" id="62"/>
-								</InputField>
-								<InputField name="ОплатаЭлектронно" id="63">
-									<DataPath>Запись.ОплатаЭлектронно</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<ContextMenu name="ОплатаЭлектронноКонтекстноеМеню" id="64"/>
-									<ExtendedTooltip name="ОплатаЭлектронноРасширеннаяПодсказка" id="65"/>
-								</InputField>
-								<InputField name="ОплатаПостоплата" id="66">
-									<DataPath>Запись.ОплатаПостоплата</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<ContextMenu name="ОплатаПостоплатаКонтекстноеМеню" id="67"/>
-									<ExtendedTooltip name="ОплатаПостоплатаРасширеннаяПодсказка" id="68"/>
-								</InputField>
-								<InputField name="ОплатаПредоплата" id="69">
-									<DataPath>Запись.ОплатаПредоплата</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<ContextMenu name="ОплатаПредоплатаКонтекстноеМеню" id="70"/>
-									<ExtendedTooltip name="ОплатаПредоплатаРасширеннаяПодсказка" id="71"/>
-								</InputField>
-								<InputField name="ОплатаВстречноеПредоставление" id="72">
-									<DataPath>Запись.ОплатаВстречноеПредоставление</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<HorizontalAlign>Right</HorizontalAlign>
-									<ContextMenu name="ОплатаВстречноеПредоставлениеКонтекстноеМеню" id="73"/>
-									<ExtendedTooltip name="ОплатаВстречноеПредоставлениеРасширеннаяПодсказка" id="74"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
+						<InputField name="Организация" id="85">
+							<DataPath>Запись.Организация</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="87"/>
+						</InputField>
+						<InputField name="ТорговыйОбъект" id="88">
+							<DataPath>Запись.ТорговыйОбъект</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ТорговыйОбъектКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="ТорговыйОбъектРасширеннаяПодсказка" id="90"/>
+						</InputField>
+						<InputField name="АдресСайтаПроверки" id="28">
+							<DataPath>Запись.АдресСайтаПроверки</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="АдресСайтаПроверкиКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="АдресСайтаПроверкиРасширеннаяПодсказка" id="30"/>
+						</InputField>
+						<InputField name="ДополнительныйРеквизит" id="80">
+							<DataPath>Запись.ДополнительныйРеквизит</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ДополнительныйРеквизитКонтекстноеМеню" id="81"/>
+							<ExtendedTooltip name="ДополнительныйРеквизитРасширеннаяПодсказка" id="82"/>
+						</InputField>
+						<InputField name="Сумма" id="22">
+							<DataPath>Запись.Сумма</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="СуммаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="24"/>
+						</InputField>
+						<InputField name="ОплатаНаличные" id="60">
+							<DataPath>Запись.ОплатаНаличные</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОплатаНаличныеКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="ОплатаНаличныеРасширеннаяПодсказка" id="62"/>
+						</InputField>
+						<InputField name="ОплатаЭлектронно" id="63">
+							<DataPath>Запись.ОплатаЭлектронно</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОплатаЭлектронноКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="ОплатаЭлектронноРасширеннаяПодсказка" id="65"/>
+						</InputField>
+						<InputField name="ОплатаПостоплата" id="66">
+							<DataPath>Запись.ОплатаПостоплата</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОплатаПостоплатаКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="ОплатаПостоплатаРасширеннаяПодсказка" id="68"/>
+						</InputField>
+						<InputField name="ОплатаПредоплата" id="69">
+							<DataPath>Запись.ОплатаПредоплата</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОплатаПредоплатаКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="ОплатаПредоплатаРасширеннаяПодсказка" id="71"/>
+						</InputField>
+						<InputField name="ОплатаВстречноеПредоставление" id="72">
+							<DataPath>Запись.ОплатаВстречноеПредоставление</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОплатаВстречноеПредоставлениеКонтекстноеМеню" id="73"/>
+							<ExtendedTooltip name="ОплатаВстречноеПредоставлениеРасширеннаяПодсказка" id="74"/>
+						</InputField>
 					</ChildItems>
 				</Page>
 				<Page name="Представление2" id="94">
@@ -340,8 +374,7 @@
 					<ExtendedTooltip name="ПроверкаКМРасширеннаяПодсказка" id="120"/>
 					<ChildItems>
 						<Table name="СписокПроверкиКМ" id="121">
-							<SelectionMode>SingleRow</SelectionMode>
-							<RowSelectionMode>Row</RowSelectionMode>
+							<RowSelectionMode>Cell</RowSelectionMode>
 							<EnableStartDrag>true</EnableStartDrag>
 							<DataPath>СписокПроверкиКМ</DataPath>
 							<AutoRefresh>false</AutoRefresh>
@@ -359,12 +392,9 @@
 							<UpdateOnDataChange>Auto</UpdateOnDataChange>
 							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 							<ContextMenu name="СписокПроверкиКМКонтекстноеМеню" id="122"/>
-							<AutoCommandBar name="СписокПроверкиКМКоманднаяПанель" id="123">
-								<Autofill>false</Autofill>
-							</AutoCommandBar>
+							<AutoCommandBar name="СписокПроверкиКМКоманднаяПанель" id="123"/>
 							<ExtendedTooltip name="СписокПроверкиКМРасширеннаяПодсказка" id="124"/>
 							<SearchStringAddition name="СписокПроверкиКМСтрокаПоиска" id="125">
-								<Enabled>false</Enabled>
 								<AdditionSource>
 									<Item>СписокПроверкиКМ</Item>
 									<Type>SearchStringRepresentation</Type>
@@ -789,12 +819,7 @@
 					<v8:content>Сохранить PDF</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.SaveFile</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>СохранитьPDF</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 		<Command name="ОтправитьНаПочту" id="2">
 			<Title>
@@ -809,12 +834,7 @@
 					<v8:content>Отправить на почту</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.SendMessage</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>ОтправитьНаПочту</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 		<Command name="ПечатьКопииЧека" id="3">
 			<Title>
@@ -829,10 +849,6 @@
 					<v8:content>Печать копии чека</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Print</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>ПечатьКопииЧека</Action>
 		</Command>
 		<Command name="СообщениеВТехПоддержку" id="4">
@@ -845,15 +861,10 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сообщение в техническую поддержку</v8:content>
+					<v8:content>Сообщение в тех поддержку</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.ReadChanges</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>СообщениеВТехПоддержку</Action>
-			<Representation>TextPicture</Representation>
 		</Command>
 	</Commands>
 </Form>

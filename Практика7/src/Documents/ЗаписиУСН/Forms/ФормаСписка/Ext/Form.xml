@@ -9,20 +9,20 @@
 			<Button name="ФормаПоВидамЗаписей" id="10">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ПоВидамЗаписей</CommandName>
-				<ExtendedTooltip name="ФормаПоВидамЗаписейРасширеннаяПодсказка" id="13"/>
+				<ExtendedTooltip name="ФормаПоВидамЗаписейExtendedTooltip" id="13"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
-		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -33,7 +33,9 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -49,8 +51,10 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="14"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="14"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="19">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -76,22 +80,6 @@
 				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="27"/>
 			</SearchControlAddition>
 			<ChildItems>
-				<LabelField name="Дата" id="4">
-					<DataPath>Список.Date</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Font ref="style:TitleLevel4" kind="StyleItem"/>
-					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="15"/>
-				</LabelField>
-				<LabelField name="Номер" id="6">
-					<DataPath>Список.Number</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="16"/>
-				</LabelField>
 				<LabelField name="Организация" id="28">
 					<DataPath>Список.Организация</DataPath>
 					<Title>
@@ -100,35 +88,32 @@
 							<v8:content>Организация</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="30"/>
 				</LabelField>
+				<LabelField name="Дата" id="4">
+					<DataPath>Список.Date</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Width>30</Width>
+					<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаExtendedTooltip" id="15"/>
+				</LabelField>
+				<LabelField name="Номер" id="6">
+					<DataPath>Список.Number</DataPath>
+					<Width>10</Width>
+					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="НомерExtendedTooltip" id="16"/>
+				</LabelField>
 				<LabelField name="ВидЗаписей" id="8">
 					<DataPath>Список.ВидЗаписей</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВидЗаписейКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ВидЗаписейРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="ВидЗаписейExtendedTooltip" id="17"/>
 				</LabelField>
 				<LabelField name="Комментарий" id="11">
 					<DataPath>Список.Комментарий</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Height>1</Height>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="12"/>
-					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="18"/>
-				</LabelField>
-				<LabelField name="Ссылка" id="31">
-					<DataPath>Список.Ref</DataPath>
-					<UserVisible>
-						<xr:Common>false</xr:Common>
-					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="СсылкаКонтекстноеМеню" id="32"/>
-					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="33"/>
+					<ExtendedTooltip name="КомментарийExtendedTooltip" id="18"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
@@ -139,9 +124,6 @@
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<MainAttribute>true</MainAttribute>
-			<UseAlways>
-				<Field>Список.Ref</Field>
-			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>false</ManualQuery>
 				<DynamicDataRead>true</DynamicDataRead>

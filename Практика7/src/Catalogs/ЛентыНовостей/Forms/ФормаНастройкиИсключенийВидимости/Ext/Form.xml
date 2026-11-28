@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройка видимости ленты</v8:content>
+			<v8:content>Настройка видимости ленты новостей по пользователям</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
@@ -11,28 +11,21 @@
 	<Group>Vertical</Group>
 	<Customizable>false</Customizable>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<ChildItems>
-			<Button name="КнопкаСохранить" id="14">
+			<Button name="КнопкаОК" id="14">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.КомандаСохранить</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Сохранить</v8:content>
-					</v8:item>
-				</Title>
+				<CommandName>Form.Command.КомандаОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="КнопкаСохранитьРасширеннаяПодсказка" id="21"/>
+				<ExtendedTooltip name="КнопкаОКExtendedTooltip" id="21"/>
 			</Button>
 			<Button name="КнопкаОтмена" id="16">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Cancel</CommandName>
-				<ExtendedTooltip name="КнопкаОтменаРасширеннаяПодсказка" id="22"/>
+				<ExtendedTooltip name="КнопкаОтменаExtendedTooltip" id="22"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -40,33 +33,57 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="ВидимостьПоУмолчанию" id="1">
-			<DataPath>ВидимостьПоУмолчанию</DataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Лента новостей</v8:content>
-				</v8:item>
-			</Title>
-			<Width>15</Width>
-			<Format>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>БЛ='скрыта от всех,'; БИ='видима для всех,'</v8:content>
-				</v8:item>
-			</Format>
-			<EditFormat>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>БЛ='скрыта от всех'; БИ='видима для всех'</v8:content>
-				</v8:item>
-			</EditFormat>
-			<ContextMenu name="ВидимостьПоУмолчаниюКонтекстноеМеню" id="2"/>
-			<ExtendedTooltip name="ВидимостьПоУмолчаниюРасширеннаяПодсказка" id="24"/>
-		</InputField>
+		<UsualGroup name="ГруппаВидимость" id="17">
+			<EnableContentChange>true</EnableContentChange>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаВидимостьExtendedTooltip" id="23"/>
+			<ChildItems>
+				<InputField name="ВидимостьПоУмолчанию" id="1">
+					<DataPath>ВидимостьПоУмолчанию</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Лента новостей</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Left</TitleLocation>
+					<Width>15</Width>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ='скрыта от всех,'; БИ='видима для всех,'</v8:content>
+						</v8:item>
+					</Format>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ='скрыта от всех'; БИ='видима для всех'</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ВидимостьПоУмолчаниюКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="ВидимостьПоУмолчаниюExtendedTooltip" id="24"/>
+				</InputField>
+				<LabelField name="СписокИсключенийЗаголовок" id="11">
+					<DataPath>ВидимостьПоУмолчанию</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Width>50</Width>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ='за исключением следующих пользователей:'; БИ='за исключением следующих пользователей:'</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="СписокИсключенийЗаголовокКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="СписокИсключенийЗаголовокExtendedTooltip" id="25"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
 		<Table name="СписокИсключений" id="4">
 			<Representation>List</Representation>
-			<TitleLocation>Top</TitleLocation>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
@@ -75,12 +92,8 @@
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>СписокИсключений</DataPath>
 			<RowPictureDataPath>СписокИсключений.Picture</RowPictureDataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Исключить пользователей</v8:content>
-				</v8:item>
-			</Title>
+			<TitleTextColor>style:ЦветМикротекста</TitleTextColor>
+			<TitleFont ref="style:ШрифтЗаголовкаНастроекНовостей" kind="StyleItem"/>
 			<CommandSet>
 				<ExcludedCommand>CheckAll</ExcludedCommand>
 				<ExcludedCommand>UncheckAll</ExcludedCommand>
@@ -96,25 +109,25 @@
 						<Type>CommandBarButton</Type>
 						<Representation>PictureAndText</Representation>
 						<CommandName>Form.Item.СписокИсключений.StandardCommand.Add</CommandName>
-						<ExtendedTooltip name="СписокИсключенийДобавитьРасширеннаяПодсказка" id="26"/>
+						<ExtendedTooltip name="СписокИсключенийДобавитьExtendedTooltip" id="26"/>
 					</Button>
 					<Button name="СписокИсключенийСкопировать" id="19">
 						<Type>CommandBarButton</Type>
 						<Representation>Picture</Representation>
 						<CommandName>Form.Item.СписокИсключений.StandardCommand.Copy</CommandName>
 						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="СписокИсключенийСкопироватьРасширеннаяПодсказка" id="27"/>
+						<ExtendedTooltip name="СписокИсключенийСкопироватьExtendedTooltip" id="27"/>
 					</Button>
 					<Button name="СписокИсключенийУдалить" id="20">
 						<Type>CommandBarButton</Type>
 						<Representation>Picture</Representation>
 						<CommandName>Form.Item.СписокИсключений.StandardCommand.Delete</CommandName>
 						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="СписокИсключенийУдалитьРасширеннаяПодсказка" id="28"/>
+						<ExtendedTooltip name="СписокИсключенийУдалитьExtendedTooltip" id="28"/>
 					</Button>
 				</ChildItems>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокИсключенийРасширеннаяПодсказка" id="29"/>
+			<ExtendedTooltip name="СписокИсключенийExtendedTooltip" id="29"/>
 			<SearchStringAddition name="СписокИсключенийСтрокаПоиска" id="31">
 				<AdditionSource>
 					<Item>СписокИсключений</Item>
@@ -143,6 +156,7 @@
 				<InputField name="СписокИсключенийЗначение" id="8">
 					<DataPath>СписокИсключений.Value</DataPath>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<ClearButton>false</ClearButton>
 					<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
@@ -150,7 +164,7 @@
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ChooseType>false</ChooseType>
 					<ContextMenu name="СписокИсключенийЗначениеКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="СписокИсключенийЗначениеРасширеннаяПодсказка" id="30"/>
+					<ExtendedTooltip name="СписокИсключенийЗначениеExtendedTooltip" id="30"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -200,16 +214,21 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="КомандаСохранить" id="1">
+		<Command name="КомандаОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
-			<Action>КомандаСохранить</Action>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда ОК</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>

@@ -281,16 +281,6 @@
 				</v8:item>
 			</title>
 		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>ЛичныеДанные.КонтактнаяИнформация.АдресПоПропискеЗначенияПолей</dataPath>
-			<field>АдресПоПрописке</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Личные данные.Контактная информация.Адрес по прописке  (значения полей)</v8:content>
-				</v8:item>
-			</title>
-		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
 	ТекущиеКадровыеДанныеСотрудников.Сотрудник КАК Сотрудник,
@@ -337,7 +327,6 @@
 	ДАТАВРЕМЯ(1, 1, 1) КАК ДатаУвольнения,
 	"" КАК СтраховойНомерПФР,
 	ВЫРАЗИТЬ("" КАК СТРОКА) КАК АдресМестаПроживания,
-	ВЫРАЗИТЬ("" КАК СТРОКА) КАК АдресПоПрописке,
 	ЗНАЧЕНИЕ(Справочник.ВидыДокументовФизическихЛиц.ПустаяСсылка) КАК ДокументВид,
 	"" КАК ДокументСерия,
 	"" КАК ДокументНомер,
@@ -405,7 +394,6 @@
 	КадровыеДанныеСотрудников.ДоляНеполногоРабочегоВремени КАК ДоляНеполногоРабочегоВремени,
 	КадровыеДанныеСотрудников.СтраховойНомерПФР КАК СтраховойНомерПФР,
 	КадровыеДанныеСотрудников.АдресМестаПроживания КАК АдресМестаПроживания,
-	КадровыеДанныеСотрудников.АдресПоПрописке КАК АдресПоПрописке,
 	КадровыеДанныеСотрудников.ДокументВид КАК ДокументВид,
 	КадровыеДанныеСотрудников.ДокументСерия КАК ДокументСерия,
 	КадровыеДанныеСотрудников.ДокументНомер КАК ДокументНомер,
@@ -539,31 +527,6 @@
 					<v8:Length>0</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
-			</valueType>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Работа.Организация.ДолжностьРуководителя</dataPath>
-			<field>ДолжностьРуководителя</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Работа.Организация.ДолжностьРуководителя</v8:content>
-				</v8:item>
-			</title>
-			<useRestriction>
-				<field>true</field>
-				<condition>true</condition>
-				<group>true</group>
-				<order>true</order>
-			</useRestriction>
-			<attributeUseRestriction>
-				<field>true</field>
-				<condition>true</condition>
-				<group>true</group>
-				<order>true</order>
-			</attributeUseRestriction>
-			<valueType>
-				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d5p1:CatalogRef.Должности</v8:Type>
 			</valueType>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
@@ -792,16 +755,6 @@
 			<v8:item>
 				<v8:lang>ru</v8:lang>
 				<v8:content>Работа.Главный бухгалтер (расшифровка подписи)</v8:content>
-			</v8:item>
-		</title>
-	</calculatedField>
-	<calculatedField>
-		<dataPath>Работа.ДолжностьРуководителя</dataPath>
-		<expression>ВЫБОР КОГДА ЕСТЬNULL(Работа.ДолжностьРуководителя, Значение(Справочник.Должности.ПустаяСсылка))  = Значение(Справочник.Должности.ПустаяСсылка) ТОГДА  Работа.Организация.ДолжностьРуководителя ИНАЧЕ Работа.ДолжностьРуководителя КОНЕЦ</expression>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Работа.Должность руководителя</v8:content>
 			</v8:item>
 		</title>
 	</calculatedField>
@@ -1138,182 +1091,6 @@
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>КлючВарианта</dcscor:parameter>
 					<dcscor:value xsi:type="xs:string">СправкаОСреднемЗаработке2023</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>ДатаСправки</dcscor:parameter>
-					<dcscor:value xsi:type="v8:StandardBeginningDate">
-						<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfThisDay</v8:variant>
-					</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>СсылкиНаОбъекты</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
-					<dcsset:userSettingID>eedb34ae-b546-4783-8479-a65ea71ee4ff</dcsset:userSettingID>
-				</dcscor:item>
-			</dcsset:dataParameters>
-			<dcsset:order>
-				<dcsset:item xsi:type="dcsset:OrderItemField">
-					<dcsset:field>СсылкаНаОбъект</dcsset:field>
-					<dcsset:orderType>Asc</dcsset:orderType>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:OrderItemField">
-					<dcsset:field>Работа.НомерСтроки</dcsset:field>
-					<dcsset:orderType>Asc</dcsset:orderType>
-				</dcsset:item>
-			</dcsset:order>
-			<dcsset:item xsi:type="dcsset:StructureItemGroup">
-				<dcsset:groupItems>
-					<dcsset:item xsi:type="dcsset:GroupItemField">
-						<dcsset:field>СсылкаНаОбъект</dcsset:field>
-						<dcsset:groupType>Items</dcsset:groupType>
-						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
-						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
-						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
-					</dcsset:item>
-				</dcsset:groupItems>
-				<dcsset:order>
-					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
-				</dcsset:order>
-				<dcsset:selection>
-					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
-				</dcsset:selection>
-				<dcsset:item xsi:type="dcsset:StructureItemGroup">
-					<dcsset:order>
-						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
-					</dcsset:order>
-					<dcsset:selection>
-						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
-					</dcsset:selection>
-				</dcsset:item>
-			</dcsset:item>
-		</dcsset:settings>
-	</settingsVariant>
-	<settingsVariant>
-		<dcsset:name>СправкаОСреднемЗаработке2025</dcsset:name>
-		<dcsset:presentation xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Справка о среднем заработке за последние три месяца по последнему месту работы (службы) (2025)</v8:content>
-			</v8:item>
-		</dcsset:presentation>
-		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
-			<dcsset:selection>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.НаименованиеПолное</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.НаименованиеСокращенное</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.ТелефонОрганизации</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.ИНН</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.КПП</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Организация.Адрес</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Сотрудник</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Сотрудник.ГоловнаяОрганизация</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ФИО.ФамилияИмяОтчество</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>НачалоПериода</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ОкончаниеПериода</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.ДнейВНеделюПредставление</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.ЧасовВДеньПредставление</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.ДнейВНеделюСокращенныйПредставление</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.ЧасовВДеньСокращенныйПредставление</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.СуммированныйУчетРабочегоВремени</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.Недельный</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.Сокращенный</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ГрафикРаботы.ЧасовВНеделю</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ДатаПриема</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ДатаУвольнения</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ПриказОбУвольнении</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ПараметрыДанных.ДатаСправки</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ДоляНеполногоРабочегоВремени</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Руководитель.РасшифровкаПодписи</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Руководитель</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.СтраховойНомерПФР</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.Сотрудник.ФизическоеЛицо.СтраховойНомерПФР</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.Вид</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.ДатаВыдачи</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.КемВыдан</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.КодПодразделения</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.Номер</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.ДокументУдостоверяющийЛичность.Серия</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.КонтактнаяИнформация.АдресМестаПроживанияЗначенияПолей</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЛичныеДанные.КонтактнаяИнформация.АдресПоПропискеЗначенияПолей</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Работа.ДолжностьРуководителя</dcsset:field>
-				</dcsset:item>
-			</dcsset:selection>
-			<dcsset:dataParameters>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>КлючВарианта</dcscor:parameter>
-					<dcscor:value xsi:type="xs:string">СправкаОСреднемЗаработке2025</dcscor:value>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>ДатаСправки</dcscor:parameter>

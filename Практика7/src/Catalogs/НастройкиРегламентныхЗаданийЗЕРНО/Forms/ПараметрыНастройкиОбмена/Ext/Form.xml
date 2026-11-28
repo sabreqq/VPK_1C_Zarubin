@@ -2,23 +2,9 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Auto</HorizontalAlign>
-		<ChildItems>
-			<Button name="ФормаГотово" id="21">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Готово</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаГотовоРасширеннаяПодсказка" id="22"/>
-			</Button>
-			<Button name="ФормаЗакрыть" id="23">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Close</CommandName>
-				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="24"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
@@ -26,29 +12,19 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="РазделУчета" id="51">
-			<DataPath>РазделУчета</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="РазделУчетаКонтекстноеМеню" id="52"/>
-			<ExtendedTooltip name="РазделУчетаРасширеннаяПодсказка" id="53"/>
-			<Events>
-				<Event name="OnChange">РазделУчетаПриИзменении</Event>
-			</Events>
-		</InputField>
-		<InputField name="Операция" id="35">
-			<DataPath>Операция</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+		<InputField name="ВидПродукции" id="1">
+			<DataPath>ВидПродукции</DataPath>
+			<Width>28</Width>
 			<ListChoiceMode>true</ListChoiceMode>
-			<ContextMenu name="ОперацияКонтекстноеМеню" id="36"/>
-			<ExtendedTooltip name="ОперацияРасширеннаяПодсказка" id="37"/>
+			<ContextMenu name="ВидПродукцииКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ВидПродукцииРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">ВидПродукцииПриИзменении</Event>
+			</Events>
 		</InputField>
 		<InputField name="ТипОрганизации" id="38">
 			<DataPath>ТипОрганизации</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<HorizontalStretch>true</HorizontalStretch>
 			<ListChoiceMode>true</ListChoiceMode>
 			<ChoiceList>
 				<xr:Item>
@@ -81,6 +57,12 @@
 			<ContextMenu name="ТипОрганизацииКонтекстноеМеню" id="39"/>
 			<ExtendedTooltip name="ТипОрганизацииРасширеннаяПодсказка" id="40"/>
 		</InputField>
+		<InputField name="Операция" id="35">
+			<DataPath>Операция</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ContextMenu name="ОперацияКонтекстноеМеню" id="36"/>
+			<ExtendedTooltip name="ОперацияРасширеннаяПодсказка" id="37"/>
+		</InputField>
 		<UsualGroup name="ГруппаЗапрашивать" id="7">
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
@@ -91,30 +73,12 @@
 				<CheckBoxField name="ЗапрашиватьПогашенияСДИЗ" id="9">
 					<DataPath>ЗапрашиватьПогашенияСДИЗ</DataPath>
 					<TitleLocation>Right</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>CheckBox</CheckBoxType>
-					<EditFormat>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Л=ru_RU; БЛ=Нет; БИ=Да</v8:content>
-						</v8:item>
-					</EditFormat>
 					<ContextMenu name="ЗапрашиватьПогашенияСДИЗКонтекстноеМеню" id="10"/>
 					<ExtendedTooltip name="ЗапрашиватьПогашенияСДИЗРасширеннаяПодсказка" id="11"/>
 				</CheckBoxField>
 				<CheckBoxField name="ЗапрашиватьОтказыПогашенийСДИЗ" id="12">
 					<DataPath>ЗапрашиватьОтказыПогашенийСДИЗ</DataPath>
 					<TitleLocation>Right</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>CheckBox</CheckBoxType>
-					<EditFormat>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Л=ru_RU; БЛ=Нет; БИ=Да</v8:content>
-						</v8:item>
-					</EditFormat>
 					<ContextMenu name="ЗапрашиватьОтказыПогашенийСДИЗКонтекстноеМеню" id="13"/>
 					<ExtendedTooltip name="ЗапрашиватьОтказыПогашенийСДИЗРасширеннаяПодсказка" id="14"/>
 				</CheckBoxField>
@@ -142,10 +106,7 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Balloon</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>5</Width>
-					<SpinButton>true</SpinButton>
 					<MinValue xsi:type="xs:decimal">1</MinValue>
 					<ContextMenu name="ДнейЗагрузкиКонтекстноеМеню" id="19"/>
 					<ExtendedTooltip name="ДнейЗагрузкиРасширеннаяПодсказка" id="20"/>
@@ -169,10 +130,7 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Balloon</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>5</Width>
-					<SpinButton>true</SpinButton>
 					<MinValue xsi:type="xs:decimal">1</MinValue>
 					<ContextMenu name="ДнейЗагрузки3ЗнакаКонтекстноеМеню" id="42"/>
 					<ExtendedTooltip name="ДнейЗагрузки3ЗнакаРасширеннаяПодсказка" id="43"/>
@@ -187,9 +145,27 @@
 				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
+		<CommandBar name="КоманднаяПанельФормы" id="25">
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="КоманднаяПанельФормыРасширеннаяПодсказка" id="26"/>
+			<ChildItems>
+				<Button name="ФормаГотово" id="21">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Готово</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаГотовоРасширеннаяПодсказка" id="22"/>
+				</Button>
+				<Button name="ФормаЗакрыть" id="23">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="24"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
-		<Attribute name="РазделУчета" id="1">
+		<Attribute name="ВидПродукции" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -197,7 +173,7 @@
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>cfg:EnumRef.РазделыУчетаЗЕРНО</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 			<FillCheck>ShowError</FillCheck>
 		</Attribute>
@@ -205,7 +181,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Запрашивать погашения</v8:content>
+					<v8:content>Погашения</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -219,7 +195,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Запрашивать отказы от погашений</v8:content>
+					<v8:content>Отказы от погашений</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
@@ -312,17 +288,6 @@
 				</v8:item>
 			</Title>
 			<Action>Готово</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="ВидНастройкиОбмена">
-			<Type>
-				<v8:Type>cfg:EnumRef.ВидыНастроекОбменаЗЕРНО</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="ПараметрыНастройкиОбмена">
-			<Type/>
-		</Parameter>
-	</Parameters>
 </Form>

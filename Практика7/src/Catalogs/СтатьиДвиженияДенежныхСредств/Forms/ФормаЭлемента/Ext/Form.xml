@@ -4,7 +4,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -54,7 +53,7 @@
 				</v8:item>
 			</Title>
 			<HorizontalStretch>true</HorizontalStretch>
-			<Group>HorizontalIfPossible</Group>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -67,11 +66,11 @@
 							<v8:content>Стандартные реквизиты</v8:content>
 						</v8:item>
 					</Title>
-					<Group>AutoScreenTypeSensitive</Group>
+					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="СтандартныеРеквизитыРасширеннаяПодсказка" id="15"/>
+					<ExtendedTooltip name="СтандартныеРеквизитыExtendedTooltip" id="15"/>
 					<ChildItems>
 						<InputField name="Наименование" id="3">
 							<DataPath>Объект.Description</DataPath>
@@ -79,57 +78,36 @@
 							<AutoEditMode>true</AutoEditMode>
 							<Wrap>false</Wrap>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="18"/>
+							<ExtendedTooltip name="НаименованиеExtendedTooltip" id="18"/>
 						</InputField>
-						<CheckBoxField name="Недействителен" id="33">
-							<DataPath>Объект.Недействителен</DataPath>
-							<TitleLocation>Right</TitleLocation>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
+						<InputField name="Код" id="1">
+							<DataPath>Объект.Code</DataPath>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="НедействителенКонтекстноеМеню" id="34"/>
-							<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="35">
-								<Title formatted="true">
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Элемент, отмеченный как недействительный, скрывается из всех списков программы, но сведения о нем остаются.
-Для отображения недействительных, следует установить флаг &lt;b&gt;"Показывать недействительных&lt;/&gt;&lt;b&gt;"&lt;/&gt; в подменю &lt;b&gt;"Еще"&lt;/&gt; в списке справочника.</v8:content>
-									</v8:item>
-								</Title>
-							</ExtendedTooltip>
-						</CheckBoxField>
+							<Wrap>false</Wrap>
+							<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="КодExtendedTooltip" id="17"/>
+						</InputField>
 					</ChildItems>
 				</UsualGroup>
-				<InputField name="Код" id="1">
-					<DataPath>Объект.Code</DataPath>
-					<UserVisible>
-						<xr:Common>false</xr:Common>
-					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Wrap>false</Wrap>
-					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="17"/>
-				</InputField>
 				<InputField name="Родитель" id="8">
 					<DataPath>Объект.Parent</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<MaxWidth>30</MaxWidth>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="РодительКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="16"/>
+					<ExtendedTooltip name="РодительExtendedTooltip" id="16"/>
 				</InputField>
 				<InputField name="Описание" id="38">
 					<DataPath>Объект.Описание</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>50</MaxWidth>
-					<Height>3</Height>
+					<Height>2</Height>
 					<AutoMaxHeight>false</AutoMaxHeight>
-					<MaxHeight>3</MaxHeight>
-					<VerticalStretch>false</VerticalStretch>
+					<MaxHeight>6</MaxHeight>
 					<MultiLine>true</MultiLine>
 					<InputHint>
 						<v8:item>
@@ -142,6 +120,14 @@
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
+		<Button name="СоздатьНовыйДопРеквизит" id="36">
+			<Type>UsualButton</Type>
+			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+			<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
+			<ShapeRepresentation>None</ShapeRepresentation>
+			<ButtonImportance>Supplementary</ButtonImportance>
+			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="37"/>
+		</Button>
 		<UsualGroup name="ГруппаКоррСчетПомощь" id="14">
 			<Title>
 				<v8:item>
@@ -153,15 +139,13 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКоррСчетПомощьРасширеннаяПодсказка" id="20"/>
+			<ExtendedTooltip name="ГруппаКоррСчетПомощьExtendedTooltip" id="20"/>
 			<ChildItems>
 				<InputField name="КорреспондирующийСчет" id="10">
 					<DataPath>Объект.КорреспондирующийСчет</DataPath>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КорреспондирующийСчетКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="КорреспондирующийСчетРасширеннаяПодсказка" id="21">
+					<ExtendedTooltip name="КорреспондирующийСчетExtendedTooltip" id="21">
 						<Title formatted="true">
 							<v8:item>
 								<v8:lang>ru</v8:lang>
@@ -190,8 +174,6 @@
 				</v8:item>
 			</ToolTip>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<CheckBoxType>CheckBox</CheckBoxType>
 			<EditFormat>
 				<v8:item>
@@ -202,29 +184,40 @@
 			<ContextMenu name="УчитыватьВНУКонтекстноеМеню" id="29"/>
 			<ExtendedTooltip name="УчитыватьВНУРасширеннаяПодсказка" id="30"/>
 		</CheckBoxField>
-		<UsualGroup name="ДополнительныеРеквизиты" id="50">
+		<UsualGroup name="НедействительнаРастяжение" id="31">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Дополнительные реквизиты</v8:content>
+					<v8:content>Недействительна</v8:content>
 				</v8:item>
 			</Title>
-			<Group>Vertical</Group>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>true</VerticalStretch>
+			<Group>Horizontal</Group>
+			<HorizontalAlign>Right</HorizontalAlign>
+			<VerticalAlign>Bottom</VerticalAlign>
 			<Behavior>Usual</Behavior>
-			<Collapsed>true</Collapsed>
-			<ControlRepresentation>Button</ControlRepresentation>
-			<ShowLeftMargin>false</ShowLeftMargin>
+			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ДополнительныеРеквизитыРасширеннаяПодсказка" id="51"/>
+			<ExtendedTooltip name="НедействительнаРастяжениеРасширеннаяПодсказка" id="32"/>
+			<ChildItems>
+				<CheckBoxField name="Недействителен" id="33">
+					<DataPath>Объект.Недействителен</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="НедействителенКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="35">
+						<Title formatted="true">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Элемент, отмеченный как недействительный, скрывается из всех списков программы, но сведения о нем остаются.
+Для отображения недействительных, следует установить флаг &lt;b&gt;"Показывать недействительных&lt;/&gt;&lt;b&gt;"&lt;/&gt; в подменю &lt;b&gt;"Еще"&lt;/&gt; в списке справочника.</v8:content>
+							</v8:item>
+						</Title>
+					</ExtendedTooltip>
+				</CheckBoxField>
+			</ChildItems>
 		</UsualGroup>
-		<Button name="СоздатьНовыйДопРеквизит" id="36">
-			<Type>Hyperlink</Type>
-			<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-			<CommandName>Form.Command.ДобавитьДополнительныйРеквизит</CommandName>
-			<ShapeRepresentation>None</ShapeRepresentation>
-			<ButtonImportance>Supplementary</ButtonImportance>
-			<ExtendedTooltip name="СоздатьНовыйДопРеквизитРасширеннаяПодсказка" id="37"/>
-		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">

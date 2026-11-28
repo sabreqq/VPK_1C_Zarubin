@@ -10,16 +10,78 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаВыбратьДокумент" id="24">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ВыбратьДокумент</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьДокументРасширеннаяПодсказка" id="31"/>
+				<ExtendedTooltip name="ФормаВыбратьДокументExtendedTooltip" id="31"/>
 			</Button>
+			<ButtonGroup name="ФормаГруппаОткрыть" id="27">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа открыть</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппаОткрытьExtendedTooltip" id="32"/>
+				<ChildItems>
+					<Button name="СписокОткрытьДокумент" id="26">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОткрытьДокумент</CommandName>
+						<ExtendedTooltip name="СписокОткрытьДокументExtendedTooltip" id="33"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<SearchStringAddition name="СтрокаПоиска" id="58">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Строка поиска</v8:content>
+					</v8:item>
+				</Title>
+				<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="59"/>
+				<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="60"/>
+			</SearchStringAddition>
+			<SearchControlAddition name="УправлениеПоиском" id="61">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Управление поиском</v8:content>
+					</v8:item>
+				</Title>
+				<ContextMenu name="УправлениеПоискомКонтекстноеМеню" id="62"/>
+				<ExtendedTooltip name="УправлениеПоискомРасширеннаяПодсказка" id="63"/>
+			</SearchControlAddition>
+			<ButtonGroup name="ГруппаФормы" id="25">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Формы</v8:content>
+					</v8:item>
+				</Title>
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ГруппаФормыExtendedTooltip" id="34"/>
+				<ChildItems>
+					<Button name="ФормаСправка" id="56">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.StandardCommand.Help</CommandName>
+						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="57"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -29,10 +91,9 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
+			<CommandBarLocation>None</CommandBarLocation>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<RowActionsShowType>DontShow</RowActionsShowType>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -50,7 +111,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -71,12 +131,12 @@
 					<Button name="СписокКонтекстноеМенюОткрытьДокумент" id="28">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ОткрытьДокумент</CommandName>
-						<ExtendedTooltip name="СписокКонтекстноеМенюОткрытьДокументРасширеннаяПодсказка" id="35"/>
+						<ExtendedTooltip name="СписокКонтекстноеМенюОткрытьДокументExtendedTooltip" id="35"/>
 					</Button>
 				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="36"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="36"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="45">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -107,7 +167,6 @@
 			<ChildItems>
 				<PictureField name="НомерКартинкиОплаты" id="64">
 					<DataPath>Список.НомерКартинкиОплаты</DataPath>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -121,36 +180,28 @@
 							<v8:content>Состояние оплаты</v8:content>
 						</v8:item>
 					</ToolTip>
-					<EditMode>EnterOnInput</EditMode>
 					<HeaderPicture>
 						<xr:Ref>CommonPicture.КОплате</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</HeaderPicture>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>2</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<VerticalStretch>false</VerticalStretch>
 					<ValuesPicture>
 						<xr:Ref>CommonPicture.СостояниеЗаказа</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</ValuesPicture>
-					<Border width="1">
-						<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-					</Border>
 					<ContextMenu name="НомерКартинкиОплатыКонтекстноеМеню" id="65"/>
 					<ExtendedTooltip name="НомерКартинкиОплатыРасширеннаяПодсказка" id="66"/>
 				</PictureField>
 				<LabelField name="Дата" id="4">
 					<DataPath>Список.Дата</DataPath>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Дата</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>10</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Format>
@@ -160,41 +211,34 @@
 						</v8:item>
 					</Format>
 					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="38"/>
+					<ExtendedTooltip name="ДатаExtendedTooltip" id="38"/>
 				</LabelField>
 				<LabelField name="Номер" id="6">
 					<DataPath>Список.Номер</DataPath>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Номер</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="37"/>
+					<ExtendedTooltip name="НомерExtendedTooltip" id="37"/>
 				</LabelField>
 				<LabelField name="Тип" id="29">
 					<DataPath>Список.Тип</DataPath>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Тип</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>15</Width>
 					<ContextMenu name="ТипКонтекстноеМеню" id="30"/>
-					<ExtendedTooltip name="ТипРасширеннаяПодсказка" id="39"/>
+					<ExtendedTooltip name="ТипExtendedTooltip" id="39"/>
 				</LabelField>
 				<ColumnGroup name="СуммаОстатокВалюта" id="70">
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -202,20 +246,16 @@
 						</v8:item>
 					</Title>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="СуммаОстатокВалютаРасширеннаяПодсказка" id="71"/>
 					<ChildItems>
 						<LabelField name="ОстатокКОплате" id="67" DisplayImportance="VeryHigh">
 							<DataPath>Список.ОстатокКОплате</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Остаток к оплате</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Format>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -227,23 +267,19 @@
 						</LabelField>
 						<LabelField name="ВалютаОстаток" id="72">
 							<DataPath>Список.Валюта</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Валюта</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ВалютаОстатокКонтекстноеМеню" id="73"/>
 							<ExtendedTooltip name="ВалютаОстатокРасширеннаяПодсказка" id="74"/>
 						</LabelField>
 					</ChildItems>
 				</ColumnGroup>
 				<ColumnGroup name="СуммаВалюта" id="54">
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -251,20 +287,16 @@
 						</v8:item>
 					</Title>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="СуммаВалютаРасширеннаяПодсказка" id="55"/>
 					<ChildItems>
 						<LabelField name="Сумма" id="16" DisplayImportance="VeryHigh">
 							<DataPath>Список.Сумма</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Сумма</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<Format>
 								<v8:item>
@@ -273,23 +305,20 @@
 								</v8:item>
 							</Format>
 							<ContextMenu name="СуммаКонтекстноеМеню" id="17"/>
-							<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="40"/>
+							<ExtendedTooltip name="СуммаExtendedTooltip" id="40"/>
 						</LabelField>
 						<LabelField name="Валюта" id="18" DisplayImportance="VeryHigh">
 							<DataPath>Список.Валюта</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Валюта</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>1</Width>
 							<ContextMenu name="ВалютаКонтекстноеМеню" id="19"/>
-							<ExtendedTooltip name="ВалютаРасширеннаяПодсказка" id="41"/>
+							<ExtendedTooltip name="ВалютаExtendedTooltip" id="41"/>
 						</LabelField>
 					</ChildItems>
 				</ColumnGroup>
@@ -298,54 +327,45 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Контрагент</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="КонтрагентКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="43"/>
+					<ExtendedTooltip name="КонтрагентExtendedTooltip" id="43"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="22">
 					<DataPath>Список.Ссылка</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Документ</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="44"/>
+					<ExtendedTooltip name="СсылкаExtendedTooltip" id="44"/>
 				</LabelField>
 				<LabelField name="Организация" id="10">
 					<DataPath>Список.Организация</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<ReadOnly>true</ReadOnly>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Организация</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>20</Width>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="42"/>
+					<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="42"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
@@ -512,11 +532,14 @@
 					<v8:content>Выбрать документ</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.ChooseValue</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Action>ВыбратьДокумент</Action>
 			<Representation>TextPicture</Representation>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ОткрытьДокумент" id="2">
 			<Title>

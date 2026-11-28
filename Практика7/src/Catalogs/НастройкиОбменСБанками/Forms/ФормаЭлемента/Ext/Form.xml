@@ -42,12 +42,6 @@
 						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 						<ExtendedTooltip name="ОткрытьДополнительныеПараметрыРасширеннаяПодсказка" id="479"/>
 					</Button>
-					<Button name="ФормаУдалитьСохраненныйПароль" id="1245">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.УдалитьСохраненныйПароль</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаУдалитьСохраненныйПарольРасширеннаяПодсказка" id="1246"/>
-					</Button>
 					<Button name="ЗагрузитьНастройки" id="849">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.ЗагрузитьНастройки</CommandName>
@@ -55,6 +49,7 @@
 					</Button>
 					<Button name="ТестНастроек" id="367">
 						<Type>CommandBarButton</Type>
+						<Representation>Text</Representation>
 						<CommandName>Form.Command.ТестНастроек</CommandName>
 						<ExtendedTooltip name="ТестНастроекРасширеннаяПодсказка" id="368"/>
 					</Button>
@@ -80,7 +75,7 @@
 	</Events>
 	<ChildItems>
 		<LabelDecoration name="ДекорацияПометкаУдаления" id="1149">
-			<TextColor>pal:Red</TextColor>
+			<TextColor>style:SpecialTextColor</TextColor>
 			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -126,6 +121,8 @@
 									<v8:content>Организация, у которой открыт счет в банке</v8:content>
 								</v8:item>
 							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
 							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="377"/>
 						</InputField>
@@ -160,6 +157,8 @@
 									<v8:content>Банк, с которым производится прямой обмен электронными документами.</v8:content>
 								</v8:item>
 							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
 							<ChooseType>false</ChooseType>
 							<ChoiceListButton>false</ChoiceListButton>
 							<ContextMenu name="БанкКонтекстноеМеню" id="8"/>
@@ -203,17 +202,6 @@
 			<ContextMenu name="ДекорацияСервисБанкаКонтекстноеМеню" id="1156"/>
 			<ExtendedTooltip name="ДекорацияСервисБанкаРасширеннаяПодсказка" id="1157"/>
 		</LabelDecoration>
-		<LabelDecoration name="ДекорацияМобильныйКлиентНедоступностьИзменения" id="1247">
-			<TextColor>style:НедоступныйДляВыбораЭлементБЭД</TextColor>
-			<Title formatted="false">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменение возможно только в приложении для компьютера.</v8:content>
-				</v8:item>
-			</Title>
-			<ContextMenu name="ДекорацияМобильныйКлиентНедоступностьИзмененияКонтекстноеМеню" id="1248"/>
-			<ExtendedTooltip name="ДекорацияМобильныйКлиентНедоступностьИзмененияРасширеннаяПодсказка" id="1249"/>
-		</LabelDecoration>
 		<Pages name="СтраницыВнешнегоМодуля" id="1022">
 			<Title>
 				<v8:item>
@@ -246,7 +234,7 @@
 							<ExtendedTooltip name="ДекорацияВнешнийМодульРасширеннаяПодсказка" id="1033"/>
 						</LabelDecoration>
 						<LabelDecoration name="ИнформацияОВнешнемМодуле" id="1034">
-							<Font ref="style:TextLevel3" bold="false" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Font ref="style:NormalTextFont" bold="false" italic="true" underline="false" strikeout="false" kind="StyleItem"/>
 							<ContextMenu name="ИнформацияОВнешнемМодулеКонтекстноеМеню" id="1035"/>
 							<ExtendedTooltip name="ИнформацияОВнешнемМодулеРасширеннаяПодсказка" id="1036"/>
 						</LabelDecoration>
@@ -352,54 +340,43 @@
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="СтраницаАсинхронныйРасширеннаяПодсказка" id="531"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаРеквизитыАсинхронный" id="1215">
+										<InputField name="ИдентификаторОрганизацииАсинхронный" id="702">
+											<DataPath>Объект.ИдентификаторОрганизации</DataPath>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Уникальный идентификатор, который выдал банк</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<Width>40</Width>
+											<HorizontalStretch>false</HorizontalStretch>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ИдентификаторОрганизацииАсинхронныйКонтекстноеМеню" id="703"/>
+											<ExtendedTooltip name="ИдентификаторОрганизацииАсинхронныйРасширеннаяПодсказка" id="704"/>
+										</InputField>
+										<InputField name="АдресСервераАсинхронный" id="713">
+											<DataPath>Объект.АдресСервера</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Реквизиты асинхронный</v8:content>
+													<v8:content>Адрес сервера банка</v8:content>
 												</v8:item>
 											</Title>
-											<ShowTitle>false</ShowTitle>
-											<ThroughAlign>Use</ThroughAlign>
-											<ExtendedTooltip name="ГруппаРеквизитыАсинхронныйРасширеннаяПодсказка" id="1216"/>
-											<ChildItems>
-												<InputField name="ИдентификаторОрганизацииАсинхронный" id="702">
-													<DataPath>Объект.ИдентификаторОрганизации</DataPath>
-													<ToolTip>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Уникальный идентификатор, который выдал банк</v8:content>
-														</v8:item>
-													</ToolTip>
-													<ToolTipRepresentation>Button</ToolTipRepresentation>
-													<Width>40</Width>
-													<HorizontalStretch>false</HorizontalStretch>
-													<AutoMarkIncomplete>true</AutoMarkIncomplete>
-													<ContextMenu name="ИдентификаторОрганизацииАсинхронныйКонтекстноеМеню" id="703"/>
-													<ExtendedTooltip name="ИдентификаторОрганизацииАсинхронныйРасширеннаяПодсказка" id="704"/>
-												</InputField>
-												<InputField name="АдресСервераАсинхронный" id="713">
-													<DataPath>Объект.АдресСервера</DataPath>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Адрес сервера банка</v8:content>
-														</v8:item>
-													</Title>
-													<ToolTip>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Адрес сервера банка в виде https://mybank.ru</v8:content>
-														</v8:item>
-													</ToolTip>
-													<ToolTipRepresentation>Button</ToolTipRepresentation>
-													<HorizontalStretch>false</HorizontalStretch>
-													<AutoMarkIncomplete>true</AutoMarkIncomplete>
-													<ContextMenu name="АдресСервераАсинхронныйКонтекстноеМеню" id="714"/>
-													<ExtendedTooltip name="АдресСервераАсинхронныйРасширеннаяПодсказка" id="715"/>
-												</InputField>
-											</ChildItems>
-										</UsualGroup>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Адрес сервера банка в виде https://mybank.ru</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<HorizontalStretch>false</HorizontalStretch>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="АдресСервераАсинхронныйКонтекстноеМеню" id="714"/>
+											<ExtendedTooltip name="АдресСервераАсинхронныйРасширеннаяПодсказка" id="715"/>
+										</InputField>
 										<InputField name="ЛогинАсинхронныйОбмен" id="724">
 											<DataPath>Объект.ИмяПользователя</DataPath>
 											<Title>
@@ -414,7 +391,8 @@
 													<v8:content>Логин в учетной системе банка</v8:content>
 												</v8:item>
 											</ToolTip>
-											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<Width>20</Width>
 											<HorizontalStretch>false</HorizontalStretch>
 											<ContextMenu name="ЛогинАсинхронныйОбменКонтекстноеМеню" id="725"/>
 											<ExtendedTooltip name="ЛогинАсинхронныйОбменРасширеннаяПодсказка" id="726"/>
@@ -428,12 +406,11 @@
 											</Title>
 											<Group>Vertical</Group>
 											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
 											<ExtendedTooltip name="ГруппаСертификатыАсинхронныйРасширеннаяПодсказка" id="764"/>
 											<ChildItems>
 												<Table name="СертификатыНеобходимыхПодписейАсинхронно" id="765">
 													<Representation>List</Representation>
-													<HeightControlVariant>UseContentHeight</HeightControlVariant>
-													<SelectionMode>SingleRow</SelectionMode>
 													<RowSelectionMode>Cell</RowSelectionMode>
 													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 													<AutoAddIncomplete>false</AutoAddIncomplete>
@@ -486,6 +463,8 @@
 													<ChildItems>
 														<LabelField name="СертификатыНеобходимыхПодписейАсинхронноНомерСтроки" id="784">
 															<DataPath>Объект.СертификатыПодписейОрганизации.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="СертификатыНеобходимыхПодписейАсинхронноНомерСтрокиКонтекстноеМеню" id="785"/>
 															<ExtendedTooltip name="СертификатыНеобходимыхПодписейАсинхронноНомерСтрокиРасширеннаяПодсказка" id="786"/>
 														</LabelField>
@@ -497,7 +476,8 @@
 																	<v8:content>Сертификат организации</v8:content>
 																</v8:item>
 															</Title>
-															<AutoWidthInTable>None</AutoWidthInTable>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<ChoiceParameterLinks>
 																<xr:Link>
 																	<xr:Name>Отбор.Организация</xr:Name>
@@ -543,14 +523,16 @@
 													<Behavior>Usual</Behavior>
 													<Representation>NormalSeparation</Representation>
 													<ShowTitle>false</ShowTitle>
+													<BackColor>style:ToolTipBackColor</BackColor>
 													<ExtendedTooltip name="ГруппаДоступноАвтоматическоеПолучениеВыпискиРасширеннаяПодсказка" id="1049"/>
 													<ChildItems>
 														<LabelDecoration name="ДляБанкаДоступноАвтоматическоеПолучениеВыписки" id="1050">
 															<AutoMaxWidth>false</AutoMaxWidth>
+															<TextColor>style:FormTextColor</TextColor>
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>Для Вашего банка доступно автоматическое получение выписки</v8:content>
+																	<v8:content>* Для Вашего банка доступно автоматическое получение выписки.</v8:content>
 																</v8:item>
 															</Title>
 															<ContextMenu name="ДляБанкаДоступноАвтоматическоеПолучениеВыпискиКонтекстноеМеню" id="1051"/>
@@ -583,15 +565,17 @@
 													<Behavior>Usual</Behavior>
 													<Representation>NormalSeparation</Representation>
 													<ShowTitle>false</ShowTitle>
+													<BackColor>style:ToolTipBackColor</BackColor>
 													<ExtendedTooltip name="ГруппаЗапущеноАвтоматическоеПолучениеВыпискиРасширеннаяПодсказка" id="1057"/>
 													<ChildItems>
 														<LabelDecoration name="ЗапущеноАвтоматическоеПолучениеВыписки" id="1058">
 															<AutoMaxWidth>false</AutoMaxWidth>
+															<TextColor>style:FormTextColor</TextColor>
 															<Title formatted="true">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>Запущено автоматическое получение выписки банка
-Последняя выписка получена: &lt;b&gt;&lt;i&gt;21 час назад&lt;/&gt;&lt;/&gt;</v8:content>
+																	<v8:content>* Запущено автоматическое получение выписки банка.
+  Последняя выписка получена: &lt;b&gt;&lt;i&gt;21 час назад&lt;/&gt;&lt;/&gt;</v8:content>
 																</v8:item>
 															</Title>
 															<ContextMenu name="ЗапущеноАвтоматическоеПолучениеВыпискиКонтекстноеМеню" id="1059"/>
@@ -627,11 +611,11 @@
 													<ExtendedTooltip name="ГруппаОшибкаРасширеннаяПодсказка" id="1065"/>
 													<ChildItems>
 														<LabelDecoration name="ПроизошлаОшибка" id="1072">
-															<TextColor>pal:Red</TextColor>
+															<TextColor>style:SpecialTextColor</TextColor>
 															<Title formatted="false">
 																<v8:item>
 																	<v8:lang>ru</v8:lang>
-																	<v8:content>При последнем получении выписки произошла ошибка</v8:content>
+																	<v8:content>При последнем получении выписки произошла ошибка.</v8:content>
 																</v8:item>
 															</Title>
 															<ContextMenu name="ПроизошлаОшибкаКонтекстноеМеню" id="1073"/>
@@ -716,52 +700,46 @@
 																			<v8:content>Адрес сервера банка в виде https://mybank.ru</v8:content>
 																		</v8:item>
 																	</ToolTip>
-																	<ToolTipRepresentation>Button</ToolTipRepresentation>
+																	<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+																	<MarkRequiredComplete>true</MarkRequiredComplete>
+																	<Width>56</Width>
 																	<HorizontalStretch>false</HorizontalStretch>
 																	<AutoMarkIncomplete>true</AutoMarkIncomplete>
 																	<ContextMenu name="АдресСервераКонтекстноеМеню" id="434"/>
 																	<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="435"/>
 																</InputField>
-																<UsualGroup name="ГруппаРесурсыСинхронный" id="1219">
+																<InputField name="РесурсПриемник" id="436">
+																	<DataPath>Объект.РесурсИсходящихДокументов</DataPath>
 																	<Title>
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
-																			<v8:content>Ресурсы синхронный</v8:content>
+																			<v8:content>Ресурс для отправки</v8:content>
 																		</v8:item>
 																	</Title>
-																	<ShowTitle>false</ShowTitle>
-																	<ExtendedTooltip name="ГруппаРесурсыСинхронныйРасширеннаяПодсказка" id="1220"/>
-																	<ChildItems>
-																		<InputField name="РесурсПриемник" id="436">
-																			<DataPath>Объект.РесурсИсходящихДокументов</DataPath>
-																			<Title>
-																				<v8:item>
-																					<v8:lang>ru</v8:lang>
-																					<v8:content>Ресурс для отправки</v8:content>
-																				</v8:item>
-																			</Title>
-																			<HorizontalStretch>false</HorizontalStretch>
-																			<AutoMarkIncomplete>true</AutoMarkIncomplete>
-																			<ContextMenu name="РесурсПриемникКонтекстноеМеню" id="437"/>
-																			<ExtendedTooltip name="РесурсПриемникРасширеннаяПодсказка" id="438"/>
-																		</InputField>
-																		<InputField name="РесурсИсточник" id="439">
-																			<DataPath>Объект.РесурсВходящихДокументов</DataPath>
-																			<Title>
-																				<v8:item>
-																					<v8:lang>ru</v8:lang>
-																					<v8:content>Ресурс для получения</v8:content>
-																				</v8:item>
-																			</Title>
-																			<HorizontalStretch>false</HorizontalStretch>
-																			<ChoiceButton>false</ChoiceButton>
-																			<AutoMarkIncomplete>true</AutoMarkIncomplete>
-																			<ChooseType>false</ChooseType>
-																			<ContextMenu name="РесурсИсточникКонтекстноеМеню" id="440"/>
-																			<ExtendedTooltip name="РесурсИсточникРасширеннаяПодсказка" id="441"/>
-																		</InputField>
-																	</ChildItems>
-																</UsualGroup>
+																	<MarkRequiredComplete>true</MarkRequiredComplete>
+																	<Width>56</Width>
+																	<HorizontalStretch>false</HorizontalStretch>
+																	<AutoMarkIncomplete>true</AutoMarkIncomplete>
+																	<ContextMenu name="РесурсПриемникКонтекстноеМеню" id="437"/>
+																	<ExtendedTooltip name="РесурсПриемникРасширеннаяПодсказка" id="438"/>
+																</InputField>
+																<InputField name="РесурсИсточник" id="439">
+																	<DataPath>Объект.РесурсВходящихДокументов</DataPath>
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Ресурс для получения</v8:content>
+																		</v8:item>
+																	</Title>
+																	<MarkRequiredComplete>true</MarkRequiredComplete>
+																	<Width>56</Width>
+																	<HorizontalStretch>false</HorizontalStretch>
+																	<ChoiceButton>false</ChoiceButton>
+																	<AutoMarkIncomplete>true</AutoMarkIncomplete>
+																	<ChooseType>false</ChooseType>
+																	<ContextMenu name="РесурсИсточникКонтекстноеМеню" id="440"/>
+																	<ExtendedTooltip name="РесурсИсточникРасширеннаяПодсказка" id="441"/>
+																</InputField>
 															</ChildItems>
 														</Page>
 													</ChildItems>
@@ -777,11 +755,11 @@
 											</Title>
 											<Group>Vertical</Group>
 											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
 											<ExtendedTooltip name="ГруппаСертификатыРасширеннаяПодсказка" id="529"/>
 											<ChildItems>
 												<Table name="СертификатыНеобходимыхПодписейТиповые" id="251">
 													<Representation>List</Representation>
-													<SelectionMode>SingleRow</SelectionMode>
 													<RowSelectionMode>Cell</RowSelectionMode>
 													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 													<AutoAddIncomplete>false</AutoAddIncomplete>
@@ -834,6 +812,8 @@
 													<ChildItems>
 														<LabelField name="СертификатыНеобходимыхПодписейНомерСтроки" id="297">
 															<DataPath>Объект.СертификатыПодписейОрганизации.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<Width>2</Width>
 															<ContextMenu name="СертификатыНеобходимыхПодписейНомерСтрокиКонтекстноеМеню" id="298"/>
 															<ExtendedTooltip name="СертификатыНеобходимыхПодписейНомерСтрокиРасширеннаяПодсказка" id="423"/>
@@ -846,7 +826,8 @@
 																	<v8:content>Сертификат организации</v8:content>
 																</v8:item>
 															</Title>
-															<AutoWidthInTable>None</AutoWidthInTable>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="СертификатыНеобходимыхПодписейСертификатКонтекстноеМеню" id="300"/>
 															<ExtendedTooltip name="СертификатыНеобходимыхПодписейСертификатРасширеннаяПодсказка" id="425"/>
 														</InputField>
@@ -867,43 +848,32 @@
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="СтраницаСбербанкРасширеннаяПодсказка" id="416"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаРеквизитыСбер" id="1217">
+										<InputField name="ИдентификаторОрганизации" id="354">
+											<DataPath>Объект.ИдентификаторОрганизации</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Уникальный идентификатор, который выдал банк</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
+											<AutoMarkIncomplete>true</AutoMarkIncomplete>
+											<ContextMenu name="ИдентификаторОрганизацииКонтекстноеМеню" id="355"/>
+											<ExtendedTooltip name="ИдентификаторОрганизацииРасширеннаяПодсказка" id="418"/>
+										</InputField>
+										<InputField name="ИмяПользователя" id="985">
+											<DataPath>Объект.ИмяПользователя</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Реквизиты Сбер</v8:content>
+													<v8:content>Логин (по-умолчанию)</v8:content>
 												</v8:item>
 											</Title>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаРеквизитыСберРасширеннаяПодсказка" id="1218"/>
-											<ChildItems>
-												<InputField name="ИдентификаторОрганизации" id="354">
-													<DataPath>Объект.ИдентификаторОрганизации</DataPath>
-													<ReadOnly>true</ReadOnly>
-													<ToolTip>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Уникальный идентификатор, который выдал банк</v8:content>
-														</v8:item>
-													</ToolTip>
-													<ToolTipRepresentation>Button</ToolTipRepresentation>
-													<AutoMarkIncomplete>true</AutoMarkIncomplete>
-													<ContextMenu name="ИдентификаторОрганизацииКонтекстноеМеню" id="355"/>
-													<ExtendedTooltip name="ИдентификаторОрганизацииРасширеннаяПодсказка" id="418"/>
-												</InputField>
-												<InputField name="ИмяПользователя" id="985">
-													<DataPath>Объект.ИмяПользователя</DataPath>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Логин (по-умолчанию)</v8:content>
-														</v8:item>
-													</Title>
-													<ContextMenu name="ИмяПользователяКонтекстноеМеню" id="986"/>
-													<ExtendedTooltip name="ИмяПользователяРасширеннаяПодсказка" id="987"/>
-												</InputField>
-											</ChildItems>
-										</UsualGroup>
+											<ContextMenu name="ИмяПользователяКонтекстноеМеню" id="986"/>
+											<ExtendedTooltip name="ИмяПользователяРасширеннаяПодсказка" id="987"/>
+										</InputField>
 										<CheckBoxField name="ОтправлятьДокументыБезПодписиSMS" id="1146">
 											<DataPath>Объект.ОтправлятьДокументыБезПодписиSMS</DataPath>
 											<Title>
@@ -945,10 +915,10 @@
 													</Title>
 													<Group>Vertical</Group>
 													<Behavior>Usual</Behavior>
+													<Representation>WeakSeparation</Representation>
 													<ExtendedTooltip name="ГруппаСертификатыСбербанкРасширеннаяПодсказка" id="998"/>
 													<ChildItems>
 														<Table name="СертификатыПодписейОрганизации" id="999">
-															<SelectionMode>SingleRow</SelectionMode>
 															<RowSelectionMode>Cell</RowSelectionMode>
 															<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 															<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -1010,13 +980,16 @@
 															<ChildItems>
 																<LabelField name="СертификатыПодписейОрганизацииНомерСтроки" id="1012">
 																	<DataPath>Объект.СертификатыПодписейОрганизации.LineNumber</DataPath>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
 																	<Width>2</Width>
 																	<ContextMenu name="СертификатыПодписейОрганизацииНомерСтрокиКонтекстноеМеню" id="1013"/>
 																	<ExtendedTooltip name="СертификатыПодписейОрганизацииНомерСтрокиРасширеннаяПодсказка" id="1014"/>
 																</LabelField>
 																<InputField name="СертификатыПодписейОрганизацииСертификат" id="1015">
 																	<DataPath>Объект.СертификатыПодписейОрганизации.СертификатЭП</DataPath>
-																	<AutoWidthInTable>None</AutoWidthInTable>
+																	<EditMode>EnterOnInput</EditMode>
+																	<AutoEditMode>true</AutoEditMode>
 																	<ContextMenu name="СертификатыПодписейОрганизацииСертификатКонтекстноеМеню" id="1016"/>
 																	<ExtendedTooltip name="СертификатыПодписейОрганизацииСертификатРасширеннаяПодсказка" id="1017"/>
 																</InputField>
@@ -1048,10 +1021,10 @@
 											</Title>
 											<Group>Vertical</Group>
 											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
 											<ExtendedTooltip name="ГруппаСертификатыОбработкаРасширеннаяПодсказка" id="630"/>
 											<ChildItems>
 												<Table name="СертификатыПодписейОрганизацииОбработка" id="631">
-													<SelectionMode>SingleRow</SelectionMode>
 													<RowSelectionMode>Cell</RowSelectionMode>
 													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 													<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -1113,13 +1086,16 @@
 													<ChildItems>
 														<LabelField name="СертификатыПодписейОрганизацииНомерСтрокиОбработка" id="650">
 															<DataPath>Объект.СертификатыПодписейОрганизации.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<Width>2</Width>
 															<ContextMenu name="СертификатыПодписейОрганизацииНомерСтрокиОбработкаКонтекстноеМеню" id="651"/>
 															<ExtendedTooltip name="СертификатыПодписейОрганизацииНомерСтрокиОбработкаРасширеннаяПодсказка" id="652"/>
 														</LabelField>
 														<InputField name="СертификатыПодписейОрганизацииСертификатОбработка" id="656">
 															<DataPath>Объект.СертификатыПодписейОрганизации.СертификатЭП</DataPath>
-															<AutoWidthInTable>None</AutoWidthInTable>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="СертификатыПодписейОрганизацииСертификатОбработкаКонтекстноеМеню" id="657"/>
 															<ExtendedTooltip name="СертификатыПодписейОрганизацииСертификатОбработкаРасширеннаяПодсказка" id="658"/>
 														</InputField>
@@ -1186,7 +1162,7 @@
 								</InputField>
 								<LabelDecoration name="ПредупреждениеВерсииФормата" id="1152">
 									<MaxWidth>50</MaxWidth>
-									<TextColor>pal:Red</TextColor>
+									<TextColor>style:SpecialTextColor</TextColor>
 									<ContextMenu name="ПредупреждениеВерсииФорматаКонтекстноеМеню" id="1153"/>
 									<ExtendedTooltip name="ПредупреждениеВерсииФорматаРасширеннаяПодсказка" id="1154"/>
 								</LabelDecoration>
@@ -1196,7 +1172,8 @@
 							<CommandBarLocation>None</CommandBarLocation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
-							<SelectionMode>SingleRow</SelectionMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<AutoMaxHeight>false</AutoMaxHeight>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -1222,6 +1199,7 @@
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
 								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
@@ -1231,7 +1209,7 @@
 									<v8:content>В списке указаны виды электронных документов, которые может принимать выбранный банк. Список заполняется автоматически. Для различных банков перечень видов электронных документов может отличаться.</v8:content>
 								</v8:item>
 							</ToolTip>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="ИсходящиеДокументыКонтекстноеМеню" id="1089"/>
 							<AutoCommandBar name="ИсходящиеДокументыКоманднаяПанель" id="1090"/>
@@ -1273,6 +1251,14 @@
 								<InputField name="ИсходящиеДокументыИсходящийДокумент" id="1101">
 									<DataPath>Объект.ИсходящиеДокументы.ИсходящийДокумент</DataPath>
 									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Вид электронного документа</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИсходящиеДокументыИсходящийДокументКонтекстноеМеню" id="1102"/>
 									<ExtendedTooltip name="ИсходящиеДокументыИсходящийДокументРасширеннаяПодсказка" id="1103"/>
 								</InputField>
@@ -1286,25 +1272,13 @@
 											<v8:content>Используется подпись</v8:content>
 										</v8:item>
 									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИсходящиеДокументыИспользоватьЭПКонтекстноеМеню" id="1105"/>
 									<ExtendedTooltip name="ИсходящиеДокументыИспользоватьЭПРасширеннаяПодсказка" id="1106"/>
 								</CheckBoxField>
 								<InputField name="ИсходящиеДокументыСпособПодтвержденияДокумента" id="1158">
 									<DataPath>Объект.ИсходящиеДокументы.СпособПодтвержденияДокумента</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Способ подтверждения</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Способ подтверждения документа</v8:content>
-										</v8:item>
-									</ToolTip>
-									<AutoWidthInTable>None</AutoWidthInTable>
-									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ИсходящиеДокументыСпособПодтвержденияДокументаКонтекстноеМеню" id="1159"/>
 									<ExtendedTooltip name="ИсходящиеДокументыСпособПодтвержденияДокументаРасширеннаяПодсказка" id="1160"/>
 									<Events>
@@ -1321,6 +1295,8 @@
 								</InputField>
 								<InputField name="ИсходящиеДокументыМаршрутПодписания" id="1107">
 									<DataPath>Объект.ИсходящиеДокументы.МаршрутПодписания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИсходящиеДокументыМаршрутПодписанияКонтекстноеМеню" id="1108"/>
 									<ExtendedTooltip name="ИсходящиеДокументыМаршрутПодписанияРасширеннаяПодсказка" id="1109"/>
 									<Events>
@@ -1329,6 +1305,8 @@
 								</InputField>
 								<CheckBoxField name="ИсходящиеДокументыПодписыватьВБанке" id="1110">
 									<DataPath>Объект.ИсходящиеДокументы.ПодтвердитьВБанке</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИсходящиеДокументыПодписыватьВБанкеКонтекстноеМеню" id="1111"/>
 									<ExtendedTooltip name="ИсходящиеДокументыПодписыватьВБанкеРасширеннаяПодсказка" id="1112"/>
 									<Events>
@@ -1395,7 +1373,6 @@
 							<ReadOnly>true</ReadOnly>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<DataPath>СертификатыБанка</DataPath>
@@ -1409,6 +1386,8 @@
 								<ExcludedCommand>Find</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
@@ -1755,17 +1734,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ДоступностьПунктаУдаленияПароля" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Доступность пункта удаления пароля</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ЗагрузитьСертификат" id="3">
@@ -1798,12 +1766,7 @@
 					<v8:content>Тест настроек</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Parameters</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>ТестНастроек</Action>
-			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ОткрытьДополнительныеПараметры" id="4">
@@ -1857,7 +1820,6 @@
 			<Action>ЗаписатьИЗакрыть</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ДобавитьСертификатБанка" id="8">
 			<Title>
@@ -1867,15 +1829,6 @@
 				</v8:item>
 			</Title>
 			<Action>ДобавитьСертификатБанка</Action>
-		</Command>
-		<Command name="УдалитьСохраненныйПароль" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить сохраненный пароль</v8:content>
-				</v8:item>
-			</Title>
-			<Action>УдалитьСохраненныйПароль</Action>
 		</Command>
 	</Commands>
 </Form>

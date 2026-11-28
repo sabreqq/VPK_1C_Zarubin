@@ -6,7 +6,6 @@
 	<CommandSet>
 		<ExcludedCommand>Delete</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаУдалитьЗапись" id="20">
@@ -20,7 +19,7 @@
 			<Button name="ФормаНовыйШтрихкод" id="10">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.НовыйШтрихкод</CommandName>
-				<ExtendedTooltip name="ФормаНовыйШтрихкодРасширеннаяПодсказка" id="13"/>
+				<ExtendedTooltip name="ФормаНовыйШтрихкодExtendedTooltip" id="13"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -34,64 +33,42 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаИнформацияПоСериям" id="39">
-			<Title>
+		<UsualGroup name="ГруппаИнформацияПоСериям" id="22">
+			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Группа информация по сериям</v8:content>
 				</v8:item>
-			</Title>
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AlwaysHorizontal</Group>
+			</ToolTip>
+			<Width>52</Width>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ГруппаИнформацияПоСериямРасширеннаяПодсказка" id="40"/>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаИнформацияПоСериямРасширеннаяПодсказка" id="23"/>
 			<ChildItems>
-				<PictureDecoration name="Декорация30" id="41">
-					<TextColor>pal:LightBlue</TextColor>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="Декорация30КонтекстноеМеню" id="42"/>
-					<ExtendedTooltip name="Декорация30РасширеннаяПодсказка" id="43"/>
-				</PictureDecoration>
-				<UsualGroup name="Группа16" id="44">
-					<Title>
+				<LabelDecoration name="ДекорацияИнформацияПоСериям" id="24">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>В настройках политики учета серий можно включить автоматическое
 создание штрихкодов для каждой новой серии.</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="45"/>
-					<ChildItems>
-						<LabelDecoration name="Декорация35" id="46">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>В настройках политики учета серий можно включить автоматическое
-создание штрихкодов для каждой новой серии.</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="Декорация35КонтекстноеМеню" id="47"/>
-							<ExtendedTooltip name="Декорация35РасширеннаяПодсказка" id="48"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-				<PictureDecoration name="Декорация37" id="52">
+					<ContextMenu name="ДекорацияИнформацияПоСериямКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоСериямРасширеннаяПодсказка" id="26"/>
+				</LabelDecoration>
+				<PictureDecoration name="ДекорацияИнформацияПоСериямЗакрыть" id="27">
 					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-					<PictureSize>ByFontSize</PictureSize>
+					<Hyperlink>true</Hyperlink>
 					<Picture>
-						<xr:Ref>StdPicture.Close</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
+						<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</Picture>
-					<ContextMenu name="Декорация37КонтекстноеМеню" id="53"/>
-					<ExtendedTooltip name="Декорация37РасширеннаяПодсказка" id="54"/>
+					<ContextMenu name="ДекорацияИнформацияПоСериямЗакрытьКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоСериямЗакрытьРасширеннаяПодсказка" id="29"/>
 					<Events>
 						<Event name="Click">ДекорацияИнформацияПоСериямЗакрытьНажатие</Event>
 					</Events>
@@ -100,19 +77,15 @@
 		</UsualGroup>
 		<InputField name="Штрихкод" id="1">
 			<DataPath>Запись.Штрихкод</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<Wrap>false</Wrap>
 			<ContextMenu name="ШтрихкодКонтекстноеМеню" id="2"/>
-			<ExtendedTooltip name="ШтрихкодРасширеннаяПодсказка" id="14"/>
+			<ExtendedTooltip name="ШтрихкодExtendedTooltip" id="14"/>
 		</InputField>
 		<InputField name="Номенклатура" id="3">
 			<DataPath>Запись.Номенклатура</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<Wrap>false</Wrap>
 			<ContextMenu name="НоменклатураКонтекстноеМеню" id="4"/>
-			<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="15"/>
+			<ExtendedTooltip name="НоменклатураExtendedTooltip" id="15"/>
 		</InputField>
 		<UsualGroup name="ХарактеристикаИПартия" id="9">
 			<Title>
@@ -125,39 +98,34 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ХарактеристикаИПартияРасширеннаяПодсказка" id="16"/>
+			<ExtendedTooltip name="ХарактеристикаИПартияExtendedTooltip" id="16"/>
 			<ChildItems>
 				<InputField name="Характеристика" id="5">
 					<DataPath>Запись.Характеристика</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>12</Width>
 					<Wrap>false</Wrap>
 					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="6"/>
-					<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="ХарактеристикаExtendedTooltip" id="17"/>
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
 		<InputField name="Партия" id="7">
 			<DataPath>Запись.Партия</DataPath>
 			<TitleHeight>1</TitleHeight>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<Width>15</Width>
 			<Wrap>false</Wrap>
 			<ContextMenu name="ПартияКонтекстноеМеню" id="8"/>
-			<ExtendedTooltip name="ПартияРасширеннаяПодсказка" id="18"/>
+			<ExtendedTooltip name="ПартияExtendedTooltip" id="18"/>
 		</InputField>
 		<InputField name="ЕдиницаИзмерения" id="11">
 			<DataPath>Запись.ЕдиницаИзмерения</DataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Ед. изм.</v8:content>
+					<v8:content>Ед.</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<Width>12</Width>
 			<HorizontalStretch>false</HorizontalStretch>
 			<DropListButton>true</DropListButton>
 			<ChoiceButton>false</ChoiceButton>
@@ -166,15 +134,7 @@
 			<ChooseType>false</ChooseType>
 			<ChoiceListButton>false</ChoiceListButton>
 			<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="12"/>
-			<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="19"/>
-		</InputField>
-		<InputField name="УсловиеПредоставленияСкидки" id="35">
-			<DataPath>Запись.УсловиеПредоставленияСкидки</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="УсловиеПредоставленияСкидкиКонтекстноеМеню" id="36"/>
-			<ExtendedTooltip name="УсловиеПредоставленияСкидкиРасширеннаяПодсказка" id="37"/>
+			<ExtendedTooltip name="ЕдиницаИзмеренияExtendedTooltip" id="19"/>
 		</InputField>
 	</ChildItems>
 	<Attributes>

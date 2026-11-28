@@ -25,7 +25,7 @@
 		<ChildItems>
 			<Button name="ФормаЗаписать" id="35">
 				<Type>CommandBarButton</Type>
-				<Representation>PictureAndText</Representation>
+				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.Write</CommandName>
 				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="36"/>
 			</Button>
@@ -45,17 +45,11 @@
 				<CommandName>Form.Command.СообщениеВТехническуюПоддержку</CommandName>
 				<ExtendedTooltip name="ФормаСообщениеВТехническуюПоддержкуРасширеннаяПодсказка" id="216"/>
 			</Button>
-			<Button name="ФормаОперацииСОборудованием" id="219">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОперацииСОборудованием</CommandName>
-				<ExtendedTooltip name="ФормаОперацииСОборудованиемРасширеннаяПодсказка" id="220"/>
-			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
-		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
@@ -92,6 +86,7 @@
 				</v8:item>
 			</Title>
 			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 			<ExtendedTooltip name="ЗакладкиРасширеннаяПодсказка" id="151"/>
 			<ChildItems>
 				<Page name="Основное" id="154">
@@ -133,13 +128,10 @@
 						<InputField name="ТипОборудования" id="195">
 							<DataPath>Объект.ТипОборудования</DataPath>
 							<AutoMaxWidth>false</AutoMaxWidth>
-							<DropListButton>true</DropListButton>
-							<ChoiceButton>false</ChoiceButton>
 							<BackColor>style:NavigationColor</BackColor>
 							<ContextMenu name="ТипОборудованияКонтекстноеМеню" id="196"/>
 							<ExtendedTooltip name="ТипОборудованияРасширеннаяПодсказка" id="197"/>
 							<Events>
-								<Event name="StartChoice">ТипОборудованияНачалоВыбора</Event>
 								<Event name="ChoiceProcessing">ТипОборудованияОбработкаВыбора</Event>
 							</Events>
 						</InputField>
@@ -189,99 +181,6 @@
 							<ContextMenu name="СерийныйНомерКонтекстноеМеню" id="199"/>
 							<ExtendedTooltip name="СерийныйНомерРасширеннаяПодсказка" id="200"/>
 						</InputField>
-						<UsualGroup name="ПИоТ" id="244">
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>П ио Т</v8:content>
-								</v8:item>
-							</ToolTip>
-							<HorizontalStretch>true</HorizontalStretch>
-							<Group>AlwaysHorizontal</Group>
-							<Representation>WeakSeparation</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ThroughAlign>Use</ThroughAlign>
-							<ExtendedTooltip name="ПИоТРасширеннаяПодсказка" id="245"/>
-							<ChildItems>
-								<InputField name="ТехническоеCредствоПИоТ" id="241">
-									<DataPath>ТСПИоТ</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<ContextMenu name="ТехническоеCредствоПИоТКонтекстноеМеню" id="242"/>
-									<ExtendedTooltip name="ТехническоеCредствоПИоТРасширеннаяПодсказка" id="243"/>
-								</InputField>
-								<Button name="ПодключитьПИоТ" id="246">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ПодключитьТСПИоТ</CommandName>
-									<ExtendedTooltip name="ПодключитьПИоТРасширеннаяПодсказка" id="247"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаЛогДрайвера" id="223">
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа лог драйвера</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>HorizontalIfPossible</Group>
-							<Representation>NormalSeparation</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаЛогДрайвераРасширеннаяПодсказка" id="224"/>
-							<ChildItems>
-								<LabelField name="ЛогиДрайвера" id="236">
-									<DataPath>ЛогиДрайвера</DataPath>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<Hiperlink>true</Hiperlink>
-									<ContextMenu name="ЛогиДрайвераКонтекстноеМеню" id="237"/>
-									<ExtendedTooltip name="ЛогиДрайвераРасширеннаяПодсказка" id="238"/>
-									<Events>
-										<Event name="Click">ЛогиДрайвераНажатие</Event>
-									</Events>
-								</LabelField>
-								<UsualGroup name="ГруппаУправлениеАрхивомЛоговДрайвера" id="232">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа управление архивом логов драйвера</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа управление архивом логов драйвера</v8:content>
-										</v8:item>
-									</ToolTip>
-									<Group>HorizontalIfPossible</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаУправлениеАрхивомЛоговДрайвераРасширеннаяПодсказка" id="233"/>
-									<ChildItems>
-										<Button name="ЗапроситьЛогиДрайвера" id="239">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ЗапроситьЛогиДрайвера</CommandName>
-											<ExtendedTooltip name="ЗапроситьЛогиДрайвераРасширеннаяПодсказка" id="240"/>
-										</Button>
-										<Button name="ЗагрузитьЛогиДрайвера" id="234">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ЗагрузитьЛогиДрайвера</CommandName>
-											<ExtendedTooltip name="ЗагрузитьЛогиДрайвераРасширеннаяПодсказка" id="235"/>
-										</Button>
-										<Button name="СохранитьЛогиДрайвера" id="230">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.СохранитьЛогиДрайвера</CommandName>
-											<ExtendedTooltip name="СохранитьЛогиДрайвераРасширеннаяПодсказка" id="231"/>
-										</Button>
-										<Button name="ОчиститьЛогиДрайвера" id="228">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.УдалитьЛогиДрайвера</CommandName>
-											<ExtendedTooltip name="ОчиститьЛогиДрайвераРасширеннаяПодсказка" id="229"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</Page>
 				<Page name="ФискальныеДанные" id="152">
@@ -330,21 +229,6 @@
 										</Button>
 									</ChildItems>
 								</Popup>
-								<Button name="ЗапроситьДанныеККТ" id="221">
-									<Type>CommandBarButton</Type>
-									<CommandName>Form.Command.ЗапроситьДанныеККТ</CommandName>
-									<Picture>
-										<xr:Ref>StdPicture.Refresh</xr:Ref>
-										<xr:LoadTransparent>true</xr:LoadTransparent>
-									</Picture>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Запросить данные ККТ</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedTooltip name="ЗапроситьДанныеККТРасширеннаяПодсказка" id="222"/>
-								</Button>
 							</ChildItems>
 						</CommandBar>
 						<Table name="ПараметрыРегистрацииККТ" id="128">
@@ -355,8 +239,6 @@
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Row</RowSelectionMode>
-							<HorizontalLinesBWA>false</HorizontalLinesBWA>
-							<VerticalLinesBWA>false</VerticalLinesBWA>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<EnableStartDrag>true</EnableStartDrag>
@@ -515,8 +397,6 @@
 						<Table name="ОграничениеДоступа" id="105">
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
-							<HorizontalLinesBWA>false</HorizontalLinesBWA>
-							<VerticalLinesBWA>false</VerticalLinesBWA>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<EnableStartDrag>true</EnableStartDrag>
@@ -572,82 +452,6 @@
 								</InputField>
 							</ChildItems>
 						</Table>
-					</ChildItems>
-				</Page>
-				<Page name="ГруппаКонтактнаяИнформация" id="248">
-					<Visible>false</Visible>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Контактная информация технической поддержки</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа контактная информация</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Vertical</Group>
-					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ГруппаКонтактнаяИнформацияРасширеннаяПодсказка" id="249"/>
-					<ChildItems>
-						<UsualGroup name="ГруппаКонтактыТехподдержки" id="334">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа контакты техподдержки</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа контакты техподдержки</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаКонтактыТехподдержкиРасширеннаяПодсказка" id="260"/>
-							<ChildItems>
-								<InputField name="АдресТехподдержки" id="250">
-									<DataPath>Объект.АдресТехподдержки</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Адрес</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<ContextMenu name="АдресТехподдержкиКонтекстноеМеню" id="251"/>
-									<ExtendedTooltip name="АдресТехподдержкиРасширеннаяПодсказка" id="252"/>
-								</InputField>
-								<InputField name="ТелефонТехподдержки" id="253">
-									<DataPath>Объект.ТелефонТехподдержки</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Телефон</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<ContextMenu name="ТелефонТехподдержкиКонтекстноеМеню" id="254"/>
-									<ExtendedTooltip name="ТелефонТехподдержкиРасширеннаяПодсказка" id="335"/>
-								</InputField>
-								<InputField name="ЭлектроннаяПочтаТехподдержки" id="336">
-									<DataPath>Объект.ЭлектроннаяПочтаТехподдержки</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>E-mail</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-									<ContextMenu name="ЭлектроннаяПочтаТехподдержкиКонтекстноеМеню" id="257"/>
-									<ExtendedTooltip name="ЭлектроннаяПочтаТехподдержкиРасширеннаяПодсказка" id="337"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</Page>
 			</ChildItems>
@@ -779,61 +583,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ДанныеДрайвера" id="10">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Данные драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<Type/>
-		</Attribute>
-		<Attribute name="ДоступенАрхивЛогаДрайвера" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Доступен архив лога драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЛогиДрайвера" id="13">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Логи драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="СостояниеЗапросаАрхиваЛогаДрайвера" id="14">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Состояние запроса архива лога драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<Type/>
-		</Attribute>
-		<Attribute name="ТСПИоТ" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ТС ПИоТ</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>cfg:CatalogRef.ТСПИоТ</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПараметрыПодключения" id="1">
@@ -930,120 +679,17 @@
 			</ToolTip>
 			<Action>СообщениеВТехническуюПоддержку</Action>
 		</Command>
-		<Command name="ОперацииСОборудованием" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Операции с оборудованием</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Операции с оборудованием</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОперацииСОборудованием</Action>
-		</Command>
-		<Command name="ЗапроситьДанныеККТ" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Запросить данные ККТ</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Запросить данные ККТ</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ЗапроситьДанныеККТ</Action>
-		</Command>
-		<Command name="УдалитьЛогиДрайвера" id="10">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить файлы логов драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить файлы логов драйвера из базы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Delete</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>УдалитьЛогиДрайвера</Action>
-			<Representation>Picture</Representation>
-			<AssociatedTableElementId xsi:type="xs:string">ЛогиДрайвераРасширеннаяПодсказка</AssociatedTableElementId>
-		</Command>
-		<Command name="СохранитьЛогиДрайвера" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить файлы с логами драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить файлы с логами драйвера</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Write</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СохранитьЛогиДрайвера</Action>
-			<Representation>Picture</Representation>
-		</Command>
-		<Command name="ЗагрузитьЛогиДрайвера" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Обновить файлы с логами драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<Picture>
-				<xr:Ref>StdPicture.Refresh</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ЗагрузитьЛогиДрайвера</Action>
-			<Representation>Picture</Representation>
-			<AssociatedTableElementId xsi:type="xs:string">ЛогиДрайвераРасширеннаяПодсказка</AssociatedTableElementId>
-		</Command>
-		<Command name="ЗапроситьЛогиДрайвера" id="9">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Запросить логи драйвера</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Запросить файлы с логами драйвера с клиентского компьютера</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.AppearanceDownArrowGray</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ЗапроситьЛогиДрайвера</Action>
-			<Representation>Picture</Representation>
-		</Command>
-		<Command name="ПодключитьТСПИоТ" id="13">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Подключить ТС ПИоТ</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ПодключитьТСПИоТ</Action>
-		</Command>
 	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
 </Form>

@@ -5,10 +5,6 @@
 		Возврат "amountForCurrentInsurer";
 	ИначеЕсли Значение = ВсеСтрахователиЗаТекущийПериодРаботы Тогда
 		Возврат "amountForCurrentAndPrevOtherInsurers";
-	ИначеЕсли Значение = ТекущиеСтрахователиЗаТекущийПериодРаботыИДругие Тогда
-		Возврат "amountForCurrentInsurerAndPrevOtherInsurersAndAllInsurers";
-	ИначеЕсли Значение = ВсеСтрахователиГПХ Тогда
-		Возврат "amountForAllInsurersGph";
 	Иначе
 		Возврат "";
 	КонецЕсли;
@@ -21,10 +17,6 @@
 		Возврат ТекущийСтрахователь;
 	ИначеЕсли СтрСравнить(КодСФР, "amountForCurrentAndPrevOtherInsurers") = 0 Тогда
 		Возврат ВсеСтрахователиЗаТекущийПериодРаботы;
-	ИначеЕсли СтрСравнить(КодСФР, "amountForCurrentInsurerAndPrevOtherInsurersAndAllInsurers") = 0 Тогда
-		Возврат ТекущиеСтрахователиЗаТекущийПериодРаботыИДругие;
-	ИначеЕсли СтрСравнить(КодСФР, "amountForAllInsurersGph") = 0 Тогда
-		Возврат ВсеСтрахователиГПХ;
 	Иначе
 		Возврат ПустаяСсылка();
 	КонецЕсли;

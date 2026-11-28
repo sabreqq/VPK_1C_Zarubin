@@ -2,11 +2,7 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаОК" id="1">
@@ -16,10 +12,31 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="2"/>
 			</Button>
-			<Button name="ФормаСправка" id="59">
+			<Button name="ФормаОтмена" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<ButtonGroup name="ФормаГруппаВосстановить" id="42">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа восстановить</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппаВосстановитьРасширеннаяПодсказка" id="43"/>
+				<ChildItems>
+					<Button name="ФормаВосстановитьНастройкиПоУмолчанию" id="44">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВосстановитьНастройкиПоУмолчанию</CommandName>
+						<ExtendedTooltip name="ФормаВосстановитьНастройкиПоУмолчаниюРасширеннаяПодсказка" id="45"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<Button name="ФормаСправка" id="51">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Help</CommandName>
-				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="60"/>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="52"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -27,6 +44,17 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelDecoration name="ДекорацияРежимНастроек" id="5">
+			<TextColor>#009646</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Декорация режим настроек</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияРежимНастроекКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ДекорацияРежимНастроекРасширеннаяПодсказка" id="7"/>
+		</LabelDecoration>
 		<UsualGroup name="ГруппаОбщая" id="8">
 			<Title>
 				<v8:item>
@@ -43,7 +71,6 @@
 			<ExtendedTooltip name="ГруппаОбщаяРасширеннаяПодсказка" id="9"/>
 			<ChildItems>
 				<LabelDecoration name="ДекорацияЗаголовокДатыОтгрузки" id="10">
-					<AutoMaxWidth>false</AutoMaxWidth>
 					<Title formatted="false">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -70,8 +97,6 @@
 						<InputField name="ВариантУказанияДатыОтгрузки" id="15">
 							<DataPath>ВариантЗаполненияДатыОтгрузки</DataPath>
 							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>17</MaxWidth>
 							<ListChoiceMode>true</ListChoiceMode>
@@ -117,7 +142,6 @@
 								</v8:item>
 							</Title>
 							<Group>HorizontalIfPossible</Group>
-							<HorizontalSpacing>Half</HorizontalSpacing>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
@@ -126,8 +150,6 @@
 								<InputField name="КоличествоДней" id="20">
 									<DataPath>КоличествоДнейРасчетаДатыОтгрузки</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<AutoMaxWidth>false</AutoMaxWidth>
 									<MaxWidth>5</MaxWidth>
 									<ContextMenu name="КоличествоДнейКонтекстноеМеню" id="21"/>
@@ -139,10 +161,8 @@
 								<InputField name="ВидДней" id="23">
 									<DataPath>ВидДнейРасчетаДатыОтгрузки</DataPath>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<AutoMaxWidth>false</AutoMaxWidth>
-									<MaxWidth>14</MaxWidth>
+									<MaxWidth>13</MaxWidth>
 									<ListChoiceMode>true</ListChoiceMode>
 									<ChoiceList>
 										<xr:Item>
@@ -227,8 +247,7 @@
 						</v8:item>
 					</Title>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<ClearButton>true</ClearButton>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="ПроизводственныйКалендарьКонтекстноеМеню" id="35"/>
@@ -236,11 +255,51 @@
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<Button name="ФормаВосстановитьНастройкиПоУмолчанию" id="44">
-			<Type>UsualButton</Type>
-			<CommandName>Form.Command.ВосстановитьНастройкиПоУмолчанию</CommandName>
-			<ExtendedTooltip name="ФормаВосстановитьНастройкиПоУмолчаниюРасширеннаяПодсказка" id="45"/>
-		</Button>
+		<UsualGroup name="ГруппаИнформацияПоНастройкам" id="37">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация по настройкам</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаИнформацияПоНастройкамРасширеннаяПодсказка" id="38"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияИнформацияПоНастройкам" id="39">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значения по умолчанию можно задать в &lt;link ЕБВ&gt;настройках программы&lt;/&gt;</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияИнформацияПоНастройкамКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНастройкамРасширеннаяПодсказка" id="41"/>
+					<Events>
+						<Event name="URLProcessing">ДекорацияИнформацияПоНастройкамОбработкаНавигационнойСсылки</Event>
+					</Events>
+				</LabelDecoration>
+				<PictureDecoration name="ДекорацияИнформацияПоНовойСхемеЗакрыть" id="46">
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеЗакрытьКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеЗакрытьРасширеннаяПодсказка" id="48"/>
+					<Events>
+						<Event name="Click">ДекорацияИнформацияПоНастройкамЗакрытьНажатие</Event>
+					</Events>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -313,7 +372,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -323,13 +382,12 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ОК</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВосстановитьНастройкиПоУмолчанию" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить настройки</v8:content>
+					<v8:content>Восстановить настройки по умолчанию</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>

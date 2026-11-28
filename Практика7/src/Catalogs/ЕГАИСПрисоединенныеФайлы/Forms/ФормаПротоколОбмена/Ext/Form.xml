@@ -9,8 +9,9 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -39,8 +40,6 @@
 				<LabelField name="ТекстДокумент" id="88">
 					<DataPath>ТекстДокумент</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<ContextMenu name="ТекстДокументКонтекстноеМеню" id="89"/>
 					<ExtendedTooltip name="ТекстДокументРасширеннаяПодсказка" id="90"/>
@@ -51,7 +50,6 @@
 			<Representation>Tree</Representation>
 			<ReadOnly>true</ReadOnly>
 			<Width>80</Width>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -72,6 +70,8 @@
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>OutputList</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
+				<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
@@ -174,6 +174,12 @@
 						</Picture>
 						<ExtendedTooltip name="ДеревоФайловОбновитьРасширеннаяПодсказка" id="29"/>
 					</Button>
+					<Button name="ФормаСправка" id="26">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.StandardCommand.Help</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="27"/>
+					</Button>
 					<Button name="ДеревоФайловВосстановитьСтатус" id="91">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.РассчитатьСтатус</CommandName>
@@ -227,7 +233,6 @@
 						</v8:item>
 					</ToolTip>
 					<Group>InCell</Group>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ДеревоФайловГруппаПредставлениеРасширеннаяПодсказка" id="44"/>
 					<ChildItems>
 						<PictureField name="ДеревоФайловИндексКартинки" id="40">
@@ -239,9 +244,6 @@
 								<xr:Ref>CommonPicture.ПротоколОбменаГосИС</xr:Ref>
 								<xr:LoadTransparent>false</xr:LoadTransparent>
 							</ValuesPicture>
-							<Border width="1">
-								<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-							</Border>
 							<FileDragMode>AsFile</FileDragMode>
 							<ContextMenu name="ДеревоФайловИндексКартинкиКонтекстноеМеню" id="41"/>
 							<ExtendedTooltip name="ДеревоФайловИндексКартинкиРасширеннаяПодсказка" id="42"/>
@@ -301,8 +303,6 @@
 				<LabelField name="ТекстДокументаЕГАИС" id="85">
 					<DataPath>ТекстДокументаЕГАИС</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<Height>1</Height>
 					<VerticalStretch>false</VerticalStretch>
@@ -565,7 +565,6 @@
 			</ToolTip>
 			<Action>ПоказатьСообщенияXML</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ДеревоФайлов</AssociatedTableElementId>
 		</Command>
 		<Command name="ДействиеПодтвердить" id="3">
 			<Title>

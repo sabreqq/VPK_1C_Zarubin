@@ -4,7 +4,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -17,11 +16,16 @@
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Сохранить</v8:content>
+						<v8:content>ОК</v8:content>
 					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ЗакончитьРедактированиеРасширеннаяПодсказка" id="56"/>
+			</Button>
+			<Button name="Отменить" id="53">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Отменить</CommandName>
+				<ExtendedTooltip name="ОтменитьРасширеннаяПодсказка" id="54"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -32,7 +36,7 @@
 		<Table name="Данные" id="4">
 			<Representation>List</Representation>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<UseAlternationRowColorBWA>true</UseAlternationRowColorBWA>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
@@ -44,8 +48,10 @@
 				</v8:item>
 			</Title>
 			<CommandSet>
+				<ExcludedCommand>CancelSearch</ExcludedCommand>
 				<ExcludedCommand>Change</ExcludedCommand>
 				<ExcludedCommand>EndEdit</ExcludedCommand>
+				<ExcludedCommand>Find</ExcludedCommand>
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
@@ -54,21 +60,43 @@
 			<ContextMenu name="ДанныеКонтекстноеМеню" id="5"/>
 			<AutoCommandBar name="ДанныеКоманднаяПанель" id="6">
 				<ChildItems>
-					<Button name="ДанныеСкопировать" id="41">
-						<Type>CommandBarButton</Type>
-						<Representation>Picture</Representation>
-						<CommandName>Form.Item.Данные.StandardCommand.Copy</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ExtendedTooltip name="ДанныеСкопироватьРасширеннаяПодсказка" id="42"/>
-					</Button>
-					<Button name="ДанныеУдалить" id="43">
-						<Type>CommandBarButton</Type>
-						<Representation>Picture</Representation>
-						<CommandName>Form.Item.Данные.StandardCommand.Delete</CommandName>
-						<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ExtendedTooltip name="ДанныеУдалитьРасширеннаяПодсказка" id="44"/>
-					</Button>
+					<ButtonGroup name="ДанныеГруппаКомандыСтроки" id="51">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Данные группа команды строки</v8:content>
+							</v8:item>
+						</Title>
+						<Representation>Compact</Representation>
+						<ExtendedTooltip name="ДанныеГруппаКомандыСтрокиРасширеннаяПодсказка" id="52"/>
+						<ChildItems>
+							<Button name="ДанныеСкопировать" id="41">
+								<Type>CommandBarButton</Type>
+								<Representation>Picture</Representation>
+								<CommandName>Form.Item.Данные.StandardCommand.Copy</CommandName>
+								<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+								<ExtendedTooltip name="ДанныеСкопироватьРасширеннаяПодсказка" id="42"/>
+							</Button>
+							<Button name="ФормаРазделитьСтроку" id="39">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Command.РазделитьСтроку</CommandName>
+								<Picture>
+									<xr:Ref>CommonPicture.РазбитьСтроку</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ФормаРазделитьСтрокуРасширеннаяПодсказка" id="40"/>
+							</Button>
+							<Button name="ДанныеУдалить" id="43">
+								<Type>CommandBarButton</Type>
+								<Representation>Picture</Representation>
+								<CommandName>Form.Item.Данные.StandardCommand.Delete</CommandName>
+								<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
+								<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+								<ExtendedTooltip name="ДанныеУдалитьРасширеннаяПодсказка" id="44"/>
+							</Button>
+						</ChildItems>
+					</ButtonGroup>
 				</ChildItems>
 			</AutoCommandBar>
 			<ExtendedTooltip name="ДанныеРасширеннаяПодсказка" id="7"/>
@@ -101,6 +129,7 @@
 					<DataPath>Данные.Показатель</DataPath>
 					<Visible>false</Visible>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="ДанныеПоказательКонтекстноеМеню" id="58"/>
@@ -109,67 +138,91 @@
 				<InputField name="ДанныеИсточник" id="32">
 					<DataPath>Данные.КоррСчет</DataPath>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="ДанныеИсточникКонтекстноеМеню" id="33"/>
 					<ExtendedTooltip name="ДанныеИсточникРасширеннаяПодсказка" id="34"/>
 				</InputField>
-				<InputField name="ДанныеЗаказ" id="29">
-					<DataPath>Данные.ЗаказПокупателя</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ДанныеЗаказКонтекстноеМеню" id="30"/>
-					<ExtendedTooltip name="ДанныеЗаказРасширеннаяПодсказка" id="31"/>
-				</InputField>
-				<InputField name="ДанныеНаправление" id="17">
-					<DataPath>Данные.НаправлениеДеятельности</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ДанныеНаправлениеКонтекстноеМеню" id="18"/>
-					<ExtendedTooltip name="ДанныеНаправлениеРасширеннаяПодсказка" id="19"/>
-				</InputField>
-				<InputField name="ДанныеПроект" id="60">
-					<DataPath>Данные.Проект</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ДанныеПроектКонтекстноеМеню" id="61"/>
-					<ExtendedTooltip name="ДанныеПроектРасширеннаяПодсказка" id="62"/>
-				</InputField>
-				<InputField name="ДанныеПодразделение" id="26">
-					<DataPath>Данные.СтруктурнаяЕдиница</DataPath>
+				<ColumnGroup name="ДанныеГруппаНаправлениеПодразделение" id="35">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Подразделение</v8:content>
+							<v8:content>Данные группа направление подразделение</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ChoiceParameters>
-						<app:item name="Отбор.ТипСтруктурнойЕдиницы">
-							<app:value xsi:type="FormChoiceListDesTimeValue">
-								<Presentation/>
-								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыСтруктурныхЕдиниц.EnumValue.Подразделение</Value>
-							</app:value>
-						</app:item>
-					</ChoiceParameters>
-					<ContextMenu name="ДанныеПодразделениеКонтекстноеМеню" id="27"/>
-					<ExtendedTooltip name="ДанныеПодразделениеРасширеннаяПодсказка" id="28"/>
-				</InputField>
+					<ExtendedTooltip name="ДанныеГруппаНаправлениеПодразделениеРасширеннаяПодсказка" id="36"/>
+					<ChildItems>
+						<InputField name="ДанныеНаправление" id="17">
+							<DataPath>Данные.НаправлениеДеятельности</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ДанныеНаправлениеКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ДанныеНаправлениеРасширеннаяПодсказка" id="19"/>
+						</InputField>
+						<InputField name="ДанныеПроект" id="60">
+							<DataPath>Данные.Проект</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ДанныеПроектКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="ДанныеПроектРасширеннаяПодсказка" id="62"/>
+						</InputField>
+						<InputField name="ДанныеПодразделение" id="26">
+							<DataPath>Данные.СтруктурнаяЕдиница</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подразделение</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ChoiceParameters>
+								<app:item name="Отбор.ТипСтруктурнойЕдиницы">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ТипыСтруктурныхЕдиниц.EnumValue.Подразделение</Value>
+									</app:value>
+								</app:item>
+							</ChoiceParameters>
+							<ContextMenu name="ДанныеПодразделениеКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="ДанныеПодразделениеРасширеннаяПодсказка" id="28"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="ДанныеГруппаЗаказКомментарий" id="37">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные группа заказ комментарий</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ДанныеГруппаЗаказКомментарийРасширеннаяПодсказка" id="38"/>
+					<ChildItems>
+						<InputField name="ДанныеЗаказ" id="29">
+							<DataPath>Данные.ЗаказПокупателя</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ДанныеЗаказКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="ДанныеЗаказРасширеннаяПодсказка" id="31"/>
+						</InputField>
+						<InputField name="ДанныеКомментарий" id="23">
+							<DataPath>Данные.Комментарий</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ДанныеКомментарийКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ДанныеКомментарийРасширеннаяПодсказка" id="25"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
 				<InputField name="ДанныеСумма" id="20">
 					<DataPath>Данные.Сумма</DataPath>
 					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoEditMode>true</AutoEditMode>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ContextMenu name="ДанныеСуммаКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ДанныеСуммаРасширеннаяПодсказка" id="22"/>
-				</InputField>
-				<InputField name="ДанныеКомментарий" id="23">
-					<DataPath>Данные.Комментарий</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ДанныеКомментарийКонтекстноеМеню" id="24"/>
-					<ExtendedTooltip name="ДанныеКомментарийРасширеннаяПодсказка" id="25"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -407,6 +460,21 @@
 		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
+		<Command name="РазделитьСтроку" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разделить строку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разделить строку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<AssociatedTableElementId xsi:type="xs:string">Данные</AssociatedTableElementId>
+		</Command>
 		<Command name="ЗакончитьРедактирование" id="2">
 			<Title>
 				<v8:item>
@@ -421,7 +489,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ЗакончитьРедактирование</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="Отменить" id="3">
 			<Title>

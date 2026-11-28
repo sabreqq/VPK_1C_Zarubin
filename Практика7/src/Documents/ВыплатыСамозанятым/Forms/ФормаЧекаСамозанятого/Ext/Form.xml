@@ -3,7 +3,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -16,10 +15,10 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаКомандаОКРасширеннаяПодсказка" id="27"/>
 			</Button>
-			<Button name="ФормаОчиститьЧек" id="57">
+			<Button name="ФормаОтмена" id="24">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ОчиститьЧек</CommandName>
-				<ExtendedTooltip name="ФормаОчиститьЧекРасширеннаяПодсказка" id="58"/>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="25"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -42,8 +41,6 @@
 			<ChildItems>
 				<InputField name="СсылкаНаЧек" id="1">
 					<DataPath>СсылкаНаЧек</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<InputHint>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -66,56 +63,77 @@
 		</UsualGroup>
 		<InputField name="НомерЧека" id="4">
 			<DataPath>НомерЧека</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<Width>10</Width>
+			<HorizontalStretch>false</HorizontalStretch>
 			<AutoMarkIncomplete>true</AutoMarkIncomplete>
 			<ContextMenu name="НомерЧекаКонтекстноеМеню" id="5"/>
 			<ExtendedTooltip name="НомерЧекаРасширеннаяПодсказка" id="6"/>
 		</InputField>
-		<UsualGroup name="ГруппаАдресКартинки" id="45">
+		<PictureField name="АдресКартинки" id="7">
+			<DataPath>АдресКартинки</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<Width>35</Width>
+			<Height>20</Height>
+			<PictureSize>Proportionally</PictureSize>
+			<Hyperlink>true</Hyperlink>
+			<NonselectedPictureText>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить чек самозанятого</v8:content>
+				</v8:item>
+			</NonselectedPictureText>
+			<TextColor>style:ТекстЗапрещеннойЯчейкиЦвет</TextColor>
+			<PictureColor>style:ТекстЗапрещеннойЯчейкиЦвет</PictureColor>
+			<ContextMenu name="АдресКартинкиКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="АдресКартинкиРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="Click">АдресКартинкиНажатие</Event>
+			</Events>
+		</PictureField>
+		<UsualGroup name="ГруппаОчиститьЗагрузить" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить загрузить</v8:content>
+				</v8:item>
+			</Title>
+			<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
-			<ExtendedTooltip name="ГруппаАдресКартинкиРасширеннаяПодсказка" id="46"/>
+			<ExtendedTooltip name="ГруппаОчиститьЗагрузитьРасширеннаяПодсказка" id="17"/>
 			<ChildItems>
-				<PictureField name="АдресКартинки" id="47">
-					<DataPath>АдресКартинки</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<TitleLocation>None</TitleLocation>
-					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<MaxWidth>30</MaxWidth>
-					<MaxHeight>9</MaxHeight>
-					<PictureSize>Proportionally</PictureSize>
-					<Hyperlink>true</Hyperlink>
-					<NonselectedPictureText>
+				<LabelDecoration name="ЗагрузитьЧек" id="13">
+					<Title formatted="false">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Загрузить чек самозанятого</v8:content>
+							<v8:content>Загрузить чек</v8:content>
 						</v8:item>
-					</NonselectedPictureText>
-					<TextColor>style:BorderColor</TextColor>
-					<FileDragMode>AsFile</FileDragMode>
-					<PictureColor>style:BorderColor</PictureColor>
-					<ContextMenu name="АдресКартинкиКонтекстноеМеню" id="48"/>
-					<ExtendedTooltip name="АдресКартинкиРасширеннаяПодсказка" id="49"/>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ЗагрузитьЧекКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ЗагрузитьЧекРасширеннаяПодсказка" id="15"/>
 					<Events>
-						<Event name="Click">АдресКартинкиНажатие</Event>
+						<Event name="Click">ЗагрузитьЧекНажатие</Event>
 					</Events>
-				</PictureField>
-				<Button name="КомандыИзображения" id="55">
-					<Type>Hyperlink</Type>
-					<Representation>Picture</Representation>
-					<CommandName>Form.Command.КомандыИзображения</CommandName>
-					<Picture>
-						<xr:Ref>CommonPicture.Дополнительно</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
-					</Picture>
-					<ShapeRepresentation>None</ShapeRepresentation>
-					<ButtonImportance>Supplementary</ButtonImportance>
-					<ExtendedTooltip name="КомандыИзображенияРасширеннаяПодсказка" id="56"/>
-				</Button>
+				</LabelDecoration>
+				<LabelDecoration name="ОчиститьЧек" id="10">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Очистить чек</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ОчиститьЧекКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ОчиститьЧекРасширеннаяПодсказка" id="12"/>
+					<Events>
+						<Event name="Click">ОчиститьЧекНажатие</Event>
+					</Events>
+				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -229,43 +247,11 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<Action>КомандаОК</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
-		<Command name="КомандыИзображения" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды изображения</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды изображения</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>КомандыИзображения</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ОчиститьЧек" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Очистить чек</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Очистить чек</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОчиститьЧек</Action>
 		</Command>
 	</Commands>
 	<Parameters>

@@ -3,26 +3,24 @@
 	<Width>52</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<ChildItems>
-			<Button name="КомандаОК" id="22">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<SkipOnInput>false</SkipOnInput>
-				<DefaultItem>true</DefaultItem>
-				<CommandName>Form.Command.КомандаОК</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="КомандаОКРасширеннаяПодсказка" id="23"/>
-			</Button>
 			<Button name="ФормаПроверитьФормулу" id="43">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ПроверитьФормулу</CommandName>
 				<ExtendedTooltip name="ФормаПроверитьФормулуРасширеннаяПодсказка" id="44"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="39">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="40"/>
+			</Button>
+			<Button name="ФормаСправка" id="41">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="42"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -31,6 +29,39 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаТекстФормулы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формула расчета</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Введите формулу расчета</v8:content>
+				</v8:item>
+			</ToolTip>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаТекстФормулыExtendedTooltip" id="24"/>
+			<ChildItems>
+				<InputField name="ТекстФормулы" id="2">
+					<DataPath>ТекстФормулы</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>2</Height>
+					<BackColor>style:ReportGroup1BackColor</BackColor>
+					<ContextMenu name="ТекстФормулыКонтекстноеМеню" id="3"/>
+					<ExtendedTooltip name="ТекстФормулыExtendedTooltip" id="25"/>
+					<Events>
+						<Event name="OnChange">ТекстФормулыПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаПоказатели" id="4">
 			<Title>
 				<v8:item>
@@ -41,12 +72,11 @@
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаПоказателиРасширеннаяПодсказка" id="26"/>
+			<ExtendedTooltip name="ГруппаПоказателиExtendedTooltip" id="26"/>
 			<ChildItems>
 				<Table name="ПараметрыРасчетов" id="5">
 					<SkipOnInput>false</SkipOnInput>
-					<SelectionMode>SingleRow</SelectionMode>
+					<Height>6</Height>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<Header>false</Header>
 					<EnableStartDrag>true</EnableStartDrag>
@@ -60,6 +90,10 @@
 							<v8:content>Параметры расчетов</v8:content>
 						</v8:item>
 					</Title>
+					<ToolTipRepresentation>ShowTop</ToolTipRepresentation>
+					<SearchStringLocation>None</SearchStringLocation>
+					<ViewStatusLocation>None</ViewStatusLocation>
+					<SearchControlLocation>None</SearchControlLocation>
 					<AutoRefresh>false</AutoRefresh>
 					<AutoRefreshPeriod>60</AutoRefreshPeriod>
 					<Period>
@@ -76,7 +110,7 @@
 					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 					<ContextMenu name="ПараметрыРасчетовКонтекстноеМеню" id="6"/>
 					<AutoCommandBar name="ПараметрыРасчетовКоманднаяПанель" id="7"/>
-					<ExtendedTooltip name="ПараметрыРасчетовРасширеннаяПодсказка" id="28">
+					<ExtendedTooltip name="ПараметрыРасчетовExtendedTooltip" id="28">
 						<AutoMaxWidth>false</AutoMaxWidth>
 						<Title formatted="false">
 							<v8:item>
@@ -115,51 +149,39 @@
 					<ChildItems>
 						<LabelField name="Идентификатор" id="18">
 							<DataPath>ПараметрыРасчетов.Идентификатор</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ИдентификаторКонтекстноеМеню" id="19"/>
-							<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="29"/>
+							<ExtendedTooltip name="ИдентификаторExtendedTooltip" id="29"/>
 						</LabelField>
 					</ChildItems>
 				</Table>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ГруппаТекстФормулы" id="1">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Формула расчета</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Введите формулу расчета</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>Vertical</Group>
-			<Behavior>Usual</Behavior>
-			<Representation>WeakSeparation</Representation>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаТекстФормулыРасширеннаяПодсказка" id="24"/>
+		<CommandBar name="Группа1" id="45">
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="46"/>
 			<ChildItems>
-				<InputField name="ТекстФормулы" id="2">
-					<DataPath>ТекстФормулы</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoMaxWidth>false</AutoMaxWidth>
-					<Height>3</Height>
-					<MultiLine>true</MultiLine>
-					<BackColor>style:ReportGroup1BackColor</BackColor>
-					<ContextMenu name="ТекстФормулыКонтекстноеМеню" id="3"/>
-					<ExtendedTooltip name="ТекстФормулыРасширеннаяПодсказка" id="25"/>
-					<Events>
-						<Event name="OnChange">ТекстФормулыПриИзменении</Event>
-					</Events>
-				</InputField>
+				<Button name="КомандаОК" id="22">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<SkipOnInput>false</SkipOnInput>
+					<DefaultItem>true</DefaultItem>
+					<CommandName>Form.Command.КомандаОК</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="КомандаОКExtendedTooltip" id="23"/>
+				</Button>
+				<Button name="Закрыть" id="47">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="48"/>
+				</Button>
 			</ChildItems>
-		</UsualGroup>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ПолеЗаголовок" id="1">
@@ -224,12 +246,17 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</ToolTip>
 			<Action>КомандаОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПроверитьФормулу" id="3">
 			<Title>
@@ -239,7 +266,6 @@
 				</v8:item>
 			</Title>
 			<Action>ПроверитьФормулу</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

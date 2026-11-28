@@ -4,7 +4,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalSpacing>Single</VerticalSpacing>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаОбработкаРеквизитыПечатиПерейтиВРазделНастройкиПечати" id="59">
@@ -13,12 +12,43 @@
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаОбработкаРеквизитыПечатиПерейтиВРазделНастройкиПечатиРасширеннаяПодсказка" id="60"/>
 			</Button>
+			<Popup name="ПодменюПечать" id="35">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подменю печать</v8:content>
+					</v8:item>
+				</Title>
+				<Picture>
+					<xr:Ref>StdPicture.Print</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Representation>Picture</Representation>
+				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="36"/>
+				<ChildItems>
+					<Popup name="ПодменюПечатьФаксимиле" id="61">
+						<Visible>false</Visible>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Факсимиле</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюПечатьФаксимилеРасширеннаяПодсказка" id="62"/>
+					</Popup>
+				</ChildItems>
+			</Popup>
 			<Button name="ФормаОК" id="37">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="38"/>
+			</Button>
+			<Button name="ФормаОтмена" id="33">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="34"/>
 			</Button>
 			<ButtonGroup name="ФормаГруппаВосстановить" id="51">
 				<Title>
@@ -28,57 +58,12 @@
 					</v8:item>
 				</Title>
 				<ExtendedTooltip name="ФормаГруппаВосстановитьРасширеннаяПодсказка" id="52"/>
-			</ButtonGroup>
-			<ButtonGroup name="ГруппаВажныеКоманды" id="119">
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Группа важные команды</v8:content>
-					</v8:item>
-				</Title>
-				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаВажныеКомандыРасширеннаяПодсказка" id="120"/>
 				<ChildItems>
-					<Popup name="ПодменюОтправить" id="121">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Отправить</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="122"/>
-					</Popup>
-					<Popup name="ПодменюПечать" id="35">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печать</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.Print</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="36"/>
-						<ChildItems>
-							<Popup name="ПодменюПечатьФаксимиле" id="61">
-								<Visible>false</Visible>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Факсимиле</v8:content>
-									</v8:item>
-								</Title>
-								<ExtendedTooltip name="ПодменюПечатьФаксимилеРасширеннаяПодсказка" id="62"/>
-							</Popup>
-						</ChildItems>
-					</Popup>
+					<Button name="ФормаВосстановитьПодписиПоУмолчанию" id="53">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВосстановитьПодписиПоУмолчанию</CommandName>
+						<ExtendedTooltip name="ФормаВосстановитьПодписиПоУмолчаниюРасширеннаяПодсказка" id="54"/>
+					</Button>
 				</ChildItems>
 			</ButtonGroup>
 			<Popup name="ПодменюЗаполнить" id="55">
@@ -99,6 +84,49 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаИнформацияПоНовымРеквизитам" id="68">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация по новой схеме движений</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаИнформацияПоНовымРеквизитамРасширеннаяПодсказка" id="69"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияИнформацияПоНовойСхеме" id="70">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>50</MaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используйте кнопку &lt;img 0:0ad3903a-e538-47b3-a56d-6bf5640532f1/&gt; справа от некоторых полей, чтобы сохранить их значение как значение по умолчанию. Такое значение будет автоматически подставляться в новые документы, которые оформил текущий пользователь.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеРасширеннаяПодсказка" id="72"/>
+				</LabelDecoration>
+				<PictureDecoration name="ДекорацияИнформацияПоНовойСхемеЗакрыть" id="73">
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеЗакрытьКонтекстноеМеню" id="74"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеЗакрытьРасширеннаяПодсказка" id="75"/>
+					<Events>
+						<Event name="Click">ДекорацияИнформацияПоНовойСхемеЗакрытьНажатие</Event>
+					</Events>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаПодписиОтветственных" id="29">
 			<Title>
 				<v8:item>
@@ -110,8 +138,8 @@
 			<HorizontalSpacing>Half</HorizontalSpacing>
 			<Behavior>Collapsible</Behavior>
 			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>None</Representation>
 			<ShowLeftMargin>false</ShowLeftMargin>
-			<ShowTitle>true</ShowTitle>
 			<ExtendedTooltip name="ГруппаПодписиОтветственныхРасширеннаяПодсказка" id="30"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаПодписьРуководителя" id="76">
@@ -122,7 +150,6 @@
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
@@ -136,8 +163,6 @@
 									<v8:content>Руководитель</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="ПодписьРуководителяКонтекстноеМеню" id="40"/>
 							<ExtendedTooltip name="ПодписьРуководителяРасширеннаяПодсказка" id="41"/>
@@ -151,7 +176,7 @@
 							<CommandName>Form.Command.СохранитьПодписьРуководителя</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="СохранитьПодписьРуководителяРасширеннаяПодсказка" id="81"/>
 						</Button>
@@ -171,15 +196,12 @@
 						</v8:item>
 					</ToolTip>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаПодписиМОЛРасширеннаяПодсказка" id="85"/>
 					<ChildItems>
 						<InputField name="ПодписьМОЛ" id="48">
 							<DataPath>КонтекстПечати.ПодписьМОЛ</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="ПодписьМОЛКонтекстноеМеню" id="49"/>
 							<ExtendedTooltip name="ПодписьМОЛРасширеннаяПодсказка" id="50"/>
@@ -193,38 +215,12 @@
 							<CommandName>Form.Command.СохранитьПодписьМОЛ</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="СохранитьПодписьМОЛРасширеннаяПодсказка" id="87"/>
 						</Button>
 					</ChildItems>
 				</UsualGroup>
-				<Button name="ФормаВосстановитьПодписиПоУмолчанию" id="53">
-					<Type>UsualButton</Type>
-					<CommandName>Form.Command.ВосстановитьПодписиПоУмолчанию</CommandName>
-					<ExtendedTooltip name="ФормаВосстановитьПодписиПоУмолчаниюРасширеннаяПодсказка" id="54"/>
-				</Button>
-			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаКомиссия" id="123">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Комиссия</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Подписи комиссии</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>Vertical</Group>
-			<Behavior>Collapsible</Behavior>
-			<ControlRepresentation>Button</ControlRepresentation>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаКомиссияРасширеннаяПодсказка" id="124"/>
-			<ChildItems>
 				<UsualGroup name="ГруппаПодписьПредседателя" id="78">
 					<Title>
 						<v8:item>
@@ -233,7 +229,6 @@
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
@@ -247,8 +242,6 @@
 									<v8:content>Председатель</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="ПодписьПредседателяКонтекстноеМеню" id="43"/>
 							<ExtendedTooltip name="ПодписьПредседателяРасширеннаяПодсказка" id="44"/>
@@ -256,16 +249,15 @@
 								<Event name="OnChange">ПодписьКонтролераПриИзменении</Event>
 							</Events>
 						</InputField>
-						<Button name="СохранитьПодписьПредседателя" id="82">
+						<Button name="СохранитьПодписьКонтролера" id="82">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Representation>Picture</Representation>
 							<CommandName>Form.Command.СохранитьПодписьПредседателя</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
-							<ExtendedTooltip name="СохранитьПодписьПредседателяРасширеннаяПодсказка" id="83"/>
+							<ExtendedTooltip name="СохранитьПодписьКонтролераРасширеннаяПодсказка" id="83"/>
 						</Button>
 					</ChildItems>
 				</UsualGroup>
@@ -277,7 +269,6 @@
 						</v8:item>
 					</Title>
 					<Group>AlwaysHorizontal</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаПодписиЧленаКомиссии2РасширеннаяПодсказка" id="89"/>
@@ -287,11 +278,9 @@
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Член комиссии №1</v8:content>
+									<v8:content>Член комиссии 2</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПодписьЧленаКомиссии2КонтекстноеМеню" id="91"/>
 							<ExtendedTooltip name="ПодписьЧленаКомиссии2РасширеннаяПодсказка" id="92"/>
 							<Events>
@@ -300,12 +289,11 @@
 						</InputField>
 						<Button name="СохранитьПодписьЧленаКомиссии2" id="103">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Representation>Picture</Representation>
 							<CommandName>Form.Command.СохранитьПодписьЧленаКомиссии2</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="СохранитьПодписьЧленаКомиссии2РасширеннаяПодсказка" id="104"/>
 						</Button>
@@ -319,7 +307,6 @@
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаПодписиЧленаКомиссии3РасширеннаяПодсказка" id="94"/>
@@ -329,11 +316,9 @@
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Член комиссии №2</v8:content>
+									<v8:content>Член комиссии 3</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПодписьЧленаКомиссии3КонтекстноеМеню" id="98"/>
 							<ExtendedTooltip name="ПодписьЧленаКомиссии3РасширеннаяПодсказка" id="99"/>
 							<Events>
@@ -342,12 +327,11 @@
 						</InputField>
 						<Button name="СохранитьПодписьЧленаКомиссии3" id="105">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Representation>Picture</Representation>
 							<CommandName>Form.Command.СохранитьПодписьЧленаКомиссии3</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="СохранитьПодписьЧленаКомиссии3РасширеннаяПодсказка" id="106"/>
 						</Button>
@@ -361,7 +345,6 @@
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаПодписиЧленаКомиссии4РасширеннаяПодсказка" id="96"/>
@@ -371,11 +354,9 @@
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Член комиссии №3</v8:content>
+									<v8:content>Член комиссии 4</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПодписьЧленаКомиссии4КонтекстноеМеню" id="101"/>
 							<ExtendedTooltip name="ПодписьЧленаКомиссии4РасширеннаяПодсказка" id="102"/>
 							<Events>
@@ -384,38 +365,17 @@
 						</InputField>
 						<Button name="СохранитьПодписьЧленаКомиссии4" id="107">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Representation>Picture</Representation>
 							<CommandName>Form.Command.СохранитьПодписьЧленаКомиссии4</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СохранитьЗначениеНастройки</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<ExtendedTooltip name="СохранитьПодписьЧленаКомиссии4РасширеннаяПодсказка" id="108"/>
 						</Button>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаКоманднаяПанельТакси" id="115">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельТаксиРасширеннаяПодсказка" id="116"/>
 		</UsualGroup>
 	</ChildItems>
 	<Attributes>
@@ -435,22 +395,13 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="Объект" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Объект</v8:content>
-				</v8:item>
-			</Title>
-			<Type/>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -461,19 +412,18 @@
 			</ToolTip>
 			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВосстановитьПодписиПоУмолчанию" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить подписи по умолчанию</v8:content>
+					<v8:content>Восстановить подписи по-умолчанию</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить подписи по умолчанию</v8:content>
+					<v8:content>Восстановить подписи по-умолчанию</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -493,7 +443,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись председателя</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьПредседателяНажатие</Action>
@@ -508,7 +458,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись руководителя</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьРуководителяНажатие</Action>
@@ -523,7 +473,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись МОЛ</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьМОЛ</Action>
@@ -538,7 +488,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись члена комиссии2</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьЧленаКомиссии2</Action>
@@ -553,7 +503,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись члена комиссии3</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьЧленаКомиссии3</Action>
@@ -568,7 +518,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись члена комиссии4</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьЧленаКомиссии4</Action>

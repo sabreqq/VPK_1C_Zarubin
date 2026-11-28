@@ -10,18 +10,22 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Выбрать" id="34">
+			<Button name="ОК" id="34">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
+				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="35"/>
+				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="35"/>
+			</Button>
+			<Button name="ФормаОтмена" id="36">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="37"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -29,53 +33,37 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ДекорацияКартинка" id="42">
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AlwaysHorizontal</Group>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="43"/>
-			<ChildItems>
-				<PictureDecoration name="ДекорацияИконка" id="44">
-					<TextColor>pal:LightBlue</TextColor>
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Декорация иконка</v8:content>
-						</v8:item>
-					</Title>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="ДекорацияИконкаКонтекстноеМеню" id="45"/>
-					<ExtendedTooltip name="ДекорацияИконкаРасширеннаяПодсказка" id="46"/>
-				</PictureDecoration>
-				<UsualGroup name="Группа16" id="47">
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="48"/>
-					<ChildItems>
-						<LabelDecoration name="ДекорацияТекст" id="49">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Добавьте в список приходные накладные.
+		<PictureDecoration name="ДекорацияКартинка" id="27">
+			<Width>4</Width>
+			<Height>2</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Декорация картинка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<PictureSize>Proportionally</PictureSize>
+			<Picture>
+				<xr:Ref>CommonPicture.Информация32</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<ContextMenu name="ДекорацияКартинкаКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="29">
+				<Title formatted="false">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Добавьте в список приходные накладные.
 Из указанных документов будут выбранные строки с запасами для установки новых цен.</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияТекстКонтекстноеМеню" id="50"/>
-							<ExtendedTooltip name="ДекорацияТекстРасширеннаяПодсказка" id="51"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
+					</v8:item>
+				</Title>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<Table name="ПриходныеНакладные" id="1">
 			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
@@ -90,8 +78,6 @@
 					<v8:content>Приходные накладные</v8:content>
 				</v8:item>
 			</Title>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
-			<SearchControlLocation>CommandBar</SearchControlLocation>
 			<ContextMenu name="ПриходныеНакладныеКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="ПриходныеНакладныеКоманднаяПанель" id="3"/>
 			<ExtendedTooltip name="ПриходныеНакладныеРасширеннаяПодсказка" id="4"/>
@@ -194,22 +180,21 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Выбрать" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>Выбрать</Action>
+			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПредварительныйПросмотр" id="2">
 			<Title>

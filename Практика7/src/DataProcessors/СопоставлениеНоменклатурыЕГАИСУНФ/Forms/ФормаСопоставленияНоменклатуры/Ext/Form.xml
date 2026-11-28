@@ -3,33 +3,14 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Сравнение сопоставляемой номенклатуры</v8:content>
+			<v8:content>Сопоставление номенклатуры</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаЗаписать" id="20">
-				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.ЗаписатьСоответствие</CommandName>
-				<Picture>
-					<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="21"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -37,8 +18,7 @@
 	</Events>
 	<ChildItems>
 		<UsualGroup name="Группа2" id="135">
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			<Group>AlwaysHorizontal</Group>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="136"/>
@@ -54,7 +34,6 @@
 					<Behavior>Usual</Behavior>
 					<Representation>NormalSeparation</Representation>
 					<United>false</United>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаАлкогольнаяПродукцияРасширеннаяПодсказка" id="8"/>
 					<ChildItems>
 						<Table name="ТаблицаНеСопоставленнойАлкогольнойПродукции" id="117">
@@ -65,12 +44,10 @@
 							<AutoMaxHeight>false</AutoMaxHeight>
 							<MaxHeight>4</MaxHeight>
 							<HeightControlVariant>UseHeightInFormRows</HeightControlVariant>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
-							<InitialRowActivation>Activate</InitialRowActivation>
 							<EnableStartDrag>true</EnableStartDrag>
 							<EnableDrag>true</EnableDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -87,13 +64,12 @@
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
 								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
-							<SearchStringLocation>None</SearchStringLocation>
-							<ViewStatusLocation>None</ViewStatusLocation>
-							<SearchControlLocation>None</SearchControlLocation>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="ТаблицаНеСопоставленнойАлкогольнойПродукцииКонтекстноеМеню" id="118"/>
 							<AutoCommandBar name="ТаблицаНеСопоставленнойАлкогольнойПродукцииКоманднаяПанель" id="119">
@@ -132,7 +108,6 @@
 									<DataPath>ТаблицаНеСопоставленнойАлкогольнойПродукции.АлкогольнаяПродукция</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<OpenButton>false</OpenButton>
 									<ContextMenu name="ТаблицаНеСопоставленнойАлкогольнойПродукцииАлкогольнаяПродукцияКонтекстноеМеню" id="131"/>
 									<ExtendedTooltip name="ТаблицаНеСопоставленнойАлкогольнойПродукцииАлкогольнаяПродукцияРасширеннаяПодсказка" id="132"/>
 								</InputField>
@@ -141,15 +116,10 @@
 						<InputField name="АлкогольнаяПродукция" id="1">
 							<DataPath>АлкогольнаяПродукция</DataPath>
 							<Visible>false</Visible>
-							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ClearButton>false</ClearButton>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="АлкогольнаяПродукцияКонтекстноеМеню" id="2"/>
 							<ExtendedTooltip name="АлкогольнаяПродукцияРасширеннаяПодсказка" id="3"/>
-							<Events>
-								<Event name="OnChange">АлкогольнаяПродукцияПриИзменении</Event>
-							</Events>
 						</InputField>
 						<LabelDecoration name="ДекорацияХарактеристика" id="57">
 							<ToolTip>
@@ -166,18 +136,10 @@
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Объем</v8:content>
+									<v8:content>Объем (л)</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ChoiceButton>false</ChoiceButton>
-							<EditFormat>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ЧФ='Ч л'</v8:content>
-								</v8:item>
-							</EditFormat>
 							<ContextMenu name="АлкогольнаяПродукцияОбъемКонтекстноеМеню" id="28"/>
 							<ExtendedTooltip name="АлкогольнаяПродукцияОбъемРасширеннаяПодсказка" id="29"/>
 						</InputField>
@@ -186,25 +148,16 @@
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Крепость</v8:content>
+									<v8:content>Крепость (%)</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ChoiceButton>false</ChoiceButton>
-							<EditFormat>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ЧФ='Ч %'</v8:content>
-								</v8:item>
-							</EditFormat>
 							<ContextMenu name="АлкогольнаяПродукцияКрепостьКонтекстноеМеню" id="31"/>
 							<ExtendedTooltip name="АлкогольнаяПродукцияКрепостьРасширеннаяПодсказка" id="32"/>
 						</InputField>
 						<InputField name="АлкогольнаяПродукцияВидПродукции" id="33">
 							<DataPath>АлкогольнаяПродукция.ВидПродукции</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<ChoiceButton>false</ChoiceButton>
 							<OpenButton>true</OpenButton>
 							<ContextMenu name="АлкогольнаяПродукцияВидПродукцииКонтекстноеМеню" id="34"/>
@@ -212,16 +165,14 @@
 						</InputField>
 						<InputField name="АлкогольнаяПродукцияПроизводитель" id="36">
 							<DataPath>АлкогольнаяПродукция.Производитель</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<ChoiceButton>false</ChoiceButton>
 							<ContextMenu name="АлкогольнаяПродукцияПроизводительКонтекстноеМеню" id="37"/>
 							<ExtendedTooltip name="АлкогольнаяПродукцияПроизводительРасширеннаяПодсказка" id="38"/>
 						</InputField>
 						<InputField name="АлкогольнаяПродукцияИмпортер" id="39">
 							<DataPath>АлкогольнаяПродукция.Импортер</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<ChoiceButton>false</ChoiceButton>
 							<ContextMenu name="АлкогольнаяПродукцияИмпортерКонтекстноеМеню" id="40"/>
 							<ExtendedTooltip name="АлкогольнаяПродукцияИмпортерРасширеннаяПодсказка" id="41"/>
@@ -239,7 +190,6 @@
 					<Behavior>Usual</Behavior>
 					<Representation>NormalSeparation</Representation>
 					<United>false</United>
-					<ShowTitle>true</ShowTitle>
 					<ExtendedTooltip name="ГруппаНоменклатураРасширеннаяПодсказка" id="10"/>
 					<ChildItems>
 						<Table name="ТаблицаНеСопоставленнойНоменклатуры" id="101">
@@ -247,13 +197,12 @@
 							<ReadOnly>true</ReadOnly>
 							<AutoMaxHeight>false</AutoMaxHeight>
 							<MaxHeight>4</MaxHeight>
+							<HeightInTableRows>4</HeightInTableRows>
 							<HeightControlVariant>UseHeightInFormRows</HeightControlVariant>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
-							<InitialRowActivation>Activate</InitialRowActivation>
 							<EnableStartDrag>true</EnableStartDrag>
 							<EnableDrag>true</EnableDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -270,13 +219,12 @@
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
 								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
-							<SearchStringLocation>None</SearchStringLocation>
-							<ViewStatusLocation>None</ViewStatusLocation>
-							<SearchControlLocation>None</SearchControlLocation>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="ТаблицаНеСопоставленнойНоменклатурыКонтекстноеМеню" id="102"/>
 							<AutoCommandBar name="ТаблицаНеСопоставленнойНоменклатурыКоманднаяПанель" id="103">
@@ -316,7 +264,6 @@
 									<ReadOnly>true</ReadOnly>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<OpenButton>false</OpenButton>
 									<ContextMenu name="СписокНеСопоставленнойНоменклатурыНоменклатураКонтекстноеМеню" id="115"/>
 									<ExtendedTooltip name="СписокНеСопоставленнойНоменклатурыНоменклатураРасширеннаяПодсказка" id="116"/>
 								</InputField>
@@ -325,20 +272,14 @@
 						<InputField name="Номенклатура" id="11">
 							<DataPath>Номенклатура</DataPath>
 							<Visible>false</Visible>
-							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ClearButton>false</ClearButton>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="НоменклатураКонтекстноеМеню" id="12"/>
 							<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="13"/>
-							<Events>
-								<Event name="OnChange">НоменклатураПриИзменении</Event>
-							</Events>
 						</InputField>
 						<InputField name="Характеристика" id="14">
 							<DataPath>Характеристика</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<CreateButton>false</CreateButton>
 							<ChoiceParameterLinks>
 								<xr:Link>
@@ -360,15 +301,7 @@
 									<v8:content>Номенклатура объем</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Объем выбранной номенклатуры не соответствует объему классификатора ЕГАИС</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>None</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Single</HorizontalSpacing>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
@@ -379,23 +312,14 @@
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Объем</v8:content>
+											<v8:content>Объем (ДАЛ)</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ChoiceButton>false</ChoiceButton>
-									<EditFormat>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>ЧФ='Ч ДАЛ'</v8:content>
-										</v8:item>
-									</EditFormat>
 									<ContextMenu name="НоменклатураОбъемДАЛКонтекстноеМеню" id="43"/>
 									<ExtendedTooltip name="НоменклатураОбъемДАЛРасширеннаяПодсказка" id="44"/>
 								</InputField>
 								<PictureDecoration name="ПредупреждениеОбъем" id="62">
-									<TextColor>pal:Yellow</TextColor>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -408,14 +332,12 @@
 											<v8:content>Объем выбранной номенклатуры не соответствует объему классификатора ЕГАИС</v8:content>
 										</v8:item>
 									</ToolTip>
-									<ToolTipRepresentation>Balloon</ToolTipRepresentation>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
 										<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
-									<PictureColor>pal:Yellow</PictureColor>
 									<ContextMenu name="ПредупреждениеОбъемКонтекстноеМеню" id="63"/>
 									<ExtendedTooltip name="ПредупреждениеОбъемРасширеннаяПодсказка" id="64"/>
 								</PictureDecoration>
@@ -428,15 +350,7 @@
 									<v8:content>Номенклатура крепость</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Крепость выбранной номенклатуры не соответствует крепости классификатора ЕГАИС</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>None</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Single</HorizontalSpacing>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
@@ -447,23 +361,14 @@
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Крепость</v8:content>
+											<v8:content>Крепость (%)</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ChoiceButton>false</ChoiceButton>
-									<EditFormat>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>ЧФ='Ч %'</v8:content>
-										</v8:item>
-									</EditFormat>
 									<ContextMenu name="НоменклатураКрепостьКонтекстноеМеню" id="46"/>
 									<ExtendedTooltip name="НоменклатураКрепостьРасширеннаяПодсказка" id="47"/>
 								</InputField>
 								<PictureDecoration name="ПредупреждениеКрепость" id="67">
-									<TextColor>pal:Yellow</TextColor>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -476,14 +381,12 @@
 											<v8:content>Крепость выбранной номенклатуры не соответствует крепости классификатора ЕГАИС</v8:content>
 										</v8:item>
 									</ToolTip>
-									<ToolTipRepresentation>Balloon</ToolTipRepresentation>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
 										<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
-									<PictureColor>pal:Yellow</PictureColor>
 									<ContextMenu name="ПредупреждениеКрепостьКонтекстноеМеню" id="68"/>
 									<ExtendedTooltip name="ПредупреждениеКрепостьРасширеннаяПодсказка" id="69"/>
 								</PictureDecoration>
@@ -496,36 +399,25 @@
 									<v8:content>Номенклатура вид продукции</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Вид продукции выбранной номенклатуры не соответствует виду продукции классификатора ЕГАИС</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>None</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Single</HorizontalSpacing>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаНоменклатураВидПродукцииРасширеннаяПодсказка" id="71"/>
 							<ChildItems>
 								<InputField name="НоменклатураВидАлкогольнойПродукцииЕГАИС" id="48">
-									<DataPath>Номенклатура.ВидАлкогольнойПродукции</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Вид продукции</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
 									<ChoiceButton>false</ChoiceButton>
 									<ContextMenu name="НоменклатураВидАлкогольнойПродукцииЕГАИСКонтекстноеМеню" id="49"/>
 									<ExtendedTooltip name="НоменклатураВидАлкогольнойПродукцииЕГАИСРасширеннаяПодсказка" id="50"/>
 								</InputField>
 								<PictureDecoration name="ПредупреждениеВидПродукции" id="72">
-									<TextColor>pal:Yellow</TextColor>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -538,14 +430,12 @@
 											<v8:content>Вид продукции выбранной номенклатуры не соответствует виду продукции классификатора ЕГАИС</v8:content>
 										</v8:item>
 									</ToolTip>
-									<ToolTipRepresentation>Balloon</ToolTipRepresentation>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
 										<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
-									<PictureColor>pal:Yellow</PictureColor>
 									<ContextMenu name="ПредупреждениеВидПродукцииКонтекстноеМеню" id="73"/>
 									<ExtendedTooltip name="ПредупреждениеВидПродукцииРасширеннаяПодсказка" id="74"/>
 								</PictureDecoration>
@@ -558,15 +448,7 @@
 									<v8:content>Номенклатура производитель</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Производитель выбранной номенклатуры не соответствует производителю классификатора ЕГАИС</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>None</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Single</HorizontalSpacing>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
@@ -574,14 +456,12 @@
 							<ChildItems>
 								<InputField name="НоменклатураПроизводитель" id="51">
 									<DataPath>Номенклатура.Производитель</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
 									<ChoiceButton>false</ChoiceButton>
 									<ContextMenu name="НоменклатураПроизводительКонтекстноеМеню" id="52"/>
 									<ExtendedTooltip name="НоменклатураПроизводительРасширеннаяПодсказка" id="53"/>
 								</InputField>
 								<PictureDecoration name="ПредупреждениеПроизводитель" id="77">
-									<TextColor>pal:Yellow</TextColor>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -594,14 +474,12 @@
 											<v8:content>Производитель выбранной номенклатуры не соответствует производителю классификатора ЕГАИС</v8:content>
 										</v8:item>
 									</ToolTip>
-									<ToolTipRepresentation>Balloon</ToolTipRepresentation>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
 										<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
-									<PictureColor>pal:Yellow</PictureColor>
 									<ContextMenu name="ПредупреждениеПроизводительКонтекстноеМеню" id="78"/>
 									<ExtendedTooltip name="ПредупреждениеПроизводительРасширеннаяПодсказка" id="79"/>
 								</PictureDecoration>
@@ -614,15 +492,7 @@
 									<v8:content>Номенклатура импортер</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Импортер выбранной номенклатуры не соответствует импортеру классификатора ЕГАИС</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>None</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Single</HorizontalSpacing>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
@@ -636,14 +506,12 @@
 											<v8:content>Импортер</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
 									<ChoiceButton>false</ChoiceButton>
 									<ContextMenu name="НоменклатураПроизводительИмпортерАлкогольнойПродукцииКонтекстноеМеню" id="55"/>
 									<ExtendedTooltip name="НоменклатураПроизводительИмпортерАлкогольнойПродукцииРасширеннаяПодсказка" id="56"/>
 								</InputField>
 								<PictureDecoration name="ПредупреждениеИмпортер" id="82">
-									<TextColor>pal:Yellow</TextColor>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -656,14 +524,12 @@
 											<v8:content>Импортер выбранной номенклатуры не соответствует импортеру классификатора ЕГАИС</v8:content>
 										</v8:item>
 									</ToolTip>
-									<ToolTipRepresentation>Balloon</ToolTipRepresentation>
 									<GroupVerticalAlign>Center</GroupVerticalAlign>
 									<Picture>
 										<xr:Ref>CommonPicture.Предупреждение</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
-									<PictureColor>pal:Yellow</PictureColor>
 									<ContextMenu name="ПредупреждениеИмпортерКонтекстноеМеню" id="83"/>
 									<ExtendedTooltip name="ПредупреждениеИмпортерРасширеннаяПодсказка" id="84"/>
 								</PictureDecoration>
@@ -673,6 +539,36 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
+		<CommandBar name="Группа1" id="133">
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="134"/>
+			<ChildItems>
+				<Button name="ФормаЗаписать" id="20">
+					<Type>CommandBarButton</Type>
+					<Representation>Text</Representation>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.ЗаписатьСоответствие</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="21"/>
+				</Button>
+				<Button name="ФормаЗакрыть" id="22">
+					<Type>CommandBarButton</Type>
+					<Representation>Text</Representation>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="23"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -772,28 +668,6 @@
 				</Column>
 			</Columns>
 		</Attribute>
-		<Attribute name="ЭтоМобильныйКлиент" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это мобильный клиент</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ОбновитьСтатусИспользованияХарактеристики" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Обновить статус использования характеристики</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
 		<ConditionalAppearance>
 			<dcsset:item>
 				<dcsset:selection>
@@ -856,7 +730,6 @@
 			</ToolTip>
 			<Action>ЗаписатьСоответствие</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

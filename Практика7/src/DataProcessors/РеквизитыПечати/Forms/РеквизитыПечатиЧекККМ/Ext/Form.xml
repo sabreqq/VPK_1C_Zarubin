@@ -4,7 +4,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalSpacing>Single</VerticalSpacing>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаОбработкаРеквизитыПечатиПерейтиВРазделНастройкиПечати" id="58">
@@ -13,6 +12,32 @@
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаОбработкаРеквизитыПечатиПерейтиВРазделНастройкиПечатиРасширеннаяПодсказка" id="59"/>
 			</Button>
+			<Popup name="ПодменюПечать" id="35">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подменю печать</v8:content>
+					</v8:item>
+				</Title>
+				<Picture>
+					<xr:Ref>StdPicture.Print</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Representation>Picture</Representation>
+				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="36"/>
+				<ChildItems>
+					<Popup name="ПодменюПечатьФаксимиле" id="60">
+						<Visible>false</Visible>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Факсимиле</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ПодменюПечатьФаксимилеРасширеннаяПодсказка" id="61"/>
+					</Popup>
+				</ChildItems>
+			</Popup>
 			<Button name="ФормаОК" id="37">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
@@ -20,56 +45,25 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="38"/>
 			</Button>
-			<ButtonGroup name="ГруппаВажныеКоманды" id="91">
+			<Button name="ФормаОтмена" id="33">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="34"/>
+			</Button>
+			<ButtonGroup name="ФормаГруппаВосстановить" id="50">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Группа важные команды</v8:content>
+						<v8:content>Форма группа восстановить</v8:content>
 					</v8:item>
 				</Title>
-				<Representation>Compact</Representation>
-				<ExtendedTooltip name="ГруппаВажныеКомандыРасширеннаяПодсказка" id="92"/>
+				<ExtendedTooltip name="ФормаГруппаВосстановитьРасширеннаяПодсказка" id="51"/>
 				<ChildItems>
-					<Popup name="ПодменюОтправить" id="93">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Отправить</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.SendMessage</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюОтправитьРасширеннаяПодсказка" id="94"/>
-					</Popup>
-					<Popup name="ПодменюПечать" id="35">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Подменю печать</v8:content>
-							</v8:item>
-						</Title>
-						<Picture>
-							<xr:Ref>StdPicture.Print</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="36"/>
-						<ChildItems>
-							<Popup name="ПодменюПечатьФаксимиле" id="60">
-								<Visible>false</Visible>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Факсимиле</v8:content>
-									</v8:item>
-								</Title>
-								<ExtendedTooltip name="ПодменюПечатьФаксимилеРасширеннаяПодсказка" id="61"/>
-							</Popup>
-						</ChildItems>
-					</Popup>
+					<Button name="ФормаВосстановитьПодписиПоУмолчанию" id="52">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВосстановитьПодписиПоУмолчанию</CommandName>
+						<ExtendedTooltip name="ФормаВосстановитьПодписиПоУмолчаниюРасширеннаяПодсказка" id="53"/>
+					</Button>
 				</ChildItems>
 			</ButtonGroup>
 			<Popup name="ПодменюЗаполнить" id="54">
@@ -90,6 +84,47 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаИнформацияПоНовымРеквизитам" id="62">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация по новой схеме движений</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаИнформацияПоНовымРеквизитамРасширеннаяПодсказка" id="63"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияИнформацияПоНовойСхеме" id="64">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Title formatted="true">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Используйте кнопку &lt;img 0:0ad3903a-e538-47b3-a56d-6bf5640532f1/&gt; справа от некоторых полей, чтобы сохранить их значение как значение по умолчанию. Такое значение будет автоматически подставляться в новые документы, которые оформил текущий пользователь.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеРасширеннаяПодсказка" id="66"/>
+				</LabelDecoration>
+				<PictureDecoration name="ДекорацияИнформацияПоНовойСхемеЗакрыть" id="67">
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Hyperlink>true</Hyperlink>
+					<Picture>
+						<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="ДекорацияИнформацияПоНовойСхемеЗакрытьКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ДекорацияИнформацияПоНовойСхемеЗакрытьРасширеннаяПодсказка" id="69"/>
+					<Events>
+						<Event name="Click">ДекорацияИнформацияПоНовойСхемеЗакрытьНажатие</Event>
+					</Events>
+				</PictureDecoration>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаПодписиОтветственных" id="29">
 			<Title>
 				<v8:item>
@@ -101,8 +136,8 @@
 			<HorizontalSpacing>Half</HorizontalSpacing>
 			<Behavior>Collapsible</Behavior>
 			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>None</Representation>
 			<ShowLeftMargin>false</ShowLeftMargin>
-			<ShowTitle>true</ShowTitle>
 			<ExtendedTooltip name="ГруппаПодписиОтветственныхРасширеннаяПодсказка" id="30"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаПодписьКассира" id="70">
@@ -112,8 +147,7 @@
 							<v8:content>Подпись кассира</v8:content>
 						</v8:item>
 					</Title>
-					<Group>AlwaysHorizontal</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
+					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
@@ -127,8 +161,6 @@
 									<v8:content>Кассир</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="ПодписьКассираКонтекстноеМеню" id="43"/>
 							<ExtendedTooltip name="ПодписьКассираРасширеннаяПодсказка" id="44"/>
@@ -150,8 +182,6 @@
 				</UsualGroup>
 				<InputField name="КонтактноеЛицоПодписант" id="39">
 					<DataPath>КонтекстПечати.КонтактноеЛицоПодписант</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ClearButton>true</ClearButton>
 					<ContextMenu name="КонтактноеЛицоПодписантКонтекстноеМеню" id="40"/>
 					<ExtendedTooltip name="КонтактноеЛицоПодписантРасширеннаяПодсказка" id="41"/>
@@ -159,11 +189,6 @@
 						<Event name="OnChange">КонтактноеЛицоПодписантПриИзменении</Event>
 					</Events>
 				</InputField>
-				<Button name="ФормаВосстановитьПодписиПоУмолчанию" id="52">
-					<Type>UsualButton</Type>
-					<CommandName>Form.Command.ВосстановитьПодписиПоУмолчанию</CommandName>
-					<ExtendedTooltip name="ФормаВосстановитьПодписиПоУмолчаниюРасширеннаяПодсказка" id="53"/>
-				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаУсловия" id="45">
@@ -184,21 +209,18 @@
 			<VerticalSpacing>Half</VerticalSpacing>
 			<Behavior>Collapsible</Behavior>
 			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>None</Representation>
 			<ShowLeftMargin>false</ShowLeftMargin>
-			<ShowTitle>true</ShowTitle>
 			<ExtendedTooltip name="ГруппаУсловияРасширеннаяПодсказка" id="46"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаУсловияГарантийногоТалона" id="76">
-					<Group>AlwaysHorizontal</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
+					<Group>HorizontalIfPossible</Group>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаУсловияГарантийногоТалонаРасширеннаяПодсказка" id="77"/>
 					<ChildItems>
 						<InputField name="УсловияГарантийногоТалона" id="47">
 							<DataPath>КонтекстПечати.УсловияГарантийногоТалона</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ClearButton>true</ClearButton>
 							<ContextMenu name="УсловияГарантийногоТалонаКонтекстноеМеню" id="48"/>
 							<ExtendedTooltip name="УсловияГарантийногоТалонаРасширеннаяПодсказка" id="49"/>
@@ -226,60 +248,33 @@
 						</v8:item>
 					</Title>
 					<Group>HorizontalIfPossible</Group>
-					<HorizontalSpacing>Half</HorizontalSpacing>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаТекстУсловийГарантийногоТалонаРасширеннаяПодсказка" id="79"/>
 					<ChildItems>
-						<InputField name="ТекстУсловийГарантийногоТалона" id="80">
+						<LabelField name="ТекстУсловийГарантийногоТалона" id="80">
 							<DataPath>КонтекстПечати.ТекстУсловийГарантийногоТалона</DataPath>
-							<Enabled>false</Enabled>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Текст условий талона</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Height>1</Height>
-							<MultiLine>true</MultiLine>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 							<ContextMenu name="ТекстУсловийГарантийногоТалонаКонтекстноеМеню" id="81"/>
 							<ExtendedTooltip name="ТекстУсловийГарантийногоТалонаРасширеннаяПодсказка" id="82"/>
 							<Events>
 								<Event name="OnChange">ТекстУсловийГарантийногоТалонаПриИзменении</Event>
 							</Events>
-						</InputField>
+						</LabelField>
 						<Button name="РедактироватьУсловияГарантийногоТалона" id="83">
 							<Type>UsualButton</Type>
-							<GroupVerticalAlign>Bottom</GroupVerticalAlign>
 							<CommandName>Form.Command.РедактироватьУсловияГарантийногоТалона</CommandName>
 							<ExtendedTooltip name="РедактироватьУсловияГарантийногоТалонаРасширеннаяПодсказка" id="84"/>
 						</Button>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
-		</UsualGroup>
-		<UsualGroup name="ГруппаКоманднаяПанельТакси" id="89">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель такси</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельТаксиРасширеннаяПодсказка" id="90"/>
 		</UsualGroup>
 	</ChildItems>
 	<Attributes>
@@ -305,7 +300,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -316,19 +311,18 @@
 			</ToolTip>
 			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ВосстановитьПодписиПоУмолчанию" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить подписи по умолчанию</v8:content>
+					<v8:content>Восстановить подписи по-умолчанию</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить подписи по умолчанию</v8:content>
+					<v8:content>Восстановить подписи по-умолчанию</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
@@ -348,7 +342,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить условия гарантийного талона</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьУсловияГарантийногоТалонаНажатие</Action>
@@ -363,7 +357,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить эту подпись для автоматической подстановки в новые документы. Подпись будет сохранена в качестве значения по-умолчанию</v8:content>
+					<v8:content>Сохранить подпись кассира</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьПодписьКассира</Action>
@@ -382,8 +376,8 @@
 				</v8:item>
 			</ToolTip>
 			<Picture>
-				<xr:Ref>StdPicture.Change</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:Ref>CommonPicture.РедактироватьМакет</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>РедактироватьУсловияГарантийногоТалона</Action>
 			<Representation>Picture</Representation>

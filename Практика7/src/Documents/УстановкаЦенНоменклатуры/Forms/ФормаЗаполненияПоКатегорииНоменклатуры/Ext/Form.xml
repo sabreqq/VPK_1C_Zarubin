@@ -10,18 +10,22 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Выбрать" id="34">
+			<Button name="ОК" id="34">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
+				<CommandName>Form.Command.ОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="35"/>
+				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="35"/>
+			</Button>
+			<Button name="ФормаОтмена" id="54">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="55"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -29,127 +33,91 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ДекорацияКартинка" id="59">
-			<Title>
+		<PictureDecoration name="ДекорацияКартинка" id="27">
+			<Width>4</Width>
+			<Height>2</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Декорация картинка</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<PictureSize>Proportionally</PictureSize>
+			<Picture>
+				<xr:Ref>CommonPicture.Информация32</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<ContextMenu name="ДекорацияКартинкаКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="29">
+				<Title formatted="false">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Выберите категории номенклатуры.
+Запасы из указанных категорий будут отобраны для установки новых цен. </v8:content>
+					</v8:item>
+				</Title>
+			</ExtendedTooltip>
+		</PictureDecoration>
+		<Table name="КатегорииНоменклатуры" id="38">
+			<Representation>List</Representation>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<Header>false</Header>
+			<HorizontalLinesBWA>false</HorizontalLinesBWA>
+			<VerticalLinesBWA>false</VerticalLinesBWA>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>КатегорииНоменклатуры</DataPath>
+			<RowPictureDataPath>КатегорииНоменклатуры.Picture</RowPictureDataPath>
+			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Декорация картинка</v8:content>
+					<v8:content>Категории номенклатуры</v8:content>
 				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AlwaysHorizontal</Group>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ДекорацияКартинкаРасширеннаяПодсказка" id="60"/>
+			</Title>
+			<ContextMenu name="КатегорииНоменклатурыКонтекстноеМеню" id="39"/>
+			<AutoCommandBar name="КатегорииНоменклатурыКоманднаяПанель" id="40"/>
+			<ExtendedTooltip name="КатегорииНоменклатурыРасширеннаяПодсказка" id="41"/>
+			<SearchStringAddition name="КатегорииНоменклатурыСтрокаПоиска" id="42">
+				<AdditionSource>
+					<Item>КатегорииНоменклатуры</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КатегорииНоменклатурыСтрокаПоискаКонтекстноеМеню" id="43"/>
+				<ExtendedTooltip name="КатегорииНоменклатурыСтрокаПоискаРасширеннаяПодсказка" id="44"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="КатегорииНоменклатурыСостояниеПросмотра" id="45">
+				<AdditionSource>
+					<Item>КатегорииНоменклатуры</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КатегорииНоменклатурыСостояниеПросмотраКонтекстноеМеню" id="46"/>
+				<ExtendedTooltip name="КатегорииНоменклатурыСостояниеПросмотраРасширеннаяПодсказка" id="47"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="КатегорииНоменклатурыУправлениеПоиском" id="48">
+				<AdditionSource>
+					<Item>КатегорииНоменклатуры</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="КатегорииНоменклатурыУправлениеПоискомКонтекстноеМеню" id="49"/>
+				<ExtendedTooltip name="КатегорииНоменклатурыУправлениеПоискомРасширеннаяПодсказка" id="50"/>
+			</SearchControlAddition>
 			<ChildItems>
-				<PictureDecoration name="ДекорацияИнфо" id="61">
-					<TextColor>pal:LightBlue</TextColor>
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Декорация инфо</v8:content>
-						</v8:item>
-					</Title>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="ДекорацияИнфоКонтекстноеМеню" id="62"/>
-					<ExtendedTooltip name="ДекорацияИнфоРасширеннаяПодсказка" id="63"/>
-				</PictureDecoration>
-				<UsualGroup name="ГруппаСодержание" id="64">
+				<InputField name="КатегорииНоменклатурыЗначение" id="51">
+					<DataPath>КатегорииНоменклатуры.Value</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа содержание</v8:content>
+							<v8:content>Значение</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа содержание</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаСодержаниеРасширеннаяПодсказка" id="65"/>
-					<ChildItems>
-						<LabelDecoration name="ДекорацияТекст" id="66">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<HorizontalStretch>true</HorizontalStretch>
-							<Title formatted="true">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Выберите категории номенклатуры.
-Запасы из указанных категорий будут отобраны для установки новых цен. </v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ДекорацияТекстКонтекстноеМеню" id="67"/>
-							<ExtendedTooltip name="ДекорацияТекстРасширеннаяПодсказка" id="68"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
-		<Table name="ТаблицаКатегорий" id="69">
-			<Representation>List</Representation>
-			<SelectionMode>SingleRow</SelectionMode>
-			<AutoInsertNewRow>true</AutoInsertNewRow>
-			<EnableStartDrag>true</EnableStartDrag>
-			<EnableDrag>true</EnableDrag>
-			<DataPath>ТаблицаКатегорий</DataPath>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
-			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<RowFilter xsi:nil="true"/>
-			<ContextMenu name="ТаблицаКатегорийКонтекстноеМеню" id="71"/>
-			<AutoCommandBar name="ТаблицаКатегорийКоманднаяПанель" id="70">
-				<ChildItems>
-					<Button name="ТаблицаКатегорийПодбор" id="87">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.Подбор</CommandName>
-						<ExtendedTooltip name="ТаблицаКатегорийПодборРасширеннаяПодсказка" id="88"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
-			<ExtendedTooltip name="ТаблицаКатегорийРасширеннаяПодсказка" id="72"/>
-			<SearchStringAddition name="ТаблицаКатегорийСтрокаПоиска" id="73">
-				<AdditionSource>
-					<Item>ТаблицаКатегорий</Item>
-					<Type>SearchStringRepresentation</Type>
-				</AdditionSource>
-				<ContextMenu name="ТаблицаКатегорийСтрокаПоискаКонтекстноеМеню" id="74"/>
-				<ExtendedTooltip name="ТаблицаКатегорийСтрокаПоискаРасширеннаяПодсказка" id="75"/>
-			</SearchStringAddition>
-			<ViewStatusAddition name="ТаблицаКатегорийСостояниеПросмотра" id="79">
-				<AdditionSource>
-					<Item>ТаблицаКатегорий</Item>
-					<Type>ViewStatusRepresentation</Type>
-				</AdditionSource>
-				<ContextMenu name="ТаблицаКатегорийСостояниеПросмотраКонтекстноеМеню" id="80"/>
-				<ExtendedTooltip name="ТаблицаКатегорийСостояниеПросмотраРасширеннаяПодсказка" id="81"/>
-			</ViewStatusAddition>
-			<SearchControlAddition name="ТаблицаКатегорийУправлениеПоиском" id="76">
-				<AdditionSource>
-					<Item>ТаблицаКатегорий</Item>
-					<Type>SearchControl</Type>
-				</AdditionSource>
-				<ContextMenu name="ТаблицаКатегорийУправлениеПоискомКонтекстноеМеню" id="77"/>
-				<ExtendedTooltip name="ТаблицаКатегорийУправлениеПоискомРасширеннаяПодсказка" id="78"/>
-			</SearchControlAddition>
-			<ChildItems>
-				<InputField name="ТаблицаКатегорийКатегория" id="83">
-					<DataPath>ТаблицаКатегорий.Категория</DataPath>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="ТаблицаКатегорийКатегорияКонтекстноеМеню" id="84"/>
-					<ExtendedTooltip name="ТаблицаКатегорийКатегорияРасширеннаяПодсказка" id="85"/>
+					<ContextMenu name="КатегорииНоменклатурыЗначениеКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="КатегорииНоменклатурыЗначениеРасширеннаяПодсказка" id="53"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -193,53 +161,42 @@
 				</v8:NumberQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="КатегорииНоменклатуры" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Категории номенклатуры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.КатегорииНоменклатуры</v8:Type>
+			</Settings>
+		</Attribute>
 		<Attribute name="ПоказыватьНедействительныеХарактеристики" id="2">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ТаблицаКатегорий" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Таблица категорий</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8:ValueTable</v8:Type>
-			</Type>
-			<Columns>
-				<Column name="Категория" id="6">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Категория</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>cfg:CatalogRef.КатегорииНоменклатуры</v8:Type>
-					</Type>
-				</Column>
-			</Columns>
-		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Выбрать" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>Выбрать</Action>
+			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПредварительныйПросмотр" id="2">
 			<Title>
@@ -256,15 +213,6 @@
 			</ToolTip>
 			<Action>ПредварительныйПросмотр</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="Подбор" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Подбор</v8:content>
-				</v8:item>
-			</Title>
-			<Action>Подбор</Action>
 		</Command>
 	</Commands>
 </Form>

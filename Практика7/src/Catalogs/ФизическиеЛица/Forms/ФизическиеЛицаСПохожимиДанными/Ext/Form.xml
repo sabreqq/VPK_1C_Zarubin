@@ -6,12 +6,12 @@
 			<v8:content>Найдены люди с похожими данными</v8:content>
 		</v8:item>
 	</Title>
+	<Width>65</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<ChildItemsWidth>Equal</ChildItemsWidth>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
 		<ExcludedCommand>Cancel</ExcludedCommand>
@@ -26,7 +26,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>false</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -35,15 +34,19 @@
 			<Button name="ДаЭтоТотКтоМнеНужен" id="13">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 				<CommandName>Form.Command.ДаЭтоТотКтоМнеНужен</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ДаЭтоТотКтоМнеНуженРасширеннаяПодсказка" id="74"/>
+				<ExtendedTooltip name="ДаЭтоТотКтоМнеНуженExtendedTooltip" id="74"/>
 			</Button>
 			<Button name="НетЭтоДругойЧеловек" id="12">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.НетЭтоДругойЧеловек</CommandName>
-				<ExtendedTooltip name="НетЭтоДругойЧеловекРасширеннаяПодсказка" id="75"/>
+				<ExtendedTooltip name="НетЭтоДругойЧеловекExtendedTooltip" id="75"/>
+			</Button>
+			<Button name="Отменить" id="53">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Отмена</CommandName>
+				<ExtendedTooltip name="ОтменитьExtendedTooltip" id="76"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -51,6 +54,16 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelField name="ТекстИнформационнойНадписи" id="56">
+			<DataPath>ТекстИнформационнойНадписи</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>4</Height>
+			<VerticalStretch>false</VerticalStretch>
+			<TextColor>style:ПоясняющийТекст</TextColor>
+			<ContextMenu name="ТекстИнформационнойНадписиКонтекстноеМеню" id="57"/>
+			<ExtendedTooltip name="ТекстИнформационнойНадписиExtendedTooltip" id="77"/>
+		</LabelField>
 		<Pages name="ГруппаСтраницы" id="23">
 			<Title>
 				<v8:item>
@@ -59,7 +72,7 @@
 				</v8:item>
 			</Title>
 			<PagesRepresentation>None</PagesRepresentation>
-			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="78"/>
+			<ExtendedTooltip name="ГруппаСтраницыExtendedTooltip" id="78"/>
 			<ChildItems>
 				<Page name="СтраницаОдногоЧеловека" id="24">
 					<ReadOnly>true</ReadOnly>
@@ -71,54 +84,39 @@
 					</Title>
 					<Group>Vertical</Group>
 					<ShowTitle>false</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаОдногоЧеловекаРасширеннаяПодсказка" id="79"/>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаОдногоЧеловекаExtendedTooltip" id="79"/>
 					<ChildItems>
-						<InputField name="ФИОПолные" id="26">
+						<LabelField name="ФИОПолные" id="26">
 							<DataPath>ФИО</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<SkipOnInput>true</SkipOnInput>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>ФИО</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<TitleLocation>None</TitleLocation>
+							<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
 							<ContextMenu name="ФИОПолныеКонтекстноеМеню" id="27"/>
-							<ExtendedTooltip name="ФИОПолныеРасширеннаяПодсказка" id="80"/>
-						</InputField>
-						<InputField name="ДатаРождения" id="34">
+							<ExtendedTooltip name="ФИОПолныеExtendedTooltip" id="80"/>
+						</LabelField>
+						<LabelField name="ДатаРождения" id="34">
 							<DataPath>ДатаРождения</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<SkipOnInput>true</SkipOnInput>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 							<Format>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>ДЛФ=DD</v8:content>
 								</v8:item>
 							</Format>
+							<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
 							<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="35"/>
-							<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="81"/>
-						</InputField>
-						<InputField name="ИНН" id="36">
+							<ExtendedTooltip name="ДатаРожденияExtendedTooltip" id="81"/>
+						</LabelField>
+						<LabelField name="ИНН" id="36">
 							<DataPath>ИНН</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<SkipOnInput>true</SkipOnInput>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
 							<ContextMenu name="ИННКонтекстноеМеню" id="37"/>
-							<ExtendedTooltip name="ИННРасширеннаяПодсказка" id="84"/>
-						</InputField>
-						<InputField name="СтраховойНомерПФР" id="38">
+							<ExtendedTooltip name="ИННExtendedTooltip" id="84"/>
+						</LabelField>
+						<LabelField name="СтраховойНомерПФР" id="38">
 							<DataPath>СтраховойНомерПФР</DataPath>
-							<ReadOnly>true</ReadOnly>
 							<SkipOnInput>true</SkipOnInput>
 							<ToolTip>
 								<v8:item>
@@ -126,24 +124,10 @@
 									<v8:content>Страховой номер ПФР</v8:content>
 								</v8:item>
 							</ToolTip>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
 							<ContextMenu name="СтраховойНомерПФРКонтекстноеМеню" id="39"/>
-							<ExtendedTooltip name="СтраховойНомерПФРРасширеннаяПодсказка" id="85"/>
-						</InputField>
-						<InputField name="ДокументПредставление" id="54">
-							<DataPath>ДокументПредставление</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<SkipOnInput>true</SkipOnInput>
-							<TitleLocation>Top</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-							<ContextMenu name="ДокументПредставлениеКонтекстноеМеню" id="55"/>
-							<ExtendedTooltip name="ДокументПредставлениеРасширеннаяПодсказка" id="87"/>
-						</InputField>
+							<ExtendedTooltip name="СтраховойНомерПФРExtendedTooltip" id="85"/>
+						</LabelField>
 						<LabelDecoration name="ГиперСсылкаОткрытьЛичныеДанные" id="47">
 							<Title formatted="false">
 								<v8:item>
@@ -153,11 +137,18 @@
 							</Title>
 							<Hyperlink>true</Hyperlink>
 							<ContextMenu name="ГиперСсылкаОткрытьЛичныеДанныеКонтекстноеМеню" id="48"/>
-							<ExtendedTooltip name="ГиперСсылкаОткрытьЛичныеДанныеРасширеннаяПодсказка" id="86"/>
+							<ExtendedTooltip name="ГиперСсылкаОткрытьЛичныеДанныеExtendedTooltip" id="86"/>
 							<Events>
 								<Event name="Click">ГиперСсылкаОткрытьЛичныеДанныеНажатие</Event>
 							</Events>
 						</LabelDecoration>
+						<LabelField name="ДокументПредставление" id="54">
+							<DataPath>ДокументПредставление</DataPath>
+							<TitleLocation>Top</TitleLocation>
+							<Font ref="sys:DefaultGUIFont" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ContextMenu name="ДокументПредставлениеКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="ДокументПредставлениеExtendedTooltip" id="87"/>
+						</LabelField>
 					</ChildItems>
 				</Page>
 				<Page name="СтраницаНесколькихЧеловек" id="25">
@@ -169,25 +160,26 @@
 					</Title>
 					<Group>Vertical</Group>
 					<ShowTitle>false</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаНесколькихЧеловекРасширеннаяПодсказка" id="88"/>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="СтраницаНесколькихЧеловекExtendedTooltip" id="88"/>
 					<ChildItems>
 						<Table name="ДанныеФизическихЛиц" id="1">
 							<Representation>List</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<Height>6</Height>
 							<HeightInTableRows>2</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Row</RowSelectionMode>
-							<UseAlternationRowColorBWA>true</UseAlternationRowColorBWA>
+							<HorizontalLinesBWA>false</HorizontalLinesBWA>
+							<VerticalLinesBWA>false</VerticalLinesBWA>
+							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<FileDragMode>AsFile</FileDragMode>
 							<DataPath>ДанныеФизическихЛиц</DataPath>
-							<CommandSet>
-								<ExcludedCommand>Change</ExcludedCommand>
-								<ExcludedCommand>EndEdit</ExcludedCommand>
-							</CommandSet>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="ДанныеФизическихЛицКонтекстноеМеню" id="2">
 								<Autofill>false</Autofill>
@@ -200,27 +192,12 @@
 									<Button name="ДанныеФизическихЛицКонтекстноеМенюОткрытьДанныеФизическогоЛица" id="72">
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.Command.ОткрытьДанныеФизическогоЛица</CommandName>
-										<ExtendedTooltip name="ДанныеФизическихЛицКонтекстноеМенюОткрытьДанныеФизическогоЛицаРасширеннаяПодсказка" id="90"/>
+										<ExtendedTooltip name="ДанныеФизическихЛицКонтекстноеМенюОткрытьДанныеФизическогоЛицаExtendedTooltip" id="90"/>
 									</Button>
 								</ChildItems>
 							</ContextMenu>
-							<AutoCommandBar name="ДанныеФизическихЛицКоманднаяПанель" id="3">
-								<ChildItems>
-									<Button name="ДанныеФизическихЛицОткрытьДанныеФизическогоЛица" id="154">
-										<Type>CommandBarButton</Type>
-										<Representation>PictureAndText</Representation>
-										<CommandName>Form.Command.ОткрытьДанныеФизическогоЛица</CommandName>
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Открыть личные данные</v8:content>
-											</v8:item>
-										</Title>
-										<ExtendedTooltip name="ДанныеФизическихЛицОткрытьДанныеФизическогоЛицаРасширеннаяПодсказка" id="155"/>
-									</Button>
-								</ChildItems>
-							</AutoCommandBar>
-							<ExtendedTooltip name="ДанныеФизическихЛицРасширеннаяПодсказка" id="91"/>
+							<AutoCommandBar name="ДанныеФизическихЛицКоманднаяПанель" id="3"/>
+							<ExtendedTooltip name="ДанныеФизическихЛицExtendedTooltip" id="91"/>
 							<SearchStringAddition name="ДанныеФизическихЛицСтрокаПоиска" id="101">
 								<AdditionSource>
 									<Item>ДанныеФизическихЛиц</Item>
@@ -251,16 +228,10 @@
 							<ChildItems>
 								<CheckBoxField name="ДанныеФизическихЛицПометка" id="51">
 									<DataPath>ДанныеФизическихЛиц.Пометка</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Выбран</v8:content>
-										</v8:item>
-									</Title>
+									<TitleLocation>None</TitleLocation>
 									<EditMode>Directly</EditMode>
-									<CheckBoxType>CheckBox</CheckBoxType>
 									<ContextMenu name="ДанныеФизическихЛицПометкаКонтекстноеМеню" id="52"/>
-									<ExtendedTooltip name="ДанныеФизическихЛицПометкаРасширеннаяПодсказка" id="92"/>
+									<ExtendedTooltip name="ДанныеФизическихЛицПометкаExtendedTooltip" id="92"/>
 									<Events>
 										<Event name="OnChange">ДанныеФизическихЛицПометкаПриИзменении</Event>
 									</Events>
@@ -272,24 +243,7 @@
 											<v8:content>Данные физического лица</v8:content>
 										</v8:item>
 									</Title>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаДанныеФизическогоЛицаРасширеннаяПодсказка" id="93"/>
-								</ColumnGroup>
-								<ColumnGroup name="ДанныеФизическихЛицГруппаФИОДокумент" id="149">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Данные физических лиц группа ФИОДокумент</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Данные физических лиц группа ФИОДокумент</v8:content>
-										</v8:item>
-									</ToolTip>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ДанныеФизическихЛицГруппаФИОДокументРасширеннаяПодсказка" id="150"/>
+									<ExtendedTooltip name="ГруппаДанныеФизическогоЛицаExtendedTooltip" id="93"/>
 									<ChildItems>
 										<ColumnGroup name="ГруппаФИОДатаРождения" id="18">
 											<Title>
@@ -299,8 +253,7 @@
 												</v8:item>
 											</Title>
 											<Group>Horizontal</Group>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаФИОДатаРожденияРасширеннаяПодсказка" id="94"/>
+											<ExtendedTooltip name="ГруппаФИОДатаРожденияExtendedTooltip" id="94"/>
 											<ChildItems>
 												<InputField name="ДанныеФизическихЛицФИОПолные" id="60">
 													<DataPath>ДанныеФизическихЛиц.ФИО</DataPath>
@@ -308,16 +261,43 @@
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
 													<ContextMenu name="ДанныеФизическихЛицФИОПолныеКонтекстноеМеню" id="61"/>
-													<ExtendedTooltip name="ДанныеФизическихЛицФИОПолныеРасширеннаяПодсказка" id="95"/>
+													<ExtendedTooltip name="ДанныеФизическихЛицФИОПолныеExtendedTooltip" id="95"/>
 												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<ColumnGroup name="ГруппаИННСНИЛС" id="65">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ИННСНИЛС</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<ExtendedTooltip name="ГруппаИННСНИЛСExtendedTooltip" id="96"/>
+											<ChildItems>
 												<InputField name="ДанныеФизическихЛицДатаРождения" id="62">
 													<DataPath>ДанныеФизическихЛиц.ДатаРождения</DataPath>
 													<ReadOnly>true</ReadOnly>
 													<EditMode>EnterOnInput</EditMode>
 													<AutoEditMode>true</AutoEditMode>
-													<Width>10</Width>
 													<ContextMenu name="ДанныеФизическихЛицДатаРожденияКонтекстноеМеню" id="63"/>
-													<ExtendedTooltip name="ДанныеФизическихЛицДатаРожденияРасширеннаяПодсказка" id="97"/>
+													<ExtendedTooltip name="ДанныеФизическихЛицДатаРожденияExtendedTooltip" id="97"/>
+												</InputField>
+												<InputField name="ДанныеФизическихЛицИНН" id="66">
+													<DataPath>ДанныеФизическихЛиц.ИНН</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДанныеФизическихЛицИННКонтекстноеМеню" id="67"/>
+													<ExtendedTooltip name="ДанныеФизическихЛицИННExtendedTooltip" id="98"/>
+												</InputField>
+												<InputField name="ДанныеФизическихЛицСНИЛС" id="68">
+													<DataPath>ДанныеФизическихЛиц.СтраховойНомерПФР</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ДанныеФизическихЛицСНИЛСКонтекстноеМеню" id="69"/>
+													<ExtendedTooltip name="ДанныеФизическихЛицСНИЛСExtendedTooltip" id="99"/>
 												</InputField>
 											</ChildItems>
 										</ColumnGroup>
@@ -327,36 +307,7 @@
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="ДанныеФизическихЛицДокументПредставлениеКонтекстноеМеню" id="71"/>
-											<ExtendedTooltip name="ДанныеФизическихЛицДокументПредставлениеРасширеннаяПодсказка" id="100"/>
-										</InputField>
-									</ChildItems>
-								</ColumnGroup>
-								<ColumnGroup name="ГруппаИННСНИЛС" id="65">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>ИННСНИЛС</v8:content>
-										</v8:item>
-									</Title>
-									<Width>14</Width>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаИННСНИЛСРасширеннаяПодсказка" id="96"/>
-									<ChildItems>
-										<InputField name="ДанныеФизическихЛицИНН" id="66">
-											<DataPath>ДанныеФизическихЛиц.ИНН</DataPath>
-											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ContextMenu name="ДанныеФизическихЛицИННКонтекстноеМеню" id="67"/>
-											<ExtendedTooltip name="ДанныеФизическихЛицИННРасширеннаяПодсказка" id="98"/>
-										</InputField>
-										<InputField name="ДанныеФизическихЛицСНИЛС" id="68">
-											<DataPath>ДанныеФизическихЛиц.СтраховойНомерПФР</DataPath>
-											<ReadOnly>true</ReadOnly>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ContextMenu name="ДанныеФизическихЛицСНИЛСКонтекстноеМеню" id="69"/>
-											<ExtendedTooltip name="ДанныеФизическихЛицСНИЛСРасширеннаяПодсказка" id="99"/>
+											<ExtendedTooltip name="ДанныеФизическихЛицДокументПредставлениеExtendedTooltip" id="100"/>
 										</InputField>
 									</ChildItems>
 								</ColumnGroup>
@@ -366,22 +317,6 @@
 				</Page>
 			</ChildItems>
 		</Pages>
-		<CommandBar name="ГруппаКоманднаяПанель" id="124">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа командная панель</v8:content>
-				</v8:item>
-			</ToolTip>
-			<CommandSource>Form</CommandSource>
-			<ExtendedTooltip name="ГруппаКоманднаяПанельРасширеннаяПодсказка" id="125"/>
-		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ДанныеФизическихЛиц" id="1">
@@ -492,6 +427,21 @@
 				</Column>
 			</Columns>
 		</Attribute>
+		<Attribute name="ТекстИнформационнойНадписи" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текст информационной надписи</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 		<Attribute name="ФИО" id="3">
 			<Title>
 				<v8:item>
@@ -587,18 +537,16 @@
 			</Title>
 			<Action>ДаЭтоТотКтоМнеНужен</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="НетЭтоДругойЧеловек" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Нет, это другой человек</v8:content>
+					<v8:content>Нет, это - другой человек</v8:content>
 				</v8:item>
 			</Title>
 			<Action>НетЭтоДругойЧеловек</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ОткрытьДанныеФизическогоЛица" id="3">
 			<Title>
@@ -612,9 +560,7 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ОткрытьДанныеФизическогоЛица</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ДанныеФизическихЛиц</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ВыбратьФизическоеЛицоКонтекстноеМеню" id="4">
 			<Title>
@@ -624,8 +570,7 @@
 				</v8:item>
 			</Title>
 			<Action>ВыбратьФизическоеЛицоКонтекстноеМеню</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ДанныеФизическихЛиц</AssociatedTableElementId>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="Отмена" id="5">
 			<Title>

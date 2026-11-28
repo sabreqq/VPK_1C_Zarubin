@@ -17,32 +17,11 @@
 			<xr:Value xsi:type="xs:string">КоманднаяПанель</xr:Value>
 		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаСформировать" id="27">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Сформировать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаСформироватьРасширеннаяПодсказка" id="28"/>
-			</Button>
-			<Button name="ИзменитьФорму" id="161">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="162"/>
-			</Button>
-			<Button name="Справка" id="163">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Help</CommandName>
-				<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="164"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
-		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="Шапка" id="1" DisplayImportance="High">
@@ -53,29 +32,26 @@
 				</v8:item>
 			</Title>
 			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
+			<BackColor>style:ToolTipBackColor</BackColor>
 			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
-				<UsualGroup name="ШапкаЛево" id="141">
+				<UsualGroup name="ШапкаОтбор" id="32">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка лево</v8:content>
+							<v8:content>Шапка отбор</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка лево</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Vertical</Group>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ШапкаЛевоРасширеннаяПодсказка" id="142"/>
+					<ExtendedTooltip name="ШапкаОтборРасширеннаяПодсказка" id="33"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаПериод" id="74">
 							<Title>
@@ -84,191 +60,257 @@
 									<v8:content>Период</v8:content>
 								</v8:item>
 							</Title>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>Half</HorizontalSpacing>
-							<VerticalAlign>Center</VerticalAlign>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="75"/>
 							<ChildItems>
-								<InputField name="ОтборПериодДатаНачала" id="85">
-									<DataPath>ОтборПериодЗначение.StartDate</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<HorizontalStretch>false</HorizontalStretch>
-									<ChoiceButton>true</ChoiceButton>
-									<ClearButton>false</ClearButton>
-									<SpinButton>false</SpinButton>
-									<OpenButton>false</OpenButton>
-									<ContextMenu name="ОтборПериодДатаНачалаКонтекстноеМеню" id="86"/>
-									<ExtendedTooltip name="ОтборПериодДатаНачалаРасширеннаяПодсказка" id="87"/>
+								<InputField name="ОтборПериодВид" id="97">
+									<DataPath>ОтборПериодВид</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>11</MaxWidth>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.День</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Неделя</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Декада</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Месяц</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Квартал</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Полугодие</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.Год</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xr:DesignTimeRef">Enum.ДоступныеПериодыОтчета.EnumValue.ПроизвольныйПериод</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="ОтборПериодВидКонтекстноеМеню" id="98"/>
+									<ExtendedTooltip name="ОтборПериодВидРасширеннаяПодсказка" id="99"/>
 									<Events>
-										<Event name="OnChange">ОтборПериодДатаНачалаПриИзменении</Event>
+										<Event name="OnChange">ОтборПериодВидПриИзменении</Event>
 									</Events>
 								</InputField>
-								<LabelDecoration name="ДекорацияДефис" id="91">
-									<Title formatted="false">
+								<Pages name="СтраницыПериода" id="76">
+									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>–</v8:content>
+											<v8:content>Страницы периода</v8:content>
 										</v8:item>
 									</Title>
-									<ContextMenu name="ДекорацияДефисКонтекстноеМеню" id="92"/>
-									<ExtendedTooltip name="ДекорацияДефисРасширеннаяПодсказка" id="93"/>
-								</LabelDecoration>
-								<InputField name="ОтборПериодДатаОкончания" id="88">
-									<DataPath>ОтборПериодЗначение.EndDate</DataPath>
-									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<HorizontalStretch>false</HorizontalStretch>
-									<ChoiceButton>true</ChoiceButton>
-									<ClearButton>false</ClearButton>
-									<SpinButton>false</SpinButton>
-									<OpenButton>false</OpenButton>
-									<ContextMenu name="ОтборПериодДатаОкончанияКонтекстноеМеню" id="89"/>
-									<ExtendedTooltip name="ОтборПериодДатаОкончанияРасширеннаяПодсказка" id="90"/>
-									<Events>
-										<Event name="OnChange">ОтборПериодДатаОкончанияПриИзменении</Event>
-									</Events>
-								</InputField>
-								<Button name="ИзменитьПериод" id="146">
-									<Type>UsualButton</Type>
-									<Width>3</Width>
-									<CommandName>Form.Command.ИзменитьПериод</CommandName>
-									<ButtonImportance>Supplementary</ButtonImportance>
-									<ExtendedTooltip name="ИзменитьПериодРасширеннаяПодсказка" id="147"/>
-								</Button>
+									<Width>24</Width>
+									<PagesRepresentation>None</PagesRepresentation>
+									<ExtendedTooltip name="СтраницыПериодаРасширеннаяПодсказка" id="77"/>
+									<ChildItems>
+										<Page name="СтраницаСтандартныйПериод" id="78">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Страница стандартный период</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="СтраницаСтандартныйПериодРасширеннаяПодсказка" id="79"/>
+											<ChildItems>
+												<InputField name="ОтборПериодПредставление" id="94">
+													<DataPath>ОтборПериодПредставление</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>25</MaxWidth>
+													<ChoiceButton>true</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>false</OpenButton>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="ОтборПериодПредставлениеКонтекстноеМеню" id="95"/>
+													<ExtendedTooltip name="ОтборПериодПредставлениеРасширеннаяПодсказка" id="96"/>
+													<Events>
+														<Event name="StartChoice">ОтборПериодПредставлениеНачалоВыбора</Event>
+														<Event name="Clearing">ОтборПериодПредставлениеОчистка</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</Page>
+										<Page name="СтраницаПроизвольныйПериод" id="80">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Страница произвольный период</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<ScrollOnCompress>false</ScrollOnCompress>
+											<ExtendedTooltip name="СтраницаПроизвольныйПериодРасширеннаяПодсказка" id="81"/>
+											<ChildItems>
+												<InputField name="ОтборПериодДатаНачала" id="85">
+													<DataPath>ОтборПериодЗначение.StartDate</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ChoiceButton>true</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>false</OpenButton>
+													<ContextMenu name="ОтборПериодДатаНачалаКонтекстноеМеню" id="86"/>
+													<ExtendedTooltip name="ОтборПериодДатаНачалаРасширеннаяПодсказка" id="87"/>
+													<Events>
+														<Event name="OnChange">ОтборПериодДатаНачалаПриИзменении</Event>
+													</Events>
+												</InputField>
+												<LabelDecoration name="ДекорацияДефис" id="91">
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>–</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="ДекорацияДефисКонтекстноеМеню" id="92"/>
+													<ExtendedTooltip name="ДекорацияДефисРасширеннаяПодсказка" id="93"/>
+												</LabelDecoration>
+												<InputField name="ОтборПериодДатаОкончания" id="88">
+													<DataPath>ОтборПериодЗначение.EndDate</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<ChoiceButton>true</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>false</OpenButton>
+													<ContextMenu name="ОтборПериодДатаОкончанияКонтекстноеМеню" id="89"/>
+													<ExtendedTooltip name="ОтборПериодДатаОкончанияРасширеннаяПодсказка" id="90"/>
+													<Events>
+														<Event name="OnChange">ОтборПериодДатаОкончанияПриИзменении</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</Page>
+									</ChildItems>
+								</Pages>
 							</ChildItems>
 						</UsualGroup>
-						<RadioButtonField name="ГруппаПоказателей" id="100">
-							<DataPath>ГруппаПоказателей</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Показатель</v8:content>
-								</v8:item>
-							</Title>
-							<TitleLocation>Left</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<RadioButtonType>Tumbler</RadioButtonType>
-							<ChoiceList>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xs:string">Выручка</Value>
-									</xr:Value>
-								</xr:Item>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xs:string">Заказы</Value>
-									</xr:Value>
-								</xr:Item>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xs:string">Задолженность</Value>
-									</xr:Value>
-								</xr:Item>
-								<xr:Item>
-									<xr:Presentation/>
-									<xr:CheckState>0</xr:CheckState>
-									<xr:Value xsi:type="FormChoiceListDesTimeValue">
-										<Presentation/>
-										<Value xsi:type="xs:string">События</Value>
-									</xr:Value>
-								</xr:Item>
-							</ChoiceList>
-							<ContextMenu name="ГруппаПоказателейКонтекстноеМеню" id="101"/>
-							<ExtendedTooltip name="ГруппаПоказателейРасширеннаяПодсказка" id="102"/>
+						<InputField name="ОтборМенеджеры" id="127">
+							<DataPath>ОтборМенеджеры</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборМенеджерыКонтекстноеМеню" id="128"/>
+							<ExtendedTooltip name="ОтборМенеджерыРасширеннаяПодсказка" id="129"/>
 							<Events>
-								<Event name="OnChange">ГруппаПоказателейПриИзменении</Event>
+								<Event name="StartChoice">ОтборМенеджерыНачалоВыбора</Event>
+								<Event name="Clearing">ОтборМенеджерыОчистка</Event>
 							</Events>
-						</RadioButtonField>
+						</InputField>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ШапкаПраво" id="143">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка право</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка право</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Width>46</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<Group>Vertical</Group>
-					<Representation>None</Representation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ШапкаПравоРасширеннаяПодсказка" id="144"/>
-					<ChildItems>
-						<UsualGroup name="ШапкаОтбор" id="32">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Шапка отбор</v8:content>
-								</v8:item>
-							</Title>
-							<Group>HorizontalIfPossible</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ChildItemsWidth>Equal</ChildItemsWidth>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ШапкаОтборРасширеннаяПодсказка" id="33"/>
-							<ChildItems>
-								<InputField name="ОтборМенеджеры" id="127">
-									<DataPath>ОтборМенеджеры</DataPath>
-									<TitleLocation>Left</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ОтборМенеджерыКонтекстноеМеню" id="128"/>
-									<ExtendedTooltip name="ОтборМенеджерыРасширеннаяПодсказка" id="129"/>
-									<Events>
-										<Event name="StartChoice">ОтборМенеджерыНачалоВыбора</Event>
-										<Event name="Clearing">ОтборМенеджерыОчистка</Event>
-									</Events>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
+				<RadioButtonField name="ГруппаПоказателей" id="100">
+					<DataPath>ГруппаПоказателей</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Tumbler</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Выручка</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Заказы</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">Задолженность</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:string">События</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ГруппаПоказателейКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="ГруппаПоказателейРасширеннаяПодсказка" id="102"/>
+					<Events>
+						<Event name="OnChange">ГруппаПоказателейПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
 			</ChildItems>
 		</UsualGroup>
 		<CommandBar name="КоманднаяПанель" id="25">
-			<Visible>false</Visible>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Командная панель</v8:content>
 				</v8:item>
 			</Title>
-			<AppearanceMode>CommandBar</AppearanceMode>
+			<CommandSource>Form</CommandSource>
 			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="26"/>
 			<ChildItems>
-				<Button name="ИзменитьФорму1" id="178">
+				<Button name="ФормаСформировать" id="27">
 					<Type>CommandBarButton</Type>
-					<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-					<ExtendedTooltip name="ИзменитьФорму1РасширеннаяПодсказка" id="179"/>
-				</Button>
-				<Button name="Справка1" id="180">
-					<Type>CommandBarButton</Type>
-					<CommandName>Form.StandardCommand.Help</CommandName>
-					<ExtendedTooltip name="Справка1РасширеннаяПодсказка" id="181"/>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Сформировать</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаСформироватьРасширеннаяПодсказка" id="28"/>
 				</Button>
 			</ChildItems>
 		</CommandBar>
@@ -288,9 +330,8 @@
 				<ChartField name="ОсновнаяДиаграмма" id="103">
 					<DataPath>ОсновнаяДиаграмма</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Height>13</Height>
+					<Width>45</Width>
+					<Height>15</Height>
 					<ContextMenu name="ОсновнаяДиаграммаКонтекстноеМеню" id="104"/>
 					<ExtendedTooltip name="ОсновнаяДиаграммаРасширеннаяПодсказка" id="105"/>
 					<Events>
@@ -300,11 +341,9 @@
 				<Table name="ЛегендаДиаграммы" id="108">
 					<Representation>List</Representation>
 					<ReadOnly>true</ReadOnly>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
-					<RowActionsShowType>DontShow</RowActionsShowType>
 					<FileDragMode>AsFile</FileDragMode>
 					<DataPath>ЛегендаДиаграммы</DataPath>
 					<Title>
@@ -323,11 +362,20 @@
 						<ExcludedCommand>Find</ExcludedCommand>
 						<ExcludedCommand>MoveDown</ExcludedCommand>
 						<ExcludedCommand>MoveUp</ExcludedCommand>
+						<ExcludedCommand>SelectAll</ExcludedCommand>
 						<ExcludedCommand>SortListAsc</ExcludedCommand>
 						<ExcludedCommand>SortListDesc</ExcludedCommand>
 					</CommandSet>
 					<RowFilter xsi:nil="true"/>
-					<ContextMenu name="ЛегендаДиаграммыКонтекстноеМеню" id="109"/>
+					<ContextMenu name="ЛегендаДиаграммыКонтекстноеМеню" id="109">
+						<ChildItems>
+							<Button name="ЛегендаДиаграммыКонтекстноеМенюВывестиСписок" id="130">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.ЛегендаДиаграммы.StandardCommand.OutputList</CommandName>
+								<ExtendedTooltip name="ЛегендаДиаграммыКонтекстноеМенюВывестиСписокРасширеннаяПодсказка" id="131"/>
+							</Button>
+						</ChildItems>
+					</ContextMenu>
 					<AutoCommandBar name="ЛегендаДиаграммыКоманднаяПанель" id="110">
 						<Autofill>false</Autofill>
 					</AutoCommandBar>
@@ -389,6 +437,32 @@
 				<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
 			</Settings>
 		</Attribute>
+		<Attribute name="ОтборПериодПредставление" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор период представление</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборПериодВид" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ДоступныеПериодыОтчета</v8:Type>
+			</Type>
+		</Attribute>
 		<Attribute name="ГруппаПоказателей" id="1">
 			<Title>
 				<v8:item>
@@ -439,7 +513,7 @@
 				<d4p1:realPointCount>0</d4p1:realPointCount>
 				<d4p1:curSeries>-1</d4p1:curSeries>
 				<d4p1:curPoint>0</d4p1:curPoint>
-				<d4p1:chartType>Column</d4p1:chartType>
+				<d4p1:chartType>Column3D</d4p1:chartType>
 				<d4p1:circleLabelType>Value</d4p1:circleLabelType>
 				<d4p1:labelsDelimiter>, </d4p1:labelsDelimiter>
 				<d4p1:labelsLocation>Center</d4p1:labelsLocation>
@@ -462,7 +536,7 @@
 				<d4p1:chart3Dcrd>SouthWest</d4p1:chart3Dcrd>
 				<d4p1:title/>
 				<d4p1:isShowTitle>false</d4p1:isShowTitle>
-				<d4p1:isShowLegend>true</d4p1:isShowLegend>
+				<d4p1:isShowLegend>false</d4p1:isShowLegend>
 				<d4p1:ttlBorder width="0">
 					<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
 				</d4p1:ttlBorder>
@@ -487,7 +561,7 @@
 				<d4p1:legTxtColor>style:FormTextColor</d4p1:legTxtColor>
 				<d4p1:chTxtColor>style:FormTextColor</d4p1:chTxtColor>
 				<d4p1:ttlFont ref="style:TextFont" kind="StyleItem"/>
-				<d4p1:legFont kind="AutoFont"/>
+				<d4p1:legFont ref="style:TextFont" kind="StyleItem"/>
 				<d4p1:chFont ref="style:TextFont" kind="StyleItem"/>
 				<d4p1:isShowScale>true</d4p1:isShowScale>
 				<d4p1:isShowScaleVL>true</d4p1:isShowScaleVL>
@@ -522,7 +596,7 @@
 				<d4p1:dtKeys>true</d4p1:dtKeys>
 				<d4p1:paletteKind>Auto</d4p1:paletteKind>
 				<d4p1:animation>Auto</d4p1:animation>
-				<d4p1:rebuildTime>7214133</d4p1:rebuildTime>
+				<d4p1:rebuildTime>0</d4p1:rebuildTime>
 				<d4p1:isTransposed>false</d4p1:isTransposed>
 				<d4p1:autoTransposition>false</d4p1:autoTransposition>
 				<d4p1:legendScrollEnable>false</d4p1:legendScrollEnable>
@@ -541,7 +615,7 @@
 				<d4p1:userMaxValue>0</d4p1:userMaxValue>
 				<d4p1:autoMinValue>true</d4p1:autoMinValue>
 				<d4p1:userMinValue>0</d4p1:userMinValue>
-				<d4p1:elementsIsInit>false</d4p1:elementsIsInit>
+				<d4p1:elementsIsInit>true</d4p1:elementsIsInit>
 				<d4p1:titleIsInit>true</d4p1:titleIsInit>
 				<d4p1:legendIsInit>true</d4p1:legendIsInit>
 				<d4p1:chartIsInit>true</d4p1:chartIsInit>
@@ -549,12 +623,12 @@
 					<d4p1:left>0</d4p1:left>
 					<d4p1:right>0</d4p1:right>
 					<d4p1:top>0</d4p1:top>
-					<d4p1:bottom>0.144373673036093418259023355</d4p1:bottom>
+					<d4p1:bottom>0</d4p1:bottom>
 				</d4p1:elementsChart>
 				<d4p1:elementsLegend>
-					<d4p1:left>0.12615955473098330241187384</d4p1:left>
-					<d4p1:right>0.165120593692022263450834879</d4p1:right>
-					<d4p1:top>0.861995753715498938428874735</d4p1:top>
+					<d4p1:left>0.8328025477707</d4p1:left>
+					<d4p1:right>0</d4p1:right>
+					<d4p1:top>0.0405982905982906</d4p1:top>
 					<d4p1:bottom>0</d4p1:bottom>
 				</d4p1:elementsLegend>
 				<d4p1:elementsTitle>
@@ -593,7 +667,7 @@
 					</d4p1:titleArea>
 					<d4p1:gridLinesShowMode>Show</d4p1:gridLinesShowMode>
 				</d4p1:valuesScale>
-				<d4p1:legendPlacement>UseCoordinates</d4p1:legendPlacement>
+				<d4p1:legendPlacement>None</d4p1:legendPlacement>
 				<d4p1:plotAreaPlacement>UseCoordinates</d4p1:plotAreaPlacement>
 				<d4p1:titleAreaPlacement>None</d4p1:titleAreaPlacement>
 			</Settings>
@@ -635,33 +709,8 @@
 					<v8:content>Сформировать</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>Сформировать</Action>
-			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ИзменитьПериод" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить период</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить период</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.InputFieldSelect</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ИзменитьПериод</Action>
-			<Representation>Picture</Representation>
 		</Command>
 	</Commands>
 </Form>

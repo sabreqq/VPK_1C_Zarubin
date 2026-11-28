@@ -2,16 +2,59 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<ButtonGroup name="ФормаГруппа1" id="36">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа 1</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппа1РасширеннаяПодсказка" id="37"/>
+				<ChildItems>
+					<Button name="Проверить" id="17">
+						<Type>CommandBarButton</Type>
+						<SkipOnInput>false</SkipOnInput>
+						<CommandName>Form.Command.ПроверитьФормулу</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ПроверитьExtendedTooltip" id="33"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаФормула" id="91">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формула расчета</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаФормулаРасширеннаяПодсказка" id="92"/>
+			<ChildItems>
+				<TextDocumentField name="Формула" id="93">
+					<DataPath>Формула</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Height>3</Height>
+					<BackColor>style:ReportGroup1BackColor</BackColor>
+					<ContextMenu name="ФормулаКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="ФормулаРасширеннаяПодсказка" id="95"/>
+					<Events>
+						<Event name="OnChange">ФормулаПриИзменении</Event>
+					</Events>
+				</TextDocumentField>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="38">
 			<Title>
 				<v8:item>
@@ -138,7 +181,6 @@
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<HeightControlVariant>UseHeightInTableRows</HeightControlVariant>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -170,6 +212,7 @@
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
 								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 								<ExcludedCommand>Tree</ExcludedCommand>
@@ -223,94 +266,32 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ГруппаФормула" id="91">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Формула расчета</v8:content>
-				</v8:item>
-			</Title>
-			<Group>Vertical</Group>
-			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаФормулаРасширеннаяПодсказка" id="92"/>
-			<ChildItems>
-				<TextDocumentField name="Формула" id="93">
-					<DataPath>Формула</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<Height>3</Height>
-					<BackColor>style:ReportGroup1BackColor</BackColor>
-					<ContextMenu name="ФормулаКонтекстноеМеню" id="94"/>
-					<ExtendedTooltip name="ФормулаРасширеннаяПодсказка" id="95"/>
-					<Events>
-						<Event name="OnChange">ФормулаПриИзменении</Event>
-					</Events>
-				</TextDocumentField>
-			</ChildItems>
-		</UsualGroup>
-		<CommandBar name="ГруппаПанель" id="125">
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа панель</v8:content>
-				</v8:item>
-			</ToolTip>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+		<CommandBar name="Группа1" id="102">
 			<HorizontalLocation>Right</HorizontalLocation>
-			<AppearanceMode>CommandBar</AppearanceMode>
-			<CommandSource>Form</CommandSource>
-			<ExtendedTooltip name="ГруппаПанельРасширеннаяПодсказка" id="126"/>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="103"/>
 			<ChildItems>
 				<Button name="ОК" id="20">
 					<Type>CommandBarButton</Type>
 					<DefaultButton>true</DefaultButton>
 					<SkipOnInput>false</SkipOnInput>
-					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 					<CommandName>Form.Command.ОК</CommandName>
+					<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ОКExtendedTooltip" id="32"/>
+				</Button>
+				<Button name="Закрыть" id="104">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Сохранить</v8:content>
+							<v8:content>Отмена</v8:content>
 						</v8:item>
 					</Title>
-					<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-					<ButtonImportance>Main</ButtonImportance>
-					<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="32"/>
-				</Button>
-				<Button name="Проверить" id="17">
-					<Type>CommandBarButton</Type>
-					<SkipOnInput>false</SkipOnInput>
-					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-					<CommandName>Form.Command.ПроверитьФормулу</CommandName>
-					<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-					<ExtendedTooltip name="ПроверитьРасширеннаяПодсказка" id="33"/>
-				</Button>
-				<Button name="ФормаСправка" id="127">
-					<Type>CommandBarButton</Type>
-					<CommandName>Form.StandardCommand.Help</CommandName>
-					<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-					<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="128"/>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="105"/>
 				</Button>
 			</ChildItems>
 		</CommandBar>
-		<UsualGroup name="ГруппаКомандыФормы" id="119">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа команды формы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа команды формы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="120"/>
-		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="ДеревоОперандов" id="1">

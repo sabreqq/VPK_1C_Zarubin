@@ -52,7 +52,7 @@
 					</Title>
 					<Picture>
 						<xr:Ref>CommonPicture.ИнформацияНовости16Анимированная</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
 					</Picture>
 					<ContextMenu name="ДекорацияПриложениеНедоступноКартинкаКонтекстноеМеню" id="97"/>
 					<ExtendedTooltip name="ДекорацияПриложениеНедоступноКартинкаРасширеннаяПодсказка" id="98"/>
@@ -603,8 +603,7 @@
 				<v8:Type>cfg:DynamicList</v8:Type>
 			</Type>
 			<UseAlways>
-				<Field>~ОпубликованныеРасчетныеЛистки.ДокументКадровогоЭДО</Field>
-				<Field>ОпубликованныеРасчетныеЛистки.ДокументЭДОБЗК</Field>
+				<Field>ОпубликованныеРасчетныеЛистки.ДокументКадровогоЭДО</Field>
 				<Field>ОпубликованныеРасчетныеЛистки.ЭлектронныйДокумент</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
@@ -619,13 +618,13 @@
 		ИНАЧЕ ЛОЖЬ
 	КОНЕЦ КАК Ознакомился,
 	РасчетныеЛисткиКабинетСотрудника.Ответственный КАК Ответственный,
-	РасчетныеЛисткиКабинетСотрудника.ДокументЭДОБЗК КАК ДокументЭДОБЗК,
+	РасчетныеЛисткиКабинетСотрудника.ДокументКадровогоЭДО КАК ДокументКадровогоЭДО,
 	РасчетныеЛисткиКабинетСотрудника.ПерваяПоловинаМесяца КАК ПерваяПоловинаМесяца,
-	ЕСТЬNULL(ДокументЭДО.ЭлектронныйДокумент, НЕОПРЕДЕЛЕНО) КАК ЭлектронныйДокумент
+	ЕСТЬNULL(ДокументКЭДО.ЭлектронныйДокумент, НЕОПРЕДЕЛЕНО) КАК ЭлектронныйДокумент
 ИЗ
 	РегистрСведений.РасчетныеЛисткиКабинетСотрудника КАК РасчетныеЛисткиКабинетСотрудника
-		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументЭДОБЗК КАК ДокументЭДО
-		ПО РасчетныеЛисткиКабинетСотрудника.ДокументЭДОБЗК = ДокументЭДО.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументКадровогоЭДО КАК ДокументКЭДО
+		ПО РасчетныеЛисткиКабинетСотрудника.ДокументКадровогоЭДО = ДокументКЭДО.Ссылка
 ГДЕ
 	РасчетныеЛисткиКабинетСотрудника.Организация = &amp;Организация
 	И РасчетныеЛисткиКабинетСотрудника.Месяц = &amp;Месяц
@@ -633,271 +632,12 @@
 	И (&amp;ВсеФизическиеЛица
 			ИЛИ РасчетныеЛисткиКабинетСотрудника.ФизическоеЛицо В (&amp;ФизическиеЛица))
 	И РасчетныеЛисткиКабинетСотрудника.ПерваяПоловинаМесяца = &amp;ПерваяПоловинаМесяца</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КатегорияДокумента</dcssch:dataPath>
-					<dcssch:field>КатегорияДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Расширение</dcssch:dataPath>
-					<dcssch:field>Расширение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьЭлектронныйДокумент</dcssch:dataPath>
-					<dcssch:field>УдалитьЭлектронныйДокумент</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Номер</dcssch:dataPath>
-					<dcssch:field>Номер</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторЗаявкиКабинетСотрудника</dcssch:dataPath>
-					<dcssch:field>ИдентификаторЗаявкиКабинетСотрудника</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФорматДокументаСоответствуетТребованиям</dcssch:dataPath>
-					<dcssch:field>ФорматДокументаСоответствуетТребованиям</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Организация</dcssch:dataPath>
-					<dcssch:field>Организация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторДокумента</dcssch:dataPath>
-					<dcssch:field>ИдентификаторДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОснованиеДокумента</dcssch:dataPath>
-					<dcssch:field>ОснованиеДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьОснованиеДокумента</dcssch:dataPath>
-					<dcssch:field>УдалитьОснованиеДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КраткийСоставДокумента</dcssch:dataPath>
-					<dcssch:field>КраткийСоставДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФизическоеЛицо</dcssch:dataPath>
-					<dcssch:field>ФизическоеЛицо</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СодержимоеДокумента</dcssch:dataPath>
-					<dcssch:field>СодержимоеДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Внешний</dcssch:dataPath>
-					<dcssch:field>Внешний</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Комментарий</dcssch:dataPath>
-					<dcssch:field>Комментарий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьФизическоеЛицо</dcssch:dataPath>
-					<dcssch:field>УдалитьФизическоеЛицо</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьСотрудник</dcssch:dataPath>
-					<dcssch:field>УдалитьСотрудник</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьПодписанСотрудником</dcssch:dataPath>
-					<dcssch:field>УдалитьПодписанСотрудником</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаСписокСотрудников</dcssch:dataPath>
-					<dcssch:field>НаСписокСотрудников</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Дата</dcssch:dataPath>
-					<dcssch:field>Дата</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодДокументаКадровогоМероприятия</dcssch:dataPath>
-					<dcssch:field>КодДокументаКадровогоМероприятия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПроизвольнаяТаблица</dcssch:dataPath>
-					<dcssch:field>ПроизвольнаяТаблица</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеДокумента</dcssch:dataPath>
-					<dcssch:field>НаименованиеДокумента</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантПодписания</dcssch:dataPath>
-					<dcssch:field>ВариантПодписания</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФорматФайлаPDF_A_1</dcssch:dataPath>
-					<dcssch:field>ФорматФайлаPDF_A_1</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ознакомился</dcssch:dataPath>
-					<dcssch:field>Ознакомился</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Ознакомился</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВнешниеПодписанты</dcssch:dataPath>
-					<dcssch:field>ВнешниеПодписанты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительныеРеквизиты</dcssch:dataPath>
-					<dcssch:field>ДополнительныеРеквизиты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Проведен</dcssch:dataPath>
-					<dcssch:field>Проведен</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
-					<dcssch:field>МоментВремени</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаПубликации</dcssch:dataPath>
-					<dcssch:field>ДатаПубликации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ответственный</dcssch:dataPath>
-					<dcssch:field>Ответственный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДокументЭДОБЗК</dcssch:dataPath>
-					<dcssch:field>ДокументЭДОБЗК</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПерваяПоловинаМесяца</dcssch:dataPath>
-					<dcssch:field>ПерваяПоловинаМесяца</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭлектронныйДокумент</dcssch:dataPath>
-					<dcssch:field>ЭлектронныйДокумент</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Электронный документ</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>ВсеФизическиеЛица</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Все физические лица</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:boolean</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:boolean">false</dcssch:value>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>Месяц</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Месяц</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:dateTime</v8:Type>
-						<v8:DateQualifiers>
-							<v8:DateFractions>DateTime</v8:DateFractions>
-						</v8:DateQualifiers>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>Организация</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Организация</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.Организации</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>ПерваяПоловинаМесяца</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Первая половина месяца</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:boolean</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:boolean">false</dcssch:value>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>СостоянияОпубликованы</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Состояния опубликованы</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:EnumRef.СостоянияРасчетныхЛистковКабинетСотрудника</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>ФизическиеЛица</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Физические лица</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
-				</Parameter>
-				<MainTable>Document.ДокументЭДОБЗК</MainTable>
+				<MainTable>InformationRegister.РасчетныеЛисткиКабинетСотрудника</MainTable>
 				<ListSettings>
 					<dcsset:filter>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
 					</dcsset:filter>
-					<dcsset:dataParameters>
-						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-							<dcscor:use>false</dcscor:use>
-							<dcscor:parameter>СостоянияОпубликованы</dcscor:parameter>
-						</dcscor:item>
-						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-							<dcscor:use>false</dcscor:use>
-							<dcscor:parameter>ФизическиеЛица</dcscor:parameter>
-						</dcscor:item>
-					</dcsset:dataParameters>
 					<dcsset:order>
 						<dcsset:item xsi:type="dcsset:OrderItemField">
 							<dcsset:field>ФизическоеЛицо.Наименование</dcsset:field>

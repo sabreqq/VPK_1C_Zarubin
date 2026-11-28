@@ -1,11 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Height>27</Height>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<Group>Vertical</Group>
-	<VerticalSpacing>Double</VerticalSpacing>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -18,10 +17,15 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаПродолжитьРасширеннаяПодсказка" id="43"/>
 			</Button>
-			<Button name="ФормаНастроитьРазмерыСтрок" id="134">
+			<Button name="ФормаОтмена" id="44">
 				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.НастроитьРазмерыСтрок</CommandName>
-				<ExtendedTooltip name="ФормаНастроитьРазмерыСтрокРасширеннаяПодсказка" id="135"/>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="45"/>
+			</Button>
+			<Button name="ФормаНастройкаДлиныСтрок" id="95">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.НастройкаДлиныСтрок</CommandName>
+				<ExtendedTooltip name="ФормаНастройкаДлиныСтрокРасширеннаяПодсказка" id="96"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -33,31 +37,26 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаОтправительПолучатель" id="1">
+		<UsualGroup name="ГруппаПолучательОтправитель" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Отправитель и получатель</v8:content>
+					<v8:content>Реквизиты получателя и отправителя</v8:content>
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
-			<VerticalSpacing>Single</VerticalSpacing>
-			<ControlRepresentation>Button</ControlRepresentation>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаОтправительПолучательРасширеннаяПодсказка" id="2"/>
+			<ExtendedTooltip name="ГруппаПолучательОтправительРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
 				<InputField name="Организация" id="7">
 					<DataPath>Организация</DataPath>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Секция "Откуда" всегда заполняется почтовыми адресами субъектов (организаций)</v8:content>
-						</v8:item>
-					</ToolTip>
 					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>25</MaxWidth>
 					<ListChoiceMode>true</ListChoiceMode>
+					<QuickChoice>true</QuickChoice>
 					<ChooseType>false</ChooseType>
 					<TextEdit>false</TextEdit>
 					<InputHint>
@@ -68,24 +67,57 @@
 					</InputHint>
 					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9">
+						<Title formatted="false">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Секция "Откуда" всегда заполняется почтовыми адресами субъектов (организаций).</v8:content>
+							</v8:item>
+						</Title>
+					</ExtendedTooltip>
 				</InputField>
-				<UsualGroup name="ГруппаАдресВПроизвольнойФорме" id="140">
+				<LabelDecoration name="ДекорацияМобильныйКлиент" id="97">
+					<Visible>false</Visible>
+					<TextColor>style:ЗаголовкиСтрокЦветТекста</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Секция "Откуда" всегда заполняется почтовыми адресами субъектов (организаций).</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияМобильныйКлиентКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ДекорацияМобильныйКлиентРасширеннаяПодсказка" id="99"/>
+				</LabelDecoration>
+				<UsualGroup name="ГруппаАдресВПроизвольнойФорме" id="82">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа адрес в произвольной форме</v8:content>
+							<v8:content>Адрес получателя</v8:content>
 						</v8:item>
 					</Title>
+					<ToolTipRepresentation>None</ToolTipRepresentation>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаАдресВПроизвольнойФормеРасширеннаяПодсказка" id="141"/>
+					<ExtendedTooltip name="ГруппаАдресВПроизвольнойФормеРасширеннаяПодсказка" id="83">
+						<AutoMaxWidth>false</AutoMaxWidth>
+						<MaxWidth>70</MaxWidth>
+						<Title formatted="true">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;colorstyle 0:289a2d84-2477-4177-a6ef-507e2cadeea2&gt;Согласно приказу Минкомсвязи России от 31.07.2014 N 234 реквизиты адреса на почтовых отправлениях и бланках почтовых переводов денежных средств пишутся в определенном порядке...&lt;/&gt; &lt;link Подробнее...&gt;Подробнее...&lt;/&gt;</v8:content>
+							</v8:item>
+						</Title>
+						<Events>
+							<Event name="URLProcessing">ГруппаАдресВПроизвольнойФормеРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
+						</Events>
+					</ExtendedTooltip>
 					<ChildItems>
 						<InputField name="ВидАдресаКонтрагента" id="84">
 							<DataPath>ВидАдресаКонтрагента</DataPath>
-							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>30</MaxWidth>
 							<OpenButton>false</OpenButton>
 							<CreateButton>false</CreateButton>
 							<ListChoiceMode>true</ListChoiceMode>
@@ -146,26 +178,16 @@
 								</xr:Item>
 							</ChoiceList>
 							<ContextMenu name="ВидАдресаКонтрагентаКонтекстноеМеню" id="85"/>
-							<ExtendedTooltip name="ВидАдресаКонтрагентаРасширеннаяПодсказка" id="86">
-								<Title formatted="true">
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Адрес указывается в установленном порядке
-см. &lt;link приказ&gt;приказ Минкомсвязи России от 31.07.2014 № 234&lt;/&gt;</v8:content>
-									</v8:item>
-								</Title>
-								<Events>
-									<Event name="URLProcessing">ВидАдресаКонтрагентаРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
-								</Events>
-							</ExtendedTooltip>
+							<ExtendedTooltip name="ВидАдресаКонтрагентаРасширеннаяПодсказка" id="86"/>
 						</InputField>
-						<CheckBoxField name="РазрешитьАдресаВПроизвольнойФорме" id="136">
+						<CheckBoxField name="РазрешитьАдресаВПроизвольнойФорме" id="87">
 							<DataPath>РазрешитьАдресаВПроизвольнойФорме</DataPath>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="РазрешитьАдресаВПроизвольнойФормеКонтекстноеМеню" id="137"/>
-							<ExtendedTooltip name="РазрешитьАдресаВПроизвольнойФормеРасширеннаяПодсказка" id="138"/>
+							<ContextMenu name="РазрешитьАдресаВПроизвольнойФормеКонтекстноеМеню" id="88"/>
+							<ExtendedTooltip name="РазрешитьАдресаВПроизвольнойФормеРасширеннаяПодсказка" id="89"/>
+							<Events>
+								<Event name="OnChange">РазрешитьАдресаВПроизвольнойФормеПриИзменении</Event>
+							</Events>
 						</CheckBoxField>
 					</ChildItems>
 				</UsualGroup>
@@ -175,14 +197,21 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Формат конвертов</v8:content>
+					<v8:content>Выбор формата конвертов</v8:content>
 				</v8:item>
 			</Title>
-			<ControlRepresentation>Button</ControlRepresentation>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ShowAsCard>true</ShowAsCard>
 			<ExtendedTooltip name="ГруппаФорматКонвертовРасширеннаяПодсказка" id="23"/>
 			<ChildItems>
+				<LabelDecoration name="ДекорацияОтступ" id="79">
+					<Width>11</Width>
+					<MaxWidth>12</MaxWidth>
+					<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="80"/>
+					<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="81"/>
+				</LabelDecoration>
 				<UsualGroup name="ГруппаФорматС4" id="27">
 					<Title>
 						<v8:item>
@@ -200,8 +229,6 @@
 						<RadioButtonField name="ФорматКонвертаС4" id="33">
 							<DataPath>ФорматКонверта</DataPath>
 							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<RadioButtonType>Auto</RadioButtonType>
 							<ChoiceList>
 								<xr:Item>
@@ -283,8 +310,6 @@
 							<DataPath>ФорматКонверта</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<VerticalAlign>Top</VerticalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<RadioButtonType>Auto</RadioButtonType>
 							<ChoiceList>
 								<xr:Item>
@@ -331,7 +356,7 @@
 						</PictureDecoration>
 						<PictureDecoration name="КонвертC5Выбран" id="58">
 							<Visible>false</Visible>
-							<Width>16</Width>
+							<Width>18</Width>
 							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -367,8 +392,6 @@
 							<DataPath>ФорматКонверта</DataPath>
 							<TitleLocation>None</TitleLocation>
 							<VerticalAlign>Top</VerticalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<RadioButtonType>Auto</RadioButtonType>
 							<ChoiceList>
 								<xr:Item>
@@ -415,7 +438,7 @@
 						</PictureDecoration>
 						<PictureDecoration name="КонвертDLВыбран" id="61">
 							<Visible>false</Visible>
-							<Width>16</Width>
+							<Width>18</Width>
 							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
@@ -449,12 +472,20 @@
 				</v8:item>
 			</ToolTip>
 			<Group>Horizontal</Group>
-			<VerticalSpacing>Single</VerticalSpacing>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаДополнительныеОпцииРасширеннаяПодсказка" id="65"/>
 			<ChildItems>
+				<PictureDecoration name="Декорация1" id="66">
+					<Width>11</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>1</Height>
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="Декорация1КонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="68"/>
+				</PictureDecoration>
 				<UsualGroup name="ГруппаОпции" id="93">
 					<Title>
 						<v8:item>
@@ -465,15 +496,12 @@
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
-					<United>false</United>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаОпцииРасширеннаяПодсказка" id="94"/>
 					<ChildItems>
 						<CheckBoxField name="ДополнительныеСтрокиВЗаголовках" id="90">
 							<DataPath>ДополнительныеСтрокиВЗаголовках</DataPath>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ДополнительныеСтрокиВЗаголовкахКонтекстноеМеню" id="91"/>
 							<ExtendedTooltip name="ДополнительныеСтрокиВЗаголовкахРасширеннаяПодсказка" id="92"/>
 						</CheckBoxField>
@@ -481,14 +509,12 @@
 							<DataPath>ПечататьЛоготип</DataPath>
 							<TitleLocation>Right</TitleLocation>
 							<ToolTipRepresentation>Button</ToolTipRepresentation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПечататьЛоготипКонтекстноеМеню" id="14"/>
 							<ExtendedTooltip name="ПечататьЛоготипРасширеннаяПодсказка" id="15">
 								<Title formatted="true">
 									<v8:item>
 										<v8:lang>ru</v8:lang>
-										<v8:content>Загрузить логотип можно в &lt;link e1cib/list/Справочник.Организации&gt;реквизитах организации&lt;/&gt;, в разделе "Логотип и печать"</v8:content>
+										<v8:content>Загрузить логотип можно в &lt;link e1cib/command/ОбщаяКоманда.Организации&gt;реквизитах организации&lt;/&gt;, в разделе "Логотип и печать"</v8:content>
 									</v8:item>
 								</Title>
 								<Events>
@@ -515,18 +541,40 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаОсобенностиПечатиВВебКлиентеРасширеннаяПодсказка" id="70"/>
 			<ChildItems>
-				<LabelDecoration name="ТекстОсобенностиПечатиВВебКлиенте" id="71">
-					<AutoMaxWidth>false</AutoMaxWidth>
-					<HorizontalStretch>true</HorizontalStretch>
-					<Title formatted="false">
+				<PictureDecoration name="Декорация2" id="74">
+					<Width>11</Width>
+					<Height>1</Height>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="Декорация2КонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="76"/>
+				</PictureDecoration>
+				<UsualGroup name="ГруппаОсобенностиПечатиВВебКлиентеСообщениеПользователю" id="77">
+					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>&lt;Текст особенности печати в веб клиенте&gt;</v8:content>
+							<v8:content>Сообщение пользователю</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="ТекстОсобенностиПечатиВВебКлиентеКонтекстноеМеню" id="72"/>
-					<ExtendedTooltip name="ТекстОсобенностиПечатиВВебКлиентеРасширеннаяПодсказка" id="73"/>
-				</LabelDecoration>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаОсобенностиПечатиВВебКлиентеСообщениеПользователюРасширеннаяПодсказка" id="78"/>
+					<ChildItems>
+						<LabelDecoration name="ТекстОсобенностиПечатиВВебКлиенте" id="71">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&lt;Текст особенности печати в веб клиенте&gt;</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ТекстОсобенностиПечатиВВебКлиентеКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="ТекстОсобенностиПечатиВВебКлиентеРасширеннаяПодсказка" id="73"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -655,22 +703,26 @@
 			</ToolTip>
 			<Action>КомандаПродолжить</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
-		<Command name="НастроитьРазмерыСтрок" id="2">
+		<Command name="НастройкаДлиныСтрок" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Настроить размеры строк</v8:content>
+					<v8:content>Настройка длины строк</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Настроить размеры строк</v8:content>
+					<v8:content>Настройка длины строк</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>НастроитьРазмерыСтрок</Action>
+			<Picture>
+				<xr:Ref>CommonPicture.НастройкаПараметров</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>НастройкаДлиныСтрок</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
 	<Parameters>

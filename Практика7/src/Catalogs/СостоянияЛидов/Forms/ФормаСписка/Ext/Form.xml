@@ -2,9 +2,19 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
+			<Button name="ФормаИзменитьФорму" id="53">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="54"/>
+			</Button>
+			<Button name="ФормаСправка" id="55">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="56"/>
+			</Button>
 			<ButtonGroup name="НастройкаПорядкаЭлементов" id="57">
 				<Title>
 					<v8:item>
@@ -38,13 +48,14 @@
 		</UsualGroup>
 		<Table name="Список" id="31">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<ChoiceMode>true</ChoiceMode>
-			<RowSelectionMode>Row</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
+			<RowSelectionMode>Cell</RowSelectionMode>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -54,7 +65,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -98,48 +108,18 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
-				<ColumnGroup name="ГруппаКолонки" id="73">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа колонки</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа колонки</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Horizontal</Group>
-					<ExtendedTooltip name="ГруппаКолонкиРасширеннаяПодсказка" id="74"/>
-					<ChildItems>
-						<PictureField name="СтандартнаяКартинка" id="69">
-							<DataPath>Список.DefaultPicture</DataPath>
-							<TitleLocation>None</TitleLocation>
-							<ContextMenu name="СтандартнаяКартинкаКонтекстноеМеню" id="70"/>
-							<ExtendedTooltip name="СтандартнаяКартинкаРасширеннаяПодсказка" id="71"/>
-						</PictureField>
-						<LabelField name="Наименование" id="47">
-							<DataPath>Список.Наименование</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<CellMark>IconCircle</CellMark>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="НаименованиеКонтекстноеМеню" id="48"/>
-							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="49"/>
-						</LabelField>
-					</ChildItems>
-				</ColumnGroup>
+				<LabelField name="Наименование" id="47">
+					<DataPath>Список.Наименование</DataPath>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="49"/>
+				</LabelField>
 				<LabelField name="Ссылка" id="50">
 					<DataPath>Список.Ссылка</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="51"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="52"/>
 				</LabelField>

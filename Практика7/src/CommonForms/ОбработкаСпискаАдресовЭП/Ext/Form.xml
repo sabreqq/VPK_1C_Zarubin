@@ -6,59 +6,29 @@
 			<v8:content>Добавление получателей в письмо</v8:content>
 		</v8:item>
 	</Title>
+	<Width>58</Width>
+	<Height>22</Height>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<EnterKeyBehavior>DefaultButton</EnterKeyBehavior>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ДобавитьСписок" id="7">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-				<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-				<CommandName>Form.Command.ДобавитьСписок</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Добавить</v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ДобавитьСписокРасширеннаяПодсказка" id="8"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<LabelDecoration name="Подсказка" id="22">
-			<AutoMaxWidth>false</AutoMaxWidth>
-			<Font ref="style:TextLevel2" kind="StyleItem"/>
-			<Title formatted="false">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Введите список получателей через запятую, точку с запятой или перевод строки (Enter)</v8:content>
-				</v8:item>
-			</Title>
-			<ContextMenu name="ПодсказкаКонтекстноеМеню" id="23"/>
-			<ExtendedTooltip name="ПодсказкаРасширеннаяПодсказка" id="24"/>
-		</LabelDecoration>
 		<InputField name="СтрокаДляОбработки" id="11">
 			<DataPath>СтрокаДляОбработки</DataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Список получателей</v8:content>
+					<v8:content>Список получателей через запятую, точку с запятой или перевод строки (Enter)</v8:content>
 				</v8:item>
 			</Title>
+			<TitleLocation>Top</TitleLocation>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -66,15 +36,14 @@
 				</v8:item>
 			</ToolTip>
 			<ToolTipRepresentation>Balloon</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<AutoMaxWidth>false</AutoMaxWidth>
-			<Height>8</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>true</VerticalStretch>
 			<MultiLine>true</MultiLine>
 			<InputHint>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>ivanov@1c.ru, Иван Иванов, Иван Иванов &lt;ivanov@1c.ru&gt;</v8:content>
+					<v8:content>Например, ivanov@1c.ru, Иван Иванов, Иван Иванов &lt;ivanov@1c.ru&gt;</v8:content>
 				</v8:item>
 			</InputHint>
 			<ContextMenu name="СтрокаДляОбработкиКонтекстноеМеню" id="12"/>
@@ -96,12 +65,6 @@
 			<ChildItems>
 				<InputField name="ТипПолучателя" id="4">
 					<DataPath>ТипПолучателя</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Тип получателей</v8:content>
-						</v8:item>
-					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -109,8 +72,6 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Balloon</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<DropListButton>true</DropListButton>
 					<ListChoiceMode>true</ListChoiceMode>
@@ -149,6 +110,33 @@
 					<ContextMenu name="ТипПолучателяКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="ТипПолучателяРасширеннаяПодсказка" id="6"/>
 				</InputField>
+				<Button name="ДобавитьСписок" id="7">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+					<CommandName>Form.Command.ДобавитьСписок</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Добавить</v8:content>
+						</v8:item>
+					</Title>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ДобавитьСписокРасширеннаяПодсказка" id="8"/>
+				</Button>
+				<Button name="Закрыть" id="14">
+					<Type>UsualButton</Type>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<CommandName>Form.Command.Закрыть</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="15"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -195,7 +183,21 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ДобавитьСписок</Action>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="Закрыть" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗакрытьКнопка</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -9,7 +9,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
@@ -17,59 +16,12 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ДекорацияПредупреждение" id="54">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Декорация предупреждение</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Декорация предупреждение</v8:content>
-				</v8:item>
-			</ToolTip>
-			<HorizontalStretch>true</HorizontalStretch>
-			<Group>AlwaysHorizontal</Group>
-			<ShowTitle>false</ShowTitle>
-			<BackColor>pal:LightBlue</BackColor>
-			<ExtendedTooltip name="ДекорацияПредупреждениеРасширеннаяПодсказка" id="55"/>
-			<ChildItems>
-				<PictureDecoration name="Декорация30" id="56">
-					<TextColor>pal:LightBlue</TextColor>
-					<Picture>
-						<xr:Ref>StdPicture.Information</xr:Ref>
-						<xr:LoadTransparent>true</xr:LoadTransparent>
-					</Picture>
-					<PictureColor>pal:LightBlue</PictureColor>
-					<ContextMenu name="Декорация30КонтекстноеМеню" id="57"/>
-					<ExtendedTooltip name="Декорация30РасширеннаяПодсказка" id="58"/>
-				</PictureDecoration>
-				<UsualGroup name="Группа16" id="59">
-					<Group>Vertical</Group>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="Группа16РасширеннаяПодсказка" id="60"/>
-					<ChildItems>
-						<LabelDecoration name="Декорация35" id="61">
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<Title formatted="false">
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Создание единиц измерения доступно после записи элемента</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="Декорация35КонтекстноеМеню" id="62"/>
-							<ExtendedTooltip name="Декорация35РасширеннаяПодсказка" id="63"/>
-						</LabelDecoration>
-					</ChildItems>
-				</UsualGroup>
-			</ChildItems>
-		</UsualGroup>
 		<InputField name="Наименование" id="1">
 			<DataPath>Объект.Description</DataPath>
 			<EditMode>EnterOnInput</EditMode>
 			<AutoEditMode>true</AutoEditMode>
+			<Width>20</Width>
+			<AutoMaxWidth>false</AutoMaxWidth>
 			<MaxWidth>30</MaxWidth>
 			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
 			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
@@ -91,7 +43,8 @@
 					<DataPath>Объект.ЕдиницаИзмерения</DataPath>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<MaxWidth>35</MaxWidth>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>10</MaxWidth>
 					<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="6"/>
 					<Events>
@@ -102,10 +55,28 @@
 					<Type>UsualButton</Type>
 					<Representation>Picture</Representation>
 					<CommandName>Form.Command.ИсторияИзменений</CommandName>
+					<Picture>
+						<xr:Ref>CommonPicture.ИсторияИзменений</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
 					<ExtendedTooltip name="ИсторияИзмененийРасширеннаяПодсказка" id="44"/>
 				</Button>
 			</ChildItems>
 		</UsualGroup>
+		<LabelDecoration name="ДекорацияПредупреждение" id="38">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<HorizontalStretch>true</HorizontalStretch>
+			<TextColor>style:ЦветСистемногоСообщения</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создание единиц измерения доступно после записи элемента</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalAlign>Center</HorizontalAlign>
+			<ContextMenu name="ДекорацияПредупреждениеКонтекстноеМеню" id="39"/>
+			<ExtendedTooltip name="ДекорацияПредупреждениеРасширеннаяПодсказка" id="40"/>
+		</LabelDecoration>
 		<Table name="Список" id="7">
 			<ReadOnly>true</ReadOnly>
 			<RowSelectionMode>Cell</RowSelectionMode>
@@ -118,6 +89,7 @@
 				<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 				<ExcludedCommand>SearchHistory</ExcludedCommand>
 			</CommandSet>
+			<SearchStringLocation>None</SearchStringLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -136,6 +108,7 @@
 			<AutoCommandBar name="СписокКоманднаяПанель" id="9"/>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="10"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="11">
+				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>SearchStringRepresentation</Type>
@@ -162,23 +135,17 @@
 			<ChildItems>
 				<LabelField name="СписокНаименование" id="20">
 					<DataPath>Список.Description</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокНаименованиеКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="СписокНаименованиеРасширеннаяПодсказка" id="22"/>
 				</LabelField>
 				<LabelField name="СписокКоэффициент" id="29">
 					<DataPath>Список.Коэффициент</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКоэффициентКонтекстноеМеню" id="30"/>
 					<ExtendedTooltip name="СписокКоэффициентРасширеннаяПодсказка" id="31"/>
 				</LabelField>
 				<LabelField name="СписокКод" id="23">
 					<DataPath>Список.Code</DataPath>
 					<Visible>false</Visible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКодКонтекстноеМеню" id="24"/>
 					<ExtendedTooltip name="СписокКодРасширеннаяПодсказка" id="25"/>
 				</LabelField>
@@ -190,8 +157,6 @@
 							<v8:content>ОКЕИ</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокЕдиницаИзмеренияПоКлассификаторуКонтекстноеМеню" id="33"/>
 					<ExtendedTooltip name="СписокЕдиницаИзмеренияПоКлассификаторуРасширеннаяПодсказка" id="34"/>
 				</LabelField>
@@ -200,8 +165,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСсылкаКонтекстноеМеню" id="36"/>
 					<ExtendedTooltip name="СписокСсылкаРасширеннаяПодсказка" id="37"/>
 				</LabelField>
@@ -266,10 +229,6 @@
 					<v8:content>История изменений</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.History</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>ИсторияИзменений</Action>
 		</Command>
 	</Commands>

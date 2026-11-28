@@ -2,34 +2,21 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<MobileDeviceCommandBarContent>
 		<xr:Item>
 			<xr:Presentation/>
 			<xr:CheckState>0</xr:CheckState>
 			<xr:Value xsi:type="xs:string">КоманднаяПанельФормы</xr:Value>
 		</xr:Item>
+		<xr:Item>
+			<xr:Presentation/>
+			<xr:CheckState>0</xr:CheckState>
+			<xr:Value xsi:type="xs:string">КоманднаяПанельЗаполнения</xr:Value>
+		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
-		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ПерезаполнитьДокумент" id="43">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.ПерезаполнитьДокумент</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ПерезаполнитьДокументРасширеннаяПодсказка" id="44"/>
-			</Button>
-			<Button name="ДобавитьВДокумент" id="47">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ДобавитьВДокумент</CommandName>
-				<ExtendedTooltip name="ДобавитьВДокументРасширеннаяПодсказка" id="48"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -51,38 +38,20 @@
 					<Title formatted="false">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Использовать данные за:</v8:content>
+							<v8:content>Использовать данные базы за:</v8:content>
 						</v8:item>
 					</Title>
 					<ContextMenu name="ЗаголовокПериодаКонтекстноеМеню" id="86"/>
 					<ExtendedTooltip name="ЗаголовокПериодаРасширеннаяПодсказка" id="87"/>
 				</LabelDecoration>
-				<InputField name="Период" id="125">
-					<DataPath>Период</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ChoiceButton>false</ChoiceButton>
-					<SpinButton>true</SpinButton>
-					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-					<TextEdit>false</TextEdit>
-					<ContextMenu name="ПериодКонтекстноеМеню" id="126"/>
-					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="127"/>
-					<Events>
-						<Event name="Tuning">ПериодРегулирование</Event>
-					</Events>
-				</InputField>
 				<LabelField name="ПредставлениеПериода" id="78">
 					<DataPath>ПредставлениеПериода</DataPath>
-					<Visible>false</Visible>
 					<TitleLocation>None</TitleLocation>
 					<HorizontalAlign>Center</HorizontalAlign>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>28</Width>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
-					<Font ref="style:TitleLevel4" kind="StyleItem"/>
+					<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 					<ContextMenu name="ПредставлениеПериодаКонтекстноеМеню" id="79"/>
 					<ExtendedTooltip name="ПредставлениеПериодаРасширеннаяПодсказка" id="80"/>
 				</LabelField>
@@ -101,14 +70,12 @@
 					<ChildItems>
 						<Button name="ПредыдущийПериод" id="81">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Width>3</Width>
 							<CommandName>Form.Command.ПредыдущийПериод</CommandName>
 							<ExtendedTooltip name="ПредыдущийПериодРасширеннаяПодсказка" id="82"/>
 						</Button>
 						<Button name="СледующийПериод" id="83">
 							<Type>UsualButton</Type>
-							<Visible>false</Visible>
 							<Width>3</Width>
 							<CommandName>Form.Command.СледующийПериод</CommandName>
 							<ExtendedTooltip name="СледующийПериодРасширеннаяПодсказка" id="84"/>
@@ -129,6 +96,7 @@
 					<v8:content>Командная панель формы</v8:content>
 				</v8:item>
 			</Title>
+			<CommandSource>Form</CommandSource>
 			<ExtendedTooltip name="КоманднаяПанельФормыРасширеннаяПодсказка" id="17"/>
 			<ChildItems>
 				<ButtonGroup name="ГруппаКнопок" id="18">
@@ -156,6 +124,17 @@
 							<CommandName>Form.Item.КомпоновщикНастроекНастройкиОтбор.StandardCommand.GroupFilterItems</CommandName>
 							<ExtendedTooltip name="ФормаСгруппироватьЭлементыОтбораРасширеннаяПодсказка" id="23"/>
 						</Button>
+						<Button name="ФормаУдалить" id="24">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Item.КомпоновщикНастроекНастройкиОтбор.StandardCommand.Delete</CommandName>
+							<ExtendedTooltip name="ФормаУдалитьРасширеннаяПодсказка" id="25"/>
+						</Button>
+						<Button name="ФормаСправка" id="45">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.StandardCommand.Help</CommandName>
+							<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+							<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="46"/>
+						</Button>
 					</ChildItems>
 				</ButtonGroup>
 			</ChildItems>
@@ -178,7 +157,6 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОтборыРасширеннаяПодсказка" id="97"/>
 					<ChildItems>
@@ -186,7 +164,6 @@
 							<Representation>Tree</Representation>
 							<Autofill>true</Autofill>
 							<Height>10</Height>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<InitialTreeView>ExpandAllLevels</InitialTreeView>
@@ -203,6 +180,9 @@
 							<CommandSet>
 								<ExcludedCommand>UserSettingItemProperties</ExcludedCommand>
 							</CommandSet>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
 							<ViewMode>QuickAccess</ViewMode>
 							<SettingsNamedItemDetailedRepresentation>false</SettingsNamedItemDetailedRepresentation>
 							<ContextMenu name="КомпоновщикНастроекНастройкиОтборКонтекстноеМеню" id="2">
@@ -259,7 +239,6 @@
 						</v8:item>
 					</Title>
 					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаОжиданиеРасширеннаяПодсказка" id="104"/>
 					<ChildItems>
@@ -298,6 +277,35 @@
 				</Page>
 			</ChildItems>
 		</Pages>
+		<CommandBar name="КоманднаяПанельЗаполнения" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель заполнения</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="КоманднаяПанельЗаполненияРасширеннаяПодсказка" id="42"/>
+			<ChildItems>
+				<Button name="ПерезаполнитьДокумент" id="43">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.ПерезаполнитьДокумент</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ПерезаполнитьДокументРасширеннаяПодсказка" id="44"/>
+				</Button>
+				<Button name="ДобавитьВДокумент" id="47">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.ДобавитьВДокумент</CommandName>
+					<ExtendedTooltip name="ДобавитьВДокументРасширеннаяПодсказка" id="48"/>
+				</Button>
+				<Button name="Отмена" id="49">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Cancel</CommandName>
+					<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="50"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="КомпоновщикНастроек" id="1">
@@ -399,17 +407,6 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="Период" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Период</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8:StandardPeriod</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПерезаполнитьДокумент" id="1">
@@ -422,7 +419,6 @@
 			<Action>ПерезаполнитьДокумент</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ДобавитьВДокумент" id="2">
 			<Title>
@@ -434,7 +430,6 @@
 			<Action>ДобавитьВДокумент</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПредыдущийПериод" id="3">
 			<Title>
@@ -444,8 +439,8 @@
 				</v8:item>
 			</Title>
 			<Picture>
-				<xr:Ref>StdPicture.GoBack</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:Ref>CommonPicture.СтрелкаВлевоСплошная</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>ПредыдущийПериод</Action>
 			<Representation>Picture</Representation>
@@ -460,8 +455,8 @@
 				</v8:item>
 			</Title>
 			<Picture>
-				<xr:Ref>StdPicture.GoForward</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:Ref>CommonPicture.СтрелкаВправоСплошная</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>СледующийПериод</Action>
 			<Representation>Picture</Representation>

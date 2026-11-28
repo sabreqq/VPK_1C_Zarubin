@@ -3,9 +3,41 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗаписатьИЗакрыть" id="7">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.StandardCommand.WriteAndClose</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="8"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="10">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="11"/>
+			</Button>
+			<ButtonGroup name="ГруппаКомандыФормы" id="58">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Команды формы</v8:content>
+					</v8:item>
+				</Title>
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="59"/>
+			</ButtonGroup>
+			<Button name="ФормаСправка" id="62">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="63"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="BeforeWrite">ПередЗаписью</Event>
@@ -20,19 +52,19 @@
 				</v8:item>
 			</Title>
 			<Group>Horizontal</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаНастройкиВеденияУчетаРасширеннаяПодсказка" id="96"/>
+			<ExtendedTooltip name="ГруппаНастройкиВеденияУчетаExtendedTooltip" id="96"/>
 			<ChildItems>
 				<InputField name="Наименование" id="1">
 					<DataPath>Объект.Description</DataPath>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="97"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="97"/>
 				</InputField>
 				<InputField name="ТипПолитики" id="124">
 					<DataPath>Объект.ТипПолитики</DataPath>
@@ -44,9 +76,6 @@
 </v8:content>
 						</v8:item>
 					</ToolTip>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoMaxWidth>false</AutoMaxWidth>
 					<ListChoiceMode>true</ListChoiceMode>
 					<ChoiceList>
 						<xr:Item>
@@ -103,49 +132,55 @@
 			</Title>
 			<TitleLocation>Right</TitleLocation>
 			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="СоздаватьШККонтекстноеМеню" id="164"/>
 			<ExtendedTooltip name="СоздаватьШКРасширеннаяПодсказка" id="165">
 				<Title formatted="true">
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>При создании каждой новой серии номенклатуры будет также создан соответствующий ей штрихкод.
-Данная настройка не учитывается при созданнии общих серий для категории номенклатуры.</v8:content>
+						<v8:content>При создании каждой новой серии номенклатуры будет также создан соответствующий ей штрихкод.</v8:content>
 					</v8:item>
 				</Title>
 			</ExtendedTooltip>
 		</CheckBoxField>
-		<CheckBoxField name="ОсновнаяПолитикаГИСМ" id="160">
-			<DataPath>Объект.ОсновнаяПолитикаУчетаКиЗ</DataPath>
+		<CommandBar name="КоманднаяПанельДеревоНастройки" id="152">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Основная политика учета ГИСМ</v8:content>
+					<v8:content>Командная панель дерево настройки</v8:content>
 				</v8:item>
 			</Title>
-			<TitleLocation>Right</TitleLocation>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Данная политика будет устанавливаться при создании новой маркируемой номенклатуры ГИСМ</v8:content>
-				</v8:item>
-			</ToolTip>
-			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="ОсновнаяПолитикаГИСМКонтекстноеМеню" id="161"/>
-			<ExtendedTooltip name="ОсновнаяПолитикаГИСМРасширеннаяПодсказка" id="162"/>
-			<Events>
-				<Event name="OnChange">ОсновнаяПолитикаГИСМПриИзменении</Event>
-			</Events>
-		</CheckBoxField>
+			<CommandSource>Item.ДеревоНастройки</CommandSource>
+			<ExtendedTooltip name="КоманднаяПанельДеревоНастройкиРасширеннаяПодсказка" id="153"/>
+			<ChildItems>
+				<ButtonGroup name="ДеревоНастройкиГруппаВыделитьСнять" id="158">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дерево настройки группа выделить снять</v8:content>
+						</v8:item>
+					</Title>
+					<Representation>Compact</Representation>
+					<ExtendedTooltip name="ДеревоНастройкиГруппаВыделитьСнятьРасширеннаяПодсказка" id="159"/>
+					<ChildItems>
+						<Button name="ДеревоНастройкиВыделитьВсе" id="154">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.ВыделитьВсе</CommandName>
+							<ExtendedTooltip name="ДеревоНастройкиВыделитьВсеРасширеннаяПодсказка" id="155"/>
+						</Button>
+						<Button name="ДеревоНастройкиСнятьВыделение" id="156">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.СнятьВыделение</CommandName>
+							<ExtendedTooltip name="ДеревоНастройкиСнятьВыделениеРасширеннаяПодсказка" id="157"/>
+						</Button>
+					</ChildItems>
+				</ButtonGroup>
+			</ChildItems>
+		</CommandBar>
 		<Table name="ДеревоНастройки" id="127">
 			<Representation>Tree</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<ChangeRowSet>false</ChangeRowSet>
 			<ChangeRowOrder>false</ChangeRowOrder>
-			<AutoMaxHeight>false</AutoMaxHeight>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<InitialListView>Beginning</InitialListView>
@@ -165,43 +200,15 @@
 				<ExcludedCommand>MoveDown</ExcludedCommand>
 				<ExcludedCommand>MoveUp</ExcludedCommand>
 				<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
+				<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
 				<ExcludedCommand>Tree</ExcludedCommand>
 			</CommandSet>
-			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ContextMenu name="ДеревоНастройкиКонтекстноеМеню" id="128"/>
-			<AutoCommandBar name="ДеревоНастройкиКоманднаяПанель" id="129">
-				<ChildItems>
-					<ButtonGroup name="ДеревоНастройкиГруппаВыделитьСнять" id="158">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Дерево настройки группа выделить снять</v8:content>
-							</v8:item>
-						</Title>
-						<Representation>Compact</Representation>
-						<ExtendedTooltip name="ДеревоНастройкиГруппаВыделитьСнятьРасширеннаяПодсказка" id="159"/>
-						<ChildItems>
-							<Button name="ДеревоНастройкиВыделитьВсе" id="154">
-								<Type>CommandBarButton</Type>
-								<AutoMaxWidth>false</AutoMaxWidth>
-								<AutoMaxHeight>false</AutoMaxHeight>
-								<CommandName>Form.Command.ВыделитьВсе</CommandName>
-								<ExtendedTooltip name="ДеревоНастройкиВыделитьВсеРасширеннаяПодсказка" id="155"/>
-							</Button>
-							<Button name="ДеревоНастройкиСнятьВыделение" id="156">
-								<Type>CommandBarButton</Type>
-								<AutoMaxWidth>false</AutoMaxWidth>
-								<AutoMaxHeight>false</AutoMaxHeight>
-								<CommandName>Form.Command.СнятьВыделение</CommandName>
-								<ExtendedTooltip name="ДеревоНастройкиСнятьВыделениеРасширеннаяПодсказка" id="157"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-				</ChildItems>
-			</AutoCommandBar>
+			<AutoCommandBar name="ДеревоНастройкиКоманднаяПанель" id="129"/>
 			<ExtendedTooltip name="ДеревоНастройкиРасширеннаяПодсказка" id="130"/>
 			<SearchStringAddition name="ДеревоНастройкиСтрокаПоиска" id="131">
 				<AdditionSource>
@@ -233,7 +240,6 @@
 					<TitleLocation>None</TitleLocation>
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>CheckBox</CheckBoxType>
 					<ContextMenu name="ДеревоНастройкиИспользованиеКонтекстноеМеню" id="141"/>
 					<ExtendedTooltip name="ДеревоНастройкиИспользованиеРасширеннаяПодсказка" id="142"/>
 					<Events>
@@ -278,6 +284,28 @@
 				</InputField>
 			</ChildItems>
 		</Table>
+		<CheckBoxField name="ОсновнаяПолитикаГИСМ" id="160">
+			<DataPath>Объект.ОсновнаяПолитикаУчетаКиЗ</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основная политика учета ГИСМ</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данная политика будет устанавливаться при создании новой маркируемой номенклатуры ГИСМ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="ОсновнаяПолитикаГИСМКонтекстноеМеню" id="161"/>
+			<ExtendedTooltip name="ОсновнаяПолитикаГИСМРасширеннаяПодсказка" id="162"/>
+			<Events>
+				<Event name="OnChange">ОсновнаяПолитикаГИСМПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
 		<InputField name="Описание" id="88">
 			<DataPath>Объект.Комментарий</DataPath>
 			<Title>
@@ -286,11 +314,9 @@
 					<v8:content>Комментарий</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<Height>2</Height>
+			<AutoMaxWidth>false</AutoMaxWidth>
 			<ContextMenu name="ОписаниеКонтекстноеМеню" id="89"/>
-			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="98"/>
+			<ExtendedTooltip name="ОписаниеExtendedTooltip" id="98"/>
 		</InputField>
 	</ChildItems>
 	<Attributes>

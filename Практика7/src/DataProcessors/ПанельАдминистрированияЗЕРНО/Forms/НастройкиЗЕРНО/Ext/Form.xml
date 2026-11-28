@@ -3,46 +3,76 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройки ФГИС "Зерно"</v8:content>
+			<v8:content>Интеграция с ФГИС "Зерно"</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandSet>
-		<ExcludedCommand>ChangeHistory</ExcludedCommand>
-		<ExcludedCommand>Write</ExcludedCommand>
-		<ExcludedCommand>WriteAndClose</ExcludedCommand>
-	</CommandSet>
-	<ShowTitle>true</ShowTitle>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<Pages name="СтраницыНастройки" id="114">
+		<UsualGroup name="ГруппаЗаголовок" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Страницы настройки</v8:content>
+					<v8:content>Заголовок</v8:content>
 				</v8:item>
 			</Title>
-			<HorizontalStretch>true</HorizontalStretch>
-			<VerticalStretch>true</VerticalStretch>
-			<ExtendedTooltip name="СтраницыНастройкиРасширеннаяПодсказка" id="115"/>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЗаголовокРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
-				<Page name="СтраницаНастройки" id="116">
+				<LabelDecoration name="ОписаниеРаздела" id="3">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки интеграции с ФГИС "Зерно"</v8:content>
+						</v8:item>
+					</Title>
+					<VerticalAlign>Top</VerticalAlign>
+					<ContextMenu name="ОписаниеРазделаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ОписаниеРазделаРасширеннаяПодсказка" id="5"/>
+				</LabelDecoration>
+				<Button name="Справка" id="11">
+					<Type>UsualButton</Type>
+					<Representation>Picture</Representation>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="12"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЗЕРНО" id="13">
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЗЕРНОРасширеннаяПодсказка" id="14"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаНастройки" id="15">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>AutoScreenTypeSensitive</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаНастройкиРасширеннаяПодсказка" id="117"/>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="16"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаНастройкиЛеваяПанель" id="57">
 							<Title>
@@ -51,11 +81,11 @@
 									<v8:content>Левая панель</v8:content>
 								</v8:item>
 							</Title>
+							<Width>41</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
-							<United>false</United>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаНастройкиЛеваяПанельРасширеннаяПодсказка" id="58"/>
 							<ChildItems>
@@ -76,12 +106,9 @@
 											<v8:content>Отключаться от ФГИС "Зерно" после начала работы с системой не рекомендуется</v8:content>
 										</v8:item>
 									</WarningOnEdit>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
 									<ContextMenu name="ВестиУчетЗернаИПродуктовПереработкиЗЕРНОКонтекстноеМеню" id="18"/>
 									<ExtendedTooltip name="ВестиУчетЗернаИПродуктовПереработкиЗЕРНОРасширеннаяПодсказка" id="19">
-										<Height>2</Height>
+										<Height>4</Height>
 										<Title formatted="false">
 											<v8:item>
 												<v8:lang>ru</v8:lang>
@@ -93,221 +120,6 @@
 										<Event name="OnChange">ВестиУчетЗернаИПродуктовПереработкиПриИзменении</Event>
 									</Events>
 								</CheckBoxField>
-								<Button name="ОткрытьНастройкиЭлектроннойПодписиИШифрования" id="173">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьНастройкиЭлектроннойПодписиИШифрования</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьНастройкиЭлектроннойПодписиИШифрованияРасширеннаяПодсказка" id="174">
-										<Height>2</Height>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="СертификатыДляПодписанияСообщений" id="92">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.СертификатыДляПодписанияСообщений</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="СертификатыДляПодписанияСообщенийРасширеннаяПодсказка" id="93">
-										<Height>4</Height>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="НастроитьОтветственныхЗаПодписаниеСообщений" id="110">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.НастроитьОтветственныхЗаПодписаниеСообщений</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="НастроитьОтветственныхЗаПодписаниеСообщенийРасширеннаяПодсказка" id="111">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Для случаев, когда сертификаты электронных подписей для автоматического подписания сообщений обмена данными не настроены, имеется возможность указать ответственных за подписание на стороне клиента. Ответственные будут получать уведомления о необходимости подписания сообщений обмена.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаНастройкиПраваяПанель" id="59">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Правая панель</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаНастройкиПраваяПанельРасширеннаяПодсказка" id="60"/>
-							<ChildItems>
-								<CheckBoxField name="РежимРаботыСТестовымКонтуромЗЕРНО" id="61">
-									<DataPath>НаборКонстант.РежимРаботыСТестовымКонтуромЗЕРНО</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Тестовый контур</v8:content>
-										</v8:item>
-									</Title>
-									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
-									<ContextMenu name="РежимРаботыСТестовымКонтуромЗЕРНОКонтекстноеМеню" id="62"/>
-									<ExtendedTooltip name="РежимРаботыСТестовымКонтуромЗЕРНОРасширеннаяПодсказка" id="63">
-										<Height>2</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Используется для обучения пользователей. Рекомендуется использовать только на учебной базе или на копии рабочей базы.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-									<Events>
-										<Event name="OnChange">РежимРаботыСТестовымКонтуромЗЕРНОПриИзменении</Event>
-									</Events>
-								</CheckBoxField>
-								<UsualGroup name="ГруппаАдресСервера" id="112">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа адрес сервера</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<Group>HorizontalIfPossible</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаАдресСервераРасширеннаяПодсказка" id="113">
-										<Height>1</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Адрес сервера ФГИС Зерно в сети интернет.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-									<ChildItems>
-										<InputField name="АдресСервера" id="107">
-											<DataPath>АдресСервера</DataPath>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<Width>25</Width>
-											<DropListButton>true</DropListButton>
-											<ContextMenu name="АдресСервераКонтекстноеМеню" id="108"/>
-											<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="109"/>
-											<Events>
-												<Event name="OnChange">АдресСервераПриИзменении</Event>
-											</Events>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
-								<Button name="ПараметрыОптимизации" id="105">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ПараметрыОптимизации</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ПараметрыОптимизацииРасширеннаяПодсказка" id="106">
-										<Height>3</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Настройки для оптимизации выполнения обмена с ФГИС "Зерно". Например, интервал отправки и получения сообщений, интервал получения изменений, ...</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьПанельСинхронизацииДанных" id="193">
-									<Type>Hyperlink</Type>
-									<Visible>false</Visible>
-									<CommandName>Form.Command.ОткрытьПанельСинхронизацииДанных</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьПанельСинхронизацииДанныхРасширеннаяПодсказка" id="194"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаСправочники" id="132">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Справочники</v8:content>
-						</v8:item>
-					</Title>
-					<Group>AutoScreenTypeSensitive</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаСправочникиРасширеннаяПодсказка" id="133"/>
-					<ChildItems>
-						<UsualGroup name="ГруппаСправочникиЛево" id="171">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа справочники лево</v8:content>
-								</v8:item>
-							</Title>
-							<Width>40</Width>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСправочникиЛевоРасширеннаяПодсказка" id="172"/>
-							<ChildItems>
-								<Button name="ОткрытьСправочникСДИЗ" id="191">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьСправочникСДИЗ</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьСправочникСДИЗРасширеннаяПодсказка" id="192">
-										<Height>2</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Список сопроводительных документов на партию зерна или продуктов его переработки</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьСписокКлючейРеквизитовОрганизаций" id="204">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьСписокКлючейРеквизитовОрганизаций</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьСписокКлючейРеквизитовОрганизацийРасширеннаяПодсказка" id="205">
-										<Height>2</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Список организаций/контрагентов из системы ФГИС "Зерно" для сопоставления с данными системы 1С</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьДоговорыХраненияПартий" id="177">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьДоговорыХраненияПартий</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьДоговорыХраненияПартийРасширеннаяПодсказка" id="178">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Открыть договоры хранения партий (для элеватора)</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьРеестрЭлеваторов" id="202">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьРеестрЭлеваторов</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьРеестрЭлеваторовРасширеннаяПодсказка" id="203">
-										<Height>3</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Реестр организаций, осуществляющих в качестве предпринимательской деятельности хранение зерна и оказывающих связанные с хранением услуги</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
 								<UsualGroup name="ГруппаЕдиницаИзмеренияКилограмм" id="97">
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<Group>Vertical</Group>
@@ -331,10 +143,8 @@
 													<v8:content>Килограмм</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>14</MaxWidth>
+											<MaxWidth>12</MaxWidth>
 											<ContextMenu name="ЕдиницаИзмеренияКилограммИСКонтекстноеМеню" id="103"/>
 											<ExtendedTooltip name="ЕдиницаИзмеренияКилограммИСРасширеннаяПодсказка" id="104"/>
 											<Events>
@@ -343,95 +153,127 @@
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
+								<Button name="СертификатыДляПодписанияСообщений" id="92">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.СертификатыДляПодписанияСообщений</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="СертификатыДляПодписанияСообщенийРасширеннаяПодсказка" id="93">
+										<Height>5</Height>
+									</ExtendedTooltip>
+								</Button>
+								<Button name="НастройкиРегламентныхЗаданийДляОбмена" id="90">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.НастройкиРегламентныхЗаданийДляОбмена</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="НастройкиРегламентныхЗаданийДляОбменаРасширеннаяПодсказка" id="91"/>
+								</Button>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаСправочникиПраво" id="179">
+						<UsualGroup name="ГруппаНастройкиПраваяПанель" id="59">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа справочники право</v8:content>
+									<v8:content>Правая панель</v8:content>
 								</v8:item>
 							</Title>
-							<Width>40</Width>
+							<Width>41</Width>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
-							<United>false</United>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСправочникиПравоРасширеннаяПодсказка" id="180"/>
+							<ExtendedTooltip name="ГруппаНастройкиПраваяПанельРасширеннаяПодсказка" id="60"/>
 							<ChildItems>
-								<Button name="ОткрытьСписокКлючейАдресов" id="195">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьСписокКлючейАдресов</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьСписокКлючейАдресовРасширеннаяПодсказка" id="196">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Список местоположений партий с привязкой к складам/контрагентам</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьЗемельныеУчастки" id="185">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьЗемельныеУчастки</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьЗемельныеУчасткиРасширеннаяПодсказка" id="186">
-										<Height>1</Height>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьКодыРАФПЗЕРНО" id="187">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьКодыРАФПЗЕРНО</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьКодыРАФПЗЕРНОРасширеннаяПодсказка" id="188">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Открыть соответствие кодов РАФП и организаций и (или) контрагентов</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьКлассификаторы" id="175">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьКлассификаторы</CommandName>
+								<CheckBoxField name="РежимРаботыСТестовымКонтуромЗЕРНО" id="61">
+									<DataPath>НаборКонстант.РежимРаботыСТестовымКонтуромЗЕРНО</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Классификаторы</v8:content>
+											<v8:content>Тестовый контур</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ContextMenu name="РежимРаботыСТестовымКонтуромЗЕРНОКонтекстноеМеню" id="62"/>
+									<ExtendedTooltip name="РежимРаботыСТестовымКонтуромЗЕРНОРасширеннаяПодсказка" id="63">
+										<Height>4</Height>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Режим работы с тестовым контуром ФГИС "Зерно". Используется для обучения пользователей работе с ФГИС "Зерно". Рекомендуется использовать только на учебной базе или на копии рабочей базы.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+									<Events>
+										<Event name="OnChange">РежимРаботыСТестовымКонтуромЗЕРНОПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<UsualGroup name="ГруппаАдресСервера" id="112">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа адрес сервера</v8:content>
 										</v8:item>
 									</Title>
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьКлассификаторыРасширеннаяПодсказка" id="176"/>
+									<Group>HorizontalIfPossible</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаАдресСервераРасширеннаяПодсказка" id="113">
+										<Height>3</Height>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Адрес сервера ФГИС Зерно в сети интернет.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+									<ChildItems>
+										<InputField name="АдресСервера" id="107">
+											<DataPath>АдресСервера</DataPath>
+											<Width>25</Width>
+											<DropListButton>true</DropListButton>
+											<ContextMenu name="АдресСервераКонтекстноеМеню" id="108"/>
+											<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="109"/>
+											<Events>
+												<Event name="OnChange">АдресСервераПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<Button name="НастроитьОтветственныхЗаПодписаниеСообщений" id="110">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.НастроитьОтветственныхЗаПодписаниеСообщений</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="НастроитьОтветственныхЗаПодписаниеСообщенийРасширеннаяПодсказка" id="111">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>В случае, когда сертификаты электронных подписей для автоматического подписания сообщений обмена данными не настроены, тогда имеется возможность указать ответственных за подписание на стороне клиента. Ответственные будут получать уведомления о необходимости подписания сообщений обмена.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+								</Button>
+								<Button name="ПараметрыОптимизации" id="105">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.ПараметрыОптимизации</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="ПараметрыОптимизацииРасширеннаяПодсказка" id="106">
+										<Height>6</Height>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Настройки для оптимизации выполнения обмена с ФГИС "Зерно". Например, интервал отправки и получения сообщений, интервал получения изменений, ...</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 								</Button>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
-				</Page>
-				<Page name="СтраницаРегламентныеЗадания" id="158">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Регламентные задания</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаРегламентныеЗаданияРасширеннаяПодсказка" id="159"/>
-					<ChildItems>
-						<Button name="НастройкиРегламентныхЗаданийДляОбмена" id="90">
-							<Type>Hyperlink</Type>
-							<CommandName>Form.Command.НастройкиРегламентныхЗаданийДляОбмена</CommandName>
-							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<ExtendedTooltip name="НастройкиРегламентныхЗаданийДляОбменаРасширеннаяПодсказка" id="91"/>
-						</Button>
-					</ChildItems>
-				</Page>
+				</UsualGroup>
 			</ChildItems>
-		</Pages>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="НаборКонстант" id="6">
@@ -523,128 +365,6 @@
 			</Title>
 			<Action>НастроитьОтветственныхЗаПодписаниеСообщений</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ОткрытьДоговорыХраненияПартий" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Договоры хранения партий</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьДоговорыХраненияПартий</Action>
-		</Command>
-		<Command name="ОткрытьКлассификаторы" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Классификаторы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Открыть форму просмотра классификаторов</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьКлассификаторы</Action>
-		</Command>
-		<Command name="ОткрытьНастройкиЭлектроннойПодписиИШифрования" id="9">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Настройки электронной подписи и шифрования</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Настройте сертификаты и программы, используемые для подписания сообщений.</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьНастройкиЭлектроннойПодписиИШифрования</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ОткрытьЗемельныеУчастки" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Земельные участки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Заведите земельные участки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьЗемельныеУчастки</Action>
-		</Command>
-		<Command name="ОткрытьКодыРАФПЗЕРНО" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Коды РАФП</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьКодыРАФПЗЕРНО</Action>
-		</Command>
-		<Command name="ОткрытьПанельСинхронизацииДанных" id="14">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Синхронизация данных</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Последние даты синхронизации данных с системой ФГИС "Зерно"</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьПанельСинхронизацииДанных</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
-		<Command name="ОткрытьСписокКлючейАдресов" id="16">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Местоположения партий</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьСписокКлючейАдресов</Action>
-		</Command>
-		<Command name="ОткрытьСправочникСДИЗ" id="17">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>СДИЗ</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Открыть справочник "СДИЗ"</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьСправочникСДИЗ</Action>
-		</Command>
-		<Command name="ОткрытьРеестрЭлеваторов" id="18">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Реестр элеваторов</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьРеестрЭлеваторов</Action>
-		</Command>
-		<Command name="ОткрытьСписокКлючейРеквизитовОрганизаций" id="19">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Организации, осуществляющие продажу/хранение зерна</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьСписокКлючейРеквизитовОрганизаций</Action>
 		</Command>
 	</Commands>
 </Form>

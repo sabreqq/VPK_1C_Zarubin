@@ -14,9 +14,13 @@
 	<CommandSet>
 		<ExcludedCommand>CancelSearch</ExcludedCommand>
 		<ExcludedCommand>Change</ExcludedCommand>
+		<ExcludedCommand>Copy</ExcludedCommand>
+		<ExcludedCommand>Create</ExcludedCommand>
+		<ExcludedCommand>Delete</ExcludedCommand>
 		<ExcludedCommand>Find</ExcludedCommand>
 		<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 		<ExcludedCommand>Help</ExcludedCommand>
+		<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 	</CommandSet>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
@@ -53,7 +57,7 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ОтборПоПериодуРасширеннаяПодсказка" id="34"/>
+			<ExtendedTooltip name="ОтборПоПериодуExtendedTooltip" id="34"/>
 			<ChildItems>
 				<CheckBoxField name="ОтборПериод" id="35">
 					<DataPath>ОтборПериод</DataPath>
@@ -65,7 +69,7 @@
 					</Title>
 					<TitleLocation>Right</TitleLocation>
 					<ContextMenu name="ОтборПериодКонтекстноеМеню" id="36"/>
-					<ExtendedTooltip name="ОтборПериодРасширеннаяПодсказка" id="37"/>
+					<ExtendedTooltip name="ОтборПериодExtendedTooltip" id="37"/>
 					<Events>
 						<Event name="OnChange">ОтборПериодПриИзменении</Event>
 					</Events>
@@ -87,9 +91,8 @@
 					<HorizontalSpacing>Double</HorizontalSpacing>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
-					<United>false</United>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ВидОтбораРасширеннаяПодсказка" id="39"/>
+					<ExtendedTooltip name="ВидОтбораExtendedTooltip" id="39"/>
 					<ChildItems>
 						<RadioButtonField name="Периодичность" id="40">
 							<DataPath>Периодичность</DataPath>
@@ -138,7 +141,7 @@
 								</xr:Item>
 							</ChoiceList>
 							<ContextMenu name="ПериодичностьКонтекстноеМеню" id="41"/>
-							<ExtendedTooltip name="ПериодичностьРасширеннаяПодсказка" id="42"/>
+							<ExtendedTooltip name="ПериодичностьExtendedTooltip" id="42"/>
 							<Events>
 								<Event name="OnChange">ПериодичностьПриИзменении</Event>
 							</Events>
@@ -161,7 +164,7 @@
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ПериодыРасширеннаяПодсказка" id="44"/>
+							<ExtendedTooltip name="ПериодыExtendedTooltip" id="44"/>
 							<ChildItems>
 								<UsualGroup name="СтандартныйПериод" id="45">
 									<Title>
@@ -180,19 +183,16 @@
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="СтандартныйПериодРасширеннаяПодсказка" id="46"/>
+									<ExtendedTooltip name="СтандартныйПериодExtendedTooltip" id="46"/>
 									<ChildItems>
 										<InputField name="Год" id="47">
 											<DataPath>Год</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Год</v8:content>
+													<v8:content>год</v8:content>
 												</v8:item>
 											</Title>
-											<Width>4</Width>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>13</MaxWidth>
 											<SpinButton>true</SpinButton>
 											<EditFormat>
 												<v8:item>
@@ -204,19 +204,15 @@
 											<ContextMenu name="ГодКонтекстноеМеню" id="48">
 												<Autofill>false</Autofill>
 											</ContextMenu>
-											<ExtendedTooltip name="ГодРасширеннаяПодсказка" id="49"/>
+											<ExtendedTooltip name="ГодExtendedTooltip" id="49"/>
 											<Events>
 												<Event name="OnChange">ГодПриИзменении</Event>
 											</Events>
 										</InputField>
 										<InputField name="Период" id="50">
 											<DataPath>Период</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Период</v8:content>
-												</v8:item>
-											</Title>
+											<TitleLocation>None</TitleLocation>
+											<Width>21</Width>
 											<HorizontalStretch>false</HorizontalStretch>
 											<ListChoiceMode>true</ListChoiceMode>
 											<ChooseType>false</ChooseType>
@@ -382,7 +378,7 @@
 											<ContextMenu name="ПериодКонтекстноеМеню" id="51">
 												<Autofill>false</Autofill>
 											</ContextMenu>
-											<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="52"/>
+											<ExtendedTooltip name="ПериодExtendedTooltip" id="52"/>
 											<Events>
 												<Event name="OnChange">ПериодПриИзменении</Event>
 											</Events>
@@ -406,20 +402,18 @@
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ПроизвольныйПериодРасширеннаяПодсказка" id="54"/>
+									<ExtendedTooltip name="ПроизвольныйПериодExtendedTooltip" id="54"/>
 									<ChildItems>
 										<InputField name="ДатаНачалаПериодаОтчета" id="55">
 											<DataPath>ДатаНачалаПериодаОтчета</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Дата начала</v8:content>
+													<v8:content>с</v8:content>
 												</v8:item>
 											</Title>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>10</MaxWidth>
 											<ContextMenu name="ДатаНачалаПериодаОтчетаКонтекстноеМеню" id="56"/>
-											<ExtendedTooltip name="ДатаНачалаПериодаОтчетаРасширеннаяПодсказка" id="57"/>
+											<ExtendedTooltip name="ДатаНачалаПериодаОтчетаExtendedTooltip" id="57"/>
 											<Events>
 												<Event name="OnChange">ДатаНачалаПериодаОтчетаПриИзменении</Event>
 											</Events>
@@ -429,13 +423,11 @@
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Дата окончания</v8:content>
+													<v8:content>по</v8:content>
 												</v8:item>
 											</Title>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>10</MaxWidth>
 											<ContextMenu name="ДатаКонцаПериодаОтчетаКонтекстноеМеню" id="59"/>
-											<ExtendedTooltip name="ДатаКонцаПериодаОтчетаРасширеннаяПодсказка" id="60"/>
+											<ExtendedTooltip name="ДатаКонцаПериодаОтчетаExtendedTooltip" id="60"/>
 											<Events>
 												<Event name="OnChange">ДатаКонцаПериодаОтчетаПриИзменении</Event>
 											</Events>
@@ -443,7 +435,7 @@
 										<Button name="ВыбратьПроизвольныйПериод" id="61">
 											<Type>UsualButton</Type>
 											<CommandName>Form.Command.ВыбратьПроизвольныйПериод</CommandName>
-											<ExtendedTooltip name="ВыбратьПроизвольныйПериодРасширеннаяПодсказка" id="62"/>
+											<ExtendedTooltip name="ВыбратьПроизвольныйПериодExtendedTooltip" id="62"/>
 										</Button>
 									</ChildItems>
 								</UsualGroup>
@@ -468,6 +460,7 @@
 			</ToolTip>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
 			<ExtendedTooltip name="ГруппаСписокРасширеннаяПодсказка" id="32"/>
 			<ChildItems>
 				<LabelDecoration name="ПредставлениеОтчетов" id="28">
@@ -475,6 +468,7 @@
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<AutoMaxHeight>false</AutoMaxHeight>
 					<HorizontalStretch>true</HorizontalStretch>
+					<Font ref="style:NormalTextFont" kind="StyleItem"/>
 					<ContextMenu name="ПредставлениеОтчетовКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="ПредставлениеОтчетовРасширеннаяПодсказка" id="30"/>
 				</LabelDecoration>
@@ -482,26 +476,25 @@
 					<Representation>List</Representation>
 					<CommandBarLocation>None</CommandBarLocation>
 					<SkipOnInput>false</SkipOnInput>
-					<ChangeRowSet>false</ChangeRowSet>
-					<ChangeRowOrder>false</ChangeRowOrder>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
-					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<FileDragMode>AsFile</FileDragMode>
 					<DataPath>Список</DataPath>
 					<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
 					<CommandSet>
 						<ExcludedCommand>CancelSearch</ExcludedCommand>
 						<ExcludedCommand>Change</ExcludedCommand>
+						<ExcludedCommand>Copy</ExcludedCommand>
+						<ExcludedCommand>Create</ExcludedCommand>
+						<ExcludedCommand>Delete</ExcludedCommand>
 						<ExcludedCommand>Find</ExcludedCommand>
 						<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 						<ExcludedCommand>OutputList</ExcludedCommand>
 						<ExcludedCommand>SearchHistory</ExcludedCommand>
+						<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 					</CommandSet>
 					<SearchStringLocation>None</SearchStringLocation>
 					<ViewStatusLocation>None</ViewStatusLocation>
 					<SearchControlLocation>None</SearchControlLocation>
-					<ShowCommandBar>false</ShowCommandBar>
 					<AutoRefresh>false</AutoRefresh>
 					<AutoRefreshPeriod>60</AutoRefreshPeriod>
 					<Period>
@@ -639,192 +632,13 @@
 ГДЕ
 	НЕ РегистрСведенийЖурналОтчетовСтатусы.Скрыт
 	И РегистрСведенийЖурналОтчетовСтатусы.Организация = &amp;Организация
-	И ВЫРАЗИТЬ(РегистрСведенийЖурналОтчетовСтатусы.Ссылка КАК Документ.РегламентированныйОтчет).ИсточникОтчета В (&amp;ИсточникОтчета)
+	И ВЫРАЗИТЬ(РегистрСведенийЖурналОтчетовСтатусы.Ссылка КАК Документ.РегламентированныйОтчет).ИсточникОтчета = &amp;ИсточникОтчета
 	И ВЫРАЗИТЬ(РегистрСведенийЖурналОтчетовСтатусы.Ссылка КАК Документ.РегламентированныйОтчет) &lt;&gt; &amp;ДокументОтчета
 	И (РегистрСведенийЖурналОтчетовСтатусы.СостояниеСдачиОтчетности = Значение(Перечисление.СостояниеСдачиОтчетности.ПоложительныйРезультатДокументооборота)
 		ИЛИ НЕ &amp;ТолькоПоложительныйРезультатСдачи)
 
 
 </QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Статус</dcssch:dataPath>
-					<dcssch:field>Статус</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПредставлениеКонтролирующегоОргана</dcssch:dataPath>
-					<dcssch:field>ПредставлениеКонтролирующегоОргана</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаНачала</dcssch:dataPath>
-					<dcssch:field>ДатаНачала</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата начала</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕстьКритическиеОшибкиОтправки</dcssch:dataPath>
-					<dcssch:field>ЕстьКритическиеОшибкиОтправки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидКонтролирующегоОргана</dcssch:dataPath>
-					<dcssch:field>ВидКонтролирующегоОргана</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Непрочтенное</dcssch:dataPath>
-					<dcssch:field>Непрочтенное</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодКонтролирующегоОргана</dcssch:dataPath>
-					<dcssch:field>КодКонтролирующегоОргана</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВариантОтчета</dcssch:dataPath>
-					<dcssch:field>ВариантОтчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НеОтправляетсяВКонтролирующийОрган</dcssch:dataPath>
-					<dcssch:field>НеОтправляетсяВКонтролирующийОрган</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Скрыт</dcssch:dataPath>
-					<dcssch:field>Скрыт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИндексКартинки</dcssch:dataPath>
-					<dcssch:field>ИндексКартинки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаОтправки</dcssch:dataPath>
-					<dcssch:field>ДатаОтправки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РегламентированныйОтчет</dcssch:dataPath>
-					<dcssch:field>РегламентированныйОтчет</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Регламентированный отчет</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеОтчета</dcssch:dataPath>
-					<dcssch:field>НаименованиеОтчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Комментарий</dcssch:dataPath>
-					<dcssch:field>Комментарий</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Комментарий</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФинансовыйПериод</dcssch:dataPath>
-					<dcssch:field>ФинансовыйПериод</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СостояниеСдачиОтчетности</dcssch:dataPath>
-					<dcssch:field>СостояниеСдачиОтчетности</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаОкончания</dcssch:dataPath>
-					<dcssch:field>ДатаОкончания</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата окончания</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПредставлениеОтчета</dcssch:dataPath>
-					<dcssch:field>ПредставлениеОтчета</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Представление отчета</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Организация</dcssch:dataPath>
-					<dcssch:field>Организация</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>ДокументОтчета</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Документ отчета</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:DocumentRef.РегламентированныйОтчет</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>ИсточникОтчета</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Источник отчета</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:string</v8:Type>
-						<v8:StringQualifiers>
-							<v8:Length>254</v8:Length>
-							<v8:AllowedLength>Variable</v8:AllowedLength>
-						</v8:StringQualifiers>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:string"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-					<dcssch:valueListAllowed>true</dcssch:valueListAllowed>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>ТолькоПоложительныйРезультатСдачи</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Только положительный результат сдачи</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:boolean</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:type="xs:boolean">false</dcssch:value>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>Организация</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Организация</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>cfg:CatalogRef.Организации</v8:Type>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
 				<MainTable>InformationRegister.ЖурналОтчетовСтатусы</MainTable>
 				<AutoSaveUserSettings>false</AutoSaveUserSettings>
 				<ListSettings>

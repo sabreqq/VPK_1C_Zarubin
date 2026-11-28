@@ -9,6 +9,7 @@
 	</CommandSet>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаЗаписатьИЗакрыть" id="86">
 				<Type>CommandBarButton</Type>
@@ -19,47 +20,14 @@
 			</Button>
 			<Button name="ФормаЗаписать" id="88">
 				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.Write</CommandName>
 				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="89"/>
-			</Button>
-			<Popup name="ИерархияТоваровГруппаСостав" id="287">
-				<Visible>false</Visible>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Состав палитры</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ИерархияТоваровГруппаСоставРасширеннаяПодсказка" id="288"/>
-				<ChildItems>
-					<Button name="ИерархияТоваровОткрытьСоставПалитрыОсновной" id="289">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ОткрытьСоставПалитрыОсновной</CommandName>
-						<ExtendedTooltip name="ИерархияТоваровОткрытьСоставПалитрыОсновнойРасширеннаяПодсказка" id="290"/>
-					</Button>
-					<Button name="ИерархияТоваровОткрытьСоставПалитрыСЦенами" id="291">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ОткрытьСоставПалитрыСЦенами</CommandName>
-						<ExtendedTooltip name="ИерархияТоваровОткрытьСоставПалитрыСЦенамиРасширеннаяПодсказка" id="292"/>
-					</Button>
-				</ChildItems>
-			</Popup>
-			<Button name="СформироватьПримерЗаполненияПанели" id="237">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.СформироватьПримерЗаполненияПанели</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Предпросмотр</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="СформироватьПримерЗаполненияПанелиРасширеннаяПодсказка" id="238"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
-		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeWrite">ПередЗаписью</Event>
@@ -70,6 +38,63 @@
 		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<UsualGroup name="ГруппаШрифтСлужебная" id="279">
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШрифтСлужебнаяРасширеннаяПодсказка" id="280"/>
+			<ChildItems>
+				<InputField name="ШрифтЭлементовПодбора" id="251">
+					<DataPath>ШрифтЭлементовПодбора</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Шрифт</v8:content>
+						</v8:item>
+					</Title>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ШрифтЭлементовПодбораКонтекстноеМеню" id="252"/>
+					<ExtendedTooltip name="ШрифтЭлементовПодбораРасширеннаяПодсказка" id="253"/>
+					<Events>
+						<Event name="OnChange">ШрифтЭлементовПодбораПриИзменении</Event>
+						<Event name="Clearing">ШрифтЭлементовПодбораОчистка</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="Служебная" id="284">
+					<DataPath>Объект.Служебная</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Для контроля продаж</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Не требует заполнения характеристик. Не используется для построения плиточного интерфейса.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<ContextMenu name="СлужебнаяКонтекстноеМеню" id="285"/>
+					<ExtendedTooltip name="СлужебнаяРасширеннаяПодсказка" id="286"/>
+					<Events>
+						<Event name="OnChange">СлужебнаяПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
 		<Pages name="Страницы" id="90">
 			<Title>
 				<v8:item>
@@ -77,7 +102,7 @@
 					<v8:content>Страницы</v8:content>
 				</v8:item>
 			</Title>
-			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<PagesRepresentation>None</PagesRepresentation>
 			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="91"/>
 			<ChildItems>
 				<Page name="СоставПалитры" id="92">
@@ -98,7 +123,6 @@
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<InitialTreeView>ExpandAllLevels</InitialTreeView>
-							<InitialRowActivation>Activate</InitialRowActivation>
 							<EnableStartDrag>true</EnableStartDrag>
 							<EnableDrag>true</EnableDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -106,95 +130,86 @@
 							<RowPictureDataPath>ИерархияТоваров.НомерИзображения</RowPictureDataPath>
 							<RowsPicture>
 								<xr:Ref>CommonPicture.ПросмотрЭлементовПалитрыРМК</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</RowsPicture>
-							<CommandSet>
-								<ExcludedCommand>MoveDown</ExcludedCommand>
-								<ExcludedCommand>MoveUp</ExcludedCommand>
-							</CommandSet>
 							<ContextMenu name="ИерархияТоваровКонтекстноеМеню" id="97">
 								<ChildItems>
-									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаПереместить" id="448">
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров контекстное меню группа переместить</v8:content>
-											</v8:item>
-										</Title>
-										<ToolTip>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров контекстное меню группа переместить</v8:content>
-											</v8:item>
-										</ToolTip>
-										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаПереместитьРасширеннаяПодсказка" id="449"/>
-										<ChildItems>
-											<Button name="ИерархияТоваровКонтекстноеМенюПереместитьСтрокуВверх" id="444">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ПереместитьСтрокуВверх</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюПереместитьСтрокуВверхРасширеннаяПодсказка" id="445"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюПереместитьСтрокуВниз" id="446">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ПереместитьСтрокуВниз</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюПереместитьСтрокуВнизРасширеннаяПодсказка" id="447"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
+									<Button name="ИерархияТоваровКонтекстноеМенюДобавитьКатегорию" id="133">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьКатегорию</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьКатегориюРасширеннаяПодсказка" id="134"/>
+									</Button>
+									<Button name="ИерархияТоваровКонтекстноеМенюДобавитьПалитру" id="275">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьПалитру</CommandName>
+										<Picture>
+											<xr:Ref>CommonPicture.ПлиточныйИнтерфейсРМК</xr:Ref>
+											<xr:LoadTransparent>true</xr:LoadTransparent>
+										</Picture>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьПалитруРасширеннаяПодсказка" id="276"/>
+									</Button>
+									<Button name="ИерархияТоваровКонтекстноеМенюДобавитьПозицию" id="135">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.ИерархияТоваров.StandardCommand.Add</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьПозициюРасширеннаяПодсказка" id="136"/>
+									</Button>
+									<Button name="ИерархияТоваровКонтекстноеМенюДобавитьМодификатор" id="277">
+										<Type>CommandBarButton</Type>
+										<Enabled>false</Enabled>
+										<CommandName>Form.Command.ДобавитьМодификатор</CommandName>
+										<Picture>
+											<xr:Ref>CommonPicture.РМКМодификатор</xr:Ref>
+											<xr:LoadTransparent>true</xr:LoadTransparent>
+										</Picture>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьМодификаторРасширеннаяПодсказка" id="278"/>
+									</Button>
 									<Button name="ИерархияТоваровКонтекстноеМенюУдалить" id="137">
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.Item.ИерархияТоваров.StandardCommand.Delete</CommandName>
 										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУдалитьРасширеннаяПодсказка" id="138"/>
 									</Button>
-									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаИзображение1" id="392">
+									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаИзображение" id="139">
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
 												<v8:content>Иерархия товаров контекстное меню группа изображение</v8:content>
 											</v8:item>
 										</Title>
-										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаИзображение1РасширеннаяПодсказка" id="393"/>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаИзображениеРасширеннаяПодсказка" id="140"/>
 										<ChildItems>
-											<Button name="ИерархияТоваровКонтекстноеМенюДобавитьИзображение1" id="394">
+											<Button name="ИерархияТоваровКонтекстноеМенюДобавитьИзображение" id="141">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.ДобавитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьИзображение1РасширеннаяПодсказка" id="395"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьИзображениеРасширеннаяПодсказка" id="142"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюИзменитьИзображение1" id="396">
+											<Button name="ИерархияТоваровКонтекстноеМенюИзменитьИзображение" id="143">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.ИзменитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюИзменитьИзображение1РасширеннаяПодсказка" id="397"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюИзменитьИзображениеРасширеннаяПодсказка" id="144"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюУдалитьИзображение1" id="398">
+											<Button name="ИерархияТоваровКонтекстноеМенюУдалитьИзображение" id="145">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.УдалитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУдалитьИзображение1РасширеннаяПодсказка" id="399"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУдалитьИзображениеРасширеннаяПодсказка" id="146"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображение1" id="400">
+											<Button name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображение" id="147">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.ПросмотретьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображение1РасширеннаяПодсказка" id="401"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображениеРасширеннаяПодсказка" id="148"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайлов1" id="402">
+											<Button name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайлов" id="151">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.ВыбратьИзображениеИзПрисоединенныхФайлов</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайлов1РасширеннаяПодсказка" id="403"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайловРасширеннаяПодсказка" id="152"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображение1" id="404">
+											<Button name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображение" id="149">
 												<Type>CommandBarButton</Type>
-												<Visible>false</Visible>
 												<CommandName>Form.Command.СкопироватьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображение1РасширеннаяПодсказка" id="405"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображениеРасширеннаяПодсказка" id="150"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
-									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначения1" id="406">
+									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначения" id="254">
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
@@ -207,22 +222,17 @@
 												<v8:content>Иерархия товаров контекстное меню группа массового назначения</v8:content>
 											</v8:item>
 										</ToolTip>
-										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначения1РасширеннаяПодсказка" id="407"/>
+										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначенияРасширеннаяПодсказка" id="255"/>
 										<ChildItems>
-											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопки1" id="408">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.УстановитьМассовоЦветФонаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопки1РасширеннаяПодсказка" id="409"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопки1" id="410">
+											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопки" id="256">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Command.УстановитьМассовоЦветШрифтаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопки1РасширеннаяПодсказка" id="411"/>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопкиРасширеннаяПодсказка" id="257"/>
 											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюВосстановитьМассовоЦветФонаКнопки1" id="412">
+											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопки" id="258">
 												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ВосстановитьМассовоЦветФонаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюВосстановитьМассовоЦветФонаКнопки1РасширеннаяПодсказка" id="413"/>
+												<CommandName>Form.Command.УстановитьМассовоЦветФонаКнопки</CommandName>
+												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопкиРасширеннаяПодсказка" id="259"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
@@ -258,7 +268,7 @@
 												<CommandName>Form.Command.ДобавитьПалитру</CommandName>
 												<Picture>
 													<xr:Ref>CommonPicture.ПлиточныйИнтерфейсРМК</xr:Ref>
-													<xr:LoadTransparent>false</xr:LoadTransparent>
+													<xr:LoadTransparent>true</xr:LoadTransparent>
 												</Picture>
 												<ExtendedTooltip name="ИерархияТоваровДобавитьПалитруРасширеннаяПодсказка" id="270"/>
 											</Button>
@@ -271,25 +281,15 @@
 												</Picture>
 												<ExtendedTooltip name="ИерархияТоваровДобавитьПозициюРасширеннаяПодсказка" id="120"/>
 											</Button>
-											<Button name="ИерархияТоваровНайтиПозициюПоШтрихкоду" id="131">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.НайтиПозициюПоШтрихкоду</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровНайтиПозициюПоШтрихкодуРасширеннаяПодсказка" id="132"/>
-											</Button>
 											<Button name="ИерархияТоваровДобавитьМодификатор" id="271">
 												<Type>CommandBarButton</Type>
 												<Enabled>false</Enabled>
 												<CommandName>Form.Command.ДобавитьМодификатор</CommandName>
 												<Picture>
 													<xr:Ref>CommonPicture.РМКМодификатор</xr:Ref>
-													<xr:LoadTransparent>false</xr:LoadTransparent>
+													<xr:LoadTransparent>true</xr:LoadTransparent>
 												</Picture>
 												<ExtendedTooltip name="ИерархияТоваровДобавитьМодификаторРасширеннаяПодсказка" id="272"/>
-											</Button>
-											<Button name="ИерархияТоваровДобавитьПустуюОбласть" id="308">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ДобавитьПустуюОбласть</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровДобавитьПустуюОбластьРасширеннаяПодсказка" id="309"/>
 											</Button>
 										</ChildItems>
 									</Popup>
@@ -298,15 +298,15 @@
 										<CommandName>Form.Item.ИерархияТоваров.StandardCommand.Delete</CommandName>
 										<ExtendedTooltip name="ИерархияТоваровУдалитьРасширеннаяПодсказка" id="122"/>
 									</Button>
-									<Button name="ИерархияТоваровПереместитьСтрокуВверх" id="384">
+									<Button name="ИерархияТоваровПереместитьВверх" id="123">
 										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.ПереместитьСтрокуВверх</CommandName>
-										<ExtendedTooltip name="ИерархияТоваровПереместитьСтрокуВверхРасширеннаяПодсказка" id="385"/>
+										<CommandName>Form.Item.ИерархияТоваров.StandardCommand.MoveUp</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровПереместитьВверхРасширеннаяПодсказка" id="124"/>
 									</Button>
-									<Button name="ИерархияТоваровПереместитьСтрокуВниз" id="386">
+									<Button name="ИерархияТоваровПереместитьВниз" id="125">
 										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.ПереместитьСтрокуВниз</CommandName>
-										<ExtendedTooltip name="ИерархияТоваровПереместитьСтрокуВнизРасширеннаяПодсказка" id="387"/>
+										<CommandName>Form.Item.ИерархияТоваров.StandardCommand.MoveDown</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровПереместитьВнизРасширеннаяПодсказка" id="126"/>
 									</Button>
 									<Button name="ИерархияТоваровОткрытьФормуПодбора" id="207">
 										<Type>CommandBarButton</Type>
@@ -320,6 +320,21 @@
 										</Title>
 										<ExtendedTooltip name="ИерархияТоваровОткрытьФормуПодбораРасширеннаяПодсказка" id="208"/>
 									</Button>
+									<Button name="ИерархияТоваровРазвернутьВсеКатегории" id="127">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.РазвернутьВсеКатегории</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровРазвернутьВсеКатегорииРасширеннаяПодсказка" id="128"/>
+									</Button>
+									<Button name="ИерархияТоваровСвернутьВсеКатегории" id="129">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СвернутьВсеКатегории</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровСвернутьВсеКатегорииРасширеннаяПодсказка" id="130"/>
+									</Button>
+									<Button name="ИерархияТоваровНайтиПозициюПоШтрихкоду" id="131">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.НайтиПозициюПоШтрихкоду</CommandName>
+										<ExtendedTooltip name="ИерархияТоваровНайтиПозициюПоШтрихкодуРасширеннаяПодсказка" id="132"/>
+									</Button>
 									<Popup name="ИерархияТоваровГруппаЗаполнить" id="273">
 										<Title>
 											<v8:item>
@@ -329,187 +344,17 @@
 										</Title>
 										<ExtendedTooltip name="ИерархияТоваровГруппаЗаполнитьРасширеннаяПодсказка" id="274"/>
 									</Popup>
-									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаИзображение" id="139">
+									<Button name="СформироватьПримерЗаполненияПанели" id="237">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СформироватьПримерЗаполненияПанели</CommandName>
 										<Title>
 											<v8:item>
 												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров контекстное меню группа изображение</v8:content>
+												<v8:content>Предпросмотр</v8:content>
 											</v8:item>
 										</Title>
-										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаИзображениеРасширеннаяПодсказка" id="140"/>
-										<ChildItems>
-											<Button name="ИерархияТоваровКонтекстноеМенюДобавитьИзображение" id="141">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ДобавитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюДобавитьИзображениеРасширеннаяПодсказка" id="142"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюИзменитьИзображение" id="143">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ИзменитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюИзменитьИзображениеРасширеннаяПодсказка" id="144"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюУдалитьИзображение" id="145">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.УдалитьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУдалитьИзображениеРасширеннаяПодсказка" id="146"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображение" id="147">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ПросмотретьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюПросмотретьИзображениеРасширеннаяПодсказка" id="148"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайлов" id="151">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ВыбратьИзображениеИзПрисоединенныхФайлов</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюВыбратьИзображениеИзПрисоединенныхФайловРасширеннаяПодсказка" id="152"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображение" id="149">
-												<Type>CommandBarButton</Type>
-												<Visible>false</Visible>
-												<CommandName>Form.Command.СкопироватьИзображение</CommandName>
-												<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюСкопироватьИзображениеРасширеннаяПодсказка" id="150"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-									<ButtonGroup name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначения" id="254">
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров контекстное меню группа массового назначения</v8:content>
-											</v8:item>
-										</Title>
-										<ToolTip>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров контекстное меню группа массового назначения</v8:content>
-											</v8:item>
-										</ToolTip>
-										<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюГруппаМассовогоНазначенияРасширеннаяПодсказка" id="255"/>
-										<ChildItems>
-											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопки" id="258">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.УстановитьМассовоЦветФонаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветШрифтаКнопкиРасширеннаяПодсказка" id="259"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопки" id="256">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.УстановитьМассовоЦветШрифтаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюУстановитьМассовоЦветФонаКнопкиРасширеннаяПодсказка" id="257"/>
-											</Button>
-											<Button name="ИерархияТоваровКонтекстноеМенюВосстановитьМассовоЦветФонаКнопки" id="389">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ВосстановитьМассовоЦветФонаКнопки</CommandName>
-												<ExtendedTooltip name="ИерархияТоваровКонтекстноеМенюВосстановитьМассовоЦветФонаКнопкиРасширеннаяПодсказка" id="390"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-									<ButtonGroup name="ИерархияТоваровГруппаЕще" id="425">
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров группа еще</v8:content>
-											</v8:item>
-										</Title>
-										<ToolTip>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Иерархия товаров группа еще</v8:content>
-											</v8:item>
-										</ToolTip>
-										<ExtendedTooltip name="ИерархияТоваровГруппаЕщеРасширеннаяПодсказка" id="426"/>
-										<ChildItems>
-											<ButtonGroup name="ИерархияТоваровГруппаСортировка" id="429">
-												<Title>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Иерархия товаров группа сортировка</v8:content>
-													</v8:item>
-												</Title>
-												<ToolTip>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Иерархия товаров группа сортировка</v8:content>
-													</v8:item>
-												</ToolTip>
-												<ExtendedTooltip name="ИерархияТоваровГруппаСортировкаРасширеннаяПодсказка" id="430"/>
-												<ChildItems>
-													<Button name="ИерархияТоваровСортироватьСписокПоВозрастанию" id="420">
-														<Type>CommandBarButton</Type>
-														<CommandName>Form.Item.ИерархияТоваров.StandardCommand.SortListAsc</CommandName>
-														<ExtendedTooltip name="ИерархияТоваровСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="421"/>
-													</Button>
-													<Button name="ИерархияТоваровСортироватьСписокПоУбыванию" id="422">
-														<Type>CommandBarButton</Type>
-														<CommandName>Form.Item.ИерархияТоваров.StandardCommand.SortListDesc</CommandName>
-														<ExtendedTooltip name="ИерархияТоваровСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="423"/>
-													</Button>
-												</ChildItems>
-											</ButtonGroup>
-											<ButtonGroup name="ИерархияТоваровГруппаРазвернутьСвернуть" id="435">
-												<Title>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Иерархия товаров группа развернуть свернуть</v8:content>
-													</v8:item>
-												</Title>
-												<ToolTip>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Иерархия товаров группа развернуть свернуть</v8:content>
-													</v8:item>
-												</ToolTip>
-												<ExtendedTooltip name="ИерархияТоваровГруппаРазвернутьСвернутьРасширеннаяПодсказка" id="436"/>
-												<ChildItems>
-													<Button name="ИерархияТоваровРазвернутьВсеКатегории" id="127">
-														<Type>CommandBarButton</Type>
-														<CommandName>Form.Command.РазвернутьВсеКатегории</CommandName>
-														<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-														<ExtendedTooltip name="ИерархияТоваровРазвернутьВсеКатегорииРасширеннаяПодсказка" id="128"/>
-													</Button>
-													<Button name="ИерархияТоваровСвернутьВсеКатегории" id="129">
-														<Type>CommandBarButton</Type>
-														<CommandName>Form.Command.СвернутьВсеКатегории</CommandName>
-														<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-														<ExtendedTooltip name="ИерархияТоваровСвернутьВсеКатегорииРасширеннаяПодсказка" id="130"/>
-													</Button>
-												</ChildItems>
-											</ButtonGroup>
-										</ChildItems>
-									</ButtonGroup>
-									<SearchStringAddition name="СтрокаПоиска" id="438">
-										<AdditionSource>
-											<Item>ИерархияТоваров</Item>
-											<Type>SearchStringRepresentation</Type>
-										</AdditionSource>
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Строка поиска</v8:content>
-											</v8:item>
-										</Title>
-										<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="439"/>
-										<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="440"/>
-									</SearchStringAddition>
-									<SearchControlAddition name="УправлениеПоиском" id="441">
-										<AdditionSource>
-											<Item>ИерархияТоваров</Item>
-											<Type>SearchControl</Type>
-										</AdditionSource>
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Управление поиском</v8:content>
-											</v8:item>
-										</Title>
-										<ContextMenu name="УправлениеПоискомКонтекстноеМеню" id="442"/>
-										<ExtendedTooltip name="УправлениеПоискомРасширеннаяПодсказка" id="443"/>
-									</SearchControlAddition>
+										<ExtendedTooltip name="СформироватьПримерЗаполненияПанелиРасширеннаяПодсказка" id="238"/>
+									</Button>
 								</ChildItems>
 							</AutoCommandBar>
 							<ExtendedTooltip name="ИерархияТоваровРасширеннаяПодсказка" id="99"/>
@@ -556,6 +401,8 @@
 											<v8:content>Название</v8:content>
 										</v8:item>
 									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровИмяЭлементаКонтекстноеМеню" id="154"/>
 									<ExtendedTooltip name="ИерархияТоваровИмяЭлементаРасширеннаяПодсказка" id="155"/>
 								</InputField>
@@ -575,7 +422,8 @@
 								</InputField>
 								<InputField name="ИерархияТоваровНоменклатура" id="156">
 									<DataPath>ИерархияТоваров.Номенклатура</DataPath>
-									<CreateButton>false</CreateButton>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровНоменклатураКонтекстноеМеню" id="157"/>
 									<ExtendedTooltip name="ИерархияТоваровНоменклатураРасширеннаяПодсказка" id="158"/>
 									<Events>
@@ -584,7 +432,8 @@
 								</InputField>
 								<InputField name="ИерархияТоваровХарактеристика" id="159">
 									<DataPath>ИерархияТоваров.Характеристика</DataPath>
-									<CreateButton>false</CreateButton>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровХарактеристикаКонтекстноеМеню" id="160"/>
 									<ExtendedTooltip name="ИерархияТоваровХарактеристикаРасширеннаяПодсказка" id="161"/>
 									<Events>
@@ -594,7 +443,8 @@
 								</InputField>
 								<InputField name="ИерархияТоваровУпаковка" id="263">
 									<DataPath>ИерархияТоваров.Упаковка</DataPath>
-									<CreateButton>false</CreateButton>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровУпаковкаКонтекстноеМеню" id="264"/>
 									<ExtendedTooltip name="ИерархияТоваровУпаковкаРасширеннаяПодсказка" id="265"/>
 									<Events>
@@ -604,7 +454,6 @@
 								</InputField>
 								<InputField name="ИерархияТоваровВидМодификатора" id="260">
 									<DataPath>ИерархияТоваров.ВидМодификатора</DataPath>
-									<Visible>false</Visible>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -643,6 +492,8 @@
 											<v8:content>Изображение</v8:content>
 										</v8:item>
 									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровИзображениеЭлементаКонтекстноеМеню" id="163"/>
 									<ExtendedTooltip name="ИерархияТоваровИзображениеЭлементаРасширеннаяПодсказка" id="164"/>
 									<Events>
@@ -659,25 +510,23 @@
 								</InputField>
 								<InputField name="ИерархияТоваровЦветШрифта" id="168">
 									<DataPath>ИерархияТоваров.ЦветШрифта</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Цвет текста</v8:content>
-										</v8:item>
-									</Title>
-									<EditMode>Directly</EditMode>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровЦветШрифтаКонтекстноеМеню" id="169"/>
 									<ExtendedTooltip name="ИерархияТоваровЦветШрифтаРасширеннаяПодсказка" id="170"/>
 								</InputField>
 								<InputField name="ИерархияТоваровЦветФона" id="171">
 									<DataPath>ИерархияТоваров.ЦветФона</DataPath>
-									<EditMode>Directly</EditMode>
-									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Фон</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ИерархияТоваровЦветФонаКонтекстноеМеню" id="172"/>
 									<ExtendedTooltip name="ИерархияТоваровЦветФонаРасширеннаяПодсказка" id="173"/>
-									<Events>
-										<Event name="Clearing">ИерархияТоваровЦветФонаОчистка</Event>
-									</Events>
 								</InputField>
 								<CheckBoxField name="ИерархияТоваровХарактеристикиИспользуются" id="242">
 									<DataPath>ИерархияТоваров.ХарактеристикиИспользуются</DataPath>
@@ -703,473 +552,15 @@
 									<ContextMenu name="ИерархияТоваровНомерИзображенияКонтекстноеМеню" id="249"/>
 									<ExtendedTooltip name="ИерархияТоваровНомерИзображенияРасширеннаяПодсказка" id="250"/>
 								</InputField>
-								<CheckBoxField name="ИерархияТоваровПоказыватьОстаток" id="474">
-									<DataPath>ИерархияТоваров.ПоказыватьОстаток</DataPath>
+								<CheckBoxField name="ИерархияТоваровСкрыватьОстаток" id="266">
+									<DataPath>ИерархияТоваров.СкрыватьОстаток</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>CheckBox</CheckBoxType>
-									<ContextMenu name="ИерархияТоваровПоказыватьОстатокКонтекстноеМеню" id="475"/>
-									<ExtendedTooltip name="ИерархияТоваровПоказыватьОстатокРасширеннаяПодсказка" id="476"/>
-								</CheckBoxField>
-								<CheckBoxField name="ИерархияТоваровПустаяОбласть" id="312">
-									<DataPath>ИерархияТоваров.ПустаяОбласть</DataPath>
-									<Visible>false</Visible>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ИерархияТоваровПустаяОбластьКонтекстноеМеню" id="313"/>
-									<ExtendedTooltip name="ИерархияТоваровПустаяОбластьРасширеннаяПодсказка" id="314"/>
-								</CheckBoxField>
-								<CheckBoxField name="ИерархияТоваровКартинкаПоУмолчанию" id="315">
-									<DataPath>ИерархияТоваров.КартинкаПоУмолчанию</DataPath>
-									<Visible>false</Visible>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ИерархияТоваровКартинкаПоУмолчаниюКонтекстноеМеню" id="316"/>
-									<ExtendedTooltip name="ИерархияТоваровКартинкаПоУмолчаниюРасширеннаяПодсказка" id="317"/>
+									<ContextMenu name="ИерархияТоваровСкрыватьОстатокКонтекстноеМеню" id="267"/>
+									<ExtendedTooltip name="ИерархияТоваровСкрыватьОстатокРасширеннаяПодсказка" id="268"/>
 								</CheckBoxField>
 							</ChildItems>
 						</Table>
-					</ChildItems>
-				</Page>
-				<Page name="ИнтерфейсПалитры" id="293">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дополнительные настройки</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ИнтерфейсПалитрыРасширеннаяПодсказка" id="294"/>
-					<ChildItems>
-						<UsualGroup name="ГруппаОсновное" id="483">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа основное</v8:content>
-								</v8:item>
-							</Title>
-							<ShowTitle>false</ShowTitle>
-							<ShowAsCard>true</ShowAsCard>
-							<ExtendedTooltip name="ГруппаОсновноеРасширеннаяПодсказка" id="484"/>
-							<ChildItems>
-								<InputField name="Наименование" id="1">
-									<DataPath>Объект.Description</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
-									<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="3"/>
-								</InputField>
-								<UsualGroup name="ГруппаСлужебная" id="279">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа служебная</v8:content>
-										</v8:item>
-									</Title>
-									<HorizontalStretch>true</HorizontalStretch>
-									<Group>AlwaysHorizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаСлужебнаяРасширеннаяПодсказка" id="280"/>
-									<ChildItems>
-										<CheckBoxField name="Служебная" id="284">
-											<DataPath>Объект.Служебная</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Для контроля продаж</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>Right</TitleLocation>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Не требует заполнения характеристик. Не используется для построения плиточного интерфейса.</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>Button</ToolTipRepresentation>
-											<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-											<CheckBoxType>Switcher</CheckBoxType>
-											<ContextMenu name="СлужебнаяКонтекстноеМеню" id="285"/>
-											<ExtendedTooltip name="СлужебнаяРасширеннаяПодсказка" id="286"/>
-											<Events>
-												<Event name="OnChange">СлужебнаяПриИзменении</Event>
-											</Events>
-										</CheckBoxField>
-										<LabelField name="ОписаниеПодписки" id="326">
-											<DataPath>Объект.ОписаниеПодписки</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<HorizontalStretch>true</HorizontalStretch>
-											<ContextMenu name="ОписаниеПодпискиКонтекстноеМеню" id="327"/>
-											<ExtendedTooltip name="ОписаниеПодпискиРасширеннаяПодсказка" id="328"/>
-										</LabelField>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаНастройкиИнтерфейс" id="481">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа настройки интерфейс</v8:content>
-								</v8:item>
-							</Title>
-							<ShowTitle>false</ShowTitle>
-							<ShowAsCard>true</ShowAsCard>
-							<ExtendedTooltip name="ГруппаНастройкиИнтерфейсРасширеннаяПодсказка" id="482"/>
-							<ChildItems>
-								<UsualGroup name="ПервыйРядИнтерфейс" id="298">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Первый ряд интерфейс</v8:content>
-										</v8:item>
-									</Title>
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<United>false</United>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ПервыйРядИнтерфейсРасширеннаяПодсказка" id="299"/>
-									<ChildItems>
-										<InputField name="ЦветПапки" id="342">
-											<DataPath>ЦветПапки</DataPath>
-											<ClearButton>true</ClearButton>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ContextMenu name="ЦветПапкиКонтекстноеМеню" id="343"/>
-											<ExtendedTooltip name="ЦветПапкиРасширеннаяПодсказка" id="344"/>
-											<Events>
-												<Event name="OnChange">ЦветПапкиПриИзменении</Event>
-												<Event name="StartChoice">ЦветПапкиНачалоВыбора</Event>
-												<Event name="Clearing">ЦветПапкиОчистка</Event>
-											</Events>
-										</InputField>
-										<InputField name="ЦветКнопки" id="339">
-											<DataPath>ЦветКнопки</DataPath>
-											<ClearButton>true</ClearButton>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ContextMenu name="ЦветКнопкиКонтекстноеМеню" id="340"/>
-											<ExtendedTooltip name="ЦветКнопкиРасширеннаяПодсказка" id="341"/>
-											<Events>
-												<Event name="OnChange">ЦветКнопкиПриИзменении</Event>
-												<Event name="StartChoice">ЦветКнопкиНачалоВыбора</Event>
-												<Event name="Clearing">ЦветКнопкиОчистка</Event>
-											</Events>
-										</InputField>
-										<InputField name="ЦветСопутствующегоТовара" id="457">
-											<DataPath>ЦветСопутствующегоТовара</DataPath>
-											<ClearButton>true</ClearButton>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ContextMenu name="ЦветСопутствующегоТовараКонтекстноеМеню" id="458"/>
-											<ExtendedTooltip name="ЦветСопутствующегоТовараРасширеннаяПодсказка" id="459"/>
-											<Events>
-												<Event name="OnChange">ЦветСопутствующегоТовараПриИзменении</Event>
-												<Event name="StartChoice">ЦветСопутствующегоТовараНачалоВыбора</Event>
-												<Event name="Clearing">ЦветСопутствующегоТовараОчистка</Event>
-											</Events>
-										</InputField>
-										<InputField name="ЦветВыбранногоЭлемента" id="461">
-											<DataPath>ЦветВыбранногоЭлемента</DataPath>
-											<ClearButton>true</ClearButton>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ContextMenu name="ЦветВыбранногоЭлементаКонтекстноеМеню" id="462"/>
-											<ExtendedTooltip name="ЦветВыбранногоЭлементаРасширеннаяПодсказка" id="463"/>
-											<Events>
-												<Event name="Clearing">ЦветВыбранногоЭлементаОчистка</Event>
-											</Events>
-										</InputField>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ГруппаПлиточныйИнтерфейс" id="335">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Плиточный интерфейс</v8:content>
-										</v8:item>
-									</Title>
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<United>false</United>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаПлиточныйИнтерфейсРасширеннаяПодсказка" id="336"/>
-									<ChildItems>
-										<InputField name="ШрифтЭлементовПодбора" id="251">
-											<DataPath>ШрифтЭлементовПодбора</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Шрифт </v8:content>
-												</v8:item>
-											</Title>
-											<ClearButton>true</ClearButton>
-											<ContextMenu name="ШрифтЭлементовПодбораКонтекстноеМеню" id="252"/>
-											<ExtendedTooltip name="ШрифтЭлементовПодбораРасширеннаяПодсказка" id="253"/>
-											<Events>
-												<Event name="OnChange">ШрифтЭлементовПодбораПриИзменении</Event>
-												<Event name="Clearing">ШрифтЭлементовПодбораОчистка</Event>
-											</Events>
-										</InputField>
-										<InputField name="КоличествоЭлементовВРяду" id="321">
-											<DataPath>Объект.КоличествоЭлементовВРяду</DataPath>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>20</MaxWidth>
-											<SpinButton>true</SpinButton>
-											<ListChoiceMode>true</ListChoiceMode>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ChooseType>false</ChooseType>
-											<TextEdit>false</TextEdit>
-											<ChoiceList>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>0</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">0</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>2</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">2</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>3</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">3</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>4</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">4</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>5</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">5</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>6</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">6</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>7</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">7</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>8</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">8</Value>
-													</xr:Value>
-												</xr:Item>
-											</ChoiceList>
-											<ContextMenu name="КоличествоЭлементовВРядуКонтекстноеМеню" id="322"/>
-											<ExtendedTooltip name="КоличествоЭлементовВРядуРасширеннаяПодсказка" id="323"/>
-											<Events>
-												<Event name="Tuning">КоличествоЭлементовВРядуРегулирование</Event>
-											</Events>
-										</InputField>
-										<InputField name="КоличествоРядов" id="318">
-											<DataPath>Объект.КоличествоРядов</DataPath>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<MaxWidth>20</MaxWidth>
-											<SpinButton>true</SpinButton>
-											<ListChoiceMode>true</ListChoiceMode>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<ChooseType>false</ChooseType>
-											<TextEdit>false</TextEdit>
-											<ChoiceList>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>0</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">0</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>2</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">2</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>3</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">3</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>4</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">4</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>5</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">5</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>6</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">6</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>7</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">7</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation>
-															<v8:item>
-																<v8:lang>ru</v8:lang>
-																<v8:content>8</v8:content>
-															</v8:item>
-														</Presentation>
-														<Value xsi:type="xs:decimal">8</Value>
-													</xr:Value>
-												</xr:Item>
-											</ChoiceList>
-											<ContextMenu name="КоличествоРядовКонтекстноеМеню" id="319"/>
-											<ExtendedTooltip name="КоличествоРядовРасширеннаяПодсказка" id="320"/>
-											<Events>
-												<Event name="Tuning">КоличествоРядовРегулирование</Event>
-											</Events>
-										</InputField>
-										<CheckBoxField name="ПоказыватьЦену" id="300">
-											<DataPath>ПоказыватьЦену</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Показывать цены</v8:content>
-												</v8:item>
-											</Title>
-											<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-											<CheckBoxType>Switcher</CheckBoxType>
-											<ContextMenu name="ПоказыватьЦенуКонтекстноеМеню" id="301"/>
-											<ExtendedTooltip name="ПоказыватьЦенуРасширеннаяПодсказка" id="302"/>
-										</CheckBoxField>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</Page>
 				<Page name="Дополнительно" id="212">
@@ -1200,6 +591,7 @@
 									</Title>
 									<Group>Vertical</Group>
 									<Behavior>Usual</Behavior>
+									<Representation>WeakSeparation</Representation>
 									<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="217"/>
 									<ChildItems>
 										<UsualGroup name="НастройкиКомпоновки" id="218">
@@ -1214,6 +606,48 @@
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="НастройкиКомпоновкиРасширеннаяПодсказка" id="219"/>
+											<ChildItems>
+												<InputField name="КоличествоЭлементовВРяду" id="220">
+													<DataPath>Объект.КоличествоЭлементовВРяду</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Количество элементов в ряду</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Top</TitleLocation>
+													<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ChoiceButton>false</ChoiceButton>
+													<SpinButton>true</SpinButton>
+													<ContextMenu name="КоличествоЭлементовВРядуКонтекстноеМеню" id="221"/>
+													<ExtendedTooltip name="КоличествоЭлементовВРядуРасширеннаяПодсказка" id="222">
+														<Title formatted="false">
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Управление шириной кнопок.</v8:content>
+															</v8:item>
+														</Title>
+													</ExtendedTooltip>
+												</InputField>
+												<InputField name="КоличествоРядов" id="239">
+													<DataPath>Объект.КоличествоРядов</DataPath>
+													<TitleLocation>Top</TitleLocation>
+													<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+													<ChoiceButton>false</ChoiceButton>
+													<SpinButton>true</SpinButton>
+													<ContextMenu name="КоличествоРядовКонтекстноеМеню" id="240"/>
+													<ExtendedTooltip name="КоличествоРядовРасширеннаяПодсказка" id="241">
+														<Title formatted="false">
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Ряды элементов на одной странице</v8:content>
+															</v8:item>
+														</Title>
+													</ExtendedTooltip>
+												</InputField>
+											</ChildItems>
 										</UsualGroup>
 										<InputField name="МинимальнаяВысотаЭлемента" id="223">
 											<DataPath>Объект.ВысотаЭлемента</DataPath>
@@ -1278,7 +712,6 @@
 			<Type>
 				<v8:Type>v8:ValueTree</v8:Type>
 			</Type>
-			<SavedData>true</SavedData>
 			<Columns>
 				<Column name="ЭтоКатегория" id="1">
 					<Title>
@@ -1549,6 +982,17 @@
 						<v8:TypeSet>cfg:DefinedType.УпаковкаРМК</v8:TypeSet>
 					</Type>
 				</Column>
+				<Column name="СкрыватьОстаток" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Скрывать остаток</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
 				<Column name="Палитра" id="23">
 					<Title>
 						<v8:item>
@@ -1558,39 +1002,6 @@
 					</Title>
 					<Type>
 						<v8:Type>cfg:CatalogRef.ПалитраТоваровРМК</v8:Type>
-					</Type>
-				</Column>
-				<Column name="ПустаяОбласть" id="24">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Пустая область</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>xs:boolean</v8:Type>
-					</Type>
-				</Column>
-				<Column name="КартинкаПоУмолчанию" id="25">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Картинка по умолчанию</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>xs:boolean</v8:Type>
-					</Type>
-				</Column>
-				<Column name="ПоказыватьОстаток" id="26">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Показывать остаток</v8:content>
-						</v8:item>
-					</Title>
-					<Type>
-						<v8:Type>xs:boolean</v8:Type>
 					</Type>
 				</Column>
 			</Columns>
@@ -1671,97 +1082,6 @@
 			</Title>
 			<Type/>
 		</Attribute>
-		<Attribute name="ПоказыватьЦену" id="11">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Показывать цену</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-			<SavedData>true</SavedData>
-		</Attribute>
-		<Attribute name="ЦветПапки" id="10">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Цвет папки</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8ui:Color</v8:Type>
-			</Type>
-			<SavedData>true</SavedData>
-		</Attribute>
-		<Attribute name="ЦветКнопки" id="12">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Цвет кнопки</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8ui:Color</v8:Type>
-			</Type>
-			<SavedData>true</SavedData>
-		</Attribute>
-		<Attribute name="ОтображатьНаименованиеДляПечати" id="13">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Отображать наименование для печати</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ВызовИзНастроек" id="14">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Вызов из настроек</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЭтоПалитраИзбранного" id="15">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это палитра избранного</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЦветСопутствующегоТовара" id="16">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Цвет сопутствующего товара</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8ui:Color</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЦветВыбранногоЭлемента" id="17">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Цвет выбранного элемента</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>v8ui:Color</v8:Type>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ДобавитьКатегорию" id="1">
@@ -1798,7 +1118,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.ПодборТоваровРМК</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ОткрытьФормуПодбора</Action>
 		</Command>
@@ -1846,18 +1166,18 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавит по штрихкоду</v8:content>
+					<v8:content>Найти позицию по штрихкоду</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить по штрихкоду</v8:content>
+					<v8:content>Найти позицию по штрихкоду</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.НайтиВЧеке</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>НайтиПозициюПоШтрихкоду</Action>
 		</Command>
@@ -1876,12 +1196,10 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.Plus</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ДобавитьИзображение</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ИзменитьИзображение" id="8">
 			<Title>
@@ -1895,9 +1213,7 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ИзменитьИзображение</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="УдалитьИзображение" id="9">
 			<Title>
@@ -1908,12 +1224,10 @@
 			</Title>
 			<Picture>
 				<xr:Ref>CommonPicture.Minus</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>УдалитьИзображение</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ПросмотретьИзображение" id="10">
 			<Title>
@@ -1927,9 +1241,7 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ПросмотретьИзображение</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ВыбратьИзображениеИзПрисоединенныхФайлов" id="11">
 			<Title>
@@ -1939,9 +1251,7 @@
 				</v8:item>
 			</Title>
 			<Action>ВыбратьИзображениеИзПрисоединенныхФайлов</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="СкопироватьИзображение" id="12">
 			<Title>
@@ -1972,7 +1282,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить цвет текста</v8:content>
+					<v8:content>Установить цвет шрифта кнопки  (выбранным элементам)</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1982,15 +1292,12 @@
 				</v8:item>
 			</ToolTip>
 			<Action>УстановитьМассовоЦветШрифтаКнопки</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="УстановитьМассовоЦветФонаКнопки" id="14">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Установить цвет фона</v8:content>
+					<v8:content>Установить цвет фона кнопки (выбранным элементам)</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -2000,9 +1307,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>УстановитьМассовоЦветФонаКнопки</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="ДобавитьМодификатор" id="15">
 			<Title>
@@ -2033,95 +1337,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ДобавитьПалитру</Action>
-		</Command>
-		<Command name="ОткрытьСоставПалитрыОсновной" id="17">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Основной</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьСоставПалитры</Action>
-		</Command>
-		<Command name="ОткрытьСоставПалитрыСЦенами" id="18">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>С ценами</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьСоставПалитры</Action>
-		</Command>
-		<Command name="ДобавитьПустуюОбласть" id="19">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить пустую область</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить пустую область</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ДобавитьПустуюОбласть</Action>
-		</Command>
-		<Command name="ПереместитьСтрокуВверх" id="20">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Переместить строку вверх</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Переместить строку вверх</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.MoveUp</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ПереместитьСтрокуВверх</Action>
-		</Command>
-		<Command name="ПереместитьСтрокуВниз" id="21">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Переместить строку вниз</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Переместить строку вниз</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.MoveDown</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ПереместитьСтрокуВниз</Action>
-		</Command>
-		<Command name="ВосстановитьМассовоЦветФонаКнопки" id="22">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить цвет фона</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить цвет фона кнопки на выделенные элементы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ВосстановитьМассовоЦветФонаКнопки</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ИерархияТоваров</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 	</Commands>
 </Form>

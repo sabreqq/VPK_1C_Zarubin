@@ -510,12 +510,6 @@
 											<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 											<ExtendedTooltip name="ОткрытьКарточкуЭлектронногоДокументаРасширеннаяПодсказка" id="609"/>
 										</Button>
-										<Button name="ПоказатьПротоколОбмена" id="711">
-											<Type>CommandBarButton</Type>
-											<CommandName>Form.Command.ПоказатьПротоколОбмена</CommandName>
-											<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-											<ExtendedTooltip name="ПоказатьПротоколОбменаРасширеннаяПодсказка" id="712"/>
-										</Button>
 										<Button name="ЗагрузитьСДиска" id="707">
 											<Type>CommandBarButton</Type>
 											<CommandName>Form.Command.ЗагрузитьСДиска</CommandName>
@@ -554,12 +548,6 @@
 													<CommandName>Form.Command.ОтображатьБанковскиеРеквизиты</CommandName>
 													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 													<ExtendedTooltip name="ОтображатьБанковскиеРеквизитыРасширеннаяПодсказка" id="619"/>
-												</Button>
-												<Button name="ВключитьПолеПредпросмотраPDFФайлов" id="749">
-													<Type>CommandBarButton</Type>
-													<CommandName>Form.Command.ВключитьПолеПредпросмотраPDFФайлов</CommandName>
-													<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-													<ExtendedTooltip name="ВключитьПолеПредпросмотраPDFФайловРасширеннаяПодсказка" id="750"/>
 												</Button>
 											</ChildItems>
 										</Popup>
@@ -686,7 +674,7 @@
 					</Title>
 					<HorizontalStretch>true</HorizontalStretch>
 					<GroupVerticalAlign>Bottom</GroupVerticalAlign>
-					<Group>AlwaysHorizontal</Group>
+					<Group>HorizontalIfPossible</Group>
 					<VerticalSpacing>None</VerticalSpacing>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
@@ -988,6 +976,8 @@
 									<ChildItems>
 										<InputField name="СхемаРегламентаНаименование" id="240">
 											<DataPath>СхемаРегламента.Наименование</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
 											<ContextMenu name="СхемаРегламентаНаименованиеКонтекстноеМеню" id="241"/>
 											<ExtendedTooltip name="СхемаРегламентаНаименованиеРасширеннаяПодсказка" id="242"/>
 										</InputField>
@@ -1003,12 +993,16 @@
 											<ChildItems>
 												<InputField name="СхемаРегламентаСтатус" id="234">
 													<DataPath>СхемаРегламента.Статус</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
 													<Font ref="style:МелкийНаклонныйШрифтБЭД" kind="StyleItem"/>
 													<ContextMenu name="СхемаРегламентаСтатусКонтекстноеМеню" id="235"/>
 													<ExtendedTooltip name="СхемаРегламентаСтатусРасширеннаяПодсказка" id="236"/>
 												</InputField>
 												<InputField name="СхемаРегламентаДатаИзмененияСтатуса" id="237">
 													<DataPath>СхемаРегламента.ДатаИзмененияСтатуса</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
 													<Font ref="style:МелкийНаклонныйШрифтБЭД" kind="StyleItem"/>
 													<ContextMenu name="СхемаРегламентаДатаИзмененияСтатусаКонтекстноеМеню" id="238"/>
 													<ExtendedTooltip name="СхемаРегламентаДатаИзмененияСтатусаРасширеннаяПодсказка" id="239"/>
@@ -1317,11 +1311,20 @@
 													<ScrollOnCompress>false</ScrollOnCompress>
 													<ExtendedTooltip name="СтраницаФайлРасширеннаяПодсказка" id="70"/>
 													<ChildItems>
-														<UsualGroup name="СодержимоеPdfДокумента" id="747">
-															<Group>AlwaysHorizontal</Group>
-															<Representation>WeakSeparation</Representation>
-															<ExtendedTooltip name="СодержимоеPdfДокументаРасширеннаяПодсказка" id="748"/>
-														</UsualGroup>
+														<PDFDocumentField name="ТекущийДокументPDF" id="717">
+															<DataPath>ТекущийДокументPDF</DataPath>
+															<TitleLocation>None</TitleLocation>
+															<ContextMenu name="ТекущийДокументPDFКонтекстноеМеню" id="718"/>
+															<ExtendedTooltip name="ТекущийДокументPDFРасширеннаяПодсказка" id="719"/>
+															<ViewStatusAddition name="ТекущийДокументPDFСостояниеПросмотра" id="720">
+																<AdditionSource>
+																	<Item>ТекущийДокументPDF</Item>
+																	<Type>ViewStatusRepresentation</Type>
+																</AdditionSource>
+																<ContextMenu name="ТекущийДокументPDFСостояниеПросмотраКонтекстноеМеню" id="721"/>
+																<ExtendedTooltip name="ТекущийДокументPDFСостояниеПросмотраРасширеннаяПодсказка" id="722"/>
+															</ViewStatusAddition>
+														</PDFDocumentField>
 														<LabelDecoration name="ДекорацияПустая" id="734">
 															<ContextMenu name="ДекорацияПустаяКонтекстноеМеню" id="735"/>
 															<ExtendedTooltip name="ДекорацияПустаяРасширеннаяПодсказка" id="736"/>
@@ -1446,7 +1449,7 @@
 											<SkipOnInput>true</SkipOnInput>
 											<TitleLocation>None</TitleLocation>
 											<ToolTipRepresentation>None</ToolTipRepresentation>
-											<Output>Enable</Output>
+											<Output>Disable</Output>
 											<ContextMenu name="HTMLДокументИнформацияОтправителяКонтекстноеМеню" id="691"/>
 											<ExtendedTooltip name="HTMLДокументИнформацияОтправителяРасширеннаяПодсказка" id="692"/>
 										</HTMLDocumentField>
@@ -1586,30 +1589,30 @@
 													</ContextMenu>
 													<AutoCommandBar name="ПодписиКоманднаяПанель" id="325"/>
 													<ExtendedTooltip name="ПодписиРасширеннаяПодсказка" id="326"/>
-													<SearchStringAddition name="ПодписиСтрокаПоиска" id="327">
+													<SearchStringAddition name="ТаблицаЭПСтрокаПоиска" id="327">
 														<AdditionSource>
 															<Item>Подписи</Item>
 															<Type>SearchStringRepresentation</Type>
 														</AdditionSource>
-														<ContextMenu name="ПодписиСтрокаПоискаКонтекстноеМеню" id="328"/>
-														<ExtendedTooltip name="ПодписиСтрокаПоискаРасширеннаяПодсказка" id="329"/>
+														<ContextMenu name="ТаблицаЭПСтрокаПоискаКонтекстноеМеню" id="328"/>
+														<ExtendedTooltip name="ТаблицаЭПСтрокаПоискаРасширеннаяПодсказка" id="329"/>
 													</SearchStringAddition>
-													<ViewStatusAddition name="ПодписиСостояниеПросмотра" id="330">
+													<ViewStatusAddition name="ТаблицаЭПСостояниеПросмотра" id="330">
 														<AdditionSource>
 															<Item>Подписи</Item>
 															<Type>ViewStatusRepresentation</Type>
 														</AdditionSource>
 														<HorizontalLocation>Left</HorizontalLocation>
-														<ContextMenu name="ПодписиСостояниеПросмотраКонтекстноеМеню" id="331"/>
-														<ExtendedTooltip name="ПодписиСостояниеПросмотраРасширеннаяПодсказка" id="332"/>
+														<ContextMenu name="ТаблицаЭПСостояниеПросмотраКонтекстноеМеню" id="331"/>
+														<ExtendedTooltip name="ТаблицаЭПСостояниеПросмотраРасширеннаяПодсказка" id="332"/>
 													</ViewStatusAddition>
-													<SearchControlAddition name="ПодписиУправлениеПоиском" id="333">
+													<SearchControlAddition name="ТаблицаЭПУправлениеПоиском" id="333">
 														<AdditionSource>
 															<Item>Подписи</Item>
 															<Type>SearchControl</Type>
 														</AdditionSource>
-														<ContextMenu name="ПодписиУправлениеПоискомКонтекстноеМеню" id="334"/>
-														<ExtendedTooltip name="ПодписиУправлениеПоискомРасширеннаяПодсказка" id="335"/>
+														<ContextMenu name="ТаблицаЭПУправлениеПоискомКонтекстноеМеню" id="334"/>
+														<ExtendedTooltip name="ТаблицаЭПУправлениеПоискомРасширеннаяПодсказка" id="335"/>
 													</SearchControlAddition>
 													<Events>
 														<Event name="Selection">ПодписиВыбор</Event>
@@ -1726,30 +1729,30 @@
 													<ContextMenu name="СхемаМаршрутаПодписанияКонтекстноеМеню" id="389"/>
 													<AutoCommandBar name="СхемаМаршрутаПодписанияКоманднаяПанель" id="390"/>
 													<ExtendedTooltip name="СхемаМаршрутаПодписанияРасширеннаяПодсказка" id="391"/>
-													<SearchStringAddition name="СхемаМаршрутаПодписанияСтрокаПоиска" id="392">
+													<SearchStringAddition name="ДеревоМаршрутаПодписанияСтрокаПоиска" id="392">
 														<AdditionSource>
 															<Item>СхемаМаршрутаПодписания</Item>
 															<Type>SearchStringRepresentation</Type>
 														</AdditionSource>
-														<ContextMenu name="СхемаМаршрутаПодписанияСтрокаПоискаКонтекстноеМеню" id="393"/>
-														<ExtendedTooltip name="СхемаМаршрутаПодписанияСтрокаПоискаРасширеннаяПодсказка" id="394"/>
+														<ContextMenu name="ДеревоМаршрутаПодписанияСтрокаПоискаКонтекстноеМеню" id="393"/>
+														<ExtendedTooltip name="ДеревоМаршрутаПодписанияСтрокаПоискаРасширеннаяПодсказка" id="394"/>
 													</SearchStringAddition>
-													<ViewStatusAddition name="СхемаМаршрутаПодписанияСостояниеПросмотра" id="395">
+													<ViewStatusAddition name="ДеревоМаршрутаПодписанияСостояниеПросмотра" id="395">
 														<AdditionSource>
 															<Item>СхемаМаршрутаПодписания</Item>
 															<Type>ViewStatusRepresentation</Type>
 														</AdditionSource>
 														<HorizontalLocation>Left</HorizontalLocation>
-														<ContextMenu name="СхемаМаршрутаПодписанияСостояниеПросмотраКонтекстноеМеню" id="396"/>
-														<ExtendedTooltip name="СхемаМаршрутаПодписанияСостояниеПросмотраРасширеннаяПодсказка" id="397"/>
+														<ContextMenu name="ДеревоМаршрутаПодписанияСостояниеПросмотраКонтекстноеМеню" id="396"/>
+														<ExtendedTooltip name="ДеревоМаршрутаПодписанияСостояниеПросмотраРасширеннаяПодсказка" id="397"/>
 													</ViewStatusAddition>
-													<SearchControlAddition name="СхемаМаршрутаПодписанияУправлениеПоиском" id="398">
+													<SearchControlAddition name="ДеревоМаршрутаПодписанияУправлениеПоиском" id="398">
 														<AdditionSource>
 															<Item>СхемаМаршрутаПодписания</Item>
 															<Type>SearchControl</Type>
 														</AdditionSource>
-														<ContextMenu name="СхемаМаршрутаПодписанияУправлениеПоискомКонтекстноеМеню" id="399"/>
-														<ExtendedTooltip name="СхемаМаршрутаПодписанияУправлениеПоискомРасширеннаяПодсказка" id="400"/>
+														<ContextMenu name="ДеревоМаршрутаПодписанияУправлениеПоискомКонтекстноеМеню" id="399"/>
+														<ExtendedTooltip name="ДеревоМаршрутаПодписанияУправлениеПоискомРасширеннаяПодсказка" id="400"/>
 													</SearchControlAddition>
 													<ChildItems>
 														<InputField name="СхемаМаршрутаПодписанияОсновноеЗначение" id="401">
@@ -1760,11 +1763,15 @@
 																	<v8:content>Группа / подписант</v8:content>
 																</v8:item>
 															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<ContextMenu name="СхемаМаршрутаПодписанияОсновноеЗначениеКонтекстноеМеню" id="402"/>
 															<ExtendedTooltip name="СхемаМаршрутаПодписанияОсновноеЗначениеРасширеннаяПодсказка" id="403"/>
 														</InputField>
 														<InputField name="СхемаМаршрутаПодписанияСертификат" id="404">
 															<DataPath>СхемаМаршрутаПодписания.Сертификат</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<AutoEditMode>true</AutoEditMode>
 															<DropListButton>false</DropListButton>
 															<ChoiceButton>true</ChoiceButton>
 															<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
@@ -3052,14 +3059,16 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
-		<Attribute name="СведенияОPdfДокументе" id="109">
+		<Attribute name="ТекущийДокументPDF" id="109">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сведения о pdf документе</v8:content>
+					<v8:content>Текущий документ PDF</v8:content>
 				</v8:item>
 			</Title>
-			<Type/>
+			<Type>
+				<v8:Type xmlns:pdfdoc="http://v8.1c.ru/8.3/data/pdf">pdfdoc:PDFDocument</v8:Type>
+			</Type>
 		</Attribute>
 		<Attribute name="ЕстьПравоИзмененияМЧД" id="106">
 			<Title>
@@ -3103,65 +3112,6 @@
 			</Title>
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ИзмененМаршрутПодписания" id="111">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменен маршрут подписания</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЭтоМобильныйКлиент" id="112">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Это мобильный клиент</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ЕстьПравоАдминистрирования" id="113">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Есть право администрирования</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ТребуетсяОбновлениеДанныхКонтрагентаИзСервисаНастроек" id="114">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Требуется обновление данных контрагента из сервиса настроек</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ИсходноеИмяФайла" id="115">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Исходное имя файла</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 		<ConditionalAppearance>
@@ -3383,9 +3333,6 @@
 				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>Перенаправить</Action>
-			<FunctionalOptions>
-				<Item>FunctionalOption.ИспользоватьРазделениеДокументовПоОтветственнымЭДО</Item>
-			</FunctionalOptions>
 			<Representation>Picture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
@@ -3775,7 +3722,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Файлы с компьютера</v8:content>
+					<v8:content>Файл с компьютера</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ДобавитьВПакетФайлСКомпьютераКоманда</Action>
@@ -4105,15 +4052,6 @@
 			</Title>
 			<Action>ЗагрузитьСДиска</Action>
 		</Command>
-		<Command name="ПоказатьПротоколОбмена" id="62">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Протокол обмена</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ПоказатьПротоколОбмена</Action>
-		</Command>
 		<Command name="ПеречитатьДанные" id="61">
 			<Title>
 				<v8:item>
@@ -4122,15 +4060,6 @@
 				</v8:item>
 			</Title>
 			<Action>ПеречитатьДанные</Action>
-		</Command>
-		<Command name="ВключитьПолеПредпросмотраPDFФайлов" id="63">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Включить поле предпросмотра файлов PDF</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ВключитьПолеПредпросмотраPDFФайлов</Action>
 		</Command>
 	</Commands>
 	<Parameters>
@@ -4147,9 +4076,6 @@
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
-		</Parameter>
-		<Parameter name="ПросмотрПодготовленныхДанных">
-			<Type/>
 		</Parameter>
 	</Parameters>
 	<CommandInterface>

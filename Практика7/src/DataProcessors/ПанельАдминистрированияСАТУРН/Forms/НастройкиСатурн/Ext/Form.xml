@@ -3,46 +3,82 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройки ФГИС "Сатурн" (пестициды, агрохимикаты, тукосмеси)</v8:content>
+			<v8:content>Интеграция с ФГИС "Сатурн"</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandSet>
-		<ExcludedCommand>ChangeHistory</ExcludedCommand>
-		<ExcludedCommand>Write</ExcludedCommand>
-		<ExcludedCommand>WriteAndClose</ExcludedCommand>
-	</CommandSet>
-	<ShowTitle>true</ShowTitle>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<Pages name="СтраницыНастройки" id="101">
+		<UsualGroup name="ГруппаЗаголовок" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Страницы настройки</v8:content>
+					<v8:content>Заголовок</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЗаголовокРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<LabelDecoration name="ОписаниеРаздела" id="3">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Интеграция с ФГИС "Сатурн" (пестициды, агрохимикаты, тукосмеси)</v8:content>
+						</v8:item>
+					</Title>
+					<VerticalAlign>Top</VerticalAlign>
+					<ContextMenu name="ОписаниеРазделаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ОписаниеРазделаРасширеннаяПодсказка" id="5"/>
+				</LabelDecoration>
+				<Button name="Справка" id="11">
+					<Type>UsualButton</Type>
+					<Representation>Picture</Representation>
+					<CommandName>Form.StandardCommand.Help</CommandName>
+					<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="12"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСАТУРН" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа САТУРН</v8:content>
 				</v8:item>
 			</Title>
 			<HorizontalStretch>true</HorizontalStretch>
-			<VerticalStretch>true</VerticalStretch>
-			<ExtendedTooltip name="СтраницыНастройкиРасширеннаяПодсказка" id="102"/>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСАТУРНРасширеннаяПодсказка" id="14"/>
 			<ChildItems>
-				<Page name="СтраницаНастройки" id="105">
+				<UsualGroup name="ГруппаНастройки" id="15">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Настройки</v8:content>
 						</v8:item>
 					</Title>
-					<Group>HorizontalIfPossible</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаНастройкиРасширеннаяПодсказка" id="106"/>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="16"/>
 					<ChildItems>
 						<UsualGroup name="ГруппаНастройкиЛеваяПанель" id="57">
 							<Title>
@@ -51,10 +87,11 @@
 									<v8:content>Левая панель</v8:content>
 								</v8:item>
 							</Title>
+							<Width>41</Width>
+							<HorizontalStretch>false</HorizontalStretch>
 							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
-							<United>false</United>
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаНастройкиЛеваяПанельРасширеннаяПодсказка" id="58"/>
 							<ChildItems>
@@ -75,12 +112,10 @@
 											<v8:content>Отключаться от ФГИС "Сатурн" после начала работы с системой не рекомендуется</v8:content>
 										</v8:item>
 									</WarningOnEdit>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
 									<ContextMenu name="ВестиУчетПестицидовАгрохимикатовТукосмесейСАТУРНКонтекстноеМеню" id="18"/>
 									<ExtendedTooltip name="ВестиУчетПестицидовАгрохимикатовТукосмесейСАТУРНРасширеннаяПодсказка" id="19">
-										<Height>2</Height>
+										<Height>4</Height>
+										<HorizontalStretch>true</HorizontalStretch>
 										<Title formatted="false">
 											<v8:item>
 												<v8:lang>ru</v8:lang>
@@ -92,132 +127,6 @@
 										<Event name="OnChange">ВестиУчетПестицидовАгрохимикатовТукосмесейСАТУРНПриИзменении</Event>
 									</Events>
 								</CheckBoxField>
-								<Button name="НастройкиПодключенияСАТУРН" id="64">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.НастройкиПодключенияСАТУРН</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="НастройкиПодключенияСАТУРНРасширеннаяПодсказка" id="65">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Настройки параметров подключения в разрезе пользователей информационной системы.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаНастройкиПраваяПанель" id="59">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Правая панель</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаНастройкиПраваяПанельРасширеннаяПодсказка" id="60"/>
-							<ChildItems>
-								<CheckBoxField name="РежимРаботыСТестовымКонтуромСАТУРН" id="61">
-									<DataPath>НаборКонстант.РежимРаботыСТестовымКонтуромСАТУРН</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Тестовый контур</v8:content>
-										</v8:item>
-									</Title>
-									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
-									<ContextMenu name="РежимРаботыСТестовымКонтуромСАТУРНКонтекстноеМеню" id="62"/>
-									<ExtendedTooltip name="РежимРаботыСТестовымКонтуромСАТУРНРасширеннаяПодсказка" id="63">
-										<Height>2</Height>
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Используется для обучения пользователей. Рекомендуется использовать только на учебной базе или на копии рабочей базы.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-									<Events>
-										<Event name="OnChange">РежимРаботыСТестовымКонтуромСАТУРНПриИзменении</Event>
-									</Events>
-								</CheckBoxField>
-								<Button name="ПараметрыОптимизации" id="90">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ПараметрыОптимизации</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ПараметрыОптимизацииРасширеннаяПодсказка" id="91">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Настройки для оптимизации выполнения обмена с ФГИС "Сатурн". Например, интервал отправки и получения сообщений, интервал получения изменений, ...</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаСправочники" id="109">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Справочники</v8:content>
-						</v8:item>
-					</Title>
-					<Group>HorizontalIfPossible</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаСправочникиРасширеннаяПодсказка" id="110"/>
-					<ChildItems>
-						<UsualGroup name="ГруппаСправочникиЛево" id="129">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа справочники лево</v8:content>
-								</v8:item>
-							</Title>
-							<Width>40</Width>
-							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСправочникиЛевоРасширеннаяПодсказка" id="130"/>
-							<ChildItems>
-								<Button name="ОткрытьКлассификаторОрганизацийСАТУРН" id="111">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьКлассификаторОрганизацийСАТУРН</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьКлассификаторОрганизацийСАТУРНРасширеннаяПодсказка" id="112">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Укажите организации, с которыми предполагается вести работу.
-В системе ФГИС "Сатурн" организации представлены в справочнике "Контрагенты".</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьМестаХраненияСАТУРН" id="113">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьМестаХраненияСАТУРН</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьМестаХраненияСАТУРНРасширеннаяПодсказка" id="114">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Места хранения, на которых ведется учет в ФГИС "Сатурн".</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
 								<UsualGroup name="ГруппаЕдиницаИзмеренияКилограмм" id="80">
 									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 									<Group>Vertical</Group>
@@ -242,8 +151,7 @@
 													<v8:content>Килограмм</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
 											<AutoMaxWidth>false</AutoMaxWidth>
 											<MaxWidth>12</MaxWidth>
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
@@ -255,66 +163,6 @@
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
-								<Button name="ОткрытьКлассификаторы" id="131">
-									<Type>Hyperlink</Type>
-									<DefaultButton>true</DefaultButton>
-									<Height>1</Height>
-									<CommandName>Form.Command.ОткрытьКлассификаторы</CommandName>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Прочие классификаторы</v8:content>
-										</v8:item>
-									</Title>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ButtonImportance>Main</ButtonImportance>
-									<ExtendedTooltip name="ОткрытьКлассификаторыРасширеннаяПодсказка" id="132">
-										<Height>2</Height>
-									</ExtendedTooltip>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаСправочникиПраво" id="121">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа справочники право</v8:content>
-								</v8:item>
-							</Title>
-							<Width>40</Width>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСправочникиПравоРасширеннаяПодсказка" id="122"/>
-							<ChildItems>
-								<Button name="ОткрытьКлассификаторПАТ" id="125">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьКлассификаторПАТ</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьКлассификаторПАТРасширеннаяПодсказка" id="126">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Список пестицидов, агрохимикатов и тукосмесей, подлежащих отправке во ФГИС "Сатурн".</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
-								<Button name="ОткрытьМестаПримененияСАТУРН" id="136">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ОткрытьМестаПримененияСАТУРН</CommandName>
-									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-									<ExtendedTooltip name="ОткрытьМестаПримененияСАТУРНРасширеннаяПодсказка" id="137">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Места применения, на которых ведется учет в ФГИС "Сатурн".</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</Button>
 								<UsualGroup name="ГруппаЕдиницаИзмеренияЛитр" id="85">
 									<Title>
 										<v8:item>
@@ -345,8 +193,7 @@
 													<v8:content>Литр</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
+											<MarkRequiredComplete>true</MarkRequiredComplete>
 											<AutoMaxWidth>false</AutoMaxWidth>
 											<MaxWidth>12</MaxWidth>
 											<AutoMarkIncomplete>true</AutoMarkIncomplete>
@@ -358,83 +205,134 @@
 										</InputField>
 									</ChildItems>
 								</UsualGroup>
+								<Button name="НастройкиПодключенияСАТУРН" id="64">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.НастройкиПодключенияСАТУРН</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="НастройкиПодключенияСАТУРНРасширеннаяПодсказка" id="65">
+										<Height>2</Height>
+										<HorizontalStretch>true</HorizontalStretch>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Настройки параметров подключения к ФГИС "Сатурн" в разрезе пользователей информационной системы.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+								</Button>
+								<Button name="НастройкиРегламентныхЗаданийДляОбмена" id="92">
+									<Type>Hyperlink</Type>
+									<CommandName>Form.Command.НастройкиРегламентныхЗаданийДляОбмена</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="НастройкиРегламентныхЗаданийДляОбменаРасширеннаяПодсказка" id="93"/>
+								</Button>
 							</ChildItems>
 						</UsualGroup>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаРегламентныеЗадания" id="107">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Регламентные задания</v8:content>
-						</v8:item>
-					</Title>
-					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
-					<ScrollOnCompress>true</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаРегламентныеЗаданияРасширеннаяПодсказка" id="108"/>
-					<ChildItems>
-						<Button name="НастройкиРегламентныхЗаданийДляОбмена" id="92">
-							<Type>Hyperlink</Type>
-							<CommandName>Form.Command.НастройкиРегламентныхЗаданийДляОбмена</CommandName>
-							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<ExtendedTooltip name="НастройкиРегламентныхЗаданийДляОбменаРасширеннаяПодсказка" id="93">
-								<AutoMaxWidth>false</AutoMaxWidth>
-							</ExtendedTooltip>
-						</Button>
-						<UsualGroup name="ГруппаСверткаРегистраСоответствиеНоменклатуры" id="94">
+						<UsualGroup name="ГруппаНастройкиПраваяПанель" id="59">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Группа свертка регистра соответствие номенклатуры</v8:content>
+									<v8:content>Правая панель</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Из регистра соответствия номенклатуры будут удаляться неактуальные записи по партиям с отсутствующим остатком.
-Уменьшение количества записей позволит быстрее осуществлять поиск сопоставленной номенклатуры по ПАТ и партии.</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
-							<Group>AlwaysHorizontal</Group>
+							<Width>41</Width>
+							<Group>Vertical</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСверткаРегистраСоответствиеНоменклатурыРасширеннаяПодсказка" id="95">
-								<AutoMaxWidth>false</AutoMaxWidth>
-							</ExtendedTooltip>
+							<ExtendedTooltip name="ГруппаНастройкиПраваяПанельРасширеннаяПодсказка" id="60"/>
 							<ChildItems>
-								<CheckBoxField name="ИспользоватьСверткуРегистраСоответствиеНоменклатуры" id="96">
-									<DataPath>НаборКонстант.ИспользоватьСверткуРегистраСоответствиеНоменклатурыСАТУРН</DataPath>
+								<CheckBoxField name="РежимРаботыСТестовымКонтуромСАТУРН" id="61">
+									<DataPath>НаборКонстант.РежимРаботыСТестовымКонтуромСАТУРН</DataPath>
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Сворачивать данные регистра соответствия номенклатуры</v8:content>
+											<v8:content>Тестовый контур</v8:content>
 										</v8:item>
 									</Title>
 									<TitleLocation>Right</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>Switcher</CheckBoxType>
-									<ContextMenu name="ИспользоватьСверткуРегистраСоответствиеНоменклатурыКонтекстноеМеню" id="97"/>
-									<ExtendedTooltip name="ИспользоватьСверткуРегистраСоответствиеНоменклатурыРасширеннаяПодсказка" id="98"/>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ContextMenu name="РежимРаботыСТестовымКонтуромСАТУРНКонтекстноеМеню" id="62"/>
+									<ExtendedTooltip name="РежимРаботыСТестовымКонтуромСАТУРНРасширеннаяПодсказка" id="63">
+										<Height>4</Height>
+										<HorizontalStretch>true</HorizontalStretch>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Режим работы с тестовым контуром ФГИС "Сатурн". Используется для обучения пользователей работе с ФГИС "Сатурн". Рекомендуется использовать только на учебной базе или на копии рабочей базы.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 									<Events>
-										<Event name="OnChange">ИспользоватьСверткуРегистраСоответствиеНоменклатурыПриИзменении</Event>
+										<Event name="OnChange">РежимРаботыСТестовымКонтуромСАТУРНПриИзменении</Event>
 									</Events>
 								</CheckBoxField>
-								<Button name="СверткаРегистраСоответствиеНоменклатурыСАТУРН" id="99">
+								<Button name="ПараметрыОптимизации" id="90">
 									<Type>Hyperlink</Type>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<CommandName>Form.Command.НастройкиСверткиРегистраСоответствиеНоменклатуры</CommandName>
-									<ExtendedTooltip name="СверткаРегистраСоответствиеНоменклатурыСАТУРНРасширеннаяПодсказка" id="100"/>
+									<CommandName>Form.Command.ПараметрыОптимизации</CommandName>
+									<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+									<ExtendedTooltip name="ПараметрыОптимизацииРасширеннаяПодсказка" id="91">
+										<Height>6</Height>
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Настройки для оптимизации выполнения обмена с ФГИС "Сатурн". Например, интервал отправки и получения сообщений, интервал получения изменений, ...</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
 								</Button>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
-				</Page>
+				</UsualGroup>
+				<UsualGroup name="ГруппаСверткаРегистраСоответствиеНоменклатуры" id="94">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа свертка регистра соответствие номенклатуры</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Из регистра соответствия номенклатуры будут удаляться неактуальные записи по партиям с отсутствующим остатком.
+Уменьшение количества записей позволит быстрее осуществлять поиск сопоставленной номенклатуры по ПАТ и партии.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаСверткаРегистраСоответствиеНоменклатурыРасширеннаяПодсказка" id="95">
+						<AutoMaxWidth>false</AutoMaxWidth>
+					</ExtendedTooltip>
+					<ChildItems>
+						<CheckBoxField name="ИспользоватьСверткуРегистраСоответствиеНоменклатуры" id="96">
+							<DataPath>НаборКонстант.ИспользоватьСверткуРегистраСоответствиеНоменклатурыСАТУРН</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сворачивать данные регистра соответствия номенклатуры</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ИспользоватьСверткуРегистраСоответствиеНоменклатурыКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ИспользоватьСверткуРегистраСоответствиеНоменклатурыРасширеннаяПодсказка" id="98"/>
+							<Events>
+								<Event name="OnChange">ИспользоватьСверткуРегистраСоответствиеНоменклатурыПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<Button name="СверткаРегистраСоответствиеНоменклатурыСАТУРН" id="99">
+							<Type>Hyperlink</Type>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<CommandName>Form.Command.НастройкиСверткиРегистраСоответствиеНоменклатуры</CommandName>
+							<ExtendedTooltip name="СверткаРегистраСоответствиеНоменклатурыСАТУРНРасширеннаяПодсказка" id="100"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
 			</ChildItems>
-		</Pages>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="НаборКонстант" id="6">
@@ -481,7 +379,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Настройки подключения</v8:content>
+					<v8:content>Настройки подключения к ФГИС "Сатурн"</v8:content>
 				</v8:item>
 			</Title>
 			<Action>НастройкиПодключенияСАТУРН</Action>
@@ -525,64 +423,6 @@
 				</v8:item>
 			</Title>
 			<Action>НастройкиСверткиРегистраСоответствиеНоменклатуры</Action>
-		</Command>
-		<Command name="ОткрытьКлассификаторОрганизацийСАТУРН" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Классификатор организаций</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьКлассификаторОрганизацийСАТУРН</Action>
-		</Command>
-		<Command name="ОткрытьМестаХраненияСАТУРН" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Места хранения</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьМестаХраненияСАТУРН</Action>
-		</Command>
-		<Command name="ОткрытьКлассификаторПАТ" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Классификатор ПАТ</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ОткрытьКлассификаторПАТ</Action>
-		</Command>
-		<Command name="ОткрытьМестаПримененияСАТУРН" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Места применения</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Открыть места применения САТУРН</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьМестаПримененияСАТУРН</Action>
-		</Command>
-		<Command name="ОткрытьКлассификаторы" id="9">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Классификаторы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Список прочих классификаторов ФГИС "Сатурн". Данные редактируются и создаются только техническими специалистами ФГИС.</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ОткрытьКлассификаторы</Action>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 	</Commands>
 </Form>

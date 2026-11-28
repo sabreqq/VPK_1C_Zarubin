@@ -3,18 +3,34 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
-	<Events>
-		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
-	</Events>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаИзменитьФорму" id="53">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="54"/>
+			</Button>
+			<Button name="ФормаСправка" id="55">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="56"/>
+			</Button>
+			<Button name="ФормаСоздатьПоШаблону" id="57">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоздатьПоШаблону</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСоздатьПоШаблонуРасширеннаяПодсказка" id="58"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -28,7 +44,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -45,32 +60,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<ButtonGroup name="ГруппаСоздать" id="79">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Группа создать</v8:content>
-							</v8:item>
-						</Title>
-						<ToolTip>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Группа создать</v8:content>
-							</v8:item>
-						</ToolTip>
-						<Representation>Compact</Representation>
-						<ExtendedTooltip name="ГруппаСоздатьРасширеннаяПодсказка" id="80"/>
-						<ChildItems>
-							<Button name="СписокСоздатьПоШаблону" id="81">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.СоздатьПоШаблону</CommandName>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="СписокСоздатьПоШаблонуРасширеннаяПодсказка" id="82"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="30"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="31">
@@ -100,8 +90,6 @@
 			<ChildItems>
 				<LabelField name="Дата" id="4">
 					<DataPath>Список.Date</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>10</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Format>
@@ -115,8 +103,6 @@
 				</LabelField>
 				<LabelField name="Номер" id="6">
 					<DataPath>Список.Number</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
@@ -125,85 +111,56 @@
 				<LabelField name="Тип" id="8">
 					<DataPath>Список.Type</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ТипКонтекстноеМеню" id="9"/>
 					<ExtendedTooltip name="ТипРасширеннаяПодсказка" id="42"/>
 				</LabelField>
 				<LabelField name="ВидОперации" id="12">
 					<DataPath>Список.ВидОперации</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВидОперацииКонтекстноеМеню" id="13"/>
 					<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="44"/>
 				</LabelField>
 				<LabelField name="Организация" id="10">
 					<DataPath>Список.Организация</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="11"/>
 					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="43"/>
 				</LabelField>
 				<LabelField name="СчетКасса" id="14">
 					<DataPath>Список.СчетКасса</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СчетКассаКонтекстноеМеню" id="15"/>
 					<ExtendedTooltip name="СчетКассаРасширеннаяПодсказка" id="45"/>
 				</LabelField>
 				<LabelField name="Статья" id="16">
 					<DataPath>Список.Статья</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СтатьяКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="СтатьяРасширеннаяПодсказка" id="46"/>
 				</LabelField>
 				<LabelField name="Контрагент" id="18">
 					<DataPath>Список.Контрагент</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КонтрагентКонтекстноеМеню" id="19"/>
 					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="47"/>
 				</LabelField>
 				<LabelField name="Подотчетник" id="20">
 					<DataPath>Список.Подотчетник</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПодотчетникКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ПодотчетникРасширеннаяПодсказка" id="48"/>
 				</LabelField>
 				<LabelField name="СуммаПриход" id="22" DisplayImportance="VeryHigh">
 					<DataPath>Список.СуммаПриход</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Сумма</v8:content>
-						</v8:item>
-					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<Width>10</Width>
 					<ContextMenu name="СуммаПриходКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="СуммаПриходРасширеннаяПодсказка" id="49"/>
 				</LabelField>
 				<LabelField name="СуммаРасход" id="24" DisplayImportance="VeryHigh">
 					<DataPath>~Список.СуммаРасход</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СуммаРасходКонтекстноеМеню" id="25"/>
 					<ExtendedTooltip name="СуммаРасходРасширеннаяПодсказка" id="50"/>
 				</LabelField>
 				<LabelField name="Валюта" id="26" DisplayImportance="VeryHigh">
 					<DataPath>Список.Валюта</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВалютаКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="ВалютаРасширеннаяПодсказка" id="51"/>
 				</LabelField>
 				<LabelField name="Комментарий" id="28">
 					<DataPath>Список.Комментарий</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="52"/>
 				</LabelField>
@@ -212,8 +169,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="60"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="61"/>
 				</LabelField>
@@ -269,7 +224,7 @@
 			<Shortcut>Shift+F9</Shortcut>
 			<Picture>
 				<xr:Ref>CommonPicture.СоздатьПоШаблону</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>СоздатьПоШаблону</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>

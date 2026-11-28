@@ -3,11 +3,22 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗаписатьУточненияПоЦеновымГруппам" id="44">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ЗаписатьУточненияПоЦеновымГруппам</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаЗаписатьУточненияПоЦеновымГруппамРасширеннаяПодсказка" id="45"/>
+			</Button>
+			<Button name="ФормаОтмена" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="43"/>
+			</Button>
+		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
@@ -33,22 +44,21 @@
 					<ContextMenu name="ФормулаКонтекстноеМеню" id="38"/>
 					<ExtendedTooltip name="ФормулаРасширеннаяПодсказка" id="39"/>
 				</InputField>
-				<InputField name="Процент" id="34">
-					<DataPath>Объект.Процент</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПроцентКонтекстноеМеню" id="35"/>
-					<ExtendedTooltip name="ПроцентРасширеннаяПодсказка" id="36"/>
-				</InputField>
 				<InputField name="БазовыйВидЦен" id="29">
 					<DataPath>Объект.БазовыйВидЦен</DataPath>
 					<ReadOnly>true</ReadOnly>
 					<ContextMenu name="БазовыйВидЦенКонтекстноеМеню" id="30"/>
 					<ExtendedTooltip name="БазовыйВидЦенРасширеннаяПодсказка" id="31"/>
 				</InputField>
+				<InputField name="Процент" id="34">
+					<DataPath>Объект.Процент</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ПроцентКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ПроцентРасширеннаяПодсказка" id="36"/>
+				</InputField>
 			</ChildItems>
 		</UsualGroup>
 		<Table name="ЦеновыеГруппы" id="1">
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -66,16 +76,14 @@
 			<AutoCommandBar name="ЦеновыеГруппыКоманднаяПанель" id="3">
 				<Autofill>false</Autofill>
 				<ChildItems>
-					<Button name="ЦеновыеГруппыДобавить" id="48" DisplayImportance="High">
+					<Button name="ЦеновыеГруппыДобавить" id="48">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Item.ЦеновыеГруппы.StandardCommand.Add</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 						<ExtendedTooltip name="ЦеновыеГруппыДобавитьРасширеннаяПодсказка" id="49"/>
 					</Button>
-					<Button name="ЦеновыеГруппыЗаполнить" id="46" DisplayImportance="High">
+					<Button name="ЦеновыеГруппыЗаполнить" id="46">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.Заполнить</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 						<ExtendedTooltip name="ЦеновыеГруппыЗаполнитьРасширеннаяПодсказка" id="47"/>
 					</Button>
 					<Button name="ЦеновыеГруппыСортироватьСписокПоВозрастанию" id="50">
@@ -100,17 +108,12 @@
 					</Button>
 					<Button name="ЦеновыеГруппыВыделитьВсе" id="58">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>Form.Item.ЦеновыеГруппы.StandardCommand.SelectAll</CommandName>
 						<ExtendedTooltip name="ЦеновыеГруппыВыделитьВсеРасширеннаяПодсказка" id="59"/>
-					</Button>
-					<Button name="ЦеновыеГруппыНайти" id="84">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Item.ЦеновыеГруппы.StandardCommand.Find</CommandName>
-						<ExtendedTooltip name="ЦеновыеГруппыНайтиРасширеннаяПодсказка" id="85"/>
 					</Button>
 					<Button name="ЦеновыеГруппыПоказатьМножественноеВыделение" id="60">
 						<Type>CommandBarButton</Type>
-						<CommandName>0</CommandName>
+						<CommandName>Form.Item.ЦеновыеГруппы.StandardCommand.ShowMultipleSelection</CommandName>
 						<ExtendedTooltip name="ЦеновыеГруппыПоказатьМножественноеВыделениеРасширеннаяПодсказка" id="61"/>
 					</Button>
 				</ChildItems>
@@ -190,34 +193,6 @@
 				</InputField>
 			</ChildItems>
 		</Table>
-		<UsualGroup name="КомандыФормы" id="76">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды формы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды формы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="КомандыФормыРасширеннаяПодсказка" id="77"/>
-			<ChildItems>
-				<Button name="ФормаЗаписатьУточненияПоЦеновымГруппам" id="44">
-					<Type>UsualButton</Type>
-					<DefaultButton>true</DefaultButton>
-					<CommandName>Form.Command.ЗаписатьУточненияПоЦеновымГруппам</CommandName>
-					<ButtonImportance>Main</ButtonImportance>
-					<ExtendedTooltip name="ФормаЗаписатьУточненияПоЦеновымГруппамРасширеннаяПодсказка" id="45"/>
-				</Button>
-			</ChildItems>
-		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -237,7 +212,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>Записать уточнения по ценовым группам</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>

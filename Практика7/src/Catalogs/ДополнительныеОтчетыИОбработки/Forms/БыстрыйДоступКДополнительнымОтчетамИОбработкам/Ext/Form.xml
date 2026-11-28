@@ -9,20 +9,26 @@
 		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Применить" id="10">
+			<Button name="ОК" id="10">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<SkipOnInput>false</SkipOnInput>
 				<DefaultItem>true</DefaultItem>
-				<CommandName>Form.Command.Применить</CommandName>
+				<CommandName>Form.Command.ОК</CommandName>
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Применить</v8:content>
+						<v8:content>ОК</v8:content>
 					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ПрименитьРасширеннаяПодсказка" id="31"/>
+				<ExtendedTooltip name="ОКExtendedTooltip" id="31"/>
+			</Button>
+			<Button name="Отмена" id="11">
+				<Type>CommandBarButton</Type>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ОтменаExtendedTooltip" id="32"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -41,13 +47,14 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаПользователиРасширеннаяПодсказка" id="33"/>
+			<ExtendedTooltip name="ГруппаПользователиExtendedTooltip" id="33"/>
 			<ChildItems>
 				<Table name="ВсеПользователи" id="1">
 					<Representation>List</Representation>
 					<TitleLocation>Top</TitleLocation>
 					<SkipOnInput>false</SkipOnInput>
 					<RowSelectionMode>Cell</RowSelectionMode>
+					<Header>false</Header>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
 					<VerticalLinesBWA>false</VerticalLinesBWA>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -76,34 +83,23 @@
 					<RowFilter xsi:nil="true"/>
 					<ContextMenu name="ВсеПользователиКонтекстноеМеню" id="2"/>
 					<AutoCommandBar name="ВсеПользователиКоманднаяПанель" id="3">
+						<Autofill>false</Autofill>
 						<ChildItems>
-							<Button name="ВсеПользователиДобавитьБыстрыйДоступ" id="72">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.ДобавитьБыстрыйДоступ</CommandName>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Добавить в быстрый доступ</v8:content>
-									</v8:item>
-								</Title>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ВсеПользователиДобавитьБыстрыйДоступРасширеннаяПодсказка" id="73"/>
-							</Button>
 							<Button name="ПользователиНайти" id="8">
 								<Type>CommandBarButton</Type>
 								<SkipOnInput>false</SkipOnInput>
 								<CommandName>Form.Item.ВсеПользователи.StandardCommand.Find</CommandName>
-								<ExtendedTooltip name="ПользователиНайтиРасширеннаяПодсказка" id="34"/>
+								<ExtendedTooltip name="ПользователиНайтиExtendedTooltip" id="34"/>
 							</Button>
 							<Button name="ПользователиОтменитьПоиск" id="9">
 								<Type>CommandBarButton</Type>
 								<SkipOnInput>false</SkipOnInput>
 								<CommandName>Form.Item.ВсеПользователи.StandardCommand.CancelSearch</CommandName>
-								<ExtendedTooltip name="ПользователиОтменитьПоискРасширеннаяПодсказка" id="35"/>
+								<ExtendedTooltip name="ПользователиОтменитьПоискExtendedTooltip" id="35"/>
 							</Button>
 						</ChildItems>
 					</AutoCommandBar>
-					<ExtendedTooltip name="ВсеПользователиРасширеннаяПодсказка" id="36"/>
+					<ExtendedTooltip name="ВсеПользователиExtendedTooltip" id="36"/>
 					<SearchStringAddition name="ВсеПользователиСтрокаПоиска" id="48">
 						<AdditionSource>
 							<Item>ВсеПользователи</Item>
@@ -145,15 +141,77 @@
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПользователиСсылкаКонтекстноеМеню" id="5"/>
-							<ExtendedTooltip name="ПользователиСсылкаРасширеннаяПодсказка" id="37"/>
+							<ExtendedTooltip name="ПользователиСсылкаExtendedTooltip" id="37"/>
 						</InputField>
 					</ChildItems>
 				</Table>
+				<UsualGroup name="КомандыУправленияСписком" id="20">
+					<EnableContentChange>true</EnableContentChange>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Команды управления списком</v8:content>
+						</v8:item>
+					</Title>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="КомандыУправленияСпискомExtendedTooltip" id="38"/>
+					<ChildItems>
+						<Button name="УстановитьКомандуДляВыделенныхПользователей" id="28">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.УстановитьКомандуДляВыделенныхПользователей</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&gt;</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="УстановитьКомандуДляВыделенныхПользователейExtendedTooltip" id="40"/>
+						</Button>
+						<Button name="УстановитьДоступДляВсехПользователей" id="27">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.УстановитьДоступДляВсехПользователей</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&gt;&gt;</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="УстановитьДоступДляВсехПользователейExtendedTooltip" id="41"/>
+						</Button>
+						<Button name="УбратьДоступККомандеУВсехПользователей" id="29">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.УбратьДоступККомандеУВсехПользователей</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&lt;&lt;</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="УбратьДоступККомандеУВсехПользователейExtendedTooltip" id="42"/>
+						</Button>
+						<Button name="УбратьДоступККомандеУВыделенныхПользователей" id="30">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.УбратьДоступККомандеУВыделенныхПользователей</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>&lt;</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="УбратьДоступККомандеУВыделенныхПользователейExtendedTooltip" id="43"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
 				<Table name="ПользователиКороткогоСписка" id="13">
 					<Representation>List</Representation>
 					<TitleLocation>Top</TitleLocation>
 					<SkipOnInput>false</SkipOnInput>
 					<RowSelectionMode>Cell</RowSelectionMode>
+					<Header>false</Header>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
 					<VerticalLinesBWA>false</VerticalLinesBWA>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -165,7 +223,7 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Выбранные пользователи</v8:content>
+							<v8:content>Пользователи, для которых видна команда</v8:content>
 						</v8:item>
 					</Title>
 					<CommandSet>
@@ -182,34 +240,23 @@
 					<RowFilter xsi:nil="true"/>
 					<ContextMenu name="ПользователиКороткогоСпискаКонтекстноеМеню" id="14"/>
 					<AutoCommandBar name="ПользователиКороткогоСпискаКоманднаяПанель" id="15">
+						<Autofill>false</Autofill>
 						<ChildItems>
-							<Button name="ПользователиКороткогоСпискаУбратьБыстрыйДоступ" id="74">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.УбратьБыстрыйДоступ</CommandName>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Убрать из быстрого доступа</v8:content>
-									</v8:item>
-								</Title>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ПользователиКороткогоСпискаУбратьБыстрыйДоступРасширеннаяПодсказка" id="75"/>
-							</Button>
 							<Button name="ПользователиКороткогоСпискаНайти" id="18">
 								<Type>CommandBarButton</Type>
 								<SkipOnInput>false</SkipOnInput>
 								<CommandName>Form.Item.ПользователиКороткогоСписка.StandardCommand.Find</CommandName>
-								<ExtendedTooltip name="ПользователиКороткогоСпискаНайтиРасширеннаяПодсказка" id="44"/>
+								<ExtendedTooltip name="ПользователиКороткогоСпискаНайтиExtendedTooltip" id="44"/>
 							</Button>
 							<Button name="ПользователиКороткогоСпискаОтменитьПоиск" id="19">
 								<Type>CommandBarButton</Type>
 								<SkipOnInput>false</SkipOnInput>
 								<CommandName>Form.Item.ПользователиКороткогоСписка.StandardCommand.CancelSearch</CommandName>
-								<ExtendedTooltip name="ПользователиКороткогоСпискаОтменитьПоискРасширеннаяПодсказка" id="45"/>
+								<ExtendedTooltip name="ПользователиКороткогоСпискаОтменитьПоискExtendedTooltip" id="45"/>
 							</Button>
 						</ChildItems>
 					</AutoCommandBar>
-					<ExtendedTooltip name="ПользователиКороткогоСпискаРасширеннаяПодсказка" id="46"/>
+					<ExtendedTooltip name="ПользователиКороткогоСпискаExtendedTooltip" id="46"/>
 					<SearchStringAddition name="ПользователиКороткогоСпискаСтрокаПоиска" id="57">
 						<AdditionSource>
 							<Item>ПользователиКороткогоСписка</Item>
@@ -251,7 +298,7 @@
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПользователиКороткогоСпискаПользовательКонтекстноеМеню" id="17"/>
-							<ExtendedTooltip name="ПользователиКороткогоСпискаПользовательРасширеннаяПодсказка" id="47"/>
+							<ExtendedTooltip name="ПользователиКороткогоСпискаПользовательExtendedTooltip" id="47"/>
 						</InputField>
 					</ChildItems>
 				</Table>
@@ -309,28 +356,43 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Применить" id="1">
+		<Command name="ОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>Применить</Action>
+			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
-		<Command name="ДобавитьБыстрыйДоступ" id="3">
+		<Command name="УстановитьДоступДляВсехПользователей" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить в быстрый доступ</v8:content>
+					<v8:content>&gt;&gt;</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить всех пользователей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьДоступДляВсехПользователей</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УстановитьКомандуДляВыделенныхПользователей" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&gt;</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -339,20 +401,30 @@
 					<v8:content>Добавить выделенных пользователей</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.AppearanceCheckBox</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>УстановитьКомандуДляВыделенныхПользователей</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ВсеПользователи</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
-		<Command name="УбратьБыстрыйДоступ" id="5">
+		<Command name="УбратьДоступККомандеУВсехПользователей" id="4">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Убрать из быстрого доступа</v8:content>
+					<v8:content>&lt;&lt;</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить всех пользователей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УбратьДоступККомандеУВсехПользователей</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УбратьДоступККомандеУВыделенныхПользователей" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&lt;</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -361,14 +433,8 @@
 					<v8:content>Удалить выделенных пользователей</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Close</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>УбратьДоступККомандеУВыделенныхПользователей</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ПользователиКороткогоСписка</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
 	<Parameters>

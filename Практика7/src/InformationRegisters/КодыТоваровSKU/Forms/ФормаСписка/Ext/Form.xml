@@ -7,14 +7,22 @@
 		<ExcludedCommand>Copy</ExcludedCommand>
 		<ExcludedCommand>Create</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСоздатьКодыSKU" id="18">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоздатьКодыSKU</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьКодыSKUExtendedTooltip" id="19"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<ChangeRowOrder>false</ChangeRowOrder>
 			<RowSelectionMode>Cell</RowSelectionMode>
@@ -33,7 +41,9 @@
 				<ExcludedCommand>Copy</ExcludedCommand>
 				<ExcludedCommand>Create</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -49,18 +59,8 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="ФормаСоздатьКодыSKU" id="18" DisplayImportance="VeryHigh">
-						<Type>CommandBarButton</Type>
-						<Representation>PictureAndText</Representation>
-						<CommandName>Form.Command.СоздатьКодыSKU</CommandName>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-						<ExtendedTooltip name="ФормаСоздатьКодыSKUРасширеннаяПодсказка" id="19"/>
-					</Button>
-				</ChildItems>
-			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="20"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="20"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="25">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -94,40 +94,30 @@
 							<v8:content>Код SKU</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>8</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="SKUКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="SKUРасширеннаяПодсказка" id="21"/>
+					<ExtendedTooltip name="SKUExtendedTooltip" id="21"/>
 				</LabelField>
 				<LabelField name="Номенклатура" id="4">
 					<DataPath>Список.Номенклатура</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НоменклатураКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НоменклатураРасширеннаяПодсказка" id="22"/>
+					<ExtendedTooltip name="НоменклатураExtendedTooltip" id="22"/>
 				</LabelField>
 				<LabelField name="Характеристика" id="14">
 					<DataPath>Список.Характеристика</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="23"/>
+					<ExtendedTooltip name="ХарактеристикаExtendedTooltip" id="23"/>
 				</LabelField>
 				<LabelField name="Упаковка" id="12">
 					<DataPath>~Список.Упаковка</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<ContextMenu name="УпаковкаКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="УпаковкаРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="УпаковкаExtendedTooltip" id="24"/>
 				</LabelField>
 				<LabelField name="SKUГруппы" id="34">
 					<DataPath>~Список.SKUГруппы</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>10</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="SKUГруппыКонтекстноеМеню" id="35"/>
@@ -135,15 +125,11 @@
 				</LabelField>
 				<LabelField name="Партия" id="37">
 					<DataPath>Список.Партия</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПартияКонтекстноеМеню" id="38"/>
 					<ExtendedTooltip name="ПартияРасширеннаяПодсказка" id="39"/>
 				</LabelField>
 				<LabelField name="ЕдиницаИзмерения" id="40">
 					<DataPath>Список.ЕдиницаИзмерения</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="41"/>
 					<ExtendedTooltip name="ЕдиницаИзмеренияРасширеннаяПодсказка" id="42"/>
 				</LabelField>
@@ -205,8 +191,6 @@
 			</ToolTip>
 			<Action>СоздатьКодыSKU</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
 		</Command>
 	</Commands>
 </Form>

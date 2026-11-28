@@ -9,7 +9,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<VerticalSpacing>Double</VerticalSpacing>
 	<Customizable>false</Customizable>
 	<CommandBarLocation>Top</CommandBarLocation>
 	<CommandSet>
@@ -24,7 +23,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
@@ -35,7 +33,19 @@
 				<SkipOnInput>false</SkipOnInput>
 				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ЗаписатьИЗакрытьРасширеннаяПодсказка" id="50"/>
+				<ExtendedTooltip name="ЗаписатьИЗакрытьExtendedTooltip" id="50"/>
+			</Button>
+			<Button name="ФормаЗакрыть" id="33">
+				<Type>CommandBarButton</Type>
+				<Representation>Text</Representation>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отмена</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаЗакрытьExtendedTooltip" id="51"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -46,6 +56,23 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelDecoration name="СинхронизироватьДанныеСОтборами" id="52">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Синхронизировать данные с отборами</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные синхронизируются без ограничений когда флажки отключены.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="СинхронизироватьДанныеСОтборамиКонтекстноеМеню" id="53"/>
+			<ExtendedTooltip name="СинхронизироватьДанныеСОтборамиРасширеннаяПодсказка" id="54"/>
+		</LabelDecoration>
 		<UsualGroup name="Отборы" id="55">
 			<Title>
 				<v8:item>
@@ -54,29 +81,11 @@
 				</v8:item>
 			</Title>
 			<Group>Vertical</Group>
-			<VerticalSpacing>Single</VerticalSpacing>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ОтборыРасширеннаяПодсказка" id="56"/>
 			<ChildItems>
-				<LabelDecoration name="СинхронизироватьДанныеСОтборами" id="52">
-					<Title formatted="false">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Синхронизировать данные с отборами</v8:content>
-						</v8:item>
-					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Данные синхронизируются без ограничений когда флажки отключены.</v8:content>
-						</v8:item>
-					</ToolTip>
-					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<ContextMenu name="СинхронизироватьДанныеСОтборамиКонтекстноеМеню" id="53"/>
-					<ExtendedTooltip name="СинхронизироватьДанныеСОтборамиРасширеннаяПодсказка" id="54"/>
-				</LabelDecoration>
 				<UsualGroup name="ОтборПоОрганизациям" id="57">
 					<Title>
 						<v8:item>
@@ -100,8 +109,6 @@
 								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ИспользоватьОтборПоОрганизациямКонтекстноеМеню" id="60"/>
 							<ExtendedTooltip name="ИспользоватьОтборПоОрганизациямРасширеннаяПодсказка" id="61"/>
 							<Events>
@@ -158,8 +165,6 @@
 								</v8:item>
 							</Title>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ИспользоватьОтборПоСкладамИМагазинамКонтекстноеМеню" id="68"/>
 							<ExtendedTooltip name="ИспользоватьОтборПоСкладамИМагазинамРасширеннаяПодсказка" id="69"/>
 							<Events>
@@ -195,12 +200,14 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
+		<LabelDecoration name="ДекорацияОтступ" id="76">
+			<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="77"/>
+			<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="78"/>
+		</LabelDecoration>
 		<CheckBoxField name="СинхронизироватьТокеныАвторизацииИСМП" id="73">
 			<DataPath>СинхронизироватьТокеныАвторизацииИСМП</DataPath>
 			<TitleLocation>Right</TitleLocation>
-			<ToolTipRepresentation>Button</ToolTipRepresentation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
 			<ContextMenu name="СинхронизироватьТокеныАвторизацииИСМПКонтекстноеМеню" id="74"/>
 			<ExtendedTooltip name="СинхронизироватьТокеныАвторизацииИСМПРасширеннаяПодсказка" id="75">
 				<Width>60</Width>
@@ -324,7 +331,6 @@
 			</Picture>
 			<Action>ЗаписатьИЗакрыть</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

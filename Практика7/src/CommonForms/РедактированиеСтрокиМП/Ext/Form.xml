@@ -2,30 +2,11 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="Готово" id="40">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<Height>1</Height>
-				<CommandName>Form.Command.Готово</CommandName>
-				<TextColor>#000000</TextColor>
-				<BorderColor>#000000</BorderColor>
-				<Font ref="style:NormalTextFont" kind="StyleItem" scale="120"/>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Записать и закрыть  </v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ГотовоРасширеннаяПодсказка" id="41"/>
-			</Button>
 			<Button name="ФормаУдалитьСтроку" id="81">
 				<Type>CommandBarButton</Type>
-				<Representation>PictureAndText</Representation>
 				<CommandName>Form.Command.УдалитьСтроку</CommandName>
 				<ExtendedTooltip name="ФормаУдалитьСтрокуРасширеннаяПодсказка" id="82"/>
 			</Button>
@@ -48,8 +29,6 @@
 					<ReadOnly>true</ReadOnly>
 					<TitleTextColor>#808080</TitleTextColor>
 					<TitleLocation>Top</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<OpenButton>true</OpenButton>
 					<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 					<ContextMenu name="ТоварКонтекстноеМеню" id="2"/>
@@ -61,9 +40,7 @@
 			<DataPath>Сумма</DataPath>
 			<TitleTextColor>#808080</TitleTextColor>
 			<TitleLocation>Top</TitleLocation>
-			<HorizontalAlign>Right</HorizontalAlign>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
+			<HorizontalAlign>Left</HorizontalAlign>
 			<Font ref="style:ExtraLargeTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 			<ContextMenu name="СуммаКонтекстноеМеню" id="21"/>
 			<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="22"/>
@@ -78,7 +55,7 @@
 					<v8:content>Количество и цена</v8:content>
 				</v8:item>
 			</Title>
-			<Group>Vertical</Group>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -88,39 +65,34 @@
 					<DataPath>Цена</DataPath>
 					<TitleTextColor>#808080</TitleTextColor>
 					<TitleLocation>Top</TitleLocation>
-					<HorizontalAlign>Right</HorizontalAlign>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<HorizontalAlign>Left</HorizontalAlign>
 					<ContextMenu name="ЦенаКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="ЦенаРасширеннаяПодсказка" id="30"/>
 					<Events>
 						<Event name="OnChange">ЦенаПриИзменении</Event>
 					</Events>
 				</InputField>
+				<InputField name="Количество" id="25">
+					<DataPath>Количество</DataPath>
+					<TitleTextColor>#808080</TitleTextColor>
+					<TitleLocation>Top</TitleLocation>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<ClearButton>false</ClearButton>
+					<SpinButton>false</SpinButton>
+					<ContextMenu name="КоличествоКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="КоличествоРасширеннаяПодсказка" id="27"/>
+					<Events>
+						<Event name="OnChange">КоличествоПриИзменении</Event>
+					</Events>
+				</InputField>
 				<UsualGroup name="Группа1" id="73">
-					<Group>AlwaysHorizontal</Group>
+					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="74"/>
 					<ChildItems>
-						<InputField name="Количество" id="25">
-							<DataPath>Количество</DataPath>
-							<TitleTextColor>#808080</TitleTextColor>
-							<TitleLocation>Top</TitleLocation>
-							<HorizontalAlign>Right</HorizontalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ClearButton>false</ClearButton>
-							<SpinButton>false</SpinButton>
-							<ContextMenu name="КоличествоКонтекстноеМеню" id="26"/>
-							<ExtendedTooltip name="КоличествоРасширеннаяПодсказка" id="27"/>
-							<Events>
-								<Event name="OnChange">КоличествоПриИзменении</Event>
-							</Events>
-						</InputField>
 						<PictureDecoration name="Кнопка2" id="75">
-							<Visible>false</Visible>
 							<Width>3</Width>
 							<Height>1</Height>
 							<HorizontalStretch>false</HorizontalStretch>
@@ -149,7 +121,6 @@
 							</Events>
 						</PictureDecoration>
 						<PictureDecoration name="Кнопка4" id="78">
-							<Visible>false</Visible>
 							<Width>3</Width>
 							<Height>1</Height>
 							<HorizontalStretch>false</HorizontalStretch>
@@ -182,7 +153,6 @@
 			</ChildItems>
 		</UsualGroup>
 		<PictureDecoration name="Декорация1" id="45">
-			<Visible>false</Visible>
 			<Height>1</Height>
 			<HorizontalStretch>true</HorizontalStretch>
 			<VerticalStretch>true</VerticalStretch>
@@ -191,7 +161,6 @@
 			<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="47"/>
 		</PictureDecoration>
 		<UsualGroup name="ГруппаКнопки" id="31">
-			<Visible>false</Visible>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -224,6 +193,22 @@
 							<ContextMenu name="ДекорацияОтступ4КонтекстноеМеню" id="36"/>
 							<ExtendedTooltip name="ДекорацияОтступ4РасширеннаяПодсказка" id="37"/>
 						</LabelDecoration>
+						<Button name="Готово" id="40">
+							<Type>UsualButton</Type>
+							<Height>1</Height>
+							<CommandName>Form.Command.Готово</CommandName>
+							<TextColor>#000000</TextColor>
+							<BackColor>#FCE751</BackColor>
+							<BorderColor>#000000</BorderColor>
+							<Font ref="style:NormalTextFont" kind="StyleItem" scale="120"/>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>  Готово  </v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ГотовоРасширеннаяПодсказка" id="41"/>
+						</Button>
 						<LabelDecoration name="ДекорацияОтступ5" id="42">
 							<HorizontalStretch>true</HorizontalStretch>
 							<ContextMenu name="ДекорацияОтступ5КонтекстноеМеню" id="43"/>
@@ -300,7 +285,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Записать и закрыть</v8:content>
+					<v8:content>Готово</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -311,7 +296,6 @@
 			</ToolTip>
 			<Action>Готово</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="УдалитьСтроку" id="2">
 			<Title>
@@ -332,7 +316,6 @@
 			</Picture>
 			<Action>УдалитьСтроку</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

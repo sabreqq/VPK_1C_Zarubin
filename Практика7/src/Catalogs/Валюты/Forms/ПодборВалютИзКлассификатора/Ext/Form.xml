@@ -2,6 +2,8 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
+	<Customizable>false</Customizable>
+	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<MobileDeviceCommandBarContent>
 		<xr:Item>
@@ -10,18 +12,9 @@
 			<xr:Value xsi:type="xs:string">ПанельВыбрать</xr:Value>
 		</xr:Item>
 	</MobileDeviceCommandBarContent>
-	<ShowTitle>true</ShowTitle>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="Выбрать" id="14">
-				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="24"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
@@ -51,10 +44,19 @@
 					<HorizontalStretch>false</HorizontalStretch>
 					<VerticalStretch>false</VerticalStretch>
 					<ExtendedTooltip name="ПанельВыбратьРасширеннаяПодсказка" id="58"/>
+					<ChildItems>
+						<Button name="Выбрать" id="14">
+							<Type>CommandBarButton</Type>
+							<Representation>Text</Representation>
+							<DefaultButton>true</DefaultButton>
+							<CommandName>Form.Command.Выбрать</CommandName>
+							<ButtonImportance>Main</ButtonImportance>
+							<ExtendedTooltip name="ВыбратьExtendedTooltip" id="24"/>
+						</Button>
+					</ChildItems>
 				</CommandBar>
 				<InputField name="СтрокаПоиска" id="52">
 					<DataPath>СтрокаПоиска</DataPath>
-					<Visible>false</Visible>
 					<TitleLocation>None</TitleLocation>
 					<ToolTip>
 						<v8:item>
@@ -63,8 +65,6 @@
 						</v8:item>
 					</ToolTip>
 					<Shortcut>Alt+F</Shortcut>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Height>1</Height>
 					<ClearButton>true</ClearButton>
 					<InputHint>
@@ -100,7 +100,7 @@
 			<RowPictureDataPath>Валюты.Флаг</RowPictureDataPath>
 			<RowsPicture>
 				<xr:Ref>CommonPicture.Флаги</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</RowsPicture>
 			<Title>
 				<v8:item>
@@ -126,19 +126,15 @@
 				<ExcludedCommand>SortListAsc</ExcludedCommand>
 				<ExcludedCommand>SortListDesc</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>auto</ShowCommandBar>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
 			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="СписокВалютКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокВалютКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="ПроизвольнаяВалюта" id="55">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПроизвольнаяВалюта</CommandName>
-						<ExtendedTooltip name="ПроизвольнаяВалютаРасширеннаяПодсказка" id="56"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокВалютРасширеннаяПодсказка" id="28"/>
+			<ExtendedTooltip name="СписокВалютExtendedTooltip" id="28"/>
 			<SearchStringAddition name="СписокВалютСтрокаПоиска" id="34">
 				<AdditionSource>
 					<Item>СписокВалют</Item>
@@ -176,6 +172,11 @@
 				</InputField>
 			</ChildItems>
 		</Table>
+		<Button name="ПроизвольнаяВалюта" id="55">
+			<Type>Hyperlink</Type>
+			<CommandName>Form.Command.ПроизвольнаяВалюта</CommandName>
+			<ExtendedTooltip name="ПроизвольнаяВалютаРасширеннаяПодсказка" id="56"/>
+		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Валюты" id="1">
@@ -340,18 +341,16 @@
 			</Picture>
 			<Action>ВыбратьВыполнить</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ПроизвольнаяВалюта" id="3">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Создать произвольную валюту</v8:content>
+					<v8:content>Создать карточку с произвольной валютой</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ПроизвольнаяВалюта</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Create</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

@@ -3,11 +3,7 @@
 	<Width>40</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
-		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="КнопкаПечать" id="1">
 				<Type>CommandBarButton</Type>
@@ -24,6 +20,18 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="КнопкаПечатьРасширеннаяПодсказка" id="2"/>
 			</Button>
+			<Button name="УстановитьФлажки" id="31">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.УстановитьФлажки</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="УстановитьФлажкиРасширеннаяПодсказка" id="32"/>
+			</Button>
+			<Button name="СнятьФлажки" id="33">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СнятьФлажки</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="СнятьФлажкиРасширеннаяПодсказка" id="34"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -33,7 +41,6 @@
 		<Table name="НастройкиПечатныхФорм" id="3">
 			<Representation>List</Representation>
 			<ChangeRowSet>false</ChangeRowSet>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -51,30 +58,6 @@
 			<ContextMenu name="НастройкиПечатныхФормКонтекстноеМеню" id="4"/>
 			<AutoCommandBar name="НастройкиПечатныхФормКоманднаяПанель" id="5">
 				<Autofill>false</Autofill>
-				<ChildItems>
-					<ButtonGroup name="НастройкиПечатныхФормГруппа1" id="49">
-						<Representation>Compact</Representation>
-						<ExtendedTooltip name="НастройкиПечатныхФормГруппа1РасширеннаяПодсказка" id="50"/>
-						<ChildItems>
-							<Button name="УстановитьФлажки" id="31">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.УстановитьФлажки</CommandName>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="УстановитьФлажкиРасширеннаяПодсказка" id="32"/>
-							</Button>
-							<Button name="СнятьФлажки" id="33">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.СнятьФлажки</CommandName>
-								<Picture>
-									<xr:Ref>StdPicture.UncheckAll</xr:Ref>
-									<xr:LoadTransparent>true</xr:LoadTransparent>
-								</Picture>
-								<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="СнятьФлажкиРасширеннаяПодсказка" id="34"/>
-							</Button>
-						</ChildItems>
-					</ButtonGroup>
-				</ChildItems>
 			</AutoCommandBar>
 			<ExtendedTooltip name="НастройкиПечатныхФормРасширеннаяПодсказка" id="6"/>
 			<SearchStringAddition name="НастройкиПечатныхФормСтрокаПоиска" id="7">
@@ -108,12 +91,12 @@
 				<CheckBoxField name="НастройкиПечатныхФормПечатать" id="28">
 					<DataPath>НастройкиПечатныхФорм.Печатать</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<HorizontalAlign>Center</HorizontalAlign>
 					<EditMode>EnterOnInput</EditMode>
-					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+					<HeaderPicture>
+						<xr:Ref>StdPicture.PrintImmediately</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</HeaderPicture>
 					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>ByData</AutoWidthInTable>
-					<CheckBoxType>CheckBox</CheckBoxType>
 					<ContextMenu name="НастройкиПечатныхФормПечататьКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="НастройкиПечатныхФормПечататьРасширеннаяПодсказка" id="30"/>
 				</CheckBoxField>
@@ -264,7 +247,6 @@
 			</ToolTip>
 			<Action>Печать</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="СнятьФлажки" id="2">
 			<Title>

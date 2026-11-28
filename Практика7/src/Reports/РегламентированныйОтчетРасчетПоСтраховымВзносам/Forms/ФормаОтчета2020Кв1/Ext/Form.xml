@@ -9,6 +9,7 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
+	<CommandBarLocation>Top</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
@@ -22,6 +23,7 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
+	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаКнопок1" id="93555">
@@ -41,12 +43,6 @@
 						<ToolTipRepresentation>None</ToolTipRepresentation>
 						<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="93558"/>
 					</Button>
-				</ChildItems>
-			</ButtonGroup>
-			<ButtonGroup name="ГруппаКнопокПодготовкаОтчета" id="93561">
-				<ToolTipRepresentation>None</ToolTipRepresentation>
-				<ExtendedTooltip name="ГруппаКнопокПодготовкаОтчетаРасширеннаяПодсказка" id="93562"/>
-				<ChildItems>
 					<Button name="Сохранить" id="93559">
 						<Type>CommandBarButton</Type>
 						<DefaultButton>true</DefaultButton>
@@ -54,13 +50,19 @@
 						<CommandName>Form.Command.СохранитьОтчет</CommandName>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
 						<ButtonImportance>Main</ButtonImportance>
-						<ExtendedTooltip name="СохранитьРасширеннаяПодсказка" id="93560"/>
+						<ExtendedTooltip name="СохранитьExtendedTooltip" id="93560"/>
 					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<ButtonGroup name="ГруппаКнопокПодготовкаОтчета" id="93561">
+				<ToolTipRepresentation>None</ToolTipRepresentation>
+				<ExtendedTooltip name="ГруппаКнопокПодготовкаОтчетаРасширеннаяПодсказка" id="93562"/>
+				<ChildItems>
 					<Button name="Заполнить" id="93648">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.Заполнить</CommandName>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="93649"/>
+						<ExtendedTooltip name="ЗаполнитьExtendedTooltip" id="93649"/>
 					</Button>
 					<Button name="Расшифровать" id="93650">
 						<Type>CommandBarButton</Type>
@@ -107,7 +109,7 @@
 						<Title>
 							<v8:item>
 								<v8:lang>ru</v8:lang>
-								<v8:content>Проверить</v8:content>
+								<v8:content>Проверка</v8:content>
 							</v8:item>
 						</Title>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
@@ -146,6 +148,49 @@
 								</Title>
 								<ToolTipRepresentation>None</ToolTipRepresentation>
 								<ExtendedTooltip name="ПроверитьВИнтернетеРасширеннаяПодсказка" id="93600"/>
+							</Button>
+						</ChildItems>
+					</Popup>
+					<Button name="Печать" id="93646">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПоказатьСДвухмернымШтрихкодомPDF417</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTipRepresentation>None</ToolTipRepresentation>
+						<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="93647"/>
+					</Button>
+					<Popup name="ПодменюПечать" id="93636">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTipRepresentation>None</ToolTipRepresentation>
+						<Representation>Text</Representation>
+						<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="93637"/>
+						<ChildItems>
+							<Button name="ПоказатьСДвухмернымШтрихкодомPDF417" id="93644">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<Representation>Text</Representation>
+								<SkipOnInput>false</SkipOnInput>
+								<CommandName>Form.Command.ПоказатьСДвухмернымШтрихкодомPDF417</CommandName>
+								<ToolTipRepresentation>None</ToolTipRepresentation>
+								<ExtendedTooltip name="ПоказатьСДвухмернымШтрихкодомPDF417РасширеннаяПодсказка" id="93645"/>
+							</Button>
+							<Button name="ПоказатьБланк" id="93640">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<Representation>Text</Representation>
+								<SkipOnInput>false</SkipOnInput>
+								<CommandName>Form.Command.ПоказатьБланк</CommandName>
+								<ToolTipRepresentation>None</ToolTipRepresentation>
+								<ExtendedTooltip name="ПоказатьБланкРасширеннаяПодсказка" id="93641"/>
 							</Button>
 						</ChildItems>
 					</Popup>
@@ -189,13 +234,32 @@
 							</Button>
 						</ChildItems>
 					</Popup>
-					<Button name="Выгрузить" id="93587">
-						<Type>CommandBarButton</Type>
+					<Popup name="ПодменюВыгрузка" id="93660">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Выгрузка</v8:content>
+							</v8:item>
+						</Title>
 						<Representation>Text</Representation>
-						<SkipOnInput>false</SkipOnInput>
-						<CommandName>Form.Command.Выгрузить</CommandName>
-						<ExtendedTooltip name="ВыгрузитьРасширеннаяПодсказка" id="93588"/>
-					</Button>
+						<ExtendedTooltip name="ПодменюВыгрузкаРасширеннаяПодсказка" id="93661"/>
+						<ChildItems>
+							<Button name="Выгрузить" id="93587">
+								<Type>CommandBarButton</Type>
+								<Representation>Text</Representation>
+								<SkipOnInput>false</SkipOnInput>
+								<CommandName>Form.Command.Выгрузить</CommandName>
+								<ExtendedTooltip name="ВыгрузитьРасширеннаяПодсказка" id="93588"/>
+							</Button>
+							<Button name="ВыгрузитьСведенияРаботников" id="93662">
+								<Type>CommandBarButton</Type>
+								<Representation>Text</Representation>
+								<SkipOnInput>false</SkipOnInput>
+								<CommandName>Form.Command.ВыгрузитьСведенияРаботников</CommandName>
+								<ExtendedTooltip name="ВыгрузитьСведенияРаботниковРасширеннаяПодсказка" id="93663"/>
+							</Button>
+						</ChildItems>
+					</Popup>
 					<Button name="Загрузить" id="93658">
 						<Type>CommandBarButton</Type>
 						<Visible>false</Visible>
@@ -203,7 +267,7 @@
 						<SkipOnInput>false</SkipOnInput>
 						<CommandName>Form.Command.Загрузить</CommandName>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<ExtendedTooltip name="ЗагрузитьРасширеннаяПодсказка" id="93659"/>
+						<ExtendedTooltip name="ЗагрузитьExtendedTooltip" id="93659"/>
 					</Button>
 					<Button name="Сравнить" id="93674">
 						<Type>CommandBarButton</Type>
@@ -212,135 +276,49 @@
 						<SkipOnInput>false</SkipOnInput>
 						<CommandName>Form.Command.Сравнить</CommandName>
 						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<ExtendedTooltip name="СравнитьРасширеннаяПодсказка" id="93675"/>
+						<ExtendedTooltip name="СравнитьExtendedTooltip" id="93675"/>
 					</Button>
-					<Button name="ВыгрузитьСведенияРаботников" id="93662">
-						<Type>CommandBarButton</Type>
-						<Representation>Text</Representation>
-						<SkipOnInput>false</SkipOnInput>
-						<CommandName>Form.Command.ВыгрузитьСведенияРаботников</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ВыгрузитьСведенияРаботниковРасширеннаяПодсказка" id="93663"/>
-					</Button>
-					<Button name="ПоказатьРеестр" id="93664">
-						<Type>CommandBarButton</Type>
-						<Representation>Text</Representation>
-						<SkipOnInput>false</SkipOnInput>
-						<CommandName>Form.Command.ПоказатьРеестр</CommandName>
-						<ExtendedTooltip name="ПоказатьРеестрРасширеннаяПодсказка" id="93665"/>
-					</Button>
-					<Button name="Печать" id="93646">
-						<Type>CommandBarButton</Type>
-						<Representation>Picture</Representation>
-						<CommandName>Form.Command.ПоказатьСДвухмернымШтрихкодомPDF417</CommandName>
-						<Picture>
-							<xr:Ref>StdPicture.Print</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печатать</v8:content>
-							</v8:item>
-						</Title>
+					<ButtonGroup name="ГруппаРеестр" id="93666">
 						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="93647"/>
-					</Button>
-					<Popup name="ПодменюПечать" id="93636">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Печатать</v8:content>
-							</v8:item>
-						</Title>
-						<ToolTipRepresentation>None</ToolTipRepresentation>
-						<Picture>
-							<xr:Ref>StdPicture.Print</xr:Ref>
-							<xr:LoadTransparent>true</xr:LoadTransparent>
-						</Picture>
-						<Representation>Picture</Representation>
-						<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="93637"/>
+						<ExtendedTooltip name="ГруппаРеестрРасширеннаяПодсказка" id="93667"/>
 						<ChildItems>
-							<Button name="ПоказатьСДвухмернымШтрихкодомPDF417" id="93644">
+							<Button name="ПоказатьРеестр" id="93664">
 								<Type>CommandBarButton</Type>
-								<Visible>false</Visible>
 								<Representation>Text</Representation>
 								<SkipOnInput>false</SkipOnInput>
-								<CommandName>Form.Command.ПоказатьСДвухмернымШтрихкодомPDF417</CommandName>
-								<ToolTipRepresentation>None</ToolTipRepresentation>
-								<ExtendedTooltip name="ПоказатьСДвухмернымШтрихкодомPDF417РасширеннаяПодсказка" id="93645"/>
-							</Button>
-							<Button name="ПоказатьБланк" id="93640">
-								<Type>CommandBarButton</Type>
-								<Visible>false</Visible>
-								<Representation>Text</Representation>
-								<SkipOnInput>false</SkipOnInput>
-								<CommandName>Form.Command.ПоказатьБланк</CommandName>
-								<ToolTipRepresentation>None</ToolTipRepresentation>
-								<ExtendedTooltip name="ПоказатьБланкРасширеннаяПодсказка" id="93641"/>
-							</Button>
-						</ChildItems>
-					</Popup>
-					<ButtonGroup name="ГруппаКнопокДополнительныеКоманды" id="93680">
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Группа кнопок дополнительные команды</v8:content>
-							</v8:item>
-						</Title>
-						<ToolTip>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Группа кнопок дополнительные команды</v8:content>
-							</v8:item>
-						</ToolTip>
-						<ExtendedTooltip name="ГруппаКнопокДополнительныеКомандыРасширеннаяПодсказка" id="93681"/>
-						<ChildItems>
-							<Button name="Обновить" id="93589">
-								<Type>CommandBarButton</Type>
-								<SkipOnInput>false</SkipOnInput>
-								<CommandName>Form.Command.Обновить</CommandName>
-								<ToolTipRepresentation>None</ToolTipRepresentation>
-								<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ОбновитьРасширеннаяПодсказка" id="93590"/>
-							</Button>
-							<Button name="ОткрытьФормуНастроек" id="93591">
-								<Type>CommandBarButton</Type>
-								<SkipOnInput>false</SkipOnInput>
-								<CommandName>Form.Command.ОткрытьФормуНастроек</CommandName>
-								<ToolTipRepresentation>None</ToolTipRepresentation>
-								<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ОткрытьФормуНастроекРасширеннаяПодсказка" id="93592"/>
-							</Button>
-							<Button name="ФормаОткрытьФормуКонтекстныхНовостей" id="93672">
-								<Type>CommandBarButton</Type>
-								<Visible>false</Visible>
-								<CommandName>Form.Command.ОткрытьФормуКонтекстныхНовостей</CommandName>
-								<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-								<ExtendedTooltip name="ФормаОткрытьФормуКонтекстныхНовостейРасширеннаяПодсказка" id="93673"/>
+								<CommandName>Form.Command.ПоказатьРеестр</CommandName>
+								<ExtendedTooltip name="ПоказатьРеестрРасширеннаяПодсказка" id="93665"/>
 							</Button>
 						</ChildItems>
 					</ButtonGroup>
-					<ButtonGroup name="ГруппаКнопокДляПрисоединенныхФайлов" id="93682">
-						<ExtendedTooltip name="ГруппаКнопокДляПрисоединенныхФайловРасширеннаяПодсказка" id="93683"/>
-					</ButtonGroup>
-					<Button name="ИзменитьФорму" id="93684">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-						<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="93685"/>
-					</Button>
-					<Button name="Справка" id="93686">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.Help</CommandName>
-						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="СправкаРасширеннаяПодсказка" id="93687"/>
-					</Button>
 				</ChildItems>
 			</ButtonGroup>
+			<Button name="Обновить" id="93589">
+				<Type>CommandBarButton</Type>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ToolTipRepresentation>None</ToolTipRepresentation>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ОбновитьExtendedTooltip" id="93590"/>
+			</Button>
+			<Button name="ОткрытьФормуНастроек" id="93591">
+				<Type>CommandBarButton</Type>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.Command.ОткрытьФормуНастроек</CommandName>
+				<ToolTipRepresentation>None</ToolTipRepresentation>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ОткрытьФормуНастроекExtendedTooltip" id="93592"/>
+			</Button>
+			<Button name="ФормаОткрытьФормуКонтекстныхНовостей" id="93672">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>Form.Command.ОткрытьФормуКонтекстныхНовостей</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОткрытьФормуКонтекстныхНовостейРасширеннаяПодсказка" id="93673"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
-		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -355,7 +333,7 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаПанельОтправкиРасширеннаяПодсказка" id="12153"/>
+			<ExtendedTooltip name="ГруппаПанельОтправкиExtendedTooltip" id="12153"/>
 			<ChildItems>
 				<UsualGroup name="БлокСостоянияОтправки" id="12180">
 					<Title>
@@ -398,8 +376,8 @@
 							<ChildItems>
 								<LabelDecoration name="НаименованиеЭтапа" id="12242">
 									<AutoMaxWidth>false</AutoMaxWidth>
-									<TextColor>#000000</TextColor>
-									<Font faceName="Arial" height="11" bold="false" italic="false" underline="false" strikeout="false" kind="Absolute" scale="100"/>
+									<TextColor>style:FormTextColor</TextColor>
+									<Font ref="style:NormalTextFont" height="11" kind="StyleItem"/>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -512,7 +490,7 @@
 									<Height>1</Height>
 									<Picture>
 										<xr:Ref>CommonPicture.ПризнакНаличияКритическойОшибки</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<FileDragMode>AsFile</FileDragMode>
 									<ContextMenu name="ЗначокКритическойОшибкиКонтекстноеМеню" id="12240"/>
@@ -599,23 +577,19 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ОтчетРасширеннаяПодсказка" id="125"/>
+			<ExtendedTooltip name="ОтчетExtendedTooltip" id="125"/>
 			<ChildItems>
 				<Table name="РазделыОтчета" id="27">
 					<Representation>Tree</Representation>
 					<CommandBarLocation>None</CommandBarLocation>
 					<ReadOnly>true</ReadOnly>
 					<SkipOnInput>false</SkipOnInput>
-					<ChangeRowSet>false</ChangeRowSet>
-					<ChangeRowOrder>false</ChangeRowOrder>
 					<Width>10</Width>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<Header>false</Header>
 					<HorizontalScrollBar>DontUse</HorizontalScrollBar>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
 					<VerticalLinesBWA>false</VerticalLinesBWA>
-					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
 					<EnableStartDrag>true</EnableStartDrag>
 					<EnableDrag>true</EnableDrag>
@@ -645,7 +619,7 @@
 						</ChildItems>
 					</ContextMenu>
 					<AutoCommandBar name="РазделыОтчетаКоманднаяПанель" id="29"/>
-					<ExtendedTooltip name="РазделыОтчетаРасширеннаяПодсказка" id="126"/>
+					<ExtendedTooltip name="РазделыОтчетаExtendedTooltip" id="126"/>
 					<SearchStringAddition name="РазделыОтчетаСтрокаПоиска" id="93615">
 						<AdditionSource>
 							<Item>РазделыОтчета</Item>
@@ -680,7 +654,7 @@
 							<AutoCellHeight>true</AutoCellHeight>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="РазделыОтчетаКолонкаРазделыОтчетаКонтекстноеМеню" id="62"/>
-							<ExtendedTooltip name="РазделыОтчетаКолонкаРазделыОтчетаРасширеннаяПодсказка" id="127"/>
+							<ExtendedTooltip name="РазделыОтчетаКолонкаРазделыОтчетаExtendedTooltip" id="127"/>
 						</InputField>
 					</ChildItems>
 				</Table>
@@ -701,11 +675,13 @@
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="СтраницаОтчетаРасширеннаяПодсказка" id="128"/>
+					<ExtendedTooltip name="СтраницаОтчетаExtendedTooltip" id="128"/>
 					<ChildItems>
 						<SpreadSheetDocumentField name="ТабличныйДокумент" id="66">
 							<DataPath>ТабличныйДокумент</DataPath>
 							<TitleLocation>None</TitleLocation>
+							<VerticalScrollBar>true</VerticalScrollBar>
+							<HorizontalScrollBar>true</HorizontalScrollBar>
 							<Output>Disable</Output>
 							<ViewScalingMode>Normal</ViewScalingMode>
 							<ContextMenu name="ТабличныйДокументКонтекстноеМеню" id="67">
@@ -740,7 +716,7 @@
 									</ButtonGroup>
 								</ChildItems>
 							</ContextMenu>
-							<ExtendedTooltip name="ТабличныйДокументРасширеннаяПодсказка" id="129"/>
+							<ExtendedTooltip name="ТабличныйДокументExtendedTooltip" id="129"/>
 							<Events>
 								<Event name="OnActivate">ТабличныйДокументПриАктивизации</Event>
 								<Event name="Selection">ТабличныйДокументВыбор</Event>
@@ -768,14 +744,13 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ПодвалРасширеннаяПодсказка" id="138"/>
+			<ExtendedTooltip name="ПодвалExtendedTooltip" id="138"/>
 			<ChildItems>
 				<InputField name="Комментарий" id="59">
 					<DataPath>Комментарий</DataPath>
-					<TitleLocation>Left</TitleLocation>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="60"/>
-					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="139"/>
+					<ExtendedTooltip name="КомментарийExtendedTooltip" id="139"/>
 					<Events>
 						<Event name="OnChange">КомментарийПриИзменении</Event>
 					</Events>
@@ -1551,7 +1526,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выгрузить</v8:content>
+					<v8:content>Электронное представление</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -1579,7 +1554,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.ДобавитьСтраницу</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ДобавитьСтраницу</Action>
 			<Representation>TextPicture</Representation>
@@ -1696,7 +1671,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.УдалитьСтраницу</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>УдалитьСтраницу</Action>
 			<Representation>TextPicture</Representation>
@@ -1759,7 +1734,7 @@
 			</Title>
 			<Picture>
 				<xr:Ref>CommonPicture.ДобавитьСтраницу</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ДобавитьСтроку</Action>
 			<Representation>TextPicture</Representation>
@@ -1774,7 +1749,7 @@
 			</Title>
 			<Picture>
 				<xr:Ref>CommonPicture.УдалитьСтраницу</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>УдалитьСтроку</Action>
 			<Representation>TextPicture</Representation>

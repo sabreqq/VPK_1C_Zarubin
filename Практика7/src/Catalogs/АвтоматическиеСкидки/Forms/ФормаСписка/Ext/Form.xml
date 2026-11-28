@@ -2,8 +2,9 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -22,16 +23,63 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаОбщийВариантСовместногоДействияСкидокРасширеннаяПодсказка" id="41"/>
 			<ChildItems>
-				<InputField name="ВариантСовместногоПримененияСкидок" id="82">
+				<RadioButtonField name="ВариантСовместногоПримененияСкидок" id="37">
 					<DataPath>ВариантСовместногоПримененияСкидок</DataPath>
-					<TitleLocation>Left</TitleLocation>
-					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-					<ContextMenu name="ВариантСовместногоПримененияСкидокКонтекстноеМеню" id="83"/>
-					<ExtendedTooltip name="ВариантСовместногоПримененияСкидокРасширеннаяПодсказка" id="84"/>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Tumbler</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВариантыСовместногоПримененияСкидокНаценок.EnumValue.Сложение</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВариантыСовместногоПримененияСкидокНаценок.EnumValue.Максимум</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВариантыСовместногоПримененияСкидокНаценок.EnumValue.Минимум</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Последовательное применение</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВариантыСовместногоПримененияСкидокНаценок.EnumValue.Умножение</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВариантыСовместногоПримененияСкидокНаценок.EnumValue.Вытеснение</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ВариантСовместногоПримененияСкидокКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ВариантСовместногоПримененияСкидокРасширеннаяПодсказка" id="39"/>
 					<Events>
 						<Event name="OnChange">ВариантСовместногоПримененияСкидокПриИзменении</Event>
 					</Events>
-				</InputField>
+				</RadioButtonField>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
@@ -74,7 +122,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -96,26 +143,13 @@
 					<Button name="СписокСоздатьГруппуСовместногоПрименения" id="52">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.СоздатьГруппуСовместногоПрименения</CommandName>
-						<Title>
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Создать группу</v8:content>
-							</v8:item>
-						</Title>
-						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 						<ExtendedTooltip name="СписокСоздатьГруппуСовместногоПримененияРасширеннаяПодсказка" id="53"/>
 					</Button>
-					<Button name="СписокСкопировать" id="79">
+					<Button name="СписокСправка" id="57">
 						<Type>CommandBarButton</Type>
-						<CommandName>Form.Item.Список.StandardCommand.Copy</CommandName>
-						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="СписокСкопироватьРасширеннаяПодсказка" id="80"/>
-					</Button>
-					<Button name="ПоказыватьНедействительную" id="85">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПоказыватьНедействительную</CommandName>
+						<CommandName>Form.StandardCommand.Help</CommandName>
 						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-						<ExtendedTooltip name="ПоказыватьНедействительнуюРасширеннаяПодсказка" id="86"/>
+						<ExtendedTooltip name="СписокСправкаРасширеннаяПодсказка" id="58"/>
 					</Button>
 				</ChildItems>
 			</AutoCommandBar>
@@ -148,16 +182,11 @@
 				<LabelField name="Наименование" id="22">
 					<DataPath>Список.Наименование</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="24"/>
 				</LabelField>
 				<CheckBoxField name="Действует" id="49">
 					<DataPath>Список.Действует</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДействуетКонтекстноеМеню" id="50"/>
 					<ExtendedTooltip name="ДействуетРасширеннаяПодсказка" id="51"/>
 				</CheckBoxField>
@@ -166,12 +195,9 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Начало действия</v8:content>
+							<v8:content>С</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="60"/>
 					<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="61"/>
 				</LabelField>
@@ -180,12 +206,9 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Конец действия</v8:content>
+							<v8:content>По</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="63"/>
 					<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="64"/>
 				</LabelField>
@@ -197,9 +220,6 @@
 							<v8:content>Область</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="ОбластьПредоставленияКонтекстноеМеню" id="32"/>
 					<ExtendedTooltip name="ОбластьПредоставленияРасширеннаяПодсказка" id="33"/>
 				</LabelField>
@@ -208,8 +228,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЕстьУсловияПоДККонтекстноеМеню" id="66"/>
 					<ExtendedTooltip name="ЕстьУсловияПоДКРасширеннаяПодсказка" id="67"/>
 				</CheckBoxField>
@@ -218,9 +236,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="КодКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="27"/>
 				</LabelField>
@@ -229,9 +244,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<AutoWidthInTable>None</AutoWidthInTable>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="55"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="56"/>
 				</LabelField>
@@ -645,23 +657,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СоздатьГруппуСовместногоПрименения</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-		</Command>
-		<Command name="ПоказыватьНедействительную" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Показывать недействительную</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Показывать недействительную</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ПоказыватьНедействительную</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>

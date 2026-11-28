@@ -3,7 +3,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<ButtonGroup name="ГруппаВажныеКоманды" id="53">
@@ -47,7 +46,6 @@
 				</ChildItems>
 			</ButtonGroup>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="55">
-				<Visible>false</Visible>
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
@@ -57,6 +55,12 @@
 				<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
 				<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="56"/>
 				<ChildItems>
+					<Button name="ОбщаяКомандаСтруктураПодчиненности" id="67">
+						<Type>CommandBarButton</Type>
+						<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
+						<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+						<ExtendedTooltip name="ОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="68"/>
+					</Button>
 					<Button name="ОбщаяКомандаОтчетПоДвижениям" id="63">
 						<Type>CommandBarButton</Type>
 						<CommandName>CommonCommand.ОтчетПоДвижениям</CommandName>
@@ -80,14 +84,19 @@
 						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 						<ExtendedTooltip name="ОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="97"/>
 					</Button>
-					<Button name="ОбщаяКомандаСтруктураПодчиненности" id="67">
-						<Type>CommandBarButton</Type>
-						<CommandName>CommonCommand.СвязанныеДокументы</CommandName>
-						<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
-						<ExtendedTooltip name="ОбщаяКомандаСтруктураПодчиненностиРасширеннаяПодсказка" id="68"/>
-					</Button>
 				</ChildItems>
 			</ButtonGroup>
+			<Button name="ФормаИзменитьФорму" id="57">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="58"/>
+			</Button>
+			<Button name="ФормаСправка" id="59">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="60"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -96,10 +105,10 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -113,7 +122,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -150,7 +158,7 @@
 				</ChildItems>
 			</ContextMenu>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="30"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="30"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="44">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -177,7 +185,6 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<PictureField name="ЕстьФайлы" id="85">
@@ -198,19 +205,14 @@
 							<v8:content>Наличие присоединенных файлов</v8:content>
 						</v8:item>
 					</ToolTip>
-					<EditMode>EnterOnInput</EditMode>
 					<HeaderPicture>
 						<xr:Ref>CommonPicture.Скрепка</xr:Ref>
 						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</HeaderPicture>
-					<AutoEditMode>true</AutoEditMode>
 					<ValuesPicture>
 						<xr:Ref>CommonPicture.КоллекцияСкрепка</xr:Ref>
 						<xr:LoadTransparent>false</xr:LoadTransparent>
 					</ValuesPicture>
-					<Border width="1">
-						<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-					</Border>
 					<ContextMenu name="ЕстьФайлыКонтекстноеМеню" id="86"/>
 					<ExtendedTooltip name="ЕстьФайлыРасширеннаяПодсказка" id="87"/>
 				</PictureField>
@@ -223,8 +225,6 @@
 							<v8:content>Дата</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>9</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Format>
@@ -234,31 +234,25 @@
 						</v8:item>
 					</Format>
 					<ContextMenu name="СписокДатаКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="СписокДатаРасширеннаяПодсказка" id="31"/>
+					<ExtendedTooltip name="СписокДатаExtendedTooltip" id="31"/>
 				</LabelField>
 				<LabelField name="СписокНомер" id="6">
 					<DataPath>Список.Номер</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="СписокНомерКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="СписокНомерРасширеннаяПодсказка" id="32"/>
+					<ExtendedTooltip name="СписокНомерExtendedTooltip" id="32"/>
 				</LabelField>
 				<LabelField name="СписокВидОперации" id="10">
 					<DataPath>Список.ВидОперации</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВидОперацииКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="СписокВидОперацииРасширеннаяПодсказка" id="34"/>
+					<ExtendedTooltip name="СписокВидОперацииExtendedTooltip" id="34"/>
 				</LabelField>
 				<LabelField name="СписокВидПрочегоВзаимозачета" id="76">
 					<DataPath>Список.ВидПрочегоВзаимозачета</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВидПрочегоВзаимозачетаКонтекстноеМеню" id="77"/>
 					<ExtendedTooltip name="СписокВидПрочегоВзаимозачетаРасширеннаяПодсказка" id="78"/>
 				</LabelField>
@@ -267,102 +261,80 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокОрганизацияКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="СписокОрганизацияРасширеннаяПодсказка" id="33"/>
+					<ExtendedTooltip name="СписокОрганизацияExtendedTooltip" id="33"/>
 				</LabelField>
 				<LabelField name="СписокСуммаУчета" id="26" DisplayImportance="VeryHigh">
 					<DataPath>Список.СуммаУчета</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСуммаУчетаКонтекстноеМеню" id="27"/>
-					<ExtendedTooltip name="СписокСуммаУчетаРасширеннаяПодсказка" id="35"/>
+					<ExtendedTooltip name="СписокСуммаУчетаExtendedTooltip" id="35"/>
 				</LabelField>
 				<LabelField name="СписокКонтрагентИсточник" id="14">
 					<DataPath>Список.КонтрагентИсточник</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКонтрагентИсточникКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="СписокКонтрагентИсточникРасширеннаяПодсказка" id="36"/>
+					<ExtendedTooltip name="СписокКонтрагентИсточникExtendedTooltip" id="36"/>
 				</LabelField>
 				<LabelField name="СписокКонтрагент" id="16">
 					<DataPath>Список.Контрагент</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКонтрагентКонтекстноеМеню" id="17"/>
-					<ExtendedTooltip name="СписокКонтрагентРасширеннаяПодсказка" id="37"/>
+					<ExtendedTooltip name="СписокКонтрагентExtendedTooltip" id="37"/>
 				</LabelField>
 				<LabelField name="СписокДоговор" id="18">
 					<DataPath>Список.Договор</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокДоговорКонтекстноеМеню" id="19"/>
-					<ExtendedTooltip name="СписокДоговорРасширеннаяПодсказка" id="38"/>
+					<ExtendedTooltip name="СписокДоговорExtendedTooltip" id="38"/>
 				</LabelField>
 				<LabelField name="СписокСуммаРасчетов" id="20" DisplayImportance="VeryHigh">
 					<DataPath>Список.СуммаРасчетов</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСуммаРасчетовКонтекстноеМеню" id="21"/>
-					<ExtendedTooltip name="СписокСуммаРасчетовРасширеннаяПодсказка" id="39"/>
+					<ExtendedTooltip name="СписокСуммаРасчетовExtendedTooltip" id="39"/>
 				</LabelField>
 				<LabelField name="СписокКурс" id="22">
 					<DataPath>Список.Курс</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКурсКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="СписокКурсРасширеннаяПодсказка" id="40"/>
+					<ExtendedTooltip name="СписокКурсExtendedTooltip" id="40"/>
 				</LabelField>
 				<LabelField name="СписокКратность" id="24">
 					<DataPath>Список.Кратность</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКратностьКонтекстноеМеню" id="25"/>
-					<ExtendedTooltip name="СписокКратностьРасширеннаяПодсказка" id="41"/>
+					<ExtendedTooltip name="СписокКратностьExtendedTooltip" id="41"/>
 				</LabelField>
 				<LabelField name="СписокКомментарий" id="12">
 					<DataPath>Список.Комментарий</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКомментарийКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="СписокКомментарийРасширеннаяПодсказка" id="42"/>
+					<ExtendedTooltip name="СписокКомментарийExtendedTooltip" id="42"/>
 				</LabelField>
 				<LabelField name="Автор" id="28">
 					<DataPath>Список.Автор</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="АвторКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="43"/>
+					<ExtendedTooltip name="АвторExtendedTooltip" id="43"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="73">
 					<DataPath>Список.Ссылка</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="74"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="75"/>
 				</LabelField>

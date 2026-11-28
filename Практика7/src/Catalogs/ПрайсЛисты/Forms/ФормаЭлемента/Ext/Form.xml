@@ -2,12 +2,9 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>None</CommandBarLocation>
 	<CommandSet>
 		<ExcludedCommand>Delete</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>false</ShowCommandBar>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
@@ -15,10 +12,29 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<CommandBar name="ГруппаКП" id="359">
-			<CommandSource>Form</CommandSource>
-			<ExtendedTooltip name="ГруппаКПРасширеннаяПодсказка" id="360"/>
-		</CommandBar>
+		<PictureDecoration name="ДекорацияПредупреждение" id="195">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Декорация предупреждение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<Picture>
+				<xr:Ref>CommonPicture.Внимание48</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<ContextMenu name="ДекорацияПредупреждениеКонтекстноеМеню" id="196"/>
+			<ExtendedTooltip name="ДекорацияПредупреждениеРасширеннаяПодсказка" id="197">
+				<Title formatted="true">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>&lt;b&gt;Внимание!&lt;/&gt;
+Редактирование настроек осуществляется непосредственно в обработке формирования прайс-листа.</v8:content>
+					</v8:item>
+				</Title>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<UsualGroup name="ГруппаЗаголовок" id="1">
 			<Title>
 				<v8:item>
@@ -27,11 +43,9 @@
 				</v8:item>
 			</Title>
 			<Group>AlwaysHorizontal</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ScrollOnCompress>false</ScrollOnCompress>
 			<ExtendedTooltip name="ГруппаЗаголовокРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
 				<InputField name="Наименование" id="3">
@@ -41,35 +55,25 @@
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
 					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="5"/>
 				</InputField>
-				<CheckBoxField name="Недействителен" id="205">
-					<DataPath>Объект.Недействителен</DataPath>
-					<TitleLocation>Right</TitleLocation>
-					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<ContextMenu name="НедействителенКонтекстноеМеню" id="206"/>
-					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="207">
-						<Title formatted="false">
-							<v8:item>
-								<v8:lang>ru</v8:lang>
-								<v8:content>Сформировать документ по недействительному прайс-листу, при необходимости, можно, но по таким элементам отключено автоматическое сохранение измененных настроек.</v8:content>
-							</v8:item>
-						</Title>
-					</ExtendedTooltip>
-					<Events>
-						<Event name="OnChange">НедействителенПриИзменении</Event>
-					</Events>
-				</CheckBoxField>
+				<InputField name="Код" id="6">
+					<DataPath>Объект.Code</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<TitleLocation>None</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="8"/>
+				</InputField>
 			</ChildItems>
 		</UsualGroup>
-		<InputField name="Код" id="6">
-			<DataPath>Объект.Code</DataPath>
-			<UserVisible>
-				<xr:Common>false</xr:Common>
-			</UserVisible>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="КодКонтекстноеМеню" id="7"/>
-			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="8"/>
-		</InputField>
 		<UsualGroup name="ГруппаДанные" id="12">
 			<Title>
 				<v8:item>
@@ -81,7 +85,6 @@
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ScrollOnCompress>false</ScrollOnCompress>
 			<ExtendedTooltip name="ГруппаДанныеРасширеннаяПодсказка" id="13"/>
 			<ChildItems>
 				<Pages name="ГруппаСтраницыДанные" id="214">
@@ -91,14 +94,6 @@
 							<v8:content>Группа страницы данные</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Редактирование настроек осуществляется непосредственно в обработке формирования прайс-листа.</v8:content>
-						</v8:item>
-					</ToolTip>
-					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<VerticalStretch>true</VerticalStretch>
 					<ExtendedTooltip name="ГруппаСтраницыДанныеРасширеннаяПодсказка" id="215"/>
 					<ChildItems>
 						<Page name="ГруппаСтраницаФильтры" id="220">
@@ -109,7 +104,6 @@
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="ГруппаСтраницаФильтрыРасширеннаяПодсказка" id="221"/>
 							<ChildItems>
@@ -135,10 +129,7 @@
 											<ChangeRowSet>false</ChangeRowSet>
 											<ChangeRowOrder>false</ChangeRowOrder>
 											<Width>60</Width>
-											<AutoMaxHeight>false</AutoMaxHeight>
-											<MaxHeight>4</MaxHeight>
 											<HeightInTableRows>2</HeightInTableRows>
-											<SelectionMode>SingleRow</SelectionMode>
 											<RowSelectionMode>Cell</RowSelectionMode>
 											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 											<InitialTreeView>ExpandAllLevels</InitialTreeView>
@@ -240,7 +231,6 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="ГруппаСтраницаНастройкиРасширеннаяПодсказка" id="217"/>
 							<ChildItems>
@@ -259,10 +249,9 @@
 									</ToolTip>
 									<Group>HorizontalIfPossible</Group>
 									<Behavior>Collapsible</Behavior>
-									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>None</Representation>
 									<ShowLeftMargin>false</ShowLeftMargin>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ОсновныеРасширеннаяПодсказка" id="264"/>
 									<ChildItems>
 										<UsualGroup name="ГруппаСоставВариантИерархия" id="183">
@@ -317,6 +306,35 @@
 														</LabelField>
 													</ChildItems>
 												</UsualGroup>
+												<UsualGroup name="ГруппаПраваяЧасть" id="187">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Правая часть</v8:content>
+														</v8:item>
+													</Title>
+													<Group>HorizontalIfPossible</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="ГруппаПраваяЧастьРасширеннаяПодсказка" id="188"/>
+													<ChildItems>
+														<PictureDecoration name="ДекорацияОбразецПрайсЛиста" id="189">
+															<Width>10</Width>
+															<Height>3</Height>
+															<Title formatted="false">
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Образец прайс-листа</v8:content>
+																</v8:item>
+															</Title>
+															<PictureSize>Stretch</PictureSize>
+															<FileDragMode>AsFile</FileDragMode>
+															<ContextMenu name="ДекорацияОбразецПрайсЛистаКонтекстноеМеню" id="190"/>
+															<ExtendedTooltip name="ДекорацияОбразецПрайсЛистаРасширеннаяПодсказка" id="191"/>
+														</PictureDecoration>
+													</ChildItems>
+												</UsualGroup>
 											</ChildItems>
 										</UsualGroup>
 									</ChildItems>
@@ -332,8 +350,8 @@
 									<Behavior>Collapsible</Behavior>
 									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>None</Representation>
 									<ShowLeftMargin>false</ShowLeftMargin>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ГруппаВыделениеРасширеннаяПодсказка" id="15"/>
 									<ChildItems>
 										<CheckBoxField name="МаксимальнаяЦена" id="16">
@@ -381,7 +399,7 @@
 													<v8:content>Цена по условию</v8:content>
 												</v8:item>
 											</Title>
-											<Group>Vertical</Group>
+											<Group>AlwaysHorizontal</Group>
 											<Behavior>Usual</Behavior>
 											<Representation>None</Representation>
 											<ShowTitle>false</ShowTitle>
@@ -489,12 +507,12 @@
 										</v8:item>
 									</Title>
 									<ToolTipRepresentation>None</ToolTipRepresentation>
-									<Group>Vertical</Group>
+									<Group>Horizontal</Group>
 									<Behavior>Collapsible</Behavior>
 									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>None</Representation>
 									<ShowLeftMargin>false</ShowLeftMargin>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ГруппаВалютаКурсРасширеннаяПодсказка" id="140">
 										<Title formatted="false">
 											<v8:item>
@@ -512,6 +530,8 @@
 													<v8:content>Валюта прайс-листа</v8:content>
 												</v8:item>
 											</Title>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<ContextMenu name="ВалютаКонтекстноеМеню" id="142"/>
 											<ExtendedTooltip name="ВалютаРасширеннаяПодсказка" id="143"/>
 										</InputField>
@@ -547,8 +567,8 @@
 									<Behavior>Collapsible</Behavior>
 									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>None</Representation>
 									<ShowLeftMargin>false</ShowLeftMargin>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ГруппаЦеныРасширеннаяПодсказка" id="202"/>
 									<ChildItems>
 										<InputField name="ПериодЦен" id="149">
@@ -584,132 +604,6 @@
 										</CheckBoxField>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаУсловиеСравнения" id="41">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Условие сравнения</v8:content>
-										</v8:item>
-									</Title>
-									<Group>Vertical</Group>
-									<Behavior>Collapsible</Behavior>
-									<Collapsed>true</Collapsed>
-									<ControlRepresentation>Button</ControlRepresentation>
-									<ShowTitle>true</ShowTitle>
-									<ExtendedTooltip name="ГруппаУсловиеСравненияРасширеннаяПодсказка" id="42"/>
-									<ChildItems>
-										<InputField name="ВидЦен1" id="43">
-											<DataPath>Объект.ВидЦен1</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<MaxWidth>20</MaxWidth>
-											<OpenButton>true</OpenButton>
-											<ListChoiceMode>true</ListChoiceMode>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Вид цен</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ВидЦен1КонтекстноеМеню" id="44"/>
-											<ExtendedTooltip name="ВидЦен1РасширеннаяПодсказка" id="45"/>
-										</InputField>
-										<InputField name="ВидЦенУсловие" id="46">
-											<DataPath>Объект.ВидЦенСравнить</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<MaxWidth>15</MaxWidth>
-											<ListChoiceMode>true</ListChoiceMode>
-											<ChoiceList>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation/>
-														<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Больше</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation/>
-														<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.БольшеИлиРавно</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation/>
-														<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Меньше</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation/>
-														<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.МеньшеИлиРавно</Value>
-													</xr:Value>
-												</xr:Item>
-												<xr:Item>
-													<xr:Presentation/>
-													<xr:CheckState>0</xr:CheckState>
-													<xr:Value xsi:type="FormChoiceListDesTimeValue">
-														<Presentation/>
-														<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Равно</Value>
-													</xr:Value>
-												</xr:Item>
-											</ChoiceList>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Условие сравнения</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ВидЦенУсловиеКонтекстноеМеню" id="47"/>
-											<ExtendedTooltip name="ВидЦенУсловиеРасширеннаяПодсказка" id="48"/>
-										</InputField>
-										<InputField name="ВидЦен2" id="49">
-											<DataPath>Объект.ВидЦен2</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<MaxWidth>20</MaxWidth>
-											<ListChoiceMode>true</ListChoiceMode>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Вид цен</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ВидЦен2КонтекстноеМеню" id="50"/>
-											<ExtendedTooltip name="ВидЦен2РасширеннаяПодсказка" id="51"/>
-										</InputField>
-										<UsualGroup name="Группа1" id="380">
-											<Representation>None</Representation>
-											<ShowTitle>true</ShowTitle>
-											<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="381"/>
-											<ChildItems>
-												<CheckBoxField name="ВидЦенСравнить" id="38">
-													<DataPath>Объект.ВидЦенСравнить</DataPath>
-													<TitleLocation>Right</TitleLocation>
-													<ContextMenu name="ВидЦенСравнитьКонтекстноеМеню" id="39"/>
-													<ExtendedTooltip name="ВидЦенСравнитьРасширеннаяПодсказка" id="40"/>
-												</CheckBoxField>
-												<CheckBoxField name="ВыводитьЦенуСЕдиницейИзмерения" id="265">
-													<DataPath>Объект.ВыводитьЦенуСЕдиницейИзмерения</DataPath>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Единица измерения в колонке с ценой</v8:content>
-														</v8:item>
-													</Title>
-													<TitleLocation>Right</TitleLocation>
-													<ContextMenu name="ВыводитьЦенуСЕдиницейИзмеренияКонтекстноеМеню" id="266"/>
-													<ExtendedTooltip name="ВыводитьЦенуСЕдиницейИзмеренияРасширеннаяПодсказка" id="267"/>
-												</CheckBoxField>
-											</ChildItems>
-										</UsualGroup>
-									</ChildItems>
-								</UsualGroup>
 								<UsualGroup name="Изображения" id="268">
 									<Title>
 										<v8:item>
@@ -727,8 +621,8 @@
 									<Behavior>Collapsible</Behavior>
 									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
+									<Representation>None</Representation>
 									<ShowLeftMargin>false</ShowLeftMargin>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ИзображенияРасширеннаяПодсказка" id="269"/>
 									<ChildItems>
 										<CheckBoxField name="СжиматьИзображения" id="270">
@@ -761,16 +655,11 @@
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="ГруппаСтраницаКолонкиРасширеннаяПодсказка" id="231"/>
 							<ChildItems>
 								<Table name="ПредставлениеНоменклатуры" id="232">
-									<CommandBarLocation>None</CommandBarLocation>
 									<Enabled>false</Enabled>
-									<AutoMaxHeight>false</AutoMaxHeight>
-									<MaxHeight>10</MaxHeight>
-									<SelectionMode>SingleRow</SelectionMode>
 									<RowSelectionMode>Cell</RowSelectionMode>
 									<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 									<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -779,7 +668,9 @@
 									<DataPath>Объект.ПредставлениеНоменклатуры</DataPath>
 									<RowFilter xsi:nil="true"/>
 									<ContextMenu name="ПредставлениеНоменклатурыКонтекстноеМеню" id="233"/>
-									<AutoCommandBar name="ПредставлениеНоменклатурыКоманднаяПанель" id="234"/>
+									<AutoCommandBar name="ПредставлениеНоменклатурыКоманднаяПанель" id="234">
+										<Autofill>false</Autofill>
+									</AutoCommandBar>
 									<ExtendedTooltip name="ПредставлениеНоменклатурыРасширеннаяПодсказка" id="235"/>
 									<SearchStringAddition name="ПредставлениеНоменклатурыСтрокаПоиска" id="236">
 										<AdditionSource>
@@ -852,7 +743,6 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="ГруппаСтраницаВидыЦенРасширеннаяПодсказка" id="219"/>
 							<ChildItems>
@@ -863,9 +753,7 @@
 											<v8:content>Колонки</v8:content>
 										</v8:item>
 									</Title>
-									<VerticalStretch>false</VerticalStretch>
 									<Group>Vertical</Group>
-									<HorizontalSpacing>Double</HorizontalSpacing>
 									<Behavior>Usual</Behavior>
 									<Collapsed>true</Collapsed>
 									<ControlRepresentation>Button</ControlRepresentation>
@@ -873,129 +761,227 @@
 									<ShowTitle>false</ShowTitle>
 									<ExtendedTooltip name="ГруппаКолонкиРасширеннаяПодсказка" id="53"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаКолонкиВидовЦен" id="370">
+										<Table name="ОтборВидовЦен" id="54">
+											<Representation>List</Representation>
+											<CommandBarLocation>None</CommandBarLocation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<HeightInTableRows>4</HeightInTableRows>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<VerticalStretch>false</VerticalStretch>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.ВидыЦен</DataPath>
 											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Колонки прайс-листа</v8:content>
+													<v8:content>Отбор видов цен</v8:content>
 												</v8:item>
 											</Title>
-											<ToolTip>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ОтборВидовЦенКонтекстноеМеню" id="55"/>
+											<AutoCommandBar name="ОтборВидовЦенКоманднаяПанель" id="56"/>
+											<ExtendedTooltip name="ОтборВидовЦенРасширеннаяПодсказка" id="57"/>
+											<SearchStringAddition name="ОтборВидовЦенСтрокаПоиска" id="58">
+												<AdditionSource>
+													<Item>ОтборВидовЦен</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОтборВидовЦенСтрокаПоискаКонтекстноеМеню" id="59"/>
+												<ExtendedTooltip name="ОтборВидовЦенСтрокаПоискаРасширеннаяПодсказка" id="60"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ОтборВидовЦенСостояниеПросмотра" id="61">
+												<AdditionSource>
+													<Item>ОтборВидовЦен</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ОтборВидовЦенСостояниеПросмотраКонтекстноеМеню" id="62"/>
+												<ExtendedTooltip name="ОтборВидовЦенСостояниеПросмотраРасширеннаяПодсказка" id="63"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ОтборВидовЦенУправлениеПоиском" id="64">
+												<AdditionSource>
+													<Item>ОтборВидовЦен</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ОтборВидовЦенУправлениеПоискомКонтекстноеМеню" id="65"/>
+												<ExtendedTooltip name="ОтборВидовЦенУправлениеПоискомРасширеннаяПодсказка" id="66"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="ОтборВидовЦенНомерСтроки" id="91">
+													<DataPath>Объект.ВидыЦен.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОтборВидовЦенНомерСтрокиКонтекстноеМеню" id="92"/>
+													<ExtendedTooltip name="ОтборВидовЦенНомерСтрокиРасширеннаяПодсказка" id="93"/>
+												</LabelField>
+												<InputField name="ОтборВидовЦенВидЦен" id="88">
+													<DataPath>Объект.ВидыЦен.ВидЦен</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="ОтборВидовЦенВидЦенКонтекстноеМеню" id="89"/>
+													<ExtendedTooltip name="ОтборВидовЦенВидЦенРасширеннаяПодсказка" id="90"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<RadioButtonField name="ЗаголовкиКолонокСЦенами" id="208">
+											<DataPath>ЗаголовкиКолонокСЦенами</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<RadioButtonType>Auto</RadioButtonType>
+											<ColumnsCount>1</ColumnsCount>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Заголовок колонки с ценами представлением</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:decimal">1</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Заголовок колонки с ценами номером</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:decimal">0</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="ЗаголовкиКолонокСЦенамиКонтекстноеМеню" id="209"/>
+											<ExtendedTooltip name="ЗаголовкиКолонокСЦенамиРасширеннаяПодсказка" id="210"/>
+											<Events>
+												<Event name="OnChange">ЗаголовкиКолонокСЦенамиПриИзменении</Event>
+											</Events>
+										</RadioButtonField>
+										<CheckBoxField name="ВыводитьЦенуСЕдиницейИзмерения" id="265">
+											<DataPath>Объект.ВыводитьЦенуСЕдиницейИзмерения</DataPath>
+											<Title>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Группа колонки видов цен</v8:content>
+													<v8:content>Единица измерения в колонке с ценой</v8:content>
 												</v8:item>
-											</ToolTip>
-											<Group>Vertical</Group>
-											<Representation>None</Representation>
-											<ShowTitle>true</ShowTitle>
-											<ExtendedTooltip name="ГруппаКолонкиВидовЦенРасширеннаяПодсказка" id="371"/>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ВыводитьЦенуСЕдиницейИзмеренияКонтекстноеМеню" id="266"/>
+											<ExtendedTooltip name="ВыводитьЦенуСЕдиницейИзмеренияРасширеннаяПодсказка" id="267"/>
+										</CheckBoxField>
+										<CheckBoxField name="ВидЦенСравнить" id="38">
+											<DataPath>Объект.ВидЦенСравнить</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ВидЦенСравнитьКонтекстноеМеню" id="39"/>
+											<ExtendedTooltip name="ВидЦенСравнитьРасширеннаяПодсказка" id="40"/>
+										</CheckBoxField>
+										<UsualGroup name="ГруппаУсловиеСравнения" id="41">
+											<Enabled>false</Enabled>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Условие сравнения</v8:content>
+												</v8:item>
+											</Title>
+											<Group>AlwaysHorizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаУсловиеСравненияРасширеннаяПодсказка" id="42"/>
 											<ChildItems>
-												<Table name="ОтборВидовЦен" id="54">
-													<Representation>List</Representation>
-													<CommandBarLocation>None</CommandBarLocation>
-													<ChangeRowSet>false</ChangeRowSet>
-													<ChangeRowOrder>false</ChangeRowOrder>
-													<HeightInTableRows>4</HeightInTableRows>
-													<SelectionMode>SingleRow</SelectionMode>
-													<RowSelectionMode>Cell</RowSelectionMode>
-													<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-													<AutoInsertNewRow>true</AutoInsertNewRow>
-													<VerticalStretch>false</VerticalStretch>
-													<EnableStartDrag>true</EnableStartDrag>
-													<EnableDrag>true</EnableDrag>
-													<DataPath>Объект.ВидыЦен</DataPath>
-													<Title>
+												<InputField name="ВидЦен1" id="43">
+													<DataPath>Объект.ВидЦен1</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<MaxWidth>20</MaxWidth>
+													<ListChoiceMode>true</ListChoiceMode>
+													<InputHint>
 														<v8:item>
 															<v8:lang>ru</v8:lang>
-															<v8:content>Отбор видов цен</v8:content>
+															<v8:content>Вид цен</v8:content>
 														</v8:item>
-													</Title>
-													<ViewStatusLocation>None</ViewStatusLocation>
-													<RowFilter xsi:nil="true"/>
-													<ContextMenu name="ОтборВидовЦенКонтекстноеМеню" id="55"/>
-													<AutoCommandBar name="ОтборВидовЦенКоманднаяПанель" id="56"/>
-													<ExtendedTooltip name="ОтборВидовЦенРасширеннаяПодсказка" id="57"/>
-													<SearchStringAddition name="ОтборВидовЦенСтрокаПоиска" id="58">
-														<AdditionSource>
-															<Item>ОтборВидовЦен</Item>
-															<Type>SearchStringRepresentation</Type>
-														</AdditionSource>
-														<ContextMenu name="ОтборВидовЦенСтрокаПоискаКонтекстноеМеню" id="59"/>
-														<ExtendedTooltip name="ОтборВидовЦенСтрокаПоискаРасширеннаяПодсказка" id="60"/>
-													</SearchStringAddition>
-													<ViewStatusAddition name="ОтборВидовЦенСостояниеПросмотра" id="61">
-														<AdditionSource>
-															<Item>ОтборВидовЦен</Item>
-															<Type>ViewStatusRepresentation</Type>
-														</AdditionSource>
-														<ContextMenu name="ОтборВидовЦенСостояниеПросмотраКонтекстноеМеню" id="62"/>
-														<ExtendedTooltip name="ОтборВидовЦенСостояниеПросмотраРасширеннаяПодсказка" id="63"/>
-													</ViewStatusAddition>
-													<SearchControlAddition name="ОтборВидовЦенУправлениеПоиском" id="64">
-														<AdditionSource>
-															<Item>ОтборВидовЦен</Item>
-															<Type>SearchControl</Type>
-														</AdditionSource>
-														<ContextMenu name="ОтборВидовЦенУправлениеПоискомКонтекстноеМеню" id="65"/>
-														<ExtendedTooltip name="ОтборВидовЦенУправлениеПоискомРасширеннаяПодсказка" id="66"/>
-													</SearchControlAddition>
-													<ChildItems>
-														<LabelField name="ОтборВидовЦенНомерСтроки" id="91">
-															<DataPath>Объект.ВидыЦен.LineNumber</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<ContextMenu name="ОтборВидовЦенНомерСтрокиКонтекстноеМеню" id="92"/>
-															<ExtendedTooltip name="ОтборВидовЦенНомерСтрокиРасширеннаяПодсказка" id="93"/>
-														</LabelField>
-														<InputField name="ОтборВидовЦенВидЦен" id="88">
-															<DataPath>Объект.ВидыЦен.ВидЦен</DataPath>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<ContextMenu name="ОтборВидовЦенВидЦенКонтекстноеМеню" id="89"/>
-															<ExtendedTooltip name="ОтборВидовЦенВидЦенРасширеннаяПодсказка" id="90"/>
-														</InputField>
-													</ChildItems>
-												</Table>
-												<RadioButtonField name="ЗаголовкиКолонокСЦенами" id="208">
-													<DataPath>ЗаголовкиКолонокСЦенами</DataPath>
+													</InputHint>
+													<ContextMenu name="ВидЦен1КонтекстноеМеню" id="44"/>
+													<ExtendedTooltip name="ВидЦен1РасширеннаяПодсказка" id="45"/>
+												</InputField>
+												<InputField name="ВидЦенУсловие" id="46">
+													<DataPath>Объект.ВидЦенСравнить</DataPath>
 													<TitleLocation>None</TitleLocation>
-													<RadioButtonType>Auto</RadioButtonType>
-													<ColumnsCount>1</ColumnsCount>
+													<Width>15</Width>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<MaxWidth>15</MaxWidth>
+													<ListChoiceMode>true</ListChoiceMode>
 													<ChoiceList>
 														<xr:Item>
 															<xr:Presentation/>
 															<xr:CheckState>0</xr:CheckState>
 															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Заголовок колонки с ценами представлением</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:decimal">1</Value>
+																<Presentation/>
+																<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Больше</Value>
 															</xr:Value>
 														</xr:Item>
 														<xr:Item>
 															<xr:Presentation/>
 															<xr:CheckState>0</xr:CheckState>
 															<xr:Value xsi:type="FormChoiceListDesTimeValue">
-																<Presentation>
-																	<v8:item>
-																		<v8:lang>ru</v8:lang>
-																		<v8:content>Заголовок колонки с ценами номером</v8:content>
-																	</v8:item>
-																</Presentation>
-																<Value xsi:type="xs:decimal">0</Value>
+																<Presentation/>
+																<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.БольшеИлиРавно</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Меньше</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.МеньшеИлиРавно</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xr:DesignTimeRef">Enum.ВидСравненияЗначений.EnumValue.Равно</Value>
 															</xr:Value>
 														</xr:Item>
 													</ChoiceList>
-													<ContextMenu name="ЗаголовкиКолонокСЦенамиКонтекстноеМеню" id="209"/>
-													<ExtendedTooltip name="ЗаголовкиКолонокСЦенамиРасширеннаяПодсказка" id="210"/>
-													<Events>
-														<Event name="OnChange">ЗаголовкиКолонокСЦенамиПриИзменении</Event>
-													</Events>
-												</RadioButtonField>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Условие сравнения</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ВидЦенУсловиеКонтекстноеМеню" id="47"/>
+													<ExtendedTooltip name="ВидЦенУсловиеРасширеннаяПодсказка" id="48"/>
+												</InputField>
+												<InputField name="ВидЦен2" id="49">
+													<DataPath>Объект.ВидЦен2</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<MaxWidth>20</MaxWidth>
+													<ListChoiceMode>true</ListChoiceMode>
+													<InputHint>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Вид цен</v8:content>
+														</v8:item>
+													</InputHint>
+													<ContextMenu name="ВидЦен2КонтекстноеМеню" id="50"/>
+													<ExtendedTooltip name="ВидЦен2РасширеннаяПодсказка" id="51"/>
+												</InputField>
 											</ChildItems>
 										</UsualGroup>
 									</ChildItems>
@@ -1013,24 +999,29 @@
 					<v8:content>Подвал</v8:content>
 				</v8:item>
 			</Title>
-			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ScrollOnCompress>false</ScrollOnCompress>
 			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="204"/>
 			<ChildItems>
-				<Button name="ЗаписатьИЗакрыть" id="355">
-					<Type>UsualButton</Type>
-					<CommandName>Form.StandardCommand.WriteAndClose</CommandName>
-					<ExtendedTooltip name="ЗаписатьИЗакрытьРасширеннаяПодсказка" id="356"/>
-				</Button>
-				<Button name="Записать" id="357">
-					<Type>UsualButton</Type>
-					<CommandName>Form.StandardCommand.Write</CommandName>
-					<ExtendedTooltip name="ЗаписатьРасширеннаяПодсказка" id="358"/>
-				</Button>
+				<CheckBoxField name="Недействителен" id="205">
+					<DataPath>Объект.Недействителен</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="НедействителенКонтекстноеМеню" id="206"/>
+					<ExtendedTooltip name="НедействителенРасширеннаяПодсказка" id="207">
+						<Title formatted="false">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Сформировать документ по недействительному прайс-листу, при необходимости, можно, но по таким элементам отключено автоматическое сохранение измененных настроек.</v8:content>
+							</v8:item>
+						</Title>
+					</ExtendedTooltip>
+					<Events>
+						<Event name="OnChange">НедействителенПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -1134,4 +1125,13 @@
 			</Type>
 		</Attribute>
 	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelSeeAlso</CommandGroup>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
 </Form>

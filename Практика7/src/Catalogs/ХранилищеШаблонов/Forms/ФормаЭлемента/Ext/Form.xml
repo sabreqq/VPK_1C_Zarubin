@@ -17,14 +17,12 @@
 		<ExcludedCommand>WriteAndClose</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаЗаписатьИЗакрытьОбъект" id="26">
 				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ЗаписатьИЗакрытьОбъект</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
@@ -32,7 +30,6 @@
 			</Button>
 			<Button name="ФормаЗаписатьОбъект" id="28">
 				<Type>CommandBarButton</Type>
-				<Representation>Text</Representation>
 				<CommandName>Form.Command.ЗаписатьОбъект</CommandName>
 				<ExtendedTooltip name="ФормаЗаписатьОбъектРасширеннаяПодсказка" id="29"/>
 			</Button>
@@ -40,7 +37,7 @@
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.ОткрытьФормуРедактированияМакета</CommandName>
 				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаРедактироватьМакетРасширеннаяПодсказка" id="12"/>
+				<ExtendedTooltip name="ФормаРедактироватьМакетExtendedTooltip" id="12"/>
 			</Button>
 			<ButtonGroup name="ГруппаКомандыФормы" id="51">
 				<Title>
@@ -52,16 +49,10 @@
 				<CommandSource>Form</CommandSource>
 				<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="52"/>
 			</ButtonGroup>
-			<Button name="ФормаИзменитьФорму" id="62">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="63"/>
-			</Button>
 			<Button name="ФормаСправка" id="55">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Help</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="56"/>
 			</Button>
 		</ChildItems>
@@ -73,56 +64,84 @@
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="ТипШаблона" id="3">
-			<DataPath>Объект.ТипШаблона</DataPath>
-			<MaxWidth>29</MaxWidth>
-			<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
-			<CreateButton>false</CreateButton>
-			<ListChoiceMode>true</ListChoiceMode>
-			<QuickChoice>true</QuickChoice>
-			<TextEdit>false</TextEdit>
-			<ChoiceList>
-				<xr:Item>
-					<xr:Presentation/>
-					<xr:CheckState>0</xr:CheckState>
-					<xr:Value xsi:type="FormChoiceListDesTimeValue">
-						<Presentation/>
-						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаЦенник</Value>
-					</xr:Value>
-				</xr:Item>
-				<xr:Item>
-					<xr:Presentation/>
-					<xr:CheckState>0</xr:CheckState>
-					<xr:Value xsi:type="FormChoiceListDesTimeValue">
-						<Presentation/>
-						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаЦенникПринтераЭтикеток</Value>
-					</xr:Value>
-				</xr:Item>
-				<xr:Item>
-					<xr:Presentation/>
-					<xr:CheckState>0</xr:CheckState>
-					<xr:Value xsi:type="FormChoiceListDesTimeValue">
-						<Presentation/>
-						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаКодМаркировкиИСМП</Value>
-					</xr:Value>
-				</xr:Item>
-				<xr:Item>
-					<xr:Presentation/>
-					<xr:CheckState>0</xr:CheckState>
-					<xr:Value xsi:type="FormChoiceListDesTimeValue">
-						<Presentation/>
-						<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаДляШтрихкодовУпаковок</Value>
-					</xr:Value>
-				</xr:Item>
-			</ChoiceList>
-			<ContextMenu name="ТипШаблонаКонтекстноеМеню" id="4"/>
-			<ExtendedTooltip name="ТипШаблонаРасширеннаяПодсказка" id="14"/>
-			<Events>
-				<Event name="OnChange">ТипШаблонаПриИзменении</Event>
-			</Events>
-		</InputField>
+		<UsualGroup name="Группа2" id="19">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="20"/>
+			<ChildItems>
+				<InputField name="ТипШаблона" id="3">
+					<DataPath>Объект.ТипШаблона</DataPath>
+					<Width>21</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+					<CreateButton>false</CreateButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<QuickChoice>true</QuickChoice>
+					<TextEdit>false</TextEdit>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаЦенник</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаЦенникПринтераЭтикеток</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаКодМаркировкиИСМП</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипыШаблонов.EnumValue.ЭтикеткаДляШтрихкодовУпаковок</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<BackColor>style:ФонУправляющегоПоля</BackColor>
+					<ContextMenu name="ТипШаблонаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ТипШаблонаExtendedTooltip" id="14"/>
+					<Events>
+						<Event name="OnChange">ТипШаблонаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Родитель" id="10">
+					<DataPath>Объект.Parent</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Принадлежит группе</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>false</HorizontalStretch>
+					<OpenButton>false</OpenButton>
+					<QuickChoice>false</QuickChoice>
+					<ChoiceFoldersAndItems>Folders</ChoiceFoldersAndItems>
+					<ContextMenu name="РодительКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="РодительExtendedTooltip" id="13"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
 		<InputField name="Наименование" id="1">
 			<DataPath>Объект.Description</DataPath>
+			<Width>61</Width>
+			<HorizontalStretch>false</HorizontalStretch>
 			<ChoiceListButton>true</ChoiceListButton>
 			<InputHint>
 				<v8:item>
@@ -131,49 +150,45 @@
 				</v8:item>
 			</InputHint>
 			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
-			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="16"/>
+			<ExtendedTooltip name="НаименованиеExtendedTooltip" id="16"/>
 			<Events>
 				<Event name="StartListChoice">НаименованиеНачалоВыбораИзСписка</Event>
 			</Events>
 		</InputField>
-		<InputField name="ОбъектМетаданных" id="5">
-			<DataPath>Объект.ОбъектМетаданных</DataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Объект</v8:content>
-				</v8:item>
-			</Title>
-			<ChoiceButton>true</ChoiceButton>
-			<ListChoiceMode>true</ListChoiceMode>
-			<QuickChoice>true</QuickChoice>
-			<AutoMarkIncomplete>true</AutoMarkIncomplete>
-			<TextEdit>false</TextEdit>
-			<ContextMenu name="ОбъектМетаданныхКонтекстноеМеню" id="6"/>
-			<ExtendedTooltip name="ОбъектМетаданныхРасширеннаяПодсказка" id="15"/>
-		</InputField>
-		<InputField name="Родитель" id="10">
-			<DataPath>Объект.Parent</DataPath>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Принадлежит группе</v8:content>
-				</v8:item>
-			</Title>
-			<OpenButton>false</OpenButton>
-			<QuickChoice>false</QuickChoice>
-			<ChoiceFoldersAndItems>Folders</ChoiceFoldersAndItems>
-			<ContextMenu name="РодительКонтекстноеМеню" id="11"/>
-			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="13"/>
-		</InputField>
-		<InputField name="РазмерМакета" id="21">
-			<DataPath>Объект.РазмерМакета</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<HorizontalStretch>true</HorizontalStretch>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="РазмерМакетаКонтекстноеМеню" id="22"/>
-			<ExtendedTooltip name="РазмерМакетаРасширеннаяПодсказка" id="23"/>
-		</InputField>
+		<UsualGroup name="Группа1" id="24">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="25"/>
+			<ChildItems>
+				<InputField name="ОбъектМетаданных" id="5">
+					<DataPath>Объект.ОбъектМетаданных</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объект</v8:content>
+						</v8:item>
+					</Title>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<Width>21</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ChoiceButton>true</ChoiceButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<QuickChoice>true</QuickChoice>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ОбъектМетаданныхКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="ОбъектМетаданныхExtendedTooltip" id="15"/>
+				</InputField>
+				<LabelField name="РазмерМакета" id="21">
+					<DataPath>Объект.РазмерМакета</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="РазмерМакетаКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="РазмерМакетаРасширеннаяПодсказка" id="23"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -294,7 +309,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.РедактироватьМакет</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ОткрытьФормуРедактированияМакета</Action>
 			<Representation>TextPicture</Representation>
@@ -314,13 +329,8 @@
 					<v8:content>Записать и закрыть</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>ЗаписатьИЗакрыть</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ЗаписатьОбъект" id="3">
 			<Title>
@@ -341,7 +351,6 @@
 			</Picture>
 			<Action>ЗаписатьОбъект</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

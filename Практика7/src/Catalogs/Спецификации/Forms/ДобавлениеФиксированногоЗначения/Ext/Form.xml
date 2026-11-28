@@ -9,20 +9,29 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
-		<Autofill>false</Autofill>
 		<ChildItems>
 			<Button name="ФормаПрименить" id="33">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.ДобавитьИЗакрыть</CommandName>
+				<CommandName>Form.Command.Применить</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаПрименитьРасширеннаяПодсказка" id="34"/>
+			</Button>
+			<Button name="ФормаДобавить" id="37">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Add</CommandName>
+				<ExtendedTooltip name="ФормаДобавитьРасширеннаяПодсказка" id="38"/>
+			</Button>
+			<Button name="ФормаУдалить" id="41">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Delete</CommandName>
+				<ExtendedTooltip name="ФормаУдалитьРасширеннаяПодсказка" id="42"/>
+			</Button>
+			<Button name="ФормаПодбор" id="39">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Pickup</CommandName>
+				<ExtendedTooltip name="ФормаПодборРасширеннаяПодсказка" id="40"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -37,107 +46,83 @@
 					<v8:content>Колонки</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
+			<Group>AlwaysHorizontal</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаКолонкиРасширеннаяПодсказка" id="36"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаДоступныеТипы" id="50">
+				<Table name="ДоступныеТипы" id="1">
+					<Representation>Tree</Representation>
+					<CommandBarLocation>None</CommandBarLocation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Width>30</Width>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<Header>false</Header>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<HorizontalStretch>false</HorizontalStretch>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ДоступныеТипы</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Выберите тип значения</v8:content>
+							<v8:content>Доступные типы</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа доступные типы</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Group>Vertical</Group>
-					<Representation>None</Representation>
-					<ShowTitle>true</ShowTitle>
-					<ExtendedTooltip name="ГруппаДоступныеТипыРасширеннаяПодсказка" id="51"/>
+					<ContextMenu name="ДоступныеТипыКонтекстноеМеню" id="2"/>
+					<AutoCommandBar name="ДоступныеТипыКоманднаяПанель" id="3"/>
+					<ExtendedTooltip name="ДоступныеТипыРасширеннаяПодсказка" id="4"/>
+					<SearchStringAddition name="ДоступныеТипыСтрокаПоиска" id="5">
+						<AdditionSource>
+							<Item>ДоступныеТипы</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоступныеТипыСтрокаПоискаКонтекстноеМеню" id="6"/>
+						<ExtendedTooltip name="ДоступныеТипыСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ДоступныеТипыСостояниеПросмотра" id="8">
+						<AdditionSource>
+							<Item>ДоступныеТипы</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоступныеТипыСостояниеПросмотраКонтекстноеМеню" id="9"/>
+						<ExtendedTooltip name="ДоступныеТипыСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ДоступныеТипыУправлениеПоиском" id="11">
+						<AdditionSource>
+							<Item>ДоступныеТипы</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоступныеТипыУправлениеПоискомКонтекстноеМеню" id="12"/>
+						<ExtendedTooltip name="ДоступныеТипыУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnActivateRow">ДоступныеТипыПриАктивизацииСтроки</Event>
+					</Events>
 					<ChildItems>
-						<Table name="ДоступныеТипы" id="1">
-							<Representation>Tree</Representation>
-							<CommandBarLocation>None</CommandBarLocation>
-							<ChangeRowSet>false</ChangeRowSet>
-							<ChangeRowOrder>false</ChangeRowOrder>
-							<SelectionMode>SingleRow</SelectionMode>
-							<RowSelectionMode>Cell</RowSelectionMode>
-							<Header>false</Header>
-							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-							<AutoInsertNewRow>true</AutoInsertNewRow>
-							<InitialRowActivation>Activate</InitialRowActivation>
-							<RowActionsShowType>DontShow</RowActionsShowType>
-							<HorizontalStretch>false</HorizontalStretch>
-							<EnableStartDrag>true</EnableStartDrag>
-							<EnableDrag>true</EnableDrag>
-							<DataPath>ДоступныеТипы</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Доступные типы</v8:content>
-								</v8:item>
-							</Title>
-							<SearchStringLocation>CommandBar</SearchStringLocation>
-							<ContextMenu name="ДоступныеТипыКонтекстноеМеню" id="2"/>
-							<AutoCommandBar name="ДоступныеТипыКоманднаяПанель" id="3"/>
-							<ExtendedTooltip name="ДоступныеТипыРасширеннаяПодсказка" id="4"/>
-							<SearchStringAddition name="ДоступныеТипыСтрокаПоиска" id="5">
-								<AdditionSource>
-									<Item>ДоступныеТипы</Item>
-									<Type>SearchStringRepresentation</Type>
-								</AdditionSource>
-								<ContextMenu name="ДоступныеТипыСтрокаПоискаКонтекстноеМеню" id="6"/>
-								<ExtendedTooltip name="ДоступныеТипыСтрокаПоискаРасширеннаяПодсказка" id="7"/>
-							</SearchStringAddition>
-							<ViewStatusAddition name="ДоступныеТипыСостояниеПросмотра" id="8">
-								<AdditionSource>
-									<Item>ДоступныеТипы</Item>
-									<Type>ViewStatusRepresentation</Type>
-								</AdditionSource>
-								<ContextMenu name="ДоступныеТипыСостояниеПросмотраКонтекстноеМеню" id="9"/>
-								<ExtendedTooltip name="ДоступныеТипыСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
-							</ViewStatusAddition>
-							<SearchControlAddition name="ДоступныеТипыУправлениеПоиском" id="11">
-								<AdditionSource>
-									<Item>ДоступныеТипы</Item>
-									<Type>SearchControl</Type>
-								</AdditionSource>
-								<ContextMenu name="ДоступныеТипыУправлениеПоискомКонтекстноеМеню" id="12"/>
-								<ExtendedTooltip name="ДоступныеТипыУправлениеПоискомРасширеннаяПодсказка" id="13"/>
-							</SearchControlAddition>
-							<Events>
-								<Event name="OnActivateRow">ДоступныеТипыПриАктивизацииСтроки</Event>
-							</Events>
-							<ChildItems>
-								<InputField name="ДеревоТиповПредставление" id="14">
-									<DataPath>ДоступныеТипы.Представление</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДеревоТиповПредставлениеКонтекстноеМеню" id="15"/>
-									<ExtendedTooltip name="ДеревоТиповПредставлениеРасширеннаяПодсказка" id="16"/>
-								</InputField>
-							</ChildItems>
-						</Table>
+						<InputField name="ДеревоТиповПредставление" id="14">
+							<DataPath>ДоступныеТипы.Представление</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ДеревоТиповПредставлениеКонтекстноеМеню" id="15"/>
+							<ExtendedTooltip name="ДеревоТиповПредставлениеРасширеннаяПодсказка" id="16"/>
+						</InputField>
 					</ChildItems>
-				</UsualGroup>
+				</Table>
 				<Table name="ВыбранныеЗначения" id="17">
 					<Representation>List</Representation>
-					<HeightInTableRows>1</HeightInTableRows>
-					<SelectionMode>SingleRow</SelectionMode>
+					<CommandBarLocation>None</CommandBarLocation>
+					<HeightInTableRows>5</HeightInTableRows>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<Header>false</Header>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
 					<VerticalLinesBWA>false</VerticalLinesBWA>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
-					<InitialRowActivation>Activate</InitialRowActivation>
 					<DataPath>ВыбранныеЗначения</DataPath>
 					<RowPictureDataPath>ВыбранныеЗначения.Picture</RowPictureDataPath>
 					<Title>
@@ -147,78 +132,7 @@
 						</v8:item>
 					</Title>
 					<ContextMenu name="ВыбранныеЗначенияКонтекстноеМеню" id="18"/>
-					<AutoCommandBar name="ВыбранныеЗначенияКоманднаяПанель" id="19">
-						<ChildItems>
-							<Button name="ВыбранныеЗначенияДобавить" id="59">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Add</CommandName>
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Добавить значение</v8:content>
-									</v8:item>
-								</Title>
-								<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-								<ExtendedTooltip name="ВыбранныеЗначенияДобавитьРасширеннаяПодсказка" id="60"/>
-							</Button>
-							<ButtonGroup name="ГруппаСтандартныеКомандыВыбранныеЗначения" id="63">
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Группа стандартные команды выбранные значения</v8:content>
-									</v8:item>
-								</Title>
-								<ToolTip>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Группа стандартные команды продукция</v8:content>
-									</v8:item>
-								</ToolTip>
-								<ExtendedTooltip name="ГруппаСтандартныеКомандыВыбранныеЗначенияРасширеннаяПодсказка" id="64"/>
-								<ChildItems>
-									<ButtonGroup name="ГруппаПереместитьВыбранныеЗначения" id="65">
-										<Title>
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Группа переместить выбранные значения</v8:content>
-											</v8:item>
-										</Title>
-										<Representation>Compact</Representation>
-										<ExtendedTooltip name="ГруппаПереместитьВыбранныеЗначенияРасширеннаяПодсказка" id="66"/>
-										<ChildItems>
-											<Button name="ПереместитьВверхВыбранныеЗначения" id="67">
-												<Type>CommandBarButton</Type>
-												<Representation>Picture</Representation>
-												<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.MoveUp</CommandName>
-												<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-												<ExtendedTooltip name="ПереместитьВверхВыбранныеЗначенияРасширеннаяПодсказка" id="68"/>
-											</Button>
-											<Button name="ПереместитьВнизВыбранныеЗначения" id="69">
-												<Type>CommandBarButton</Type>
-												<Representation>Picture</Representation>
-												<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.MoveDown</CommandName>
-												<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-												<ExtendedTooltip name="ПереместитьВнизВыбранныеЗначенияРасширеннаяПодсказка" id="70"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-									<Button name="УдалитьВыбранныеЗначения" id="71">
-										<Type>CommandBarButton</Type>
-										<Representation>Picture</Representation>
-										<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Delete</CommandName>
-										<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-										<ExtendedTooltip name="УдалитьВыбранныеЗначенияРасширеннаяПодсказка" id="72"/>
-									</Button>
-								</ChildItems>
-							</ButtonGroup>
-							<Button name="ВыбранныеЗначенияПодбор" id="61">
-								<Type>CommandBarButton</Type>
-								<CommandName>Form.Item.ВыбранныеЗначения.StandardCommand.Pickup</CommandName>
-								<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-								<ExtendedTooltip name="ВыбранныеЗначенияПодборРасширеннаяПодсказка" id="62"/>
-							</Button>
-						</ChildItems>
-					</AutoCommandBar>
+					<AutoCommandBar name="ВыбранныеЗначенияКоманднаяПанель" id="19"/>
 					<ExtendedTooltip name="ВыбранныеЗначенияРасширеннаяПодсказка" id="20"/>
 					<SearchStringAddition name="ВыбранныеЗначенияСтрокаПоиска" id="21">
 						<AdditionSource>
@@ -308,7 +222,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="ВыбранныеЗначения" id="3">
 			<Title>
@@ -332,21 +245,20 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="ДобавитьИЗакрыть" id="1">
+		<Command name="Применить" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить</v8:content>
+					<v8:content>Применить</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Добавить и закрыть</v8:content>
+					<v8:content>Применить</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>ДобавитьИЗакрыть</Action>
-			<ActionPurpose>Finish</ActionPurpose>
+			<Action>Применить</Action>
 		</Command>
 	</Commands>
 </Form>

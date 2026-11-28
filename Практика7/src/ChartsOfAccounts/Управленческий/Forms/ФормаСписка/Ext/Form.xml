@@ -2,13 +2,13 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаОбщаяКомандаИсторияИзменений" id="38">
 				<Type>CommandBarButton</Type>
 				<CommandName>CommonCommand.ИсторияИзменений</CommandName>
-				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<DataPath>Items.Список.CurrentData.Ref</DataPath>
 				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаОбщаяКомандаИсторияИзмененийРасширеннаяПодсказка" id="39"/>
 			</Button>
@@ -20,12 +20,11 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<VerticalScrollBar>UseAlways</VerticalScrollBar>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
 			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
@@ -38,7 +37,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -55,7 +53,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="22"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="22"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="29">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -82,21 +80,19 @@
 			</SearchControlAddition>
 			<ChildItems>
 				<InputField name="Код" id="4">
-					<DataPath>Список.Код</DataPath>
+					<DataPath>Список.Code</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Код счета</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Wrap>false</Wrap>
 					<ContextMenu name="КодКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="23"/>
+					<ExtendedTooltip name="КодExtendedTooltip" id="23"/>
 				</InputField>
 				<InputField name="Наименование" id="6">
-					<DataPath>Список.Наименование</DataPath>
+					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<Title>
 						<v8:item>
@@ -104,19 +100,15 @@
 							<v8:content>Наименование</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>35</Width>
 					<Wrap>false</Wrap>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="24"/>
 				</InputField>
 				<LabelField name="ТипСчета" id="20">
 					<DataPath>Список.ТипСчета</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ТипСчетаКонтекстноеМеню" id="21"/>
-					<ExtendedTooltip name="ТипСчетаРасширеннаяПодсказка" id="25"/>
+					<ExtendedTooltip name="ТипСчетаExtendedTooltip" id="25"/>
 				</LabelField>
 				<InputField name="Вид" id="8">
 					<DataPath>Список.Вид</DataPath>
@@ -127,14 +119,12 @@
 						</v8:item>
 					</Title>
 					<HorizontalAlign>Center</HorizontalAlign>
-					<EditMode>EnterOnInput</EditMode>
 					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>5</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<Wrap>false</Wrap>
 					<ContextMenu name="ВидКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ВидРасширеннаяПодсказка" id="27"/>
+					<ExtendedTooltip name="ВидExtendedTooltip" id="27"/>
 				</InputField>
 				<CheckBoxField name="Валютный" id="14">
 					<DataPath>Список.Валютный</DataPath>
@@ -144,11 +134,9 @@
 							<v8:content>Вал.</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
 					<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ВалютныйКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="ВалютныйРасширеннаяПодсказка" id="28"/>
+					<ExtendedTooltip name="ВалютныйExtendedTooltip" id="28"/>
 				</CheckBoxField>
 			</ChildItems>
 		</Table>
@@ -184,80 +172,6 @@
 	ПланСчетовУправленческий.Представление
 ИЗ
 	ПланСчетов.Управленческий КАК ПланСчетовУправленческий</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетаУчета</dcssch:dataPath>
-					<dcssch:field>СчетаУчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СчетЗакрытия</dcssch:dataPath>
-					<dcssch:field>СчетЗакрытия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СпособРаспределения</dcssch:dataPath>
-					<dcssch:field>СпособРаспределения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>АналитикаДоходовИРасходов</dcssch:dataPath>
-					<dcssch:field>АналитикаДоходовИРасходов</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КорреспондирующийСчет</dcssch:dataPath>
-					<dcssch:field>КорреспондирующийСчет</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Родитель</dcssch:dataPath>
-					<dcssch:field>Родитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Порядок</dcssch:dataPath>
-					<dcssch:field>Порядок</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипСчета</dcssch:dataPath>
-					<dcssch:field>ТипСчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Вид</dcssch:dataPath>
-					<dcssch:field>Вид</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Вид</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Забалансовый</dcssch:dataPath>
-					<dcssch:field>Забалансовый</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Валютный</dcssch:dataPath>
-					<dcssch:field>Валютный</dcssch:field>
-				</Field>
 				<MainTable>ChartOfAccounts.Управленческий</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -288,23 +202,8 @@
 							</dcsset:filter>
 							<dcsset:appearance>
 								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:use>false</dcscor:use>
 									<dcscor:parameter>ЦветФона</dcscor:parameter>
-									<dcscor:value xsi:type="v8ui:Color">#FFFF00</dcscor:value>
-								</dcscor:item>
-								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:parameter>Шрифт</dcscor:parameter>
-									<dcscor:value xsi:type="v8ui:Font" ref="style:TitleLevel4" kind="StyleItem"/>
-								</dcscor:item>
-								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:use>false</dcscor:use>
-									<dcscor:parameter>ТипОтметки</dcscor:parameter>
-									<dcscor:value xsi:type="lf:TableCellMarkType">IconCircle</dcscor:value>
-								</dcscor:item>
-								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-									<dcscor:use>false</dcscor:use>
-									<dcscor:parameter>ЦветОтметки</dcscor:parameter>
-									<dcscor:value xsi:type="v8ui:Color">#FFFF00</dcscor:value>
+									<dcscor:value xsi:type="v8ui:Color">style:БыстрыеНастройкиФонГруппы</dcscor:value>
 								</dcscor:item>
 							</dcsset:appearance>
 						</dcsset:item>

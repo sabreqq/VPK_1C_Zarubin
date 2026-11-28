@@ -9,7 +9,6 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ФормаПеренестиОтмеченные" id="38">
@@ -19,13 +18,31 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаПеренестиОтмеченныеРасширеннаяПодсказка" id="39"/>
 			</Button>
+			<ButtonGroup name="ФормаГруппаВыбратьСнятьВсе" id="90">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа выбрать снять все</v8:content>
+					</v8:item>
+				</Title>
+				<Representation>Compact</Representation>
+				<ExtendedTooltip name="ФормаГруппаВыбратьСнятьВсеРасширеннаяПодсказка" id="91"/>
+				<ChildItems>
+					<Button name="ФормаВыбратьВсе" id="92">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВыбратьВсе</CommandName>
+						<ExtendedTooltip name="ФормаВыбратьВсеРасширеннаяПодсказка" id="93"/>
+					</Button>
+					<Button name="ФормаСнятьВсе" id="94">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьВсе</CommandName>
+						<ExtendedTooltip name="ФормаСнятьВсеРасширеннаяПодсказка" id="95"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 			<Button name="ФормаОбновить" id="40">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.Обновить</CommandName>
-				<Picture>
-					<xr:Ref>StdPicture.Refresh</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
 				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="41"/>
 			</Button>
 		</ChildItems>
@@ -43,22 +60,20 @@
 			</Title>
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ГруппаНоменклатураРасширеннаяПодсказка" id="37"/>
 			<ChildItems>
 				<Table name="СписокНоменклатуры" id="1">
 					<Representation>List</Representation>
-					<DefaultItem>true</DefaultItem>
+					<CommandBarLocation>None</CommandBarLocation>
 					<ChangeRowSet>false</ChangeRowSet>
 					<ChangeRowOrder>false</ChangeRowOrder>
 					<HeightControlVariant>UseContentHeight</HeightControlVariant>
 					<AutoMaxRowsCount>false</AutoMaxRowsCount>
 					<MaxRowsCount>8</MaxRowsCount>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
-					<InitialRowActivation>Activate</InitialRowActivation>
 					<EnableStartDrag>true</EnableStartDrag>
 					<EnableDrag>true</EnableDrag>
 					<DataPath>СписокНоменклатуры</DataPath>
@@ -70,32 +85,7 @@
 					</Title>
 					<RowFilter xsi:nil="true"/>
 					<ContextMenu name="СписокНоменклатурыКонтекстноеМеню" id="2"/>
-					<AutoCommandBar name="СписокНоменклатурыКоманднаяПанель" id="3">
-						<ChildItems>
-							<ButtonGroup name="ФормаГруппаВыбратьСнятьВсе" id="90">
-								<Title>
-									<v8:item>
-										<v8:lang>ru</v8:lang>
-										<v8:content>Форма группа выбрать снять все</v8:content>
-									</v8:item>
-								</Title>
-								<Representation>Compact</Representation>
-								<ExtendedTooltip name="ФормаГруппаВыбратьСнятьВсеРасширеннаяПодсказка" id="91"/>
-								<ChildItems>
-									<Button name="ФормаВыбратьВсе" id="92">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.ВыбратьВсе</CommandName>
-										<ExtendedTooltip name="ФормаВыбратьВсеРасширеннаяПодсказка" id="93"/>
-									</Button>
-									<Button name="ФормаСнятьВсе" id="94">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.СнятьВсе</CommandName>
-										<ExtendedTooltip name="ФормаСнятьВсеРасширеннаяПодсказка" id="95"/>
-									</Button>
-								</ChildItems>
-							</ButtonGroup>
-						</ChildItems>
-					</AutoCommandBar>
+					<AutoCommandBar name="СписокНоменклатурыКоманднаяПанель" id="3"/>
 					<ExtendedTooltip name="СписокНоменклатурыРасширеннаяПодсказка" id="4"/>
 					<SearchStringAddition name="СписокНоменклатурыСтрокаПоиска" id="5">
 						<AdditionSource>
@@ -129,7 +119,6 @@
 							<DataPath>СписокНоменклатуры.Пометка</DataPath>
 							<EditMode>Directly</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<CheckBoxType>CheckBox</CheckBoxType>
 							<ContextMenu name="СписокНоменклатурыПометкаКонтекстноеМеню" id="88"/>
 							<ExtendedTooltip name="СписокНоменклатурыПометкаРасширеннаяПодсказка" id="89"/>
 							<Events>
@@ -167,49 +156,50 @@
 								</v8:item>
 							</Title>
 							<Group>Horizontal</Group>
-							<ShowTitle>true</ShowTitle>
 							<ShowInHeader>true</ShowInHeader>
 							<ExtendedTooltip name="СписокНоменклатурыГруппаНаКонецМесяцаРасширеннаяПодсказка" id="33"/>
+							<ChildItems>
+								<InputField name="СписокНоменклатурыРезерв" id="17">
+									<DataPath>СписокНоменклатуры.Резерв</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>12</Width>
+									<ContextMenu name="СписокНоменклатурыРезервКонтекстноеМеню" id="18"/>
+									<ExtendedTooltip name="СписокНоменклатурыРезервРасширеннаяПодсказка" id="19"/>
+								</InputField>
+								<InputField name="СписокНоменклатурыСвободныйОстаток" id="20">
+									<DataPath>СписокНоменклатуры.СвободныйОстаток</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Свободный остаток</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>12</Width>
+									<ContextMenu name="СписокНоменклатурыСвободныйОстатокКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="СписокНоменклатурыСвободныйОстатокРасширеннаяПодсказка" id="22"/>
+								</InputField>
+								<InputField name="СписокНоменклатурыПослеПереноса" id="23">
+									<DataPath>СписокНоменклатуры.ПослеПереноса</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>После переноса</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>12</Width>
+									<ContextMenu name="СписокНоменклатурыПослеПереносаКонтекстноеМеню" id="24"/>
+									<ExtendedTooltip name="СписокНоменклатурыПослеПереносаРасширеннаяПодсказка" id="25"/>
+								</InputField>
+							</ChildItems>
 						</ColumnGroup>
-						<InputField name="СписокНоменклатурыСвободныйОстаток" id="20">
-							<DataPath>СписокНоменклатуры.СвободныйОстаток</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Свободный остаток</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Width>12</Width>
-							<ContextMenu name="СписокНоменклатурыСвободныйОстатокКонтекстноеМеню" id="21"/>
-							<ExtendedTooltip name="СписокНоменклатурыСвободныйОстатокРасширеннаяПодсказка" id="22"/>
-						</InputField>
-						<InputField name="СписокНоменклатурыПослеПереноса" id="23">
-							<DataPath>СписокНоменклатуры.ПослеПереноса</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>После переноса</v8:content>
-								</v8:item>
-							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Width>12</Width>
-							<ContextMenu name="СписокНоменклатурыПослеПереносаКонтекстноеМеню" id="24"/>
-							<ExtendedTooltip name="СписокНоменклатурыПослеПереносаРасширеннаяПодсказка" id="25"/>
-						</InputField>
-						<InputField name="СписокНоменклатурыРезерв" id="17">
-							<DataPath>СписокНоменклатуры.Резерв</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Width>12</Width>
-							<ContextMenu name="СписокНоменклатурыРезервКонтекстноеМеню" id="18"/>
-							<ExtendedTooltip name="СписокНоменклатурыРезервРасширеннаяПодсказка" id="19"/>
-						</InputField>
 					</ChildItems>
 				</Table>
 			</ChildItems>
@@ -223,15 +213,15 @@
 			</Title>
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>WeakSeparation</Representation>
 			<ExtendedTooltip name="ГруппаЗаказыРасширеннаяПодсказка" id="46"/>
 			<ChildItems>
 				<Table name="Заказы" id="47">
 					<Representation>List</Representation>
+					<CommandBarLocation>None</CommandBarLocation>
 					<ChangeRowSet>false</ChangeRowSet>
 					<ChangeRowOrder>false</ChangeRowOrder>
 					<Width>90</Width>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 					<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -244,12 +234,9 @@
 							<v8:content>Заказы</v8:content>
 						</v8:item>
 					</Title>
-					<ShowCommandBar>auto</ShowCommandBar>
 					<RowFilter xsi:nil="true"/>
 					<ContextMenu name="ЗаказыКонтекстноеМеню" id="48"/>
-					<AutoCommandBar name="ЗаказыКоманднаяПанель" id="49">
-						<Autofill>false</Autofill>
-					</AutoCommandBar>
+					<AutoCommandBar name="ЗаказыКоманднаяПанель" id="49"/>
 					<ExtendedTooltip name="ЗаказыРасширеннаяПодсказка" id="50"/>
 					<SearchStringAddition name="ЗаказыСтрокаПоиска" id="51">
 						<AdditionSource>
@@ -283,7 +270,6 @@
 							<DataPath>Заказы.Пометка</DataPath>
 							<EditMode>Directly</EditMode>
 							<ShowInHeader>false</ShowInHeader>
-							<CheckBoxType>CheckBox</CheckBoxType>
 							<ContextMenu name="ЗаказыПометкаКонтекстноеМеню" id="82"/>
 							<ExtendedTooltip name="ЗаказыПометкаРасширеннаяПодсказка" id="83"/>
 							<Events>
@@ -647,7 +633,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ПеренестиОтмеченные</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="Обновить" id="2">
 			<Title>
@@ -703,44 +688,6 @@
 			</Picture>
 			<Action>СнятьВсе</Action>
 			<Representation>Picture</Representation>
-		</Command>
-		<Command name="ВыбратьВсеЗаказы" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать все заказы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать все заказы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.CheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>ВыбратьВсеЗаказы</Action>
-		</Command>
-		<Command name="СнятьВсеЗаказы" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять все заказы</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять все заказы</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СнятьВсеЗаказы</Action>
 		</Command>
 	</Commands>
 </Form>

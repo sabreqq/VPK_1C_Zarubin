@@ -133,6 +133,16 @@
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>Отклонение</dataPath>
+			<field>Отклонение</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонение</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>Ссылка</dataPath>
 			<field>Ссылка</field>
 			<useRestriction>
@@ -172,66 +182,35 @@
 				</v8:item>
 			</title>
 		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Ячейка</dataPath>
-			<field>Ячейка</field>
-			<role>
-				<dcscom:dimension>true</dcscom:dimension>
-			</role>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Недействителен</dataPath>
-			<field>Недействителен</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Недействителен</v8:content>
-				</v8:item>
-			</title>
-		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
+	ЛОЖЬ КАК ПризнакВЯчейке,
 	ЗапасыОстатки.Номенклатура КАК Номенклатура,
 	ЗапасыОстатки.Номенклатура.ЕдиницаИзмерения КАК ЕдиницаИзмерения,
 	ЗапасыОстатки.Характеристика КАК Характеристика,
 	ЗапасыОстатки.Партия КАК Партия,
-	СУММА(ЗапасыНаСкладахОстатки.КоличествоОстаток) КАК КоличествоУчет,
+	СУММА(ЗапасыОстатки.КоличествоОстаток) КАК КоличествоУчет,
 	СУММА(ЗапасыОстатки.СуммаОстаток) КАК СуммаУчет,
-	СУММА(ЗапасыНаСкладахОстатки.КоличествоОстаток) КАК Количество,
-	СУММА(ЗапасыОстатки.СуммаОстаток) КАК Сумма,
-	ЗапасыНаСкладахОстатки.Ячейка КАК Ячейка,
-	СУММА(ЗапасыОстатки.КоличествоОстаток) КАК КоличествоОстаток
+	СУММА(ЗапасыОстатки.КоличествоОстаток) КАК Количество,
+	СУММА(ЗапасыОстатки.СуммаОстаток) КАК Сумма
 ПОМЕСТИТЬ ЗапасыОстаткиИнвентаризация
 ИЗ
-	РегистрНакопления.ЗапасыНаСкладах.Остатки(
-			&amp;Период,
-			Организация = &amp;Организация
-				И СтруктурнаяЕдиница = &amp;СтруктурнаяЕдиница) КАК ЗапасыНаСкладахОстатки
-		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.Запасы.Остатки(
-				&amp;Период,
-				Организация = &amp;Организация
-					И СтруктурнаяЕдиница = &amp;СтруктурнаяЕдиница) КАК ЗапасыОстатки
-		ПО (ЗапасыОстатки.Номенклатура = ЗапасыНаСкладахОстатки.Номенклатура)
-			И (ЗапасыОстатки.Характеристика = ЗапасыНаСкладахОстатки.Характеристика)
-			И (ЗапасыОстатки.Партия = ЗапасыНаСкладахОстатки.Партия)
+	РегистрНакопления.Запасы.Остатки(&amp;Период, Организация = &amp;Организация
+	И СтруктурнаяЕдиница = &amp;СтруктурнаяЕдиница) КАК ЗапасыОстатки
 ГДЕ
 	ЗапасыОстатки.Номенклатура &lt;&gt; ЗНАЧЕНИЕ(Справочник.Номенклатура.ПустаяСсылка)
-
 СГРУППИРОВАТЬ ПО
-	ЗапасыОстатки.Номенклатура,
-	ЗапасыОстатки.Номенклатура.ЕдиницаИзмерения,
-	ЗапасыОстатки.Характеристика,
 	ЗапасыОстатки.Партия,
-	ЗапасыНаСкладахОстатки.Ячейка,
-	ЗапасыНаСкладахОстатки.КоличествоОстаток,
-	ЗапасыОстатки.КоличествоОстаток
+	ЗапасыОстатки.Номенклатура,
+	ЗапасыОстатки.Характеристика,
+	ЗапасыОстатки.Номенклатура.ЕдиницаИзмерения
 ;
 
 ////////////////////////////////////////////////////////////////////////////////
-ВЫБРАТЬ
+ ВЫБРАТЬ
 	ВЫБОР
 		КОГДА СпрНоменклатура.Родитель = ЗНАЧЕНИЕ(Справочник.Номенклатура.ПустаяСсылка)
-				И НЕ СпрНоменклатура.ЭтоГруппа
+		И НЕ СпрНоменклатура.ЭтоГруппа
 			ТОГДА 0
 		ИНАЧЕ 1
 	КОНЕЦ КАК Порядок,
@@ -244,22 +223,33 @@
 	ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.СуммаУчет, 0) КАК СуммаУчет,
 	ВЫБОР
 		КОГДА ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.КоличествоУчет, 0) &lt;= 0
-				ИЛИ ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Сумма, 0) = 0
+		ИЛИ ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Сумма, 0) = 0
 			ТОГДА 0
 		ИНАЧЕ ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Сумма, 0) / ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.КоличествоУчет, 0)
 	КОНЕЦ КАК Цена,
 	ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Количество, 0) КАК Количество,
 	ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Сумма, 0) КАК Сумма,
+	ВЫБОР
+		КОГДА ЗапасыОстаткиИнвентаризация.ПризнакВЯчейке
+			ТОГДА ВЫБОР
+				КОГДА ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Количество, 0) &lt; 0
+					ТОГДА -ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.Количество, 0)
+				ИНАЧЕ 0
+			КОНЕЦ
+		ИНАЧЕ ВЫБОР
+			КОГДА ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.КоличествоУчет, 0) &lt; 0
+				ТОГДА -ЕСТЬNULL(ЗапасыОстаткиИнвентаризация.КоличествоУчет, 0)
+			ИНАЧЕ 0
+		КОНЕЦ
+	КОНЕЦ КАК Отклонение,
 	СпрНоменклатура.Ссылка КАК Ссылка,
-	ЗапасыОстаткиИнвентаризация.Номенклатура.КатегорияНоменклатуры КАК Категория,
-	ЗапасыОстаткиИнвентаризация.Ячейка КАК Ячейка
+	ЗапасыОстаткиИнвентаризация.Номенклатура.КатегорияНоменклатуры КАК Категория
 ИЗ
 	ЗапасыОстаткиИнвентаризация КАК ЗапасыОстаткиИнвентаризация
 		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Номенклатура КАК СпрНоменклатура
 		ПО ЗапасыОстаткиИнвентаризация.Номенклатура = СпрНоменклатура.Ссылка
-{ГДЕ
-	(СпрНоменклатура.Недействителен = ЛОЖЬ) КАК Недействителен,
-	(ЗапасыОстаткиИнвентаризация.Ячейка = &amp;Ячейка)}
+ГДЕ
+	СпрНоменклатура.Недействителен = ЛОЖЬ
 
 УПОРЯДОЧИТЬ ПО
 	Порядок УБЫВ,
@@ -315,20 +305,6 @@
 		<useRestriction>false</useRestriction>
 		<use>Always</use>
 	</parameter>
-	<parameter>
-		<name>Ячейка</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>Ячейка</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Ячейки</v8:Type>
-		</valueType>
-		<value xsi:nil="true"/>
-		<useRestriction>false</useRestriction>
-	</parameter>
 	<settingsVariant>
 		<dcsset:name>Основной</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
@@ -350,6 +326,9 @@
 					<dcsset:field>Партия</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отклонение</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Сумма</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -360,15 +339,6 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Цена</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Ячейка</dcsset:field>
-					<dcsset:lwsTitle>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Ячейка</v8:content>
-						</v8:item>
-					</dcsset:lwsTitle>
 				</dcsset:item>
 			</dcsset:selection>
 			<dcsset:filter>
@@ -387,10 +357,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Номенклатура</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -402,10 +368,6 @@
 					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">Категория</dcsset:left>
 					<dcsset:comparisonType>InList</dcsset:comparisonType>
-					<dcsset:right xsi:type="v8:ValueListType">
-						<v8:valueType/>
-						<v8:lastId xsi:type="xs:decimal">-1</v8:lastId>
-					</dcsset:right>
 					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -414,23 +376,6 @@
 					</dcsset:userSettingPresentation>
 				</dcsset:item>
 			</dcsset:filter>
-			<dcsset:dataParameters>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>Период</dcscor:parameter>
-					<dcscor:value xsi:type="v8:StandardBeginningDate">
-						<v8:variant xsi:type="v8:StandardBeginningDateVariant">Custom</v8:variant>
-						<v8:date>2025-01-31T00:00:00</v8:date>
-					</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>Организация</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>СтруктурнаяЕдиница</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
-				</dcscor:item>
-			</dcsset:dataParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
 				<dcsset:order>
 					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>

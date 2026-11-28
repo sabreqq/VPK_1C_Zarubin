@@ -2,21 +2,28 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="КомандаОбновитьСписокССервера" id="14">
+			<Button name="ФормаУдалить" id="26">
 				<Type>CommandBarButton</Type>
-				<TitleHeight>2</TitleHeight>
-				<Height>2</Height>
-				<CommandName>Form.Command.КомандаОбновитьСписокССервера</CommandName>
-				<ExtendedTooltip name="КомандаОбновитьСписокССервераРасширеннаяПодсказка" id="20"/>
+				<CommandName>Form.StandardCommand.Delete</CommandName>
+				<ExtendedTooltip name="ФормаУдалитьРасширеннаяПодсказка" id="27"/>
 			</Button>
-			<Button name="КомандаОбновитьДанныеССервера" id="16">
+			<Button name="ФормаНайти" id="28">
 				<Type>CommandBarButton</Type>
-				<Height>2</Height>
-				<CommandName>Form.Command.КомандаОбновитьДанныеССервера</CommandName>
-				<ExtendedTooltip name="КомандаОбновитьДанныеССервераРасширеннаяПодсказка" id="21"/>
+				<CommandName>Form.StandardCommand.Find</CommandName>
+				<ExtendedTooltip name="ФормаНайтиРасширеннаяПодсказка" id="29"/>
+			</Button>
+			<Button name="ФормаОтменитьПоиск" id="30">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CancelSearch</CommandName>
+				<ExtendedTooltip name="ФормаОтменитьПоискРасширеннаяПодсказка" id="31"/>
+			</Button>
+			<Button name="ФормаОбновить" id="41">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.СписокЗаписей.StandardCommand.Refresh</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="42"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -35,10 +42,26 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКомандыРасширеннаяПодсказка" id="19"/>
+			<ExtendedTooltip name="ГруппаКомандыExtendedTooltip" id="19"/>
+			<ChildItems>
+				<Button name="КомандаОбновитьСписокССервера" id="14">
+					<Type>UsualButton</Type>
+					<TitleHeight>2</TitleHeight>
+					<Height>2</Height>
+					<CommandName>Form.Command.КомандаОбновитьСписокССервера</CommandName>
+					<ExtendedTooltip name="КомандаОбновитьСписокССервераExtendedTooltip" id="20"/>
+				</Button>
+				<Button name="КомандаОбновитьДанныеССервера" id="16">
+					<Type>UsualButton</Type>
+					<Height>2</Height>
+					<CommandName>Form.Command.КомандаОбновитьДанныеССервера</CommandName>
+					<ExtendedTooltip name="КомандаОбновитьДанныеССервераExtendedTooltip" id="21"/>
+				</Button>
+			</ChildItems>
 		</UsualGroup>
 		<Table name="СписокЗаписей" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Row</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
@@ -49,7 +72,6 @@
 			<SearchStringLocation>None</SearchStringLocation>
 			<ViewStatusLocation>None</ViewStatusLocation>
 			<SearchControlLocation>None</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -65,8 +87,10 @@
 			<UpdateOnDataChange>Auto</UpdateOnDataChange>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокЗаписейКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокЗаписейКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокЗаписейРасширеннаяПодсказка" id="22"/>
+			<AutoCommandBar name="СписокЗаписейКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокЗаписейExtendedTooltip" id="22"/>
 			<SearchStringAddition name="СписокЗаписейСтрокаПоиска" id="32">
 				<AdditionSource>
 					<Item>СписокЗаписей</Item>
@@ -96,19 +120,19 @@
 					<DataPath>Список.Список</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<ContextMenu name="СписокКонтекстноеМеню" id="6"/>
-					<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="23"/>
+					<ExtendedTooltip name="СписокExtendedTooltip" id="23"/>
 				</LabelField>
 				<LabelField name="ТекущаяВерсияНаКлиенте" id="8">
 					<DataPath>Список.ТекущаяВерсияНаКлиенте</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<ContextMenu name="ТекущаяВерсияНаКлиентеКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ТекущаяВерсияНаКлиентеРасширеннаяПодсказка" id="24"/>
+					<ExtendedTooltip name="ТекущаяВерсияНаКлиентеExtendedTooltip" id="24"/>
 				</LabelField>
 				<LabelField name="ТекущаяВерсияНаСервере" id="11">
 					<DataPath>Список.ТекущаяВерсияНаСервере</DataPath>
 					<DefaultItem>true</DefaultItem>
 					<ContextMenu name="ТекущаяВерсияНаСервереКонтекстноеМеню" id="12"/>
-					<ExtendedTooltip name="ТекущаяВерсияНаСервереРасширеннаяПодсказка" id="25"/>
+					<ExtendedTooltip name="ТекущаяВерсияНаСервереExtendedTooltip" id="25"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
@@ -153,7 +177,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Обновить список версий</v8:content>
+					<v8:content>Обновить список версий с сервера</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -162,6 +186,10 @@
 					<v8:content>Обновить список версий с сервера</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЗагрузитьКлассификаторы</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
 			<Action>КомандаОбновитьСписокССервера</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
@@ -170,7 +198,8 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Обновить данные</v8:content>
+					<v8:content>Обновить данные
+с сервера</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -179,6 +208,10 @@
 					<v8:content>Обновить данные с сервера</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЗагрузитьКлассификаторы</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
 			<Action>КомандаОбновитьДанныеССервера</Action>
 			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>

@@ -2,12 +2,10 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="AfterWrite">ПослеЗаписи</Event>
-		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
@@ -16,8 +14,6 @@
 	<ChildItems>
 		<InputField name="ОрганизацияСАТУРН" id="7">
 			<DataPath>Объект.ОрганизацияСАТУРН</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="ОрганизацияСАТУРНКонтекстноеМеню" id="8"/>
 			<ExtendedTooltip name="ОрганизацияСАТУРНРасширеннаяПодсказка" id="9"/>
 			<Events>
@@ -26,8 +22,6 @@
 		</InputField>
 		<InputField name="ВидНастройкиОбмена" id="24">
 			<DataPath>Объект.ВидНастройкиОбмена</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="ВидНастройкиОбменаКонтекстноеМеню" id="25"/>
 			<ExtendedTooltip name="ВидНастройкиОбменаРасширеннаяПодсказка" id="26"/>
 			<Events>
@@ -37,8 +31,6 @@
 		<LabelField name="ПараметрыНастройкиОбменаСтрокой" id="27">
 			<DataPath>ПараметрыНастройкиОбменаСтрокой</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<AutoMaxWidth>false</AutoMaxWidth>
 			<Hiperlink>true</Hiperlink>
 			<ContextMenu name="ПараметрыНастройкиОбменаСтрокойКонтекстноеМеню" id="28"/>
@@ -69,7 +61,13 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаНастройкиРегламентногоЗаданияРасширеннаяПодсказка" id="13"/>
 					<ChildItems>
+						<Button name="НастроитьРасписание" id="14">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.НастроитьРасписание</CommandName>
+							<ExtendedTooltip name="НастроитьРасписаниеРасширеннаяПодсказка" id="15"/>
+						</Button>
 						<UsualGroup name="ГруппаИспользованиеРегламентногоЗадания" id="16">
+							<HorizontalStretch>true</HorizontalStretch>
 							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
@@ -79,19 +77,12 @@
 								<CheckBoxField name="РегламентноеЗаданиеИспользуется" id="18">
 									<DataPath>РегламентноеЗаданиеИспользуется</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 									<ContextMenu name="РегламентноеЗаданиеИспользуетсяКонтекстноеМеню" id="19"/>
 									<ExtendedTooltip name="РегламентноеЗаданиеИспользуетсяРасширеннаяПодсказка" id="20"/>
 								</CheckBoxField>
 							</ChildItems>
 						</UsualGroup>
-						<Button name="НастроитьРасписание" id="14">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.НастроитьРасписание</CommandName>
-							<ButtonImportance>Supplementary</ButtonImportance>
-							<ExtendedTooltip name="НастроитьРасписаниеРасширеннаяПодсказка" id="15"/>
-						</Button>
 					</ChildItems>
 				</UsualGroup>
 				<InputField name="РасписаниеСтрокой" id="21">
@@ -99,8 +90,6 @@
 					<ReadOnly>true</ReadOnly>
 					<SkipOnInput>true</SkipOnInput>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<MultiLine>true</MultiLine>
 					<ContextMenu name="РасписаниеСтрокойКонтекстноеМеню" id="22"/>
@@ -140,7 +129,6 @@
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
-			<SavedData>true</SavedData>
 		</Attribute>
 		<Attribute name="РегламентноеЗаданиеИспользуется" id="4">
 			<Title>
@@ -152,7 +140,6 @@
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
-			<SavedData>true</SavedData>
 		</Attribute>
 		<Attribute name="ПараметрыНастройкиОбмена" id="5">
 			<Title>
@@ -177,7 +164,6 @@
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
-			<SavedData>true</SavedData>
 		</Attribute>
 		<Attribute name="ЦветГиперссылки" id="7">
 			<Title>
@@ -211,7 +197,6 @@
 				</v8:item>
 			</Title>
 			<Action>НастроитьРасписание</Action>
-			<ModifiesSavedData>true</ModifiesSavedData>
 		</Command>
 	</Commands>
 </Form>

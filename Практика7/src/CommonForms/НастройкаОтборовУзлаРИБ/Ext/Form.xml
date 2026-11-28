@@ -4,7 +4,7 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<Customizable>false</Customizable>
-	<CommandBarLocation>Bottom</CommandBarLocation>
+	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
@@ -19,19 +19,9 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
+	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаВыбрать" id="58">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="59"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -45,7 +35,7 @@
 				</v8:item>
 			</Title>
 			<PagesRepresentation>None</PagesRepresentation>
-			<ExtendedTooltip name="ГруппаВариантВыбораЗначенийРасширеннаяПодсказка" id="35"/>
+			<ExtendedTooltip name="ГруппаВариантВыбораЗначенийExtendedTooltip" id="35"/>
 			<ChildItems>
 				<Page name="ГруппаСтраницаПодборОрганизаций" id="10">
 					<Title>
@@ -57,7 +47,7 @@
 					<Group>Vertical</Group>
 					<ShowTitle>false</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="ГруппаСтраницаПодборОрганизацийРасширеннаяПодсказка" id="36"/>
+					<ExtendedTooltip name="ГруппаСтраницаПодборОрганизацийExtendedTooltip" id="36"/>
 				</Page>
 			</ChildItems>
 		</Pages>
@@ -65,7 +55,6 @@
 			<Representation>Tree</Representation>
 			<ChangeRowSet>false</ChangeRowSet>
 			<ChangeRowOrder>false</ChangeRowOrder>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<Header>false</Header>
 			<HorizontalLinesBWA>false</HorizontalLinesBWA>
@@ -89,10 +78,18 @@
 			<ContextMenu name="ВыбираемыеЗначенияКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="ВыбираемыеЗначенияКоманднаяПанель" id="3">
 				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="ВыбираемыеЗначенияВыбратьОтмеченные" id="53">
+						<Type>CommandBarButton</Type>
+						<DefaultButton>true</DefaultButton>
+						<CommandName>Form.Command.ВыбратьОтмеченные</CommandName>
+						<ButtonImportance>Main</ButtonImportance>
+						<ExtendedTooltip name="ВыбираемыеЗначенияВыбратьОтмеченныеРасширеннаяПодсказка" id="54"/>
+					</Button>
+				</ChildItems>
 			</AutoCommandBar>
 			<ExtendedTooltip name="ВыбираемыеЗначенияРасширеннаяПодсказка" id="40"/>
 			<SearchStringAddition name="ВыбираемыеЗначенияСтрокаПоиска" id="44">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>ВыбираемыеЗначения</Item>
 					<Type>SearchStringRepresentation</Type>
@@ -101,7 +98,6 @@
 				<ExtendedTooltip name="ВыбираемыеЗначенияСтрокаПоискаРасширеннаяПодсказка" id="46"/>
 			</SearchStringAddition>
 			<ViewStatusAddition name="ВыбираемыеЗначенияСостояниеПросмотра" id="47">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>ВыбираемыеЗначения</Item>
 					<Type>ViewStatusRepresentation</Type>
@@ -110,7 +106,6 @@
 				<ExtendedTooltip name="ВыбираемыеЗначенияСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
 			</ViewStatusAddition>
 			<SearchControlAddition name="ВыбираемыеЗначенияУправлениеПоиском" id="50">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>ВыбираемыеЗначения</Item>
 					<Type>SearchControl</Type>
@@ -136,7 +131,7 @@
 					<EditMode>EnterOnInput</EditMode>
 					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВыбираемыхЗначенийПредставлениеКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="СписокВыбираемыхЗначенийПредставлениеРасширеннаяПодсказка" id="42"/>
+					<ExtendedTooltip name="СписокВыбираемыхЗначенийПредставлениеExtendedTooltip" id="42"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -215,72 +210,15 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="Выбрать" id="1">
+		<Command name="ВыбратьОтмеченные" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>Выбрать отмеченные</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ВыбратьОтмеченные</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">ВыбираемыеЗначения</AssociatedTableElementId>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="ЗаголовокФормыВыбора">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ТаблицаЗаполнения">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="КолонкаЗаполнения">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресВыбранныхЗначений">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ТаблицаВыбора">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="УпорядочитьПоВозрастаниюИерархии">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Parameter>
-		<Parameter name="Фильтры">
-			<Type/>
-		</Parameter>
-	</Parameters>
 </Form>

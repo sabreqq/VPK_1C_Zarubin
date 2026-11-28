@@ -3,53 +3,27 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
 		<ChildItems>
-			<Button name="ФормаСоздать" id="71">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Create</CommandName>
-				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="72"/>
-			</Button>
-			<Button name="ФормаСкопировать" id="89">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Copy</CommandName>
-				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="90"/>
-			</Button>
-			<Popup name="ПодменюПечать" id="79">
+			<ButtonGroup name="ГруппаСтандартныеКоманды" id="50">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Печать</v8:content>
+						<v8:content>Стандартные команды</v8:content>
 					</v8:item>
 				</Title>
-				<ToolTip>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Подменю печать</v8:content>
-					</v8:item>
-				</ToolTip>
-				<Picture>
-					<xr:Ref>StdPicture.Print</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<Representation>Picture</Representation>
-				<ExtendedTooltip name="ПодменюПечатьРасширеннаяПодсказка" id="80"/>
-			</Popup>
-			<ButtonGroup name="ГруппаВажныеКоманды" id="77">
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ГруппаСтандартныеКомандыРасширеннаяПодсказка" id="51"/>
+			</ButtonGroup>
+			<ButtonGroup name="ГруппаВажныеКоманды" id="32">
 				<Title>
 					<v8:item>
 						<v8:lang>ru</v8:lang>
-						<v8:content>Группа важные команды</v8:content>
+						<v8:content>Важные команды</v8:content>
 					</v8:item>
 				</Title>
-				<ToolTip>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Группа важные команды</v8:content>
-					</v8:item>
-				</ToolTip>
-				<ExtendedTooltip name="ГруппаВажныеКомандыРасширеннаяПодсказка" id="78"/>
+				<ExtendedTooltip name="ГруппаВажныеКомандыРасширеннаяПодсказка" id="33"/>
 			</ButtonGroup>
 			<ButtonGroup name="ГруппаГлобальныеКоманды" id="34">
 				<Title>
@@ -86,6 +60,17 @@
 					</Button>
 				</ChildItems>
 			</ButtonGroup>
+			<Button name="ФормаИзменитьФорму" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="43"/>
+			</Button>
+			<Button name="ФормаСправка" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="45"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -95,10 +80,10 @@
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<SkipOnInput>false</SkipOnInput>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<InitialRowActivation>Activate</InitialRowActivation>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
 			<DataPath>Список</DataPath>
@@ -112,7 +97,6 @@
 			<SearchStringLocation>CommandBar</SearchStringLocation>
 			<ViewStatusLocation>Top</ViewStatusLocation>
 			<SearchControlLocation>CommandBar</SearchControlLocation>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -129,15 +113,9 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
-				<ChildItems>
-					<Button name="ФормаПродолжитьВводОстатков" id="87">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.Command.ПродолжитьВводОстатков</CommandName>
-						<ExtendedTooltip name="ФормаПродолжитьВводОстатковРасширеннаяПодсказка" id="88"/>
-					</Button>
-				</ChildItems>
+				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="16"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="16"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="23">
 				<AdditionSource>
 					<Item>Список</Item>
@@ -165,7 +143,6 @@
 			<Events>
 				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="Дата" id="4">
@@ -186,14 +163,14 @@
 						</v8:item>
 					</Format>
 					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="ДатаExtendedTooltip" id="17"/>
 				</LabelField>
 				<LabelField name="Номер" id="6">
 					<DataPath>Список.Number</DataPath>
 					<Width>11</Width>
 					<HorizontalStretch>false</HorizontalStretch>
 					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="18"/>
+					<ExtendedTooltip name="НомерExtendedTooltip" id="18"/>
 				</LabelField>
 				<LabelField name="Организация" id="8">
 					<DataPath>Список.Организация</DataPath>
@@ -201,13 +178,13 @@
 						<xr:Common>false</xr:Common>
 					</UserVisible>
 					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="9"/>
-					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="19"/>
+					<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="19"/>
 				</LabelField>
 				<LabelField name="РазделУчета" id="10">
 					<DataPath>Список.РазделУчета</DataPath>
 					<Width>25</Width>
 					<ContextMenu name="РазделУчетаКонтекстноеМеню" id="11"/>
-					<ExtendedTooltip name="РазделУчетаРасширеннаяПодсказка" id="20"/>
+					<ExtendedTooltip name="РазделУчетаExtendedTooltip" id="20"/>
 				</LabelField>
 				<LabelField name="Комментарий" id="12">
 					<DataPath>Список.Комментарий</DataPath>
@@ -215,7 +192,7 @@
 						<xr:Common>false</xr:Common>
 					</UserVisible>
 					<ContextMenu name="КомментарийКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="21"/>
+					<ExtendedTooltip name="КомментарийExtendedTooltip" id="21"/>
 				</LabelField>
 				<LabelField name="Автор" id="14">
 					<DataPath>Список.Автор</DataPath>
@@ -223,7 +200,7 @@
 						<xr:Common>false</xr:Common>
 					</UserVisible>
 					<ContextMenu name="АвторКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="22"/>
+					<ExtendedTooltip name="АвторExtendedTooltip" id="22"/>
 				</LabelField>
 				<InputField name="Ссылка" id="59">
 					<DataPath>Список.Ref</DataPath>
@@ -271,21 +248,4 @@
 			<Type/>
 		</Attribute>
 	</Attributes>
-	<Commands>
-		<Command name="ПродолжитьВводОстатков" id="1">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Продолжить ввод остатков</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Продолжить ввод остатков</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ПродолжитьВводОстатков</Action>
-		</Command>
-	</Commands>
 </Form>

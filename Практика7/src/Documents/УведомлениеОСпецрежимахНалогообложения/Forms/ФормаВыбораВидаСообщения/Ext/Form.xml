@@ -9,32 +9,25 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Top</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Выбрать" id="6">
-				<Type>CommandBarButton</Type>
-				<Representation>PictureAndText</Representation>
-				<DefaultButton>true</DefaultButton>
-				<DefaultItem>true</DefaultItem>
-				<CommandName>Form.Command.Выбрать</CommandName>
-				<Picture>
-					<xr:Ref>StdPicture.ChooseValue</xr:Ref>
-					<xr:LoadTransparent>true</xr:LoadTransparent>
-				</Picture>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ВыбратьРасширеннаяПодсказка" id="9"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<InputField name="Организация" id="7">
+			<DataPath>Организация</DataPath>
+			<MarkRequiredComplete>true</MarkRequiredComplete>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="10"/>
+			<Events>
+				<Event name="OnChange">ОрганизацияПриИзменении</Event>
+			</Events>
+		</InputField>
 		<UsualGroup name="Группа1" id="29">
 			<Group>HorizontalIfPossible</Group>
 			<Behavior>Usual</Behavior>
@@ -42,17 +35,20 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="30"/>
 			<ChildItems>
-				<InputField name="Организация" id="7">
-					<DataPath>Организация</DataPath>
-					<AutoMarkIncomplete>true</AutoMarkIncomplete>
-					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
-					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="10"/>
-					<Events>
-						<Event name="OnChange">ОрганизацияПриИзменении</Event>
-					</Events>
-				</InputField>
+				<Button name="Выбрать" id="6">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<DefaultButton>true</DefaultButton>
+					<DefaultItem>true</DefaultItem>
+					<CommandName>Form.Command.Выбрать</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.ChooseValue</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ВыбратьExtendedTooltip" id="9"/>
+				</Button>
 				<LabelDecoration name="Заполнитель" id="38">
-					<Visible>false</Visible>
 					<Enabled>false</Enabled>
 					<Width>16</Width>
 					<ContextMenu name="ЗаполнительКонтекстноеМеню" id="39"/>
@@ -106,7 +102,7 @@
 			<RowPictureDataPath>ВидыСообщений.ИндексКартинки</RowPictureDataPath>
 			<RowsPicture>
 				<xr:Ref>CommonPicture.РазделыОтчета</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</RowsPicture>
 			<SearchStringLocation>None</SearchStringLocation>
 			<ViewStatusLocation>None</ViewStatusLocation>
@@ -117,7 +113,7 @@
 			<AutoCommandBar name="ВидыСообщенийКоманднаяПанель" id="3">
 				<Autofill>false</Autofill>
 			</AutoCommandBar>
-			<ExtendedTooltip name="ВидыСообщенийРасширеннаяПодсказка" id="11"/>
+			<ExtendedTooltip name="ВидыСообщенийExtendedTooltip" id="11"/>
 			<SearchStringAddition name="ВидыСообщенийСтрокаПоиска" id="13">
 				<AdditionSource>
 					<Item>ВидыСообщений</Item>
@@ -154,7 +150,7 @@
 					<AutoEditMode>true</AutoEditMode>
 					<MultiLine>true</MultiLine>
 					<ContextMenu name="ВидыСообщенийНаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="ВидыСообщенийНаименованиеРасширеннаяПодсказка" id="12"/>
+					<ExtendedTooltip name="ВидыСообщенийНаименованиеExtendedTooltip" id="12"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -296,7 +292,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="ВидыСообщенийИП" id="7">
 			<Title>
@@ -308,7 +303,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="ВидыСообщенийОрганизации" id="8">
 			<Title>
@@ -320,7 +314,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="СозданиеСообщения" id="3">
 			<Title>
@@ -665,7 +658,6 @@
 			<Type>
 				<v8:Type>v8:ValueListType</v8:Type>
 			</Type>
-			<Settings xsi:type="v8:TypeDescription"/>
 		</Attribute>
 		<Attribute name="Поиск" id="20">
 			<Title>
@@ -714,7 +706,6 @@
 			</ToolTip>
 			<Action>Выбрать</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

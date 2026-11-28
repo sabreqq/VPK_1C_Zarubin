@@ -8,9 +8,9 @@
 	</Title>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -19,7 +19,6 @@
 			<Button name="ЗавершитьРедактирование" id="4">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
 				<CommandName>Form.Command.ЗавершитьРедактирование</CommandName>
 				<Title>
 					<v8:item>
@@ -30,6 +29,33 @@
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ЗавершитьРедактированиеРасширеннаяПодсказка" id="15"/>
 			</Button>
+			<Button name="Отмена" id="100">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отмена</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="101"/>
+			</Button>
+			<Popup name="ГруппаЕще" id="88">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Еще</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ГруппаЕщеРасширеннаяПодсказка" id="89"/>
+				<ChildItems>
+					<Button name="УстановитьСтандартныеНастройки" id="90">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьСтандартныеНастройки</CommandName>
+						<ExtendedTooltip name="УстановитьСтандартныеНастройкиРасширеннаяПодсказка" id="91"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -60,11 +86,11 @@
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ShowAsCard>true</ShowAsCard>
 					<ExtendedTooltip name="ГруппаДоступныеФильтрыРасширеннаяПодсказка" id="50"/>
 					<ChildItems>
 						<Table name="ДоступныеОтборы" id="16">
 							<Representation>Tree</Representation>
+							<CommandBarLocation>None</CommandBarLocation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<HeightInTableRows>15</HeightInTableRows>
@@ -107,8 +133,7 @@
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 								<ExcludedCommand>Tree</ExcludedCommand>
 							</CommandSet>
-							<SearchStringLocation>CommandBar</SearchStringLocation>
-							<ShowCommandBar>auto</ShowCommandBar>
+							<SearchStringLocation>Top</SearchStringLocation>
 							<ContextMenu name="ДоступныеОтборыКонтекстноеМеню" id="17"/>
 							<AutoCommandBar name="ДоступныеОтборыКоманднаяПанель" id="18"/>
 							<ExtendedTooltip name="ДоступныеОтборыРасширеннаяПодсказка" id="19"/>
@@ -142,16 +167,13 @@
 							<ChildItems>
 								<PictureField name="ДоступныеОтборыКартинкаПоля" id="105">
 									<DataPath>ДоступныеОтборы.КартинкаПоля</DataPath>
-									<TitleLocation>None</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<AutoEditMode>true</AutoEditMode>
 									<ValuesPicture>
 										<xr:Ref>CommonPicture.ДополнительныеРеквизитыСведения</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</ValuesPicture>
-									<Border width="1">
-										<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-									</Border>
 									<ContextMenu name="ДоступныеОтборыКартинкаПоляКонтекстноеМеню" id="106"/>
 									<ExtendedTooltip name="ДоступныеОтборыКартинкаПоляРасширеннаяПодсказка" id="107"/>
 								</PictureField>
@@ -180,18 +202,25 @@
 							<v8:content>Кнопки добавления и удаления фильтров</v8:content>
 						</v8:item>
 					</Title>
-					<GroupVerticalAlign>Center</GroupVerticalAlign>
 					<Group>Vertical</Group>
+					<VerticalSpacing>Half</VerticalSpacing>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаКнопкиДобавленияИУдаленияФильтровРасширеннаяПодсказка" id="52"/>
 					<ChildItems>
+						<LabelDecoration name="Декорация1" id="57">
+							<VerticalStretch>true</VerticalStretch>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="58"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="59"/>
+						</LabelDecoration>
 						<Button name="ДобавитьОтбор" id="55">
 							<Type>UsualButton</Type>
 							<Representation>Picture</Representation>
 							<CommandName>Form.Command.ДобавитьОтбор</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СтрелкаВправоБольшаяУзкая</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<Title>
 								<v8:item>
@@ -204,10 +233,10 @@
 						<Button name="УдалитьОтбор" id="53">
 							<Type>UsualButton</Type>
 							<Representation>Picture</Representation>
-							<CommandName>Form.Command.УдалитьОтбор</CommandName>
+							<CommandName>Form.Item.ВыбранныеОтборы.StandardCommand.Delete</CommandName>
 							<Picture>
 								<xr:Ref>CommonPicture.СтрелкаВлевоБольшаяУзкая</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</Picture>
 							<Title>
 								<v8:item>
@@ -217,6 +246,11 @@
 							</Title>
 							<ExtendedTooltip name="УдалитьОтборРасширеннаяПодсказка" id="54"/>
 						</Button>
+						<LabelDecoration name="Декорация2" id="60">
+							<VerticalStretch>true</VerticalStretch>
+							<ContextMenu name="Декорация2КонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="62"/>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="ГруппаВыбранныеФильтры" id="63">
@@ -226,11 +260,10 @@
 							<v8:content>Выбранные фильтры</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
+					<Group>HorizontalIfPossible</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ShowAsCard>true</ShowAsCard>
 					<ExtendedTooltip name="ГруппаВыбранныеФильтрыРасширеннаяПодсказка" id="64"/>
 					<ChildItems>
 						<Table name="ВыбранныеОтборы" id="65">
@@ -269,17 +302,11 @@
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
 							<SearchStringLocation>None</SearchStringLocation>
-							<ShowCommandBar>auto</ShowCommandBar>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="ВыбранныеОтборыКонтекстноеМеню" id="66"/>
 							<AutoCommandBar name="ВыбранныеОтборыКоманднаяПанель" id="67">
+								<Autofill>false</Autofill>
 								<ChildItems>
-									<Button name="ВыбранныеОтборыРежимОтбораПоГруппам" id="185">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.РежимОтбораПоГруппам</CommandName>
-										<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-										<ExtendedTooltip name="ВыбранныеОтборыРежимОтбораПоГруппамРасширеннаяПодсказка" id="186"/>
-									</Button>
 									<ButtonGroup name="ВыбранныеОтборыПеремещение" id="98">
 										<Title>
 											<v8:item>
@@ -287,34 +314,20 @@
 												<v8:content>Выбранные отборы перемещение</v8:content>
 											</v8:item>
 										</Title>
-										<CommandSource>Item.ВыбранныеОтборы</CommandSource>
 										<ExtendedTooltip name="ВыбранныеОтборыПеремещениеРасширеннаяПодсказка" id="99"/>
 										<ChildItems>
 											<Button name="ВыбранныеОтборыПереместитьВверх" id="81">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Item.ВыбранныеОтборы.StandardCommand.MoveUp</CommandName>
-												<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 												<ExtendedTooltip name="ВыбранныеОтборыПереместитьВверхРасширеннаяПодсказка" id="82"/>
 											</Button>
 											<Button name="ВыбранныеОтборыПереместитьВниз" id="83">
 												<Type>CommandBarButton</Type>
 												<CommandName>Form.Item.ВыбранныеОтборы.StandardCommand.MoveDown</CommandName>
-												<LocationInCommandBar>InCommandBar</LocationInCommandBar>
 												<ExtendedTooltip name="ВыбранныеОтборыПереместитьВнизРасширеннаяПодсказка" id="84"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
-									<Button name="УстановитьСтандартныеНастройки" id="90">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.УстановитьСтандартныеНастройки</CommandName>
-										<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-										<ExtendedTooltip name="УстановитьСтандартныеНастройкиРасширеннаяПодсказка" id="91"/>
-									</Button>
-									<Button name="ВыбранныеОтборыУдалить" id="181">
-										<Type>CommandBarButton</Type>
-										<CommandName>Form.Item.ВыбранныеОтборы.StandardCommand.Delete</CommandName>
-										<ExtendedTooltip name="ВыбранныеОтборыУдалитьРасширеннаяПодсказка" id="182"/>
-									</Button>
 								</ChildItems>
 							</AutoCommandBar>
 							<ExtendedTooltip name="ВыбранныеОтборыРасширеннаяПодсказка" id="68"/>
@@ -346,22 +359,18 @@
 								<Event name="Selection">ВыбранныеОтборыВыбор</Event>
 								<Event name="BeforeDeleteRow">ВыбранныеОтборыПередУдалением</Event>
 								<Event name="Drag">ВыбранныеОтборыПеретаскивание</Event>
-								<Event name="OnHover">ВыбранныеОтборыПриНаведении</Event>
 								<Event name="OnChange">ВыбранныеОтборыПриИзменении</Event>
 							</Events>
 							<ChildItems>
 								<PictureField name="ВыбранныеОтборыКартинкаПоля" id="123">
 									<DataPath>ВыбранныеОтборы.КартинкаПоля</DataPath>
-									<TitleLocation>None</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
 									<AutoEditMode>true</AutoEditMode>
 									<ValuesPicture>
 										<xr:Ref>CommonPicture.ДополнительныеРеквизитыСведения</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</ValuesPicture>
-									<Border width="1">
-										<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-									</Border>
 									<ContextMenu name="ВыбранныеОтборыКартинкаПоляКонтекстноеМеню" id="124"/>
 									<ExtendedTooltip name="ВыбранныеОтборыКартинкаПоляРасширеннаяПодсказка" id="125"/>
 								</PictureField>
@@ -381,20 +390,16 @@
 								</InputField>
 								<PictureField name="ВыбранныеОтборыКартинкаРежимаВыбораГруппы" id="168">
 									<DataPath>ВыбранныеОтборы.КартинкаРежимаВыбораГруппы</DataPath>
-									<Visible>false</Visible>
-									<TitleLocation>None</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
 									<CellHyperlink>true</CellHyperlink>
+									<ShowInHeader>false</ShowInHeader>
 									<AutoEditMode>true</AutoEditMode>
 									<CellHyperlinkRepresentation>Show</CellHyperlinkRepresentation>
 									<CellHyperlinkDisplayVariant>Always</CellHyperlinkDisplayVariant>
 									<ValuesPicture>
 										<xr:Ref>CommonPicture.РежимОтбораПоГруппамВклВыкл</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</ValuesPicture>
-									<Border width="1">
-										<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-									</Border>
 									<ContextMenu name="ВыбранныеОтборыКартинкаРежимаВыбораГруппыКонтекстноеМеню" id="169"/>
 									<ExtendedTooltip name="ВыбранныеОтборыКартинкаРежимаВыбораГруппыРасширеннаяПодсказка" id="170"/>
 								</PictureField>
@@ -825,8 +830,8 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ЗавершитьРедактирование</Action>
+			<Representation>TextPicture</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ДобавитьОтбор" id="2">
 			<Title>
@@ -858,87 +863,5 @@
 			</ToolTip>
 			<Action>УстановитьСтандартныеНастройки</Action>
 		</Command>
-		<Command name="УдалитьОтбор" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить отбор</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Удалить отбор</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>УдалитьОтбор</Action>
-		</Command>
-		<Command name="РежимОтбораПоГруппам" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Режим отбора по группам</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Режим отбора по группам</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.ListViewMode</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>РежимОтбораПоГруппам</Action>
-			<AssociatedTableElementId xsi:type="xs:string">ВыбранныеОтборы</AssociatedTableElementId>
-		</Command>
 	</Commands>
-	<Parameters>
-		<Parameter name="АдресДанныеОтборов">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресПредопределенныеОтборы">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресДоступныеОтборы">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="АдресПредопределенныеОтборыПоУмолчанию">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ИмяРеквизитаСписка">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-	</Parameters>
 </Form>

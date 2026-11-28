@@ -2,19 +2,23 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаСоздать" id="45">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.StandardCommand.Create</CommandName>
-				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="46"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<CommandBar name="КоманднаяПанель" id="26">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Командная панель</v8:content>
+				</v8:item>
+			</Title>
+			<CommandSource>Form</CommandSource>
+			<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="27"/>
+		</CommandBar>
 		<UsualGroup name="ГруппаПользовательскихНастроек" id="28">
 			<Title>
 				<v8:item>
@@ -30,12 +34,10 @@
 		</UsualGroup>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
-			<ChangeRowOrder>false</ChangeRowOrder>
 			<ChoiceMode>true</ChoiceMode>
-			<SelectionMode>SingleRow</SelectionMode>
 			<RowSelectionMode>Cell</RowSelectionMode>
-			<Header>false</Header>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
 			<EnableStartDrag>true</EnableStartDrag>
 			<FileDragMode>AsFile</FileDragMode>
@@ -47,10 +49,6 @@
 					<v8:content>Список</v8:content>
 				</v8:item>
 			</Title>
-			<CommandSet>
-				<ExcludedCommand>Create</ExcludedCommand>
-			</CommandSet>
-			<ShowCommandBar>auto</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -67,10 +65,11 @@
 			<UserSettingsGroup>ГруппаПользовательскихНастроек</UserSettingsGroup>
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
-			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
-			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="16"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="16"/>
 			<SearchStringAddition name="СписокСтрокаПоиска" id="30">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>SearchStringRepresentation</Type>
@@ -79,7 +78,6 @@
 				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="32"/>
 			</SearchStringAddition>
 			<ViewStatusAddition name="СписокСостояниеПросмотра" id="33">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>ViewStatusRepresentation</Type>
@@ -88,7 +86,6 @@
 				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="35"/>
 			</ViewStatusAddition>
 			<SearchControlAddition name="СписокУправлениеПоиском" id="36">
-				<Enabled>false</Enabled>
 				<AdditionSource>
 					<Item>Список</Item>
 					<Type>SearchControl</Type>
@@ -101,36 +98,30 @@
 			</Events>
 			<ChildItems>
 				<LabelField name="Наименование" id="4">
-					<DataPath>Список.Наименование</DataPath>
+					<DataPath>Список.Description</DataPath>
 					<DefaultItem>true</DefaultItem>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
-					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="17"/>
+					<ExtendedTooltip name="НаименованиеExtendedTooltip" id="17"/>
 				</LabelField>
 				<LabelField name="Ссылка" id="23">
-					<DataPath>Список.Ссылка</DataPath>
+					<DataPath>Список.Ref</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="24"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="25"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
-		<LabelField name="Комментарий" id="8">
+		<InputField name="Комментарий" id="8">
 			<DataPath>Items.Список.CurrentData.Комментарий</DataPath>
 			<ReadOnly>true</ReadOnly>
-			<EditMode>EnterOnInput</EditMode>
+			<TitleLocation>Left</TitleLocation>
 			<AutoCellHeight>true</AutoCellHeight>
 			<ShowInHeader>false</ShowInHeader>
-			<AutoEditMode>true</AutoEditMode>
-			<UseCopy>true</UseCopy>
 			<ContextMenu name="КомментарийКонтекстноеМеню" id="9"/>
-			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="22"/>
-		</LabelField>
+			<ExtendedTooltip name="КомментарийExtendedTooltip" id="22"/>
+		</InputField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Список" id="1">
@@ -139,7 +130,7 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
-				<Field>Список.Ссылка</Field>
+				<Field>Список.Ref</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
@@ -151,14 +142,6 @@
 	РегистрСведений.ИсполнителиЗадач КАК ИсполнителиЗадачПереопределяемый
 		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.РолиИсполнителей КАК СправочникРолиИсполнителейПереопределяемый
 		ПО (ИсполнителиЗадачПереопределяемый.РольИсполнителя = СправочникРолиИсполнителейПереопределяемый.Ссылка)
-;
-
-ВЫБРАТЬ РАЗЛИЧНЫЕ
-	РолиИсполнителейНазначениеПереопределяемый.Ссылка КАК Ссылка,
-	РолиИсполнителейНазначениеПереопределяемый.ТипПользователей КАК ТипПользователей
-ПОМЕСТИТЬ РолиИсполнителейНазначение
-ИЗ
-	Справочник.РолиИсполнителей.Назначение КАК РолиИсполнителейНазначениеПереопределяемый	
 ;
 
 ВЫБРАТЬ
@@ -188,99 +171,9 @@
 	СправочникРолиИсполнителейПереопределяемый.ВнешняяРоль,
 	СправочникРолиИсполнителейПереопределяемый.КраткоеПредставление
 	ИЗ
-	РолиИсполнителейНазначение КАК РолиИсполнителейНазначениеПереопределяемый
+	Справочник.РолиИсполнителей.Назначение КАК РолиИсполнителейНазначениеПереопределяемый
 		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.РолиИсполнителей КАК СправочникРолиИсполнителейПереопределяемый
 		ПО РолиИсполнителейНазначениеПереопределяемый.Ссылка = СправочникРолиИсполнителейПереопределяемый.Ссылка</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Код</dcssch:dataPath>
-					<dcssch:field>Код</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Наименование</dcssch:dataPath>
-					<dcssch:field>Наименование</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользуетсяБезОбъектовАдресации</dcssch:dataPath>
-					<dcssch:field>ИспользуетсяБезОбъектовАдресации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИспользуетсяСОбъектамиАдресации</dcssch:dataPath>
-					<dcssch:field>ИспользуетсяСОбъектамиАдресации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипыОсновногоОбъектаАдресации</dcssch:dataPath>
-					<dcssch:field>ТипыОсновногоОбъектаАдресации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипыДополнительногоОбъектаАдресации</dcssch:dataPath>
-					<dcssch:field>ТипыДополнительногоОбъектаАдресации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Комментарий</dcssch:dataPath>
-					<dcssch:field>Комментарий</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЕстьИсполнители</dcssch:dataPath>
-					<dcssch:field>ЕстьИсполнители</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Есть исполнители</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВнешняяРоль</dcssch:dataPath>
-					<dcssch:field>ВнешняяРоль</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КраткоеПредставление</dcssch:dataPath>
-					<dcssch:field>КраткоеПредставление</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УзелОбмена</dcssch:dataPath>
-					<dcssch:field>УзелОбмена</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Назначение</dcssch:dataPath>
-					<dcssch:field>Назначение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КомментарийЯзык2</dcssch:dataPath>
-					<dcssch:field>КомментарийЯзык2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОтредактированныеПредопределенныеРеквизиты</dcssch:dataPath>
-					<dcssch:field>ОтредактированныеПредопределенныеРеквизиты</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КомментарийЯзык1</dcssch:dataPath>
-					<dcssch:field>КомментарийЯзык1</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеЯзык1</dcssch:dataPath>
-					<dcssch:field>НаименованиеЯзык1</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеЯзык2</dcssch:dataPath>
-					<dcssch:field>НаименованиеЯзык2</dcssch:field>
-				</Field>
 				<MainTable>Catalog.РолиИсполнителей</MainTable>
 				<ListSettings>
 					<dcsset:filter>

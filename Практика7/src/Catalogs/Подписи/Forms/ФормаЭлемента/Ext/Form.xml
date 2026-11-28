@@ -2,7 +2,6 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
@@ -30,18 +29,6 @@
 				<CommandName>Form.Command.ОтозватьПравоПодписи</CommandName>
 				<ExtendedTooltip name="ФормаОтозватьПравоПодписиРасширеннаяПодсказка" id="81"/>
 			</Button>
-			<Button name="СправочникПодписиНапечататьПомощникРаботыФаксимильнойПечати" id="102">
-				<Type>CommandBarButton</Type>
-				<CommandName>Catalog.Подписи.Command.НапечататьПомощникСозданияФаксимилеПодписи</CommandName>
-				<DataPath>Объект.Ref</DataPath>
-				<ExtendedTooltip name="СправочникПодписиНапечататьПомощникРаботыФаксимильнойПечатиРасширеннаяПодсказка" id="103"/>
-			</Button>
-			<Button name="ФормаРазрешитьРедактирование" id="179">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.РазрешитьРедактирование</CommandName>
-				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-				<ExtendedTooltip name="ФормаРазрешитьРедактированиеРасширеннаяПодсказка" id="180"/>
-			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
@@ -50,6 +37,30 @@
 		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<PictureDecoration name="ДекорацияПодписьУжеИспользуется" id="99">
+			<Visible>false</Visible>
+			<TextColor>style:ВидДняПроизводственногоКалендаряСубботаЦвет</TextColor>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<Picture>
+				<xr:Ref>CommonPicture.НовостиВнимание</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<FileDragMode>AsFile</FileDragMode>
+			<PictureColor>style:ВидДняПроизводственногоКалендаряСубботаЦвет</PictureColor>
+			<ContextMenu name="ДекорацияПодписьУжеИспользуетсяКонтекстноеМеню" id="100"/>
+			<ExtendedTooltip name="ДекорацияПодписьУжеИспользуетсяРасширеннаяПодсказка" id="101">
+				<Height>4</Height>
+				<Title formatted="true">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Подпись уже используется. Редактирование данных может привести к изменению в печатных формах документов при их повторном формировании. &lt;link about:blank&gt;Редактировать...&lt;/&gt;</v8:content>
+					</v8:item>
+				</Title>
+				<Events>
+					<Event name="URLProcessing">ДекорацияПодписьУжеИспользуетсяРасширеннаяПодсказкаОбработкаНавигационнойСсылки</Event>
+				</Events>
+			</ExtendedTooltip>
+		</PictureDecoration>
 		<PictureDecoration name="ДекорацияПравоОтозвано" id="93">
 			<Visible>false</Visible>
 			<TextColor>style:ВидДняПроизводственногоКалендаряСубботаЦвет</TextColor>
@@ -75,280 +86,376 @@
 			<ContextMenu name="ДекорацияПравоОтозваноКонтекстноеМеню" id="94"/>
 			<ExtendedTooltip name="ДекорацияПравоОтозваноРасширеннаяПодсказка" id="95"/>
 		</PictureDecoration>
-		<UsualGroup name="ГруппаКолонки" id="171">
+		<UsualGroup name="ГруппаПериод" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа колонки</v8:content>
+					<v8:content>Период</v8:content>
 				</v8:item>
 			</Title>
-			<ToolTip>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<United>false</United>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<InputField name="Период" id="3">
+					<DataPath>Объект.ДатаНазначения</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MaxWidth>12</MaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="ПериодКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="5"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОграничениеИспользования" id="6">
+			<Visible>false</Visible>
+			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа колонки</v8:content>
+					<v8:content>Ограничение использования</v8:content>
 				</v8:item>
-			</ToolTip>
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
+			<United>false</United>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКолонкиРасширеннаяПодсказка" id="172"/>
+			<ExtendedTooltip name="ГруппаОграничениеИспользованияРасширеннаяПодсказка" id="7"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаРеквизиты" id="173">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Группа реквизиты</v8:content>
-						</v8:item>
-					</Title>
+				<InputField name="Организация" id="8">
+					<DataPath>Объект.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="10"/>
+				</InputField>
+				<InputField name="СтруктурнаяЕдиница" id="96">
+					<DataPath>Объект.СтруктурнаяЕдиница</DataPath>
+					<ContextMenu name="СтруктурнаяЕдиницаКонтекстноеМеню" id="97"/>
+					<ExtendedTooltip name="СтруктурнаяЕдиницаРасширеннаяПодсказка" id="98"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПодписант" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписант</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<United>false</United>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПодписантРасширеннаяПодсказка" id="20"/>
+			<ChildItems>
+				<InputField name="ФизическоеЛицо" id="21">
+					<DataPath>Объект.ФизическоеЛицо</DataPath>
+					<ContextMenu name="ФизическоеЛицоКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="ФизическоеЛицоРасширеннаяПодсказка" id="23"/>
+					<Events>
+						<Event name="OnChange">ФизическоеЛицоПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ДействуетНаОсновании" id="104">
+					<DataPath>Объект.ДействуетНаОсновании</DataPath>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа реквизиты</v8:content>
+							<v8:content>Используется при составлении договоров: "…, который действует на основании доверенности выданной нотариусом".</v8:content>
 						</v8:item>
 					</ToolTip>
-					<Group>Vertical</Group>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ДействуетНаОснованииКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ДействуетНаОснованииРасширеннаяПодсказка" id="106"/>
+				</InputField>
+				<UsualGroup name="ГруппаФИО" id="86">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаРеквизитыРасширеннаяПодсказка" id="174"/>
+					<ExtendedTooltip name="ГруппаФИОРасширеннаяПодсказка" id="87"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПериод" id="1">
+						<LabelField name="РасшифровкаПодписи" id="88">
+							<DataPath>Объект.РасшифровкаПодписи</DataPath>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Период</v8:content>
+									<v8:content>Расшифровка подписи</v8:content>
 								</v8:item>
 							</Title>
-							<Group>HorizontalIfPossible</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>WeakSeparation</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="2"/>
-							<ChildItems>
-								<InputField name="Период" id="3">
-									<DataPath>Объект.ДатаНазначения</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<MaxWidth>12</MaxWidth>
-									<HorizontalStretch>true</HorizontalStretch>
-									<ContextMenu name="ПериодКонтекстноеМеню" id="4"/>
-									<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="5"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаОграничениеИспользования" id="6">
-							<Visible>false</Visible>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>37</MaxWidth>
+							<TextColor>style:ВидДняПроизводственногоКалендаряСубботаЦвет</TextColor>
+							<ContextMenu name="РасшифровкаПодписиКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="РасшифровкаПодписиРасширеннаяПодсказка" id="90"/>
+							<Events>
+								<Event name="OnChange">РасшифровкаПодписиПриИзменении</Event>
+							</Events>
+						</LabelField>
+						<Button name="РедактироватьПредставление" id="91">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.РедактироватьПредставление</CommandName>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ExtendedTooltip name="РедактироватьПредставлениеРасширеннаяПодсказка" id="92">
+								<Title formatted="false">
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Используется в расшифровках подписей печатных документов, например, ТОРГ-12, Накладная и т.д.</v8:content>
+									</v8:item>
+								</Title>
+							</ExtendedTooltip>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Должность" id="24">
+					<DataPath>Объект.Должность</DataPath>
+					<ContextMenu name="ДолжностьКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="26"/>
+					<Events>
+						<Event name="OnChange">ДолжностьПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Делегирование" id="27">
+					<DataPath>Объект.Делегирование</DataPath>
+					<ContextMenu name="ДелегированиеКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="ДелегированиеРасширеннаяПодсказка" id="29"/>
+					<Events>
+						<Event name="OnChange">ДелегированиеПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Button name="СправочникПодписиНапечататьПомощникРаботыФаксимильнойПечати" id="102">
+			<Type>Hyperlink</Type>
+			<CommandName>Catalog.Подписи.Command.НапечататьПомощникСозданияФаксимилеПодписи</CommandName>
+			<DataPath>Объект.Ref</DataPath>
+			<ExtendedTooltip name="СправочникПодписиНапечататьПомощникРаботыФаксимильнойПечатиРасширеннаяПодсказка" id="103"/>
+		</Button>
+		<UsualGroup name="ГруппаФаксимиле" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факсимиле</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФаксимилеРасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="121">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="122"/>
+					<ChildItems>
+						<PictureField name="ФаксимилеПодписи" id="35">
+							<DataPath>ФаксимилеПодписи</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<Width>26</Width>
+							<MaxWidth>30</MaxWidth>
+							<Height>8</Height>
+							<MaxHeight>9</MaxHeight>
+							<HorizontalStretch>false</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<PictureSize>Proportionally</PictureSize>
+							<Hyperlink>true</Hyperlink>
+							<NonselectedPictureText>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Добавить факсимиле подписи</v8:content>
+								</v8:item>
+							</NonselectedPictureText>
+							<TextColor>style:BorderColor</TextColor>
+							<FileDragMode>AsFile</FileDragMode>
+							<PictureColor>style:BorderColor</PictureColor>
+							<ContextMenu name="ФаксимилеПодписиКонтекстноеМеню" id="36">
+								<ChildItems>
+									<Button name="ФаксимилеПодписиКонтекстноеМенюУдалитьФаксимилеПодписи" id="148">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.УдалитьФаксимилеПодписи</CommandName>
+										<ExtendedTooltip name="ФаксимилеПодписиКонтекстноеМенюУдалитьФаксимилеПодписиРасширеннаяПодсказка" id="149"/>
+									</Button>
+									<Button name="ФаксимилеПодписиКонтекстноеМенюИзменитьФаксимилеПодписи" id="38">
+										<Type>CommandBarButton</Type>
+										<Visible>false</Visible>
+										<CommandName>Form.Command.ЗаменитьФаксимилеПодписи</CommandName>
+										<ExtendedTooltip name="ФаксимилеПодписиКонтекстноеМенюИзменитьФаксимилеПодписиРасширеннаяПодсказка" id="39"/>
+									</Button>
+								</ChildItems>
+							</ContextMenu>
+							<ExtendedTooltip name="ФаксимилеПодписиРасширеннаяПодсказка" id="37"/>
+							<Events>
+								<Event name="Click">ФаксимилеПодписиНажатие</Event>
+							</Events>
+						</PictureField>
+						<CommandBar name="ИзображениеКоманднаяПанель" id="107">
+							<EnableContentChange>true</EnableContentChange>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Ограничение использования</v8:content>
+									<v8:content>Изображение командная панель</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОграничениеИспользованияРасширеннаяПодсказка" id="7"/>
+							<Width>3</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<HorizontalLocation>Right</HorizontalLocation>
+							<ExtendedTooltip name="ИзображениеКоманднаяПанельРасширеннаяПодсказка" id="108"/>
 							<ChildItems>
-								<InputField name="Организация" id="8">
-									<DataPath>Объект.Организация</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ОрганизацияКонтекстноеМеню" id="9"/>
-									<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="10"/>
-								</InputField>
-								<InputField name="СтруктурнаяЕдиница" id="96">
-									<DataPath>Объект.СтруктурнаяЕдиница</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="СтруктурнаяЕдиницаКонтекстноеМеню" id="97"/>
-									<ExtendedTooltip name="СтруктурнаяЕдиницаРасширеннаяПодсказка" id="98"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаПодписант" id="19">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Подписант</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>NormalSeparation</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПодписантРасширеннаяПодсказка" id="20"/>
-							<ChildItems>
-								<InputField name="ФизическоеЛицо" id="21">
-									<DataPath>Объект.ФизическоеЛицо</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ФизическоеЛицоКонтекстноеМеню" id="22"/>
-									<ExtendedTooltip name="ФизическоеЛицоРасширеннаяПодсказка" id="23"/>
-									<Events>
-										<Event name="OnChange">ФизическоеЛицоПриИзменении</Event>
-									</Events>
-								</InputField>
-								<InputField name="ДействуетНаОсновании" id="104">
-									<DataPath>Объект.ДействуетНаОсновании</DataPath>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Используется при составлении договоров: "…, который действует на основании доверенности выданной нотариусом".</v8:content>
-										</v8:item>
-									</ToolTip>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДействуетНаОснованииКонтекстноеМеню" id="105"/>
-									<ExtendedTooltip name="ДействуетНаОснованииРасширеннаяПодсказка" id="106"/>
-								</InputField>
-								<UsualGroup name="ГруппаФИО" id="86">
+								<Popup name="ИзображениеКоманднаяПанельПодменю" id="109">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>ФИО</v8:content>
+											<v8:content>Изображение командная панель подменю</v8:content>
 										</v8:item>
 									</Title>
-									<Group>AlwaysHorizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаФИОРасширеннаяПодсказка" id="87"/>
+									<Picture>
+										<xr:Ref>CommonPicture.РазделАдминистрирование</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<Representation>Picture</Representation>
+									<ShapeRepresentation>None</ShapeRepresentation>
+									<ExtendedTooltip name="ИзображениеКоманднаяПанельПодменюРасширеннаяПодсказка" id="110"/>
 									<ChildItems>
-										<InputField name="РасшифровкаПодписи" id="88">
-											<DataPath>Объект.РасшифровкаПодписи</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Расшифровка подписи</v8:content>
-												</v8:item>
-											</Title>
-											<ToolTipRepresentation>Button</ToolTipRepresentation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<TextColor>style:ВидДняПроизводственногоКалендаряСубботаЦвет</TextColor>
-											<ContextMenu name="РасшифровкаПодписиКонтекстноеМеню" id="89"/>
-											<ExtendedTooltip name="РасшифровкаПодписиРасширеннаяПодсказка" id="90">
-												<Title formatted="false">
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>Используется в расшифровках подписей печатных документов, например, ТОРГ-12, Накладная и т.д.</v8:content>
-													</v8:item>
-												</Title>
-											</ExtendedTooltip>
-											<Events>
-												<Event name="OnChange">РасшифровкаПодписиПриИзменении</Event>
-											</Events>
-										</InputField>
+										<Button name="УдалитьФаксимилеПодписи" id="134">
+											<Type>CommandBarButton</Type>
+											<CommandName>Form.Command.УдалитьФаксимилеПодписи</CommandName>
+											<ExtendedTooltip name="УдалитьФаксимилеПодписиРасширеннаяПодсказка" id="135"/>
+										</Button>
+										<Button name="ЗаменитьФаксимилеПодписи" id="130">
+											<Type>CommandBarButton</Type>
+											<Visible>false</Visible>
+											<CommandName>Form.Command.ЗаменитьФаксимилеПодписи</CommandName>
+											<ExtendedTooltip name="ЗаменитьФаксимилеПодписиРасширеннаяПодсказка" id="131"/>
+										</Button>
+										<Button name="ПросмотретьФаксимилеПодписи" id="132">
+											<Type>CommandBarButton</Type>
+											<CommandName>Form.Command.ПросмотретьФаксимилеПодписи</CommandName>
+											<ExtendedTooltip name="ПросмотретьФаксимилеПодписиРасширеннаяПодсказка" id="133"/>
+										</Button>
+										<Button name="ДобавитьФаксимилеПодписи" id="128">
+											<Type>CommandBarButton</Type>
+											<CommandName>Form.Command.ДобавитьФаксимилеПодписи</CommandName>
+											<ExtendedTooltip name="ДобавитьФаксимилеПодписиРасширеннаяПодсказка" id="129"/>
+										</Button>
 									</ChildItems>
-								</UsualGroup>
-								<InputField name="Должность" id="24">
-									<DataPath>Объект.Должность</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДолжностьКонтекстноеМеню" id="25"/>
-									<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="26"/>
-									<Events>
-										<Event name="OnChange">ДолжностьПриИзменении</Event>
-									</Events>
-								</InputField>
-								<InputField name="Делегирование" id="27">
-									<DataPath>Объект.Делегирование</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ДелегированиеКонтекстноеМеню" id="28"/>
-									<ExtendedTooltip name="ДелегированиеРасширеннаяПодсказка" id="29"/>
-									<Events>
-										<Event name="OnChange">ДелегированиеПриИзменении</Event>
-									</Events>
-								</InputField>
+								</Popup>
 							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаАвтор" id="72">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Автор</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<United>false</United>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаАвторРасширеннаяПодсказка" id="73"/>
-							<ChildItems>
-								<LabelField name="Автор" id="74">
-									<DataPath>Объект.Автор</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<UseCopy>true</UseCopy>
-									<ContextMenu name="АвторКонтекстноеМеню" id="75"/>
-									<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="76"/>
-								</LabelField>
-							</ChildItems>
-						</UsualGroup>
+						</CommandBar>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ГруппаПравоФаксимиле" id="175">
+				<UsualGroup name="ГруппаПредпросмотр" id="123">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Факсимиле</v8:content>
+							<v8:content>Группа предпросмотр</v8:content>
 						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа право факсимиле</v8:content>
+							<v8:content>Группа предпросмотр</v8:content>
 						</v8:item>
 					</ToolTip>
-					<Group>Vertical</Group>
+					<Group>HorizontalIfPossible</Group>
+					<HorizontalSpacing>Half</HorizontalSpacing>
+					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаПравоФаксимилеРасширеннаяПодсказка" id="176"/>
+					<ExtendedTooltip name="ГруппаПредпросмотрРасширеннаяПодсказка" id="124"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаФаксимиле" id="33">
+						<LabelDecoration name="Декорация1" id="125">
+							<Width>12</Width>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="126"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="127"/>
+						</LabelDecoration>
+						<UsualGroup name="ГруппаНавигация" id="40">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Факсимиле подписи</v8:content>
+									<v8:content>Навигация</v8:content>
 								</v8:item>
 							</Title>
 							<HorizontalStretch>false</HorizontalStretch>
-							<Group>Vertical</Group>
+							<Group>AlwaysHorizontal</Group>
+							<HorizontalSpacing>Single</HorizontalSpacing>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ГруппаФаксимилеРасширеннаяПодсказка" id="34"/>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНавигацияРасширеннаяПодсказка" id="41"/>
 							<ChildItems>
-								<UsualGroup name="ГруппаКарточкаФаксимиле" id="169">
+								<PictureDecoration name="ДекорацияПредыдущиеКартинкиОтсутствуют" id="136">
+									<Visible>false</Visible>
+									<Width>2</Width>
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Предыдущие картинки</v8:content>
+										</v8:item>
+									</Title>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияПредыдущиеКартинкиОтсутствуютКонтекстноеМеню" id="137"/>
+									<ExtendedTooltip name="ДекорацияПредыдущиеКартинкиОтсутствуютРасширеннаяПодсказка" id="138"/>
+									<Events>
+										<Event name="Click">ДекорацияПредыдущиеКартинкиНажатие</Event>
+									</Events>
+								</PictureDecoration>
+								<PictureDecoration name="ДекорацияПредыдущиеКартинки" id="42">
+									<Width>2</Width>
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Предыдущие картинки</v8:content>
+										</v8:item>
+									</Title>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<Hyperlink>true</Hyperlink>
+									<Picture>
+										<xr:Ref>CommonPicture.ИзображениеПредыдущее</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияПредыдущиеКартинкиКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="ДекорацияПредыдущиеКартинкиРасширеннаяПодсказка" id="44"/>
+									<Events>
+										<Event name="Click">ДекорацияПредыдущиеКартинкиНажатие</Event>
+									</Events>
+								</PictureDecoration>
+								<UsualGroup name="ГруппаПлашка1" id="45">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Факсимиле подписи</v8:content>
+											<v8:content>Плашка 1</v8:content>
 										</v8:item>
 									</Title>
-									<Group>AlwaysHorizontal</Group>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ShowAsCard>true</ShowAsCard>
-									<ExtendedTooltip name="ГруппаКарточкаФаксимилеРасширеннаяПодсказка" id="170"/>
+									<ExtendedTooltip name="ГруппаПлашка1РасширеннаяПодсказка" id="46"/>
 									<ChildItems>
-										<PictureField name="ФаксимилеПодписи" id="35">
-											<DataPath>ФаксимилеПодписи</DataPath>
+										<PictureField name="Плашка1" id="47">
+											<DataPath>Плашка1</DataPath>
 											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<Width>26</Width>
-											<MaxWidth>30</MaxWidth>
-											<Height>8</Height>
-											<MaxHeight>9</MaxHeight>
+											<Width>8</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<Height>2</Height>
 											<HorizontalStretch>false</HorizontalStretch>
 											<VerticalStretch>false</VerticalStretch>
 											<PictureSize>Proportionally</PictureSize>
@@ -356,407 +463,267 @@
 											<NonselectedPictureText>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Добавить факсимиле подписи</v8:content>
+													<v8:content>+</v8:content>
 												</v8:item>
 											</NonselectedPictureText>
-											<TextColor>style:ЦветТекстаНевыбраннойКартинки</TextColor>
-											<Border width="1">
-												<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-											</Border>
+											<TextColor>style:BorderColor</TextColor>
 											<FileDragMode>AsFile</FileDragMode>
-											<PictureColor>style:ЦветТекстаНевыбраннойКартинки</PictureColor>
-											<ContextMenu name="ФаксимилеПодписиКонтекстноеМеню" id="36">
+											<PictureColor>style:BorderColor</PictureColor>
+											<ContextMenu name="Плашка1КонтекстноеМеню" id="48">
 												<ChildItems>
-													<Button name="ФаксимилеПодписиКонтекстноеМенюУдалитьФаксимилеПодписи" id="148">
+													<Button name="Плашка1КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="154">
 														<Type>CommandBarButton</Type>
-														<CommandName>Form.Command.УдалитьФаксимилеПодписи</CommandName>
-														<ExtendedTooltip name="ФаксимилеПодписиКонтекстноеМенюУдалитьФаксимилеПодписиРасширеннаяПодсказка" id="149"/>
-													</Button>
-													<Button name="ФаксимилеПодписиКонтекстноеМенюИзменитьФаксимилеПодписи" id="38">
-														<Type>CommandBarButton</Type>
-														<Visible>false</Visible>
-														<CommandName>Form.Command.ЗаменитьФаксимилеПодписи</CommandName>
-														<ExtendedTooltip name="ФаксимилеПодписиКонтекстноеМенюИзменитьФаксимилеПодписиРасширеннаяПодсказка" id="39"/>
+														<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
+														<ExtendedTooltip name="Плашка1КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="155"/>
 													</Button>
 												</ChildItems>
 											</ContextMenu>
-											<ExtendedTooltip name="ФаксимилеПодписиРасширеннаяПодсказка" id="37"/>
+											<ExtendedTooltip name="Плашка1РасширеннаяПодсказка" id="49"/>
 											<Events>
-												<Event name="Click">ФаксимилеПодписиНажатие</Event>
+												<Event name="Click">Плашка1Нажатие</Event>
 											</Events>
 										</PictureField>
-										<Button name="КомандыИзображения" id="177">
-											<Type>UsualButton</Type>
-											<Representation>Picture</Representation>
-											<CommandName>Form.Command.КомандыИзображения</CommandName>
-											<BackColor>style:FormBackColor</BackColor>
+										<PictureDecoration name="ДекорацияПредварительно1" id="50">
+											<Visible>false</Visible>
+											<Width>2</Width>
+											<Height>2</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация предварительно1</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
 											<Picture>
-												<xr:Ref>CommonPicture.Дополнительно</xr:Ref>
-												<xr:LoadTransparent>false</xr:LoadTransparent>
+												<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
 											</Picture>
-											<ShapeRepresentation>None</ShapeRepresentation>
-											<ExtendedTooltip name="КомандыИзображенияРасширеннаяПодсказка" id="178"/>
-										</Button>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="ДекорацияПредварительно1КонтекстноеМеню" id="51"/>
+											<ExtendedTooltip name="ДекорацияПредварительно1РасширеннаяПодсказка" id="52"/>
+											<Events>
+												<Event name="Click">ДекорацияПредварительно1Нажатие</Event>
+											</Events>
+										</PictureDecoration>
 									</ChildItems>
 								</UsualGroup>
-								<UsualGroup name="ГруппаПредпросмотр" id="123">
+								<UsualGroup name="ГруппаПлашка2" id="53">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Группа предпросмотр</v8:content>
+											<v8:content>Группа плашка1</v8:content>
 										</v8:item>
 									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа предпросмотр</v8:content>
-										</v8:item>
-									</ToolTip>
-									<GroupHorizontalAlign>Center</GroupHorizontalAlign>
-									<Group>HorizontalIfPossible</Group>
-									<HorizontalSpacing>Half</HorizontalSpacing>
+									<Group>Horizontal</Group>
 									<Behavior>Usual</Behavior>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаПредпросмотрРасширеннаяПодсказка" id="124"/>
+									<ExtendedTooltip name="ГруппаПлашка2РасширеннаяПодсказка" id="54"/>
 									<ChildItems>
-										<UsualGroup name="ГруппаНавигация" id="40">
-											<Title>
+										<PictureField name="Плашка2" id="55">
+											<DataPath>Плашка2</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<Width>8</Width>
+											<Height>2</Height>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<PictureSize>Proportionally</PictureSize>
+											<Hyperlink>true</Hyperlink>
+											<NonselectedPictureText>
 												<v8:item>
 													<v8:lang>ru</v8:lang>
-													<v8:content>Навигация</v8:content>
+													<v8:content>+</v8:content>
+												</v8:item>
+											</NonselectedPictureText>
+											<TextColor>style:BorderColor</TextColor>
+											<FileDragMode>AsFile</FileDragMode>
+											<PictureColor>style:BorderColor</PictureColor>
+											<ContextMenu name="Плашка2КонтекстноеМеню" id="56">
+												<ChildItems>
+													<Button name="Плашка2КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="152">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
+														<ExtendedTooltip name="Плашка2КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="153"/>
+													</Button>
+												</ChildItems>
+											</ContextMenu>
+											<ExtendedTooltip name="Плашка2РасширеннаяПодсказка" id="57"/>
+											<Events>
+												<Event name="Click">Плашка2Нажатие</Event>
+											</Events>
+										</PictureField>
+										<PictureDecoration name="ДекорацияПредварительно2" id="58">
+											<Visible>false</Visible>
+											<Width>2</Width>
+											<Height>2</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация предварительно1</v8:content>
 												</v8:item>
 											</Title>
-											<Group>AlwaysHorizontal</Group>
-											<HorizontalSpacing>Single</HorizontalSpacing>
-											<Behavior>Usual</Behavior>
-											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
-											<ExtendedTooltip name="ГруппаНавигацияРасширеннаяПодсказка" id="41"/>
-											<ChildItems>
-												<PictureDecoration name="ДекорацияПредыдущиеКартинкиОтсутствуют" id="136">
-													<Visible>false</Visible>
-													<Width>2</Width>
-													<Height>1</Height>
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Предыдущие картинки</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияПредыдущиеКартинкиОтсутствуютКонтекстноеМеню" id="137"/>
-													<ExtendedTooltip name="ДекорацияПредыдущиеКартинкиОтсутствуютРасширеннаяПодсказка" id="138"/>
-													<Events>
-														<Event name="Click">ДекорацияПредыдущиеКартинкиОтсутствуютНажатие</Event>
-													</Events>
-												</PictureDecoration>
-												<PictureDecoration name="ДекорацияПредыдущиеКартинки" id="42">
-													<Width>2</Width>
-													<Height>1</Height>
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Предыдущие картинки</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<Hyperlink>true</Hyperlink>
-													<Picture>
-														<xr:Ref>CommonPicture.ИзображениеПредыдущее</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
-													</Picture>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияПредыдущиеКартинкиКонтекстноеМеню" id="43"/>
-													<ExtendedTooltip name="ДекорацияПредыдущиеКартинкиРасширеннаяПодсказка" id="44"/>
-													<Events>
-														<Event name="Click">ДекорацияПредыдущиеКартинкиНажатие</Event>
-													</Events>
-												</PictureDecoration>
-												<UsualGroup name="ГруппаПлашка1" id="45">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Плашка 1</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаПлашка1РасширеннаяПодсказка" id="46"/>
-													<ChildItems>
-														<PictureField name="Плашка1" id="47">
-															<DataPath>Плашка1</DataPath>
-															<TitleLocation>None</TitleLocation>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<Width>8</Width>
-															<AutoMaxWidth>false</AutoMaxWidth>
-															<Height>2</Height>
-															<HorizontalStretch>false</HorizontalStretch>
-															<VerticalStretch>false</VerticalStretch>
-															<PictureSize>Proportionally</PictureSize>
-															<Hyperlink>true</Hyperlink>
-															<NonselectedPictureText>
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>+</v8:content>
-																</v8:item>
-															</NonselectedPictureText>
-															<TextColor>style:ЦветТекстаНевыбраннойКартинки</TextColor>
-															<Border width="1">
-																<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-															</Border>
-															<FileDragMode>AsFile</FileDragMode>
-															<PictureColor>style:ЦветТекстаНевыбраннойКартинки</PictureColor>
-															<ContextMenu name="Плашка1КонтекстноеМеню" id="48">
-																<ChildItems>
-																	<Button name="Плашка1КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="154">
-																		<Type>CommandBarButton</Type>
-																		<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
-																		<ExtendedTooltip name="Плашка1КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="155"/>
-																	</Button>
-																</ChildItems>
-															</ContextMenu>
-															<ExtendedTooltip name="Плашка1РасширеннаяПодсказка" id="49"/>
-															<Events>
-																<Event name="Click">Плашка1Нажатие</Event>
-															</Events>
-														</PictureField>
-														<PictureDecoration name="ДекорацияПредварительно1" id="50">
-															<Visible>false</Visible>
-															<Width>2</Width>
-															<Height>2</Height>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Декорация предварительно1</v8:content>
-																</v8:item>
-															</Title>
-															<Hyperlink>true</Hyperlink>
-															<Picture>
-																<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
-																<xr:LoadTransparent>true</xr:LoadTransparent>
-															</Picture>
-															<FileDragMode>AsFile</FileDragMode>
-															<ContextMenu name="ДекорацияПредварительно1КонтекстноеМеню" id="51"/>
-															<ExtendedTooltip name="ДекорацияПредварительно1РасширеннаяПодсказка" id="52"/>
-															<Events>
-																<Event name="Click">ДекорацияПредварительно1Нажатие</Event>
-															</Events>
-														</PictureDecoration>
-													</ChildItems>
-												</UsualGroup>
-												<UsualGroup name="ГруппаПлашка2" id="53">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Группа плашка1</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаПлашка2РасширеннаяПодсказка" id="54"/>
-													<ChildItems>
-														<PictureField name="Плашка2" id="55">
-															<DataPath>Плашка2</DataPath>
-															<TitleLocation>None</TitleLocation>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<Width>8</Width>
-															<Height>2</Height>
-															<HorizontalStretch>false</HorizontalStretch>
-															<VerticalStretch>false</VerticalStretch>
-															<PictureSize>Proportionally</PictureSize>
-															<Hyperlink>true</Hyperlink>
-															<NonselectedPictureText>
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>+</v8:content>
-																</v8:item>
-															</NonselectedPictureText>
-															<TextColor>style:ЦветТекстаНевыбраннойКартинки</TextColor>
-															<Border width="1">
-																<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-															</Border>
-															<FileDragMode>AsFile</FileDragMode>
-															<PictureColor>style:ЦветТекстаНевыбраннойКартинки</PictureColor>
-															<ContextMenu name="Плашка2КонтекстноеМеню" id="56">
-																<ChildItems>
-																	<Button name="Плашка2КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="152">
-																		<Type>CommandBarButton</Type>
-																		<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
-																		<ExtendedTooltip name="Плашка2КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="153"/>
-																	</Button>
-																</ChildItems>
-															</ContextMenu>
-															<ExtendedTooltip name="Плашка2РасширеннаяПодсказка" id="57"/>
-															<Events>
-																<Event name="Click">Плашка2Нажатие</Event>
-															</Events>
-														</PictureField>
-														<PictureDecoration name="ДекорацияПредварительно2" id="58">
-															<Visible>false</Visible>
-															<Width>2</Width>
-															<Height>2</Height>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Декорация предварительно1</v8:content>
-																</v8:item>
-															</Title>
-															<Hyperlink>true</Hyperlink>
-															<Picture>
-																<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
-																<xr:LoadTransparent>true</xr:LoadTransparent>
-															</Picture>
-															<FileDragMode>AsFile</FileDragMode>
-															<ContextMenu name="ДекорацияПредварительно2КонтекстноеМеню" id="59"/>
-															<ExtendedTooltip name="ДекорацияПредварительно2РасширеннаяПодсказка" id="60"/>
-															<Events>
-																<Event name="Click">ДекорацияПредварительно2Нажатие</Event>
-															</Events>
-														</PictureDecoration>
-													</ChildItems>
-												</UsualGroup>
-												<UsualGroup name="ГруппаПлашка3" id="61">
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Группа плашка1</v8:content>
-														</v8:item>
-													</Title>
-													<Group>Horizontal</Group>
-													<Behavior>Usual</Behavior>
-													<Representation>None</Representation>
-													<ShowTitle>false</ShowTitle>
-													<ExtendedTooltip name="ГруппаПлашка3РасширеннаяПодсказка" id="62"/>
-													<ChildItems>
-														<PictureField name="Плашка3" id="63">
-															<DataPath>Плашка3</DataPath>
-															<TitleLocation>None</TitleLocation>
-															<EditMode>EnterOnInput</EditMode>
-															<AutoEditMode>true</AutoEditMode>
-															<Width>8</Width>
-															<Height>2</Height>
-															<HorizontalStretch>false</HorizontalStretch>
-															<VerticalStretch>false</VerticalStretch>
-															<PictureSize>Proportionally</PictureSize>
-															<Hyperlink>true</Hyperlink>
-															<NonselectedPictureText>
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>+</v8:content>
-																</v8:item>
-															</NonselectedPictureText>
-															<TextColor>style:ЦветТекстаНевыбраннойКартинки</TextColor>
-															<Border width="1">
-																<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-															</Border>
-															<FileDragMode>AsFile</FileDragMode>
-															<PictureColor>style:ЦветТекстаНевыбраннойКартинки</PictureColor>
-															<ContextMenu name="Плашка3КонтекстноеМеню" id="64">
-																<ChildItems>
-																	<Button name="Плашка3КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="150">
-																		<Type>CommandBarButton</Type>
-																		<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
-																		<ExtendedTooltip name="Плашка3КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="151"/>
-																	</Button>
-																</ChildItems>
-															</ContextMenu>
-															<ExtendedTooltip name="Плашка3РасширеннаяПодсказка" id="65"/>
-															<Events>
-																<Event name="Click">Плашка3Нажатие</Event>
-															</Events>
-														</PictureField>
-														<PictureDecoration name="ДекорацияПредварительно3" id="66">
-															<Visible>false</Visible>
-															<Width>2</Width>
-															<Height>2</Height>
-															<Title formatted="false">
-																<v8:item>
-																	<v8:lang>ru</v8:lang>
-																	<v8:content>Декорация предварительно1</v8:content>
-																</v8:item>
-															</Title>
-															<Hyperlink>true</Hyperlink>
-															<Picture>
-																<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
-																<xr:LoadTransparent>true</xr:LoadTransparent>
-															</Picture>
-															<FileDragMode>AsFile</FileDragMode>
-															<ContextMenu name="ДекорацияПредварительно3КонтекстноеМеню" id="67"/>
-															<ExtendedTooltip name="ДекорацияПредварительно3РасширеннаяПодсказка" id="68"/>
-															<Events>
-																<Event name="Click">ДекорацияПредварительно3Нажатие</Event>
-															</Events>
-														</PictureDecoration>
-													</ChildItems>
-												</UsualGroup>
-												<LabelDecoration name="Плашка2Отсутствует" id="142">
-													<Visible>false</Visible>
-													<Width>8</Width>
-													<ContextMenu name="Плашка2ОтсутствуетКонтекстноеМеню" id="143"/>
-													<ExtendedTooltip name="Плашка2ОтсутствуетРасширеннаяПодсказка" id="144"/>
-												</LabelDecoration>
-												<LabelDecoration name="Плашка3Отсутствует" id="145">
-													<Visible>false</Visible>
-													<Width>8</Width>
-													<ContextMenu name="Плашка3ОтсутствуетКонтекстноеМеню" id="146"/>
-													<ExtendedTooltip name="Плашка3ОтсутствуетРасширеннаяПодсказка" id="147"/>
-												</LabelDecoration>
-												<PictureDecoration name="ДекорацияСледующиеКартинки" id="69">
-													<Width>2</Width>
-													<Height>1</Height>
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Следующие картинки</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<Hyperlink>true</Hyperlink>
-													<Picture>
-														<xr:Ref>CommonPicture.ИзображениеСледующее</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
-													</Picture>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияСледующиеКартинкиКонтекстноеМеню" id="70"/>
-													<ExtendedTooltip name="ДекорацияСледующиеКартинкиРасширеннаяПодсказка" id="71"/>
-													<Events>
-														<Event name="Click">ДекорацияСледующиеКартинкиНажатие</Event>
-													</Events>
-												</PictureDecoration>
-												<PictureDecoration name="ДекорацияСледующиеКартинкиОтсутствуют" id="139">
-													<Visible>false</Visible>
-													<Width>2</Width>
-													<Height>1</Height>
-													<Title formatted="false">
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Следующие картинки</v8:content>
-														</v8:item>
-													</Title>
-													<GroupVerticalAlign>Center</GroupVerticalAlign>
-													<FileDragMode>AsFile</FileDragMode>
-													<ContextMenu name="ДекорацияСледующиеКартинкиОтсутствуютКонтекстноеМеню" id="140"/>
-													<ExtendedTooltip name="ДекорацияСледующиеКартинкиОтсутствуютРасширеннаяПодсказка" id="141"/>
-													<Events>
-														<Event name="Click">ДекорацияСледующиеКартинкиОтсутствуютНажатие</Event>
-													</Events>
-												</PictureDecoration>
-											</ChildItems>
-										</UsualGroup>
+											<Hyperlink>true</Hyperlink>
+											<Picture>
+												<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="ДекорацияПредварительно2КонтекстноеМеню" id="59"/>
+											<ExtendedTooltip name="ДекорацияПредварительно2РасширеннаяПодсказка" id="60"/>
+											<Events>
+												<Event name="Click">ДекорацияПредварительно2Нажатие</Event>
+											</Events>
+										</PictureDecoration>
 									</ChildItems>
 								</UsualGroup>
+								<UsualGroup name="ГруппаПлашка3" id="61">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа плашка1</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПлашка3РасширеннаяПодсказка" id="62"/>
+									<ChildItems>
+										<PictureField name="Плашка3" id="63">
+											<DataPath>Плашка3</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<Width>8</Width>
+											<Height>2</Height>
+											<HorizontalStretch>false</HorizontalStretch>
+											<VerticalStretch>false</VerticalStretch>
+											<PictureSize>Proportionally</PictureSize>
+											<Hyperlink>true</Hyperlink>
+											<NonselectedPictureText>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>+</v8:content>
+												</v8:item>
+											</NonselectedPictureText>
+											<TextColor>style:BorderColor</TextColor>
+											<FileDragMode>AsFile</FileDragMode>
+											<PictureColor>style:BorderColor</PictureColor>
+											<ContextMenu name="Плашка3КонтекстноеМеню" id="64">
+												<ChildItems>
+													<Button name="Плашка3КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажки" id="150">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.УдалитьФаксимилеПодписиИзПлажки</CommandName>
+														<ExtendedTooltip name="Плашка3КонтекстноеМенюУдалитьФаксимилеПодписиИзПлажкиРасширеннаяПодсказка" id="151"/>
+													</Button>
+												</ChildItems>
+											</ContextMenu>
+											<ExtendedTooltip name="Плашка3РасширеннаяПодсказка" id="65"/>
+											<Events>
+												<Event name="Click">Плашка3Нажатие</Event>
+											</Events>
+										</PictureField>
+										<PictureDecoration name="ДекорацияПредварительно3" id="66">
+											<Visible>false</Visible>
+											<Width>2</Width>
+											<Height>2</Height>
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Декорация предварительно1</v8:content>
+												</v8:item>
+											</Title>
+											<Hyperlink>true</Hyperlink>
+											<Picture>
+												<xr:Ref>StdPicture.InputFieldOpen</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<FileDragMode>AsFile</FileDragMode>
+											<ContextMenu name="ДекорацияПредварительно3КонтекстноеМеню" id="67"/>
+											<ExtendedTooltip name="ДекорацияПредварительно3РасширеннаяПодсказка" id="68"/>
+											<Events>
+												<Event name="Click">ДекорацияПредварительно3Нажатие</Event>
+											</Events>
+										</PictureDecoration>
+									</ChildItems>
+								</UsualGroup>
+								<LabelDecoration name="Плашка2Отсутствует" id="142">
+									<Visible>false</Visible>
+									<Width>8</Width>
+									<ContextMenu name="Плашка2ОтсутствуетКонтекстноеМеню" id="143"/>
+									<ExtendedTooltip name="Плашка2ОтсутствуетРасширеннаяПодсказка" id="144"/>
+								</LabelDecoration>
+								<LabelDecoration name="Плашка3Отсутствует" id="145">
+									<Visible>false</Visible>
+									<Width>8</Width>
+									<ContextMenu name="Плашка3ОтсутствуетКонтекстноеМеню" id="146"/>
+									<ExtendedTooltip name="Плашка3ОтсутствуетРасширеннаяПодсказка" id="147"/>
+								</LabelDecoration>
+								<PictureDecoration name="ДекорацияСледующиеКартинки" id="69">
+									<Width>2</Width>
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Следующие картинки</v8:content>
+										</v8:item>
+									</Title>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<Hyperlink>true</Hyperlink>
+									<Picture>
+										<xr:Ref>CommonPicture.ИзображениеСледующее</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияСледующиеКартинкиКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ДекорацияСледующиеКартинкиРасширеннаяПодсказка" id="71"/>
+									<Events>
+										<Event name="Click">ДекорацияСледующиеКартинкиНажатие</Event>
+									</Events>
+								</PictureDecoration>
+								<PictureDecoration name="ДекорацияСледующиеКартинкиОтсутствуют" id="139">
+									<Visible>false</Visible>
+									<Width>2</Width>
+									<Height>1</Height>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Следующие картинки</v8:content>
+										</v8:item>
+									</Title>
+									<GroupVerticalAlign>Center</GroupVerticalAlign>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДекорацияСледующиеКартинкиОтсутствуютКонтекстноеМеню" id="140"/>
+									<ExtendedTooltip name="ДекорацияСледующиеКартинкиОтсутствуютРасширеннаяПодсказка" id="141"/>
+									<Events>
+										<Event name="Click">ДекорацияСледующиеКартинкиНажатие</Event>
+									</Events>
+								</PictureDecoration>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаАвтор" id="72">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Автор</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<United>false</United>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаАвторРасширеннаяПодсказка" id="73"/>
+			<ChildItems>
+				<LabelField name="Автор" id="74">
+					<DataPath>Объект.Автор</DataPath>
+					<ContextMenu name="АвторКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="76"/>
+				</LabelField>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -921,7 +888,27 @@
 			</ToolTip>
 			<Action>ОтозватьПравоПодписи</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="РедактироватьПредставление" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать представление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать представление</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Change</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>РедактироватьПредставление</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="УдалитьФаксимилеПодписи" id="4">
 			<Title>
@@ -999,37 +986,5 @@
 			</Picture>
 			<Action>УдалитьФаксимилеПодписиИзПлажки</Action>
 		</Command>
-		<Command name="РазрешитьРедактирование" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Разрешить редактирование реквизитов</v8:content>
-				</v8:item>
-			</Title>
-			<Action>РазрешитьРедактирование</Action>
-		</Command>
-		<Command name="КомандыИзображения" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Команды изображения</v8:content>
-				</v8:item>
-			</Title>
-			<Action>КомандыИзображения</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-		</Command>
 	</Commands>
-	<CommandInterface>
-		<CommandBar>
-			<Item>
-				<Command>CommonCommand.ИсторияИзменений</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormCommandBarImportant</CommandGroup>
-				<DefaultVisible>false</DefaultVisible>
-				<Visible>
-					<xr:Common>false</xr:Common>
-				</Visible>
-			</Item>
-		</CommandBar>
-	</CommandInterface>
 </Form>

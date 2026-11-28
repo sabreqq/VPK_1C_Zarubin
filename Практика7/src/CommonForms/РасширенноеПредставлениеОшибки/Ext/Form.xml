@@ -2,52 +2,13 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<Width>55</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
-	<SaveWindowSettings>false</SaveWindowSettings>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<CommandSet>
-		<ExcludedCommand>Abort</ExcludedCommand>
-		<ExcludedCommand>Cancel</ExcludedCommand>
-		<ExcludedCommand>Ignore</ExcludedCommand>
-		<ExcludedCommand>No</ExcludedCommand>
-		<ExcludedCommand>OK</ExcludedCommand>
-		<ExcludedCommand>OpenFromMainServer</ExcludedCommand>
-		<ExcludedCommand>OpenFromStandaloneServer</ExcludedCommand>
-		<ExcludedCommand>RestoreValues</ExcludedCommand>
-		<ExcludedCommand>Retry</ExcludedCommand>
-		<ExcludedCommand>SaveValues</ExcludedCommand>
-		<ExcludedCommand>Yes</ExcludedCommand>
-	</CommandSet>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаУстановитьРасширение" id="72">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.УстановитьРасширение</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Установить расширение</v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаУстановитьРасширениеРасширеннаяПодсказка" id="73"/>
-			</Button>
-			<Button name="ФормаПерейтиКНастройкеПрограмм" id="74">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПерейтиКНастройкеПрограмм</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Перейти к настройке приложений</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ФормаПерейтиКНастройкеПрограммРасширеннаяПодсказка" id="75"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -107,6 +68,22 @@
 						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
+				<InputField name="ТекстОшибкиКлиент" id="9">
+					<DataPath>ТекстОшибкиКлиент</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки клиент</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MultiLine>true</MultiLine>
+					<BorderColor>style:FormBackColor</BorderColor>
+					<ContextMenu name="ТекстОшибкиКлиентКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ТекстОшибкиКлиентРасширеннаяПодсказка" id="11"/>
+				</InputField>
 				<UsualGroup name="ВозможныеПричиныИРешенияКлиент" id="53">
 					<Title>
 						<v8:item>
@@ -120,34 +97,6 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ВозможныеПричиныИРешенияКлиентРасширеннаяПодсказка" id="54"/>
 					<ChildItems>
-						<UsualGroup name="ВозможныеРешенияКлиент" id="17">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Рекомендации</v8:content>
-								</v8:item>
-							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ExtendedTooltip name="ВозможныеРешенияКлиентРасширеннаяПодсказка" id="18"/>
-							<ChildItems>
-								<LabelDecoration name="РешенияКлиентТекст" id="19">
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Возможные способы устранения (клиент)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РешенияКлиентТекстКонтекстноеМеню" id="20"/>
-									<ExtendedTooltip name="РешенияКлиентТекстРасширеннаяПодсказка" id="21"/>
-									<Events>
-										<Event name="URLProcessing">РешенияКлиентТекстОбработкаНавигационнойСсылки</Event>
-									</Events>
-								</LabelDecoration>
-							</ChildItems>
-						</UsualGroup>
 						<UsualGroup name="ВозможныеПричиныКлиент" id="12">
 							<Title>
 								<v8:item>
@@ -155,7 +104,7 @@
 									<v8:content>Возможные причины</v8:content>
 								</v8:item>
 							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
+							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ExtendedTooltip name="ВозможныеПричиныКлиентРасширеннаяПодсказка" id="13"/>
@@ -176,39 +125,34 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ТехническиеПодробностиКлиент" id="125">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Технические подробности</v8:content>
-						</v8:item>
-					</Title>
-					<Behavior>Collapsible</Behavior>
-					<Collapsed>true</Collapsed>
-					<ControlRepresentation>Button</ControlRepresentation>
-					<Representation>None</Representation>
-					<ExtendedTooltip name="ТехническиеПодробностиКлиентРасширеннаяПодсказка" id="126"/>
-					<ChildItems>
-						<InputField name="ТекстОшибкиКлиент" id="9">
-							<DataPath>ТекстОшибкиКлиент</DataPath>
-							<ReadOnly>true</ReadOnly>
+						<UsualGroup name="ВозможныеРешенияКлиент" id="17">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Технические подробности</v8:content>
+									<v8:content>Возможные способы устранения</v8:content>
 								</v8:item>
 							</Title>
-							<TitleTextColor>style:AccentColor</TitleTextColor>
-							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="ТекстОшибкиКлиентКонтекстноеМеню" id="10"/>
-							<ExtendedTooltip name="ТекстОшибкиКлиентРасширеннаяПодсказка" id="11"/>
-						</InputField>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ВозможныеРешенияКлиентРасширеннаяПодсказка" id="18"/>
+							<ChildItems>
+								<LabelDecoration name="РешенияКлиентТекст" id="19">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Возможные способы устранения (клиент)</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="РешенияКлиентТекстКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="РешенияКлиентТекстРасширеннаяПодсказка" id="21"/>
+									<Events>
+										<Event name="URLProcessing">РешенияКлиентТекстОбработкаНавигационнойСсылки</Event>
+									</Events>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 				<LabelDecoration name="ИнструкцияКлиент" id="24">
@@ -228,6 +172,11 @@
 				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
+		<LabelDecoration name="ДекорацияРазделитель" id="57">
+			<Font ref="style:NormalTextFont" kind="StyleItem" scale="10"/>
+			<ContextMenu name="ДекорацияРазделительКонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="ДекорацияРазделительРасширеннаяПодсказка" id="59"/>
+		</LabelDecoration>
 		<UsualGroup name="ОшибкаСервер" id="27">
 			<Title>
 				<v8:item>
@@ -284,6 +233,22 @@
 						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
+				<InputField name="ТекстОшибкиСервер" id="37">
+					<DataPath>ТекстОшибкиСервер</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст ошибки сервер</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>None</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MultiLine>true</MultiLine>
+					<BorderColor>style:FormBackColor</BorderColor>
+					<ContextMenu name="ТекстОшибкиСерверКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ТекстОшибкиСерверРасширеннаяПодсказка" id="39"/>
+				</InputField>
 				<UsualGroup name="ВозможныеПричиныИРешенияСервер" id="55">
 					<Title>
 						<v8:item>
@@ -297,34 +262,6 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ВозможныеПричиныИРешенияСерверРасширеннаяПодсказка" id="56"/>
 					<ChildItems>
-						<UsualGroup name="ВозможныеРешенияСервер" id="45">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Рекомендации</v8:content>
-								</v8:item>
-							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ExtendedTooltip name="ВозможныеРешенияСерверРасширеннаяПодсказка" id="46"/>
-							<ChildItems>
-								<LabelDecoration name="РешенияСерверТекст" id="47">
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Возможные способы устранения (сервер)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РешенияСерверТекстКонтекстноеМеню" id="48"/>
-									<ExtendedTooltip name="РешенияСерверТекстРасширеннаяПодсказка" id="49"/>
-									<Events>
-										<Event name="URLProcessing">РешенияСерверТекстОбработкаНавигационнойСсылки</Event>
-									</Events>
-								</LabelDecoration>
-							</ChildItems>
-						</UsualGroup>
 						<UsualGroup name="ВозможныеПричиныСервер" id="40">
 							<Title>
 								<v8:item>
@@ -332,7 +269,7 @@
 									<v8:content>Возможные причины</v8:content>
 								</v8:item>
 							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
+							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ExtendedTooltip name="ВозможныеПричиныСерверРасширеннаяПодсказка" id="41"/>
@@ -353,39 +290,34 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ТехническиеПодробностиСервер" id="123">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Технические подробности</v8:content>
-						</v8:item>
-					</Title>
-					<Behavior>Collapsible</Behavior>
-					<Collapsed>true</Collapsed>
-					<ControlRepresentation>Button</ControlRepresentation>
-					<Representation>None</Representation>
-					<ExtendedTooltip name="ТехническиеПодробностиСерверРасширеннаяПодсказка" id="124"/>
-					<ChildItems>
-						<InputField name="ТекстОшибкиСервер" id="37">
-							<DataPath>ТекстОшибкиСервер</DataPath>
-							<ReadOnly>true</ReadOnly>
+						<UsualGroup name="ВозможныеРешенияСервер" id="45">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Технические подробности</v8:content>
+									<v8:content>Возможные способы устранения</v8:content>
 								</v8:item>
 							</Title>
-							<TitleTextColor>style:AccentColor</TitleTextColor>
-							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="ТекстОшибкиСерверКонтекстноеМеню" id="38"/>
-							<ExtendedTooltip name="ТекстОшибкиСерверРасширеннаяПодсказка" id="39"/>
-						</InputField>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ВозможныеРешенияСерверРасширеннаяПодсказка" id="46"/>
+							<ChildItems>
+								<LabelDecoration name="РешенияСерверТекст" id="47">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Возможные способы устранения (сервер)</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="РешенияСерверТекстКонтекстноеМеню" id="48"/>
+									<ExtendedTooltip name="РешенияСерверТекстРасширеннаяПодсказка" id="49"/>
+									<Events>
+										<Event name="URLProcessing">РешенияСерверТекстОбработкаНавигационнойСсылки</Event>
+									</Events>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 				<LabelDecoration name="ИнструкцияСервер" id="50">
@@ -430,14 +362,42 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ВозможныеПричиныИРешенияРасширеннаяПодсказка" id="100"/>
 					<ChildItems>
+						<UsualGroup name="ВозможныеПричины" id="86">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Возможные причины</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ВозможныеПричиныРасширеннаяПодсказка" id="87"/>
+							<ChildItems>
+								<InputField name="ПричиныТекст" id="101">
+									<DataPath>ПричиныТекст</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Причины текст</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="ПричиныТекстКонтекстноеМеню" id="102"/>
+									<ExtendedTooltip name="ПричиныТекстРасширеннаяПодсказка" id="103"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
 						<UsualGroup name="ВозможныеРешения" id="91">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Рекомендации</v8:content>
+									<v8:content>Возможные способы устранения</v8:content>
 								</v8:item>
 							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
+							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ExtendedTooltip name="ВозможныеРешенияРасширеннаяПодсказка" id="92"/>
@@ -458,71 +418,25 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ВозможныеПричины" id="86">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Возможные причины</v8:content>
-								</v8:item>
-							</Title>
-							<Group>AutoScreenTypeSensitive</Group>
-							<Representation>None</Representation>
-							<ExtendedTooltip name="ВозможныеПричиныРасширеннаяПодсказка" id="87"/>
-							<ChildItems>
-								<InputField name="ПричиныТекст" id="101">
-									<DataPath>ПричиныТекст</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Причины текст</v8:content>
-										</v8:item>
-									</Title>
-									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<MultiLine>true</MultiLine>
-									<ContextMenu name="ПричиныТекстКонтекстноеМеню" id="102"/>
-									<ExtendedTooltip name="ПричиныТекстРасширеннаяПодсказка" id="103"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ТехническиеПодробности" id="127">
+				<InputField name="ТекстОшибки" id="83">
+					<DataPath>ТекстОшибки</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<SkipOnInput>true</SkipOnInput>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Технические подробности</v8:content>
 						</v8:item>
 					</Title>
-					<Behavior>Collapsible</Behavior>
-					<ControlRepresentation>Button</ControlRepresentation>
-					<Representation>None</Representation>
-					<ExtendedTooltip name="ТехническиеПодробностиРасширеннаяПодсказка" id="128"/>
-					<ChildItems>
-						<InputField name="ТекстОшибки" id="83">
-							<DataPath>ТекстОшибки</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<SkipOnInput>true</SkipOnInput>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Технические подробности</v8:content>
-								</v8:item>
-							</Title>
-							<TitleTextColor>style:AccentColor</TitleTextColor>
-							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="84"/>
-							<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="85"/>
-						</InputField>
-					</ChildItems>
-				</UsualGroup>
+					<TitleLocation>Top</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MultiLine>true</MultiLine>
+					<BorderColor>style:FormBackColor</BorderColor>
+					<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="85"/>
+				</InputField>
 				<LabelDecoration name="Инструкция" id="96">
 					<Visible>false</Visible>
 					<AutoMaxWidth>false</AutoMaxWidth>
@@ -541,18 +455,10 @@
 				</LabelDecoration>
 			</ChildItems>
 		</UsualGroup>
-		<LabelDecoration name="ДополнительнаяСсылка" id="116">
-			<Title formatted="false">
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Дополнительная ссылка</v8:content>
-				</v8:item>
-			</Title>
-			<ContextMenu name="ДополнительнаяСсылкаКонтекстноеМеню" id="117"/>
-			<ExtendedTooltip name="ДополнительнаяСсылкаРасширеннаяПодсказка" id="118"/>
-			<Events>
-				<Event name="URLProcessing">ДополнительнаяСсылкаОбработкаНавигационнойСсылки</Event>
-			</Events>
+		<LabelDecoration name="ДекорацияРазделитель2" id="78">
+			<Font ref="style:NormalTextFont" kind="StyleItem" scale="10"/>
+			<ContextMenu name="ДекорацияРазделитель2КонтекстноеМеню" id="79"/>
+			<ExtendedTooltip name="ДекорацияРазделитель2РасширеннаяПодсказка" id="80"/>
 		</LabelDecoration>
 		<UsualGroup name="ГруппаПодвал" id="60">
 			<Title>
@@ -567,7 +473,7 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="61"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаТребуетсяПомощь" id="62">
+				<UsualGroup name="Помощь" id="62">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -576,58 +482,75 @@
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>PopUp</Behavior>
-					<Representation>None</Representation>
-					<ExtendedTooltip name="ГруппаТребуетсяПомощьРасширеннаяПодсказка" id="63"/>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="ПомощьРасширеннаяПодсказка" id="63"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаОбращенияВТехническуюПоддержку" id="114">
+						<LabelDecoration name="ИнформацияДляПоддержки" id="67">
+							<Title formatted="true">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>При возникновении затруднений ознакомьтесь со списком &lt;link %1&gt;типичных проблем при работе с приложениями электронной подписи и их решений&lt;/&gt;.
+
+В иных случаях обратитесь в службу поддержки фирмы "1С", предоставив &lt;link %2&gt;техническую информацию о возникшей проблеме&lt;/&gt;.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ИнформацияДляПоддержкиКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ИнформацияДляПоддержкиРасширеннаяПодсказка" id="69"/>
+							<Events>
+								<Event name="URLProcessing">ИнформацияДляПоддержкиОбработкаНавигационнойСсылки</Event>
+							</Events>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<CommandBar name="КоманднаяПанель" id="70">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Командная панель</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalLocation>Right</HorizontalLocation>
+					<ExtendedTooltip name="КоманднаяПанельРасширеннаяПодсказка" id="71"/>
+					<ChildItems>
+						<Button name="ФормаУстановитьРасширение" id="72">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.УстановитьРасширение</CommandName>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Обращения в техническую поддержку</v8:content>
+									<v8:content>Установить расширение</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Vertical</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОбращенияВТехническуюПоддержкуРасширеннаяПодсказка" id="115"/>
-							<ChildItems>
-								<LabelDecoration name="ОписаниеОбращенияВПоддержку" id="131">
-									<ContextMenu name="ОписаниеОбращенияВПоддержкуКонтекстноеМеню" id="132"/>
-									<ExtendedTooltip name="ОписаниеОбращенияВПоддержкуРасширеннаяПодсказка" id="133"/>
-								</LabelDecoration>
-								<Button name="ВопросВПоддержку" id="129">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ВопросВПоддержку</CommandName>
-									<Picture>
-										<xr:Ref>CommonPicture.ОтправитьЭлектронноеПисьмо</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</Picture>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Вопрос в поддержку</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedTooltip name="ВопросВПоддержкуРасширеннаяПодсказка" id="130"/>
-								</Button>
-								<Button name="ИнформацияДляОтправкиВПоддержку" id="134">
-									<Type>Hyperlink</Type>
-									<CommandName>Form.Command.ИнформацияДляОтправкиВПоддержку</CommandName>
-									<Picture>
-										<xr:Ref>CommonPicture.Скачать</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
-									</Picture>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Информация для отправки в поддержку</v8:content>
-										</v8:item>
-									</Title>
-									<ExtendedTooltip name="ИнформацияДляОтправкиВПоддержкуРасширеннаяПодсказка" id="135"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
+							<ExtendedTooltip name="ФормаУстановитьРасширениеРасширеннаяПодсказка" id="73"/>
+						</Button>
+						<Button name="ФормаПерейтиКНастройкеПрограмм" id="74">
+							<Type>CommandBarButton</Type>
+							<CommandName>Form.Command.ПерейтиКНастройкеПрограмм</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Перейти к настройке приложений</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ФормаПерейтиКНастройкеПрограммРасширеннаяПодсказка" id="75"/>
+						</Button>
+						<Button name="ФормаЗакрыть" id="76">
+							<Type>CommandBarButton</Type>
+							<Representation>Text</Representation>
+							<DefaultButton>true</DefaultButton>
+							<DefaultItem>true</DefaultItem>
+							<CommandName>Form.StandardCommand.Close</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Закрыть</v8:content>
+								</v8:item>
+							</Title>
+							<ButtonImportance>Main</ButtonImportance>
+							<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="77"/>
+						</Button>
 					</ChildItems>
-				</UsualGroup>
+				</CommandBar>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -736,6 +659,9 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="ПараметрыДополненияТекстаРешенияОшибкиКлассификатора" id="11">
+			<Type/>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПерейтиКНастройкеПрограмм" id="1">
@@ -747,7 +673,6 @@
 			</Title>
 			<Action>ПерейтиКНастройкеПрограмм</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="УстановитьРасширение" id="2">
 			<Title>
@@ -764,33 +689,6 @@
 			</ToolTip>
 			<Action>УстановитьРасширение</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
-		<Command name="ВопросВПоддержку" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Вопрос в поддержку</v8:content>
-				</v8:item>
-			</Title>
-			<Picture>
-				<xr:Ref>CommonPicture.ОтправитьЭлектронноеПисьмо</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
-			</Picture>
-			<Action>ВопросВПоддержку</Action>
-		</Command>
-		<Command name="ИнформацияДляОтправкиВПоддержку" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Информация для отправки в поддержку</v8:content>
-				</v8:item>
-			</Title>
-			<Picture>
-				<xr:Ref>CommonPicture.Скачать</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
-			</Picture>
-			<Action>ИнформацияДляОтправкиВПоддержку</Action>
 		</Command>
 	</Commands>
 	<Parameters>
@@ -866,29 +764,6 @@
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
-		</Parameter>
-		<Parameter name="ТекстДополнительнойСсылки">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Parameter>
-		<Parameter name="ОбработчикДополнительнойСсылки">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-			<KeyParameter>true</KeyParameter>
-		</Parameter>
-		<Parameter name="ПараметрОбработчикаДополнительнойСсылки">
-			<Type/>
-			<KeyParameter>true</KeyParameter>
 		</Parameter>
 	</Parameters>
 </Form>

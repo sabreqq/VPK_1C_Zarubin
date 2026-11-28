@@ -6,31 +6,36 @@
 			<v8:content>Редактирование счетов учета</v8:content>
 		</v8:item>
 	</Title>
+	<Width>44</Width>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ПоУмолчанию" id="5">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПоУмолчанию</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Восстановить по умолчанию</v8:content>
-					</v8:item>
-				</Title>
-				<ExtendedTooltip name="ПоУмолчаниюРасширеннаяПодсказка" id="11"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<Button name="ПоУмолчанию" id="5">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ПоУмолчанию</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Восстановить по умолчанию</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПоУмолчаниюExtendedTooltip" id="11"/>
+		</Button>
+		<LabelDecoration name="Пояснение" id="12">
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>style:НадписьПредупрежденияЦвет</TextColor>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="14"/>
+		</LabelDecoration>
 		<UsualGroup name="ГруппаСчетовУчета" id="6">
 			<Title>
 				<v8:item>
@@ -47,8 +52,7 @@
 			<ChildItems>
 				<InputField name="СчетУчета" id="1">
 					<DataPath>СчетУчета</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
 					<ChoiceParameters>
 						<app:item name="Отбор.ТипСчета">
@@ -59,7 +63,7 @@
 						</app:item>
 					</ChoiceParameters>
 					<ContextMenu name="СчетУчетаКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="СчетУчетаРасширеннаяПодсказка" id="9"/>
+					<ExtendedTooltip name="СчетУчетаExtendedTooltip" id="9"/>
 					<Events>
 						<Event name="OnChange">СчетУчетаПриИзменении</Event>
 					</Events>

@@ -3,7 +3,6 @@
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<Group>Vertical</Group>
 	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -13,14 +12,13 @@
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
 				<CommandName>Form.Command.ОК</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Выбрать</v8:content>
-					</v8:item>
-				</Title>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="49"/>
+			</Button>
+			<Button name="ФормаОтмена" id="46">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="47"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -28,57 +26,80 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="НачалоРабочегоДня" id="50">
-			<DataPath>НачалоРабочегоДня</DataPath>
+		<UsualGroup name="РабочийДень" id="56">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Начало рабочего дня</v8:content>
+					<v8:content>Рабочий день</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<DropListButton>true</DropListButton>
-			<ChoiceButton>false</ChoiceButton>
-			<ListChoiceMode>true</ListChoiceMode>
-			<EditFormat>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ДФ=ЧЧ:мм</v8:content>
-				</v8:item>
-			</EditFormat>
-			<ContextMenu name="НачалоРабочегоДняКонтекстноеМеню" id="51"/>
-			<ExtendedTooltip name="НачалоРабочегоДняРасширеннаяПодсказка" id="52"/>
-		</InputField>
-		<InputField name="ОкончаниеРабочегоДня" id="53">
-			<DataPath>ОкончаниеРабочегоДня</DataPath>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="РабочийДеньРасширеннаяПодсказка" id="57"/>
+			<ChildItems>
+				<InputField name="НачалоРабочегоДня" id="50">
+					<DataPath>НачалоРабочегоДня</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>С</v8:content>
+						</v8:item>
+					</Title>
+					<DropListButton>true</DropListButton>
+					<ChoiceButton>false</ChoiceButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=ЧЧ:мм</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="НачалоРабочегоДняКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="НачалоРабочегоДняРасширеннаяПодсказка" id="52"/>
+				</InputField>
+				<InputField name="ОкончаниеРабочегоДня" id="53">
+					<DataPath>ОкончаниеРабочегоДня</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>до</v8:content>
+						</v8:item>
+					</Title>
+					<DropListButton>true</DropListButton>
+					<ChoiceButton>false</ChoiceButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=ЧЧ:мм</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ОкончаниеРабочегоДняКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ОкончаниеРабочегоДняРасширеннаяПодсказка" id="55"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Отображение" id="61">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Окончание рабочего дня</v8:content>
+					<v8:content>Отображение</v8:content>
 				</v8:item>
 			</Title>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<DropListButton>true</DropListButton>
-			<ChoiceButton>false</ChoiceButton>
-			<ListChoiceMode>true</ListChoiceMode>
-			<EditFormat>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>ДФ=ЧЧ:мм</v8:content>
-				</v8:item>
-			</EditFormat>
-			<ContextMenu name="ОкончаниеРабочегоДняКонтекстноеМеню" id="54"/>
-			<ExtendedTooltip name="ОкончаниеРабочегоДняРасширеннаяПодсказка" id="55"/>
-		</InputField>
-		<CheckBoxField name="ОтображатьТекущуюДату" id="58">
-			<DataPath>ОтображатьТекущуюДату</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
-			<ContextMenu name="ОтображатьТекущуюДатуКонтекстноеМеню" id="59"/>
-			<ExtendedTooltip name="ОтображатьТекущуюДатуРасширеннаяПодсказка" id="60"/>
-		</CheckBoxField>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ОтображениеРасширеннаяПодсказка" id="62"/>
+			<ChildItems>
+				<CheckBoxField name="ОтображатьТекущуюДату" id="58">
+					<DataPath>ОтображатьТекущуюДату</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ОтображатьТекущуюДатуКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ОтображатьТекущуюДатуРасширеннаяПодсказка" id="60"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="НачалоРабочегоДня" id="1">
@@ -140,7 +161,6 @@
 			</ToolTip>
 			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>

@@ -8,8 +8,9 @@
 		<ExcludedCommand>Delete</ExcludedCommand>
 		<ExcludedCommand>SetDeletionMark</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -38,8 +39,7 @@
 				<InputField name="СтраницаОтборСтатус" id="95">
 					<DataPath>Статус</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
 					<ClearButton>true</ClearButton>
 					<InputHint>
@@ -84,7 +84,6 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="СтраницаОтборОрганизацииРасширеннаяПодсказка" id="101"/>
 							<ChildItems>
@@ -97,8 +96,7 @@
 										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
 									<MaxWidth>28</MaxWidth>
 									<DropListButton>true</DropListButton>
 									<ChoiceButton>true</ChoiceButton>
@@ -146,7 +144,6 @@
 								</v8:item>
 							</ToolTip>
 							<Group>Vertical</Group>
-							<ShowTitle>true</ShowTitle>
 							<ScrollOnCompress>false</ScrollOnCompress>
 							<ExtendedTooltip name="СтраницаОтборОрганизацияРасширеннаяПодсказка" id="106"/>
 							<ChildItems>
@@ -159,14 +156,12 @@
 										</v8:item>
 									</Title>
 									<TitleLocation>None</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
 									<MaxWidth>28</MaxWidth>
 									<DropListButton>true</DropListButton>
 									<ChoiceButton>true</ChoiceButton>
 									<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
 									<ClearButton>true</ClearButton>
-									<OpenButton>false</OpenButton>
 									<QuickChoice>false</QuickChoice>
 									<ChooseType>false</ChooseType>
 									<ChoiceParameters>
@@ -209,7 +204,6 @@
 		</UsualGroup>
 		<Table name="Список" id="3">
 			<Representation>List</Representation>
-			<CommandBarLocation>Top</CommandBarLocation>
 			<DefaultItem>true</DefaultItem>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<InitialTreeView>ExpandTopLevel</InitialTreeView>
@@ -223,7 +217,6 @@
 				<ExcludedCommand>Delete</ExcludedCommand>
 				<ExcludedCommand>SetDeletionMark</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>true</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -278,20 +271,26 @@
 						<CommandSource>FormCommandPanelGlobalCommands</CommandSource>
 						<ExtendedTooltip name="ГруппаГлобальныеКомандыРасширеннаяПодсказка" id="111"/>
 					</ButtonGroup>
+					<ButtonGroup name="ГруппаКомандыФормы" id="114">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Группа команды формы</v8:content>
+							</v8:item>
+						</Title>
+						<CommandSource>Form</CommandSource>
+						<ExtendedTooltip name="ГруппаКомандыФормыРасширеннаяПодсказка" id="115"/>
+					</ButtonGroup>
 					<Button name="ФормаАннулировать" id="167">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.Аннулировать</CommandName>
 						<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
 						<ExtendedTooltip name="ФормаАннулироватьРасширеннаяПодсказка" id="168"/>
 					</Button>
-					<Button name="СписокИзменитьФорму" id="195">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-						<ExtendedTooltip name="СписокИзменитьФормуРасширеннаяПодсказка" id="196"/>
-					</Button>
 					<Button name="СписокСправка" id="116">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.StandardCommand.Help</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
 						<ExtendedTooltip name="СписокСправкаРасширеннаяПодсказка" id="117"/>
 					</Button>
 				</ChildItems>
@@ -324,34 +323,25 @@
 			<Events>
 				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
 				<Event name="OnGetDataAtServer">СписокПриПолученииДанныхНаСервере</Event>
-				<Event name="OnHover">СписокПриНаведении</Event>
 			</Events>
 			<ChildItems>
 				<InputField name="Статус" id="118">
 					<DataPath>Список.Статус</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СтатусКонтекстноеМеню" id="119"/>
 					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="120"/>
 				</InputField>
 				<InputField name="ДатаОформления" id="143">
 					<DataPath>Список.ДатаОформления</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ДатаОформленияКонтекстноеМеню" id="144"/>
 					<ExtendedTooltip name="ДатаОформленияРасширеннаяПодсказка" id="145"/>
 				</InputField>
 				<LabelField name="Идентификатор" id="22">
 					<DataPath>Список.Идентификатор</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ИдентификаторКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="24"/>
 				</LabelField>
 				<InputField name="Операция" id="133">
 					<DataPath>Список.ВидОперации</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ОперацияКонтекстноеМеню" id="134"/>
 					<ExtendedTooltip name="ОперацияРасширеннаяПодсказка" id="135"/>
 				</InputField>
@@ -363,28 +353,21 @@
 						</v8:item>
 					</Title>
 					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ShowInHeader>true</ShowInHeader>
 					<ExtendedTooltip name="СписокГруппаГрузоотправительРасширеннаяПодсказка" id="147"/>
 					<ChildItems>
 						<LabelField name="Грузоотправитель" id="28">
 							<DataPath>Список.Грузоотправитель</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ГрузоотправительКонтекстноеМеню" id="29"/>
 							<ExtendedTooltip name="ГрузоотправительРасширеннаяПодсказка" id="30"/>
 						</LabelField>
 						<InputField name="Продавец" id="150">
 							<DataPath>Список.Продавец</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПродавецКонтекстноеМеню" id="151"/>
 							<ExtendedTooltip name="ПродавецРасширеннаяПодсказка" id="152"/>
 						</InputField>
 						<LabelField name="ПунктОтправления" id="49">
 							<DataPath>Список.ПунктОтправления</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПунктОтправленияКонтекстноеМеню" id="50"/>
 							<ExtendedTooltip name="ПунктОтправленияРасширеннаяПодсказка" id="51"/>
 						</LabelField>
@@ -398,28 +381,21 @@
 						</v8:item>
 					</Title>
 					<Group>Horizontal</Group>
-					<ShowTitle>true</ShowTitle>
 					<ShowInHeader>true</ShowInHeader>
 					<ExtendedTooltip name="СписокГруппаГрузополучательРасширеннаяПодсказка" id="149"/>
 					<ChildItems>
 						<LabelField name="Грузополучатель" id="31">
 							<DataPath>Список.Грузополучатель</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ГрузополучательКонтекстноеМеню" id="32"/>
 							<ExtendedTooltip name="ГрузополучательРасширеннаяПодсказка" id="33"/>
 						</LabelField>
 						<LabelField name="Покупатель" id="34">
 							<DataPath>Список.Покупатель</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПокупательКонтекстноеМеню" id="35"/>
 							<ExtendedTooltip name="ПокупательРасширеннаяПодсказка" id="36"/>
 						</LabelField>
 						<LabelField name="ПунктНазначения" id="61">
 							<DataPath>Список.ПунктНазначения</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПунктНазначенияКонтекстноеМеню" id="62"/>
 							<ExtendedTooltip name="ПунктНазначенияРасширеннаяПодсказка" id="63"/>
 						</LabelField>
@@ -427,41 +403,33 @@
 				</ColumnGroup>
 				<LabelField name="НомерПартии" id="88">
 					<DataPath>Список.НомерПартии</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="НомерПартииКонтекстноеМеню" id="89"/>
 					<ExtendedTooltip name="НомерПартииРасширеннаяПодсказка" id="90"/>
 				</LabelField>
 				<InputField name="Количество" id="158">
 					<DataPath>Список.Количество</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="КоличествоКонтекстноеМеню" id="159"/>
 					<ExtendedTooltip name="КоличествоРасширеннаяПодсказка" id="160"/>
 				</InputField>
 				<InputField name="ОКПД2" id="161">
 					<DataPath>Список.ОКПД2</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>false</MarkRequiredComplete>
 					<AutoMarkIncomplete>false</AutoMarkIncomplete>
 					<ContextMenu name="ОКПД2КонтекстноеМеню" id="162"/>
 					<ExtendedTooltip name="ОКПД2РасширеннаяПодсказка" id="163"/>
 				</InputField>
 				<InputField name="КодТНВЭД" id="164">
 					<DataPath>Список.КодТНВЭД</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>false</MarkRequiredComplete>
 					<AutoMarkIncomplete>false</AutoMarkIncomplete>
 					<ContextMenu name="КодТНВЭДКонтекстноеМеню" id="165"/>
 					<ExtendedTooltip name="КодТНВЭДРасширеннаяПодсказка" id="166"/>
 				</InputField>
 				<InputField name="Ссылка" id="155">
-					<DataPath>Список.Ссылка</DataPath>
+					<DataPath>Список.Ref</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СсылкаКонтекстноеМеню" id="156"/>
 					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="157"/>
 				</InputField>
@@ -478,7 +446,6 @@
 				<Field>Список.Идентификатор</Field>
 				<Field>Список.ОКПД2</Field>
 				<Field>Список.ОКПД2Наименование</Field>
-				<Field>Список.Ссылка</Field>
 			</UseAlways>
 			<Settings xsi:type="DynamicList">
 				<ManualQuery>true</ManualQuery>
@@ -493,7 +460,7 @@
 	СДИЗЗЕРНО.Отгрузка,
 	СДИЗЗЕРНО.ДатаОформления,
 	СДИЗЗЕРНО.ВидОперации,
-	СДИЗЗЕРНО.РазделУчета,
+	СДИЗЗЕРНО.ВидПродукции,
 	СДИЗЗЕРНО.Грузоотправитель,
 	СДИЗЗЕРНО.Грузополучатель,
 	СДИЗЗЕРНО.Продавец,
@@ -534,292 +501,6 @@
 			ПО РеестрПартийЗЕРНО.ОКПД2 = КлассификаторНСИ.Идентификатор
 			И КлассификаторНСИ.ВидКлассификатора = ЗНАЧЕНИЕ(Перечисление.ВидыКлассификаторовЗЕРНО.ОКПД2)
 		ПО СДИЗЗЕРНО.Партия = РеестрПартийЗЕРНО.Ссылка</QueryText>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>ТранспортныеСредства</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>МестаПерегрузки</dcssch:dataPath>
-					<dcssch:field>МестаПерегрузки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>СвязанныеДокументы</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументы</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>СвязанныеДокументыПрочие</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументыПрочие</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
-					<dcssch:dataPath>УслугиХранения</dcssch:dataPath>
-					<dcssch:field>УслугиХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Ссылка</dcssch:dataPath>
-					<dcssch:field>Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
-					<dcssch:field>ПометкаУдаления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Идентификатор</dcssch:dataPath>
-					<dcssch:field>Идентификатор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Перевозка</dcssch:dataPath>
-					<dcssch:field>Перевозка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Приемка</dcssch:dataPath>
-					<dcssch:field>Приемка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Реализация</dcssch:dataPath>
-					<dcssch:field>Реализация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Отгрузка</dcssch:dataPath>
-					<dcssch:field>Отгрузка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДатаОформления</dcssch:dataPath>
-					<dcssch:field>ДатаОформления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВидОперации</dcssch:dataPath>
-					<dcssch:field>ВидОперации</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Грузоотправитель</dcssch:dataPath>
-					<dcssch:field>Грузоотправитель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Грузополучатель</dcssch:dataPath>
-					<dcssch:field>Грузополучатель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Продавец</dcssch:dataPath>
-					<dcssch:field>Продавец</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Покупатель</dcssch:dataPath>
-					<dcssch:field>Покупатель</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПунктОтправления</dcssch:dataPath>
-					<dcssch:field>ПунктОтправления</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПунктНазначения</dcssch:dataPath>
-					<dcssch:field>ПунктНазначения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Лаборатория</dcssch:dataPath>
-					<dcssch:field>Лаборатория</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДоговорХранения</dcssch:dataPath>
-					<dcssch:field>ДоговорХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДоговорГПД</dcssch:dataPath>
-					<dcssch:field>ДоговорГПД</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ГосКонтракт</dcssch:dataPath>
-					<dcssch:field>ГосКонтракт</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КонтрактВЭД</dcssch:dataPath>
-					<dcssch:field>КонтрактВЭД</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДополнительноеСоглашение</dcssch:dataPath>
-					<dcssch:field>ДополнительноеСоглашение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПротоколИспытаний</dcssch:dataPath>
-					<dcssch:field>ПротоколИспытаний</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НомерЗакупкиЕИС</dcssch:dataPath>
-					<dcssch:field>НомерЗакупкиЕИС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НомерПартии</dcssch:dataPath>
-					<dcssch:field>НомерПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СрокХранения</dcssch:dataPath>
-					<dcssch:field>СрокХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УсловияХранения</dcssch:dataPath>
-					<dcssch:field>УсловияХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТипХранения</dcssch:dataPath>
-					<dcssch:field>ТипХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестоХранения</dcssch:dataPath>
-					<dcssch:field>МестоХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ПлощадьХранения</dcssch:dataPath>
-					<dcssch:field>ПлощадьХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Количество</dcssch:dataPath>
-					<dcssch:field>Количество</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Статус</dcssch:dataPath>
-					<dcssch:field>Статус</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТребуетсяЗагрузка</dcssch:dataPath>
-					<dcssch:field>ТребуетсяЗагрузка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УполномоченноеЛицо</dcssch:dataPath>
-					<dcssch:field>УполномоченноеЛицо</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторФГИС</dcssch:dataPath>
-					<dcssch:field>ИдентификаторФГИС</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОКПД2Наименование</dcssch:dataPath>
-					<dcssch:field>ОКПД2Наименование</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>ОКПД2 наименование</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.Ссылка</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.Перевозчик</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.Перевозчик</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.ТипТранспорта</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.ТипТранспорта</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.НомерТранспортногоСредства</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.НомерТранспортногоСредства</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ТранспортныеСредства.НомерАвтомобильногоКонтейнера</dcssch:dataPath>
-					<dcssch:field>ТранспортныеСредства.НомерАвтомобильногоКонтейнера</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестаПерегрузки.Ссылка</dcssch:dataPath>
-					<dcssch:field>МестаПерегрузки.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестаПерегрузки.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>МестаПерегрузки.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестаПерегрузки.Перевозчик</dcssch:dataPath>
-					<dcssch:field>МестаПерегрузки.Перевозчик</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестаПерегрузки.Адрес</dcssch:dataPath>
-					<dcssch:field>МестаПерегрузки.Адрес</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументы.Ссылка</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументы.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументы.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументы.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументы.ПервичныйДокумент</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументы.ПервичныйДокумент</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументыПрочие.Ссылка</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументыПрочие.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументыПрочие.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументыПрочие.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>СвязанныеДокументыПрочие.ПервичныйДокумент</dcssch:dataPath>
-					<dcssch:field>СвязанныеДокументыПрочие.ПервичныйДокумент</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УслугиХранения.Ссылка</dcssch:dataPath>
-					<dcssch:field>УслугиХранения.Ссылка</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УслугиХранения.НомерСтроки</dcssch:dataPath>
-					<dcssch:field>УслугиХранения.НомерСтроки</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УслугиХранения.УслугаХранения</dcssch:dataPath>
-					<dcssch:field>УслугиХранения.УслугаХранения</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОКПД2</dcssch:dataPath>
-					<dcssch:field>ОКПД2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодТНВЭД</dcssch:dataPath>
-					<dcssch:field>КодТНВЭД</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>УдалитьВидПродукции</dcssch:dataPath>
-					<dcssch:field>УдалитьВидПродукции</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Партия</dcssch:dataPath>
-					<dcssch:field>Партия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РеестровыйНомерПолучателя</dcssch:dataPath>
-					<dcssch:field>РеестровыйНомерПолучателя</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДекларацияСоответствия</dcssch:dataPath>
-					<dcssch:field>ДекларацияСоответствия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВетеринарныйСертификат</dcssch:dataPath>
-					<dcssch:field>ВетеринарныйСертификат</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ФитосанитарныйСертификат</dcssch:dataPath>
-					<dcssch:field>ФитосанитарныйСертификат</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РазделУчета</dcssch:dataPath>
-					<dcssch:field>РазделУчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Предопределенный</dcssch:dataPath>
-					<dcssch:field>Предопределенный</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИмяПредопределенныхДанных</dcssch:dataPath>
-					<dcssch:field>ИмяПредопределенныхДанных</dcssch:field>
-				</Field>
 				<MainTable>Catalog.СДИЗЗЕРНО</MainTable>
 				<ListSettings>
 					<dcsset:filter>
@@ -961,9 +642,7 @@
 				</v8:item>
 			</ToolTip>
 			<Action>Аннулировать</Action>
-			<CurrentRowUse>Use</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>DontUse</SelectedRowsUse>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 		<Command name="ЗагрузитьИзмененияЗерна" id="6">
 			<Title>

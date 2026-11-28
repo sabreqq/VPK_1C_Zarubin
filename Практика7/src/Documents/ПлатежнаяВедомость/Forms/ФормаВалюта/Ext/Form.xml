@@ -15,7 +15,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -27,6 +26,12 @@
 				<CommandName>Form.Command.КнОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
 				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="49"/>
+			</Button>
+			<Button name="Отмена" id="45">
+				<Type>CommandBarButton</Type>
+				<SkipOnInput>false</SkipOnInput>
+				<CommandName>Form.Command.КнОтмена</CommandName>
+				<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="50"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -43,7 +48,7 @@
 			</Title>
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
+			<Representation>NormalSeparation</Representation>
 			<ThroughAlign>Use</ThroughAlign>
 			<ExtendedTooltip name="ВалютаРасширеннаяПодсказка" id="71"/>
 			<ChildItems>
@@ -68,8 +73,7 @@
 									<v8:content>начисления</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
 							<Width>7</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Wrap>false</Wrap>
@@ -83,10 +87,8 @@
 						</InputField>
 						<InputField name="КурсВалютыРасчетов" id="41">
 							<DataPath>Курс</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<AutoMaxWidth>false</AutoMaxWidth>
-							<HorizontalStretch>false</HorizontalStretch>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<Width>6</Width>
 							<Wrap>false</Wrap>
 							<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
 							<AutoMarkIncomplete>true</AutoMarkIncomplete>
@@ -98,15 +100,15 @@
 						</InputField>
 						<InputField name="КратностьВалютыРасчетов" id="43">
 							<DataPath>Кратность</DataPath>
+							<TitleLocation>None</TitleLocation>
 							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>Кратность</v8:content>
 								</v8:item>
 							</ToolTip>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<Width>4</Width>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<Width>2</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Wrap>false</Wrap>
 							<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
@@ -141,8 +143,8 @@
 									<v8:content>выдачи</v8:content>
 								</v8:item>
 							</Title>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
+							<TitleLocation>Left</TitleLocation>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
 							<Width>7</Width>
 							<HorizontalStretch>false</HorizontalStretch>
 							<Wrap>false</Wrap>
@@ -154,37 +156,23 @@
 								<Event name="OnChange">ВалютаДокументаПриИзменении</Event>
 							</Events>
 						</InputField>
-						<UsualGroup name="ГруппаКурсКратность" id="79">
-							<HorizontalStretch>true</HorizontalStretch>
-							<Group>AlwaysHorizontal</Group>
-							<HorizontalSpacing>OneAndHalf</HorizontalSpacing>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаКурсКратностьРасширеннаяПодсказка" id="80"/>
-							<ChildItems>
-								<InputField name="КурсВалютаДокумента" id="59">
-									<DataPath>КурсВалютаДокумента</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Width>11</Width>
-									<HorizontalStretch>false</HorizontalStretch>
-									<ContextMenu name="КурсВалютаДокументаКонтекстноеМеню" id="60"/>
-									<ExtendedTooltip name="КурсВалютаДокументаРасширеннаяПодсказка" id="61"/>
-								</InputField>
-								<InputField name="КратностьВалютаДокумента" id="62">
-									<DataPath>КратностьВалютаДокумента</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<Width>4</Width>
-									<HorizontalStretch>false</HorizontalStretch>
-									<ContextMenu name="КратностьВалютаДокументаКонтекстноеМеню" id="63"/>
-									<ExtendedTooltip name="КратностьВалютаДокументаРасширеннаяПодсказка" id="64"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
+						<InputField name="КурсВалютаДокумента" id="59">
+							<DataPath>КурсВалютаДокумента</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Width>7</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="КурсВалютаДокументаКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="КурсВалютаДокументаРасширеннаяПодсказка" id="61"/>
+						</InputField>
+						<InputField name="КратностьВалютаДокумента" id="62">
+							<DataPath>КратностьВалютаДокумента</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<Width>2</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="КратностьВалютаДокументаКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="КратностьВалютаДокументаРасширеннаяПодсказка" id="64"/>
+						</InputField>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="Пересчитать" id="65">
@@ -200,11 +188,15 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ПересчитатьРасширеннаяПодсказка" id="66"/>
 					<ChildItems>
+						<LabelDecoration name="ВалютаОтступ" id="67">
+							<Width>7</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="ВалютаОтступКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ВалютаОтступРасширеннаяПодсказка" id="69"/>
+						</LabelDecoration>
 						<CheckBoxField name="ПересчитатьЦеныПоВалюте" id="13">
 							<DataPath>ПересчитатьЦеныПоВалюте</DataPath>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПересчитатьЦеныПоВалютеКонтекстноеМеню" id="14"/>
 							<ExtendedTooltip name="ПересчитатьЦеныПоВалютеРасширеннаяПодсказка" id="58"/>
 						</CheckBoxField>
@@ -410,11 +402,26 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
+		<Command name="КнОтмена" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отмена</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кн отмена</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтменаВыполнить</Action>
+		</Command>
 		<Command name="КнОК" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -425,7 +432,6 @@
 			</ToolTip>
 			<Action>КнОКВыполнить</Action>
 			<ModifiesSavedData>true</ModifiesSavedData>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>
@@ -493,4 +499,13 @@
 			</Type>
 		</Parameter>
 	</Parameters>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
 </Form>

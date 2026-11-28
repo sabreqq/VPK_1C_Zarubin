@@ -10,6 +10,7 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
+	<CommandBarLocation>Top</CommandBarLocation>
 	<CommandSet>
 		<ExcludedCommand>Abort</ExcludedCommand>
 		<ExcludedCommand>Cancel</ExcludedCommand>
@@ -23,13 +24,14 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
+	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
 			<Button name="ВыбратьФорму" id="1">
 				<Type>CommandBarButton</Type>
 				<Visible>false</Visible>
 				<CommandName>Form.Command.ВыбратьФорму</CommandName>
-				<ExtendedTooltip name="ВыбратьФормуРасширеннаяПодсказка" id="16"/>
+				<ExtendedTooltip name="ВыбратьФормуExtendedTooltip" id="16"/>
 			</Button>
 			<Button name="ОткрытьФормуОтчета" id="2">
 				<Type>CommandBarButton</Type>
@@ -37,7 +39,7 @@
 				<SkipOnInput>false</SkipOnInput>
 				<CommandName>Form.Command.ОткрытьФормуОтчета</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ОткрытьФормуОтчетаРасширеннаяПодсказка" id="17"/>
+				<ExtendedTooltip name="ОткрытьФормуОтчетаExtendedTooltip" id="17"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -60,7 +62,7 @@
 			</Title>
 			<Hyperlink>true</Hyperlink>
 			<ContextMenu name="ШаблоныКонтекстноеМеню" id="15"/>
-			<ExtendedTooltip name="ШаблоныРасширеннаяПодсказка" id="18"/>
+			<ExtendedTooltip name="ШаблоныExtendedTooltip" id="18"/>
 			<Events>
 				<Event name="Click">ОткрытьФормуШаблонов</Event>
 			</Events>
@@ -101,13 +103,26 @@
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="19"/>
+					<ExtendedTooltip name="ГруппаОрганизацияExtendedTooltip" id="19"/>
 					<ChildItems>
+						<LabelDecoration name="НадписьОрганизация" id="29">
+							<Width>12</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Организация:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НадписьОрганизацияКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="НадписьОрганизацияРасширеннаяПодсказка" id="31"/>
+						</LabelDecoration>
 						<InputField name="Организация" id="4">
 							<DataPath>Организация</DataPath>
+							<TitleLocation>None</TitleLocation>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="5"/>
-							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="20"/>
+							<ExtendedTooltip name="ОрганизацияExtendedTooltip" id="20"/>
 						</InputField>
 					</ChildItems>
 				</UsualGroup>
@@ -130,25 +145,29 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="41"/>
 					<ChildItems>
+						<LabelDecoration name="Период" id="32">
+							<Width>12</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<SkipOnInput>false</SkipOnInput>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПериодКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="34"/>
+						</LabelDecoration>
 						<Button name="УстановитьПредыдущийПериод" id="7">
 							<Type>UsualButton</Type>
 							<SkipOnInput>false</SkipOnInput>
 							<CommandName>Form.Command.УстановитьПредыдущийПериод</CommandName>
-							<Picture>
-								<xr:Ref>StdPicture.GoBack</xr:Ref>
-								<xr:LoadTransparent>true</xr:LoadTransparent>
-							</Picture>
-							<ExtendedTooltip name="УстановитьПредыдущийПериодРасширеннаяПодсказка" id="22"/>
+							<ExtendedTooltip name="УстановитьПредыдущийПериодExtendedTooltip" id="22"/>
 						</Button>
 						<InputField name="ПолеВыбораПериодичностиПоказаПериода" id="42">
 							<DataPath>ПолеВыбораПериодичностиПоказаПериода</DataPath>
 							<ReadOnly>true</ReadOnly>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Период</v8:content>
-								</v8:item>
-							</Title>
+							<TitleLocation>None</TitleLocation>
 							<HorizontalAlign>Center</HorizontalAlign>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ExtendedEdit>false</ExtendedEdit>
@@ -160,11 +179,7 @@
 							<Type>UsualButton</Type>
 							<SkipOnInput>false</SkipOnInput>
 							<CommandName>Form.Command.УстановитьСледующийПериод</CommandName>
-							<Picture>
-								<xr:Ref>StdPicture.GoForward</xr:Ref>
-								<xr:LoadTransparent>true</xr:LoadTransparent>
-							</Picture>
-							<ExtendedTooltip name="УстановитьСледующийПериодРасширеннаяПодсказка" id="24"/>
+							<ExtendedTooltip name="УстановитьСледующийПериодExtendedTooltip" id="24"/>
 						</Button>
 					</ChildItems>
 				</UsualGroup>
@@ -188,14 +203,21 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ГруппаШаблонРасширеннаяПодсказка" id="65"/>
 					<ChildItems>
-						<InputField name="Шаблон" id="61">
-							<DataPath>Шаблон</DataPath>
-							<Title>
+						<LabelDecoration name="НадписьШаблон" id="66">
+							<Width>12</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Шаблон</v8:content>
+									<v8:content>Шаблон:</v8:content>
 								</v8:item>
 							</Title>
+							<ContextMenu name="НадписьШаблонКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="НадписьШаблонРасширеннаяПодсказка" id="68"/>
+						</LabelDecoration>
+						<InputField name="Шаблон" id="61">
+							<DataPath>Шаблон</DataPath>
+							<TitleLocation>None</TitleLocation>
 							<AutoMaxWidth>false</AutoMaxWidth>
 							<ChoiceButton>true</ChoiceButton>
 							<TextEdit>false</TextEdit>
@@ -235,7 +257,7 @@
 							</Picture>
 							<FileDragMode>AsFile</FileDragMode>
 							<ContextMenu name="ДекорацияДлительнаяОперацияКонтекстноеМеню" id="56"/>
-							<ExtendedTooltip name="ДекорацияДлительнаяОперацияРасширеннаяПодсказка" id="57"/>
+							<ExtendedTooltip name="ДекорацияДлительнаяОперацияExtendedTooltip" id="57"/>
 						</PictureDecoration>
 						<LabelDecoration name="ДекорацияПоясняющийТекстДлительнойОперации" id="58">
 							<Width>30</Width>
@@ -249,7 +271,7 @@
 							</Title>
 							<VerticalAlign>Center</VerticalAlign>
 							<ContextMenu name="ДекорацияПоясняющийТекстДлительнойОперацииКонтекстноеМеню" id="59"/>
-							<ExtendedTooltip name="ДекорацияПоясняющийТекстДлительнойОперацииРасширеннаяПодсказка" id="60"/>
+							<ExtendedTooltip name="ДекорацияПоясняющийТекстДлительнойОперацииExtendedTooltip" id="60"/>
 						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
@@ -271,8 +293,20 @@
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаФормаРасширеннаяПодсказка" id="25"/>
+					<ExtendedTooltip name="ГруппаФормаExtendedTooltip" id="25"/>
 					<ChildItems>
+						<LabelDecoration name="НадписьРедакцияФормы" id="35">
+							<Width>12</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Редакция формы:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НадписьРедакцияФормыКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="НадписьРедакцияФормыРасширеннаяПодсказка" id="37"/>
+						</LabelDecoration>
 						<UsualGroup name="ГруппаВыборРедакции" id="51">
 							<Title>
 								<v8:item>
@@ -294,18 +328,13 @@
 							<ChildItems>
 								<LabelField name="ОписаниеНормативДок" id="12">
 									<DataPath>ОписаниеНормативДок</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Редакция формы</v8:content>
-										</v8:item>
-									</Title>
+									<TitleLocation>None</TitleLocation>
 									<AutoMaxWidth>false</AutoMaxWidth>
 									<Height>7</Height>
 									<VerticalStretch>true</VerticalStretch>
 									<TextColor>style:ЦветТекстаСтартовойФормы</TextColor>
 									<ContextMenu name="ОписаниеНормативДокКонтекстноеМеню" id="13"/>
-									<ExtendedTooltip name="ОписаниеНормативДокРасширеннаяПодсказка" id="26"/>
+									<ExtendedTooltip name="ОписаниеНормативДокExtendedTooltip" id="26"/>
 								</LabelField>
 								<LabelField name="ПолеСсылкаИзмененияЗаконодательства" id="48">
 									<DataPath>ПолеСсылкаИзмененияЗаконодательства</DataPath>
@@ -775,7 +804,6 @@
 			<Action>ОткрытьФормуОтчета</Action>
 			<Representation>Text</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Create</ActionPurpose>
 		</Command>
 		<Command name="ВыбратьФорму" id="4">
 			<Title>
@@ -830,7 +858,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.СтрелкаВлево</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>УстановитьПредыдущийПериод</Action>
 			<Representation>Picture</Representation>
@@ -851,7 +879,7 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.СтрелкаВправо</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>УстановитьСледующийПериод</Action>
 			<Representation>Picture</Representation>

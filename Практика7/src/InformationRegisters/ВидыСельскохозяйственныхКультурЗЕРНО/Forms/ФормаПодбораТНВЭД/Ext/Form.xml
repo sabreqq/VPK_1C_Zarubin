@@ -9,20 +9,10 @@
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
-	<ShowTitle>true</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<ChildItems>
-			<Button name="ФормаВыбратьИзТекущегоСписка" id="163">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.ВыбратьИзТекущегоСписка</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьИзТекущегоСпискаРасширеннаяПодсказка" id="164"/>
-			</Button>
-		</ChildItems>
+		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
-		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -58,7 +48,6 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаЗагруженоРасширеннаяПодсказка" id="102"/>
 					<ChildItems>
@@ -121,20 +110,15 @@
 							<Events>
 								<Event name="ValueChoice">СписокВыборЗначения</Event>
 								<Event name="Selection">СписокВыбор</Event>
-								<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
 							</Events>
 							<ChildItems>
 								<InputField name="СписокКод" id="118">
 									<DataPath>Список.Код</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокКодКонтекстноеМеню" id="119"/>
 									<ExtendedTooltip name="СписокКодРасширеннаяПодсказка" id="120"/>
 								</InputField>
 								<InputField name="СписокНаименованиеПолное" id="121">
 									<DataPath>Список.НаименованиеПолное</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокНаименованиеПолноеКонтекстноеМеню" id="122"/>
 									<ExtendedTooltip name="СписокНаименованиеПолноеРасширеннаяПодсказка" id="123"/>
 								</InputField>
@@ -150,7 +134,6 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
 					<ExtendedTooltip name="СтраницаКлассификаторРасширеннаяПодсказка" id="34"/>
 					<ChildItems>
@@ -221,20 +204,15 @@
 							<Events>
 								<Event name="ValueChoice">СписокЗЕРНОВыборЗначения</Event>
 								<Event name="Selection">СписокЗЕРНОВыбор</Event>
-								<Event name="OnActivateRow">СписокЗЕРНОПриАктивизацииСтроки</Event>
 							</Events>
 							<ChildItems>
 								<InputField name="Код" id="148">
 									<DataPath>СписокЗЕРНО.Код</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="КодКонтекстноеМеню" id="149"/>
 									<ExtendedTooltip name="КодРасширеннаяПодсказка" id="150"/>
 								</InputField>
 								<InputField name="НаименованиеПолное" id="151">
 									<DataPath>СписокЗЕРНО.НаименованиеПолное</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="НаименованиеПолноеКонтекстноеМеню" id="152"/>
 									<ExtendedTooltip name="НаименованиеПолноеРасширеннаяПодсказка" id="153"/>
 								</InputField>
@@ -320,15 +298,15 @@
 				</Column>
 			</Columns>
 		</Attribute>
-		<Attribute name="РазделУчета" id="3">
+		<Attribute name="ВидПродукции" id="3">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Раздел учета</v8:content>
+					<v8:content>Вид продукции</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>cfg:EnumRef.РазделыУчетаЗЕРНО</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 		</Attribute>
 		<Attribute name="ВозвращатьСсылкуНаЭлементКлассификатора" id="4">
@@ -479,27 +457,11 @@
 			</Title>
 			<Action>ЗагрузитьКлассификатор</Action>
 		</Command>
-		<Command name="ВыбратьИзТекущегоСписка" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать из текущего списка</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action>ВыбратьИзТекущегоСписка</Action>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
 	</Commands>
 	<Parameters>
-		<Parameter name="РазделУчета">
+		<Parameter name="ВидПродукции">
 			<Type>
-				<v8:Type>cfg:EnumRef.РазделыУчетаЗЕРНО</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 		</Parameter>
 		<Parameter name="ОКПД2">

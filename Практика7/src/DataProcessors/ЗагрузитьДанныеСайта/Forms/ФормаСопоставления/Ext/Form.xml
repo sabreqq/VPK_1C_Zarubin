@@ -8,26 +8,22 @@
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаСохранитьСопоставление" id="130">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.СохранитьСопоставление</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаСохранитьСопоставлениеРасширеннаяПодсказка" id="131"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<CheckBoxField name="ОтображатьТехническуюИнформацию" id="121">
+			<DataPath>ОтображатьТехническуюИнформацию</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<ContextMenu name="ОтображатьТехническуюИнформациюКонтекстноеМеню" id="122"/>
+			<ExtendedTooltip name="ОтображатьТехническуюИнформациюРасширеннаяПодсказка" id="123"/>
+			<Events>
+				<Event name="OnChange">ОтображатьТехнчиескуюИнформациюПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
 		<UsualGroup name="ГруппаШапка" id="1">
 			<Title>
 				<v8:item>
@@ -39,7 +35,6 @@
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ScrollOnCompress>false</ScrollOnCompress>
 			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
 				<UsualGroup name="ГруппаЛево" id="37">
@@ -57,10 +52,6 @@
 					<ChildItems>
 						<Table name="СопоставлениеКатегорий" id="3">
 							<TitleLocation>Top</TitleLocation>
-							<ChangeRowSet>false</ChangeRowSet>
-							<ChangeRowOrder>false</ChangeRowOrder>
-							<HeightInTableRows>10</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -73,40 +64,31 @@
 									<v8:content>Категории товаров</v8:content>
 								</v8:item>
 							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
 							<CommandSet>
 								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>CancelSearch</ExcludedCommand>
 								<ExcludedCommand>Change</ExcludedCommand>
 								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 								<ExcludedCommand>Delete</ExcludedCommand>
 								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>Find</ExcludedCommand>
+								<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+								<ExcludedCommand>SearchHistory</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="СопоставлениеКатегорийКонтекстноеМеню" id="4"/>
-							<AutoCommandBar name="СопоставлениеКатегорийКоманднаяПанель" id="5">
-								<ChildItems>
-									<ButtonGroup name="СопоставлениеКатегорийГруппа1" id="188">
-										<Representation>Compact</Representation>
-										<ExtendedTooltip name="СопоставлениеКатегорийГруппа1РасширеннаяПодсказка" id="189"/>
-										<ChildItems>
-											<Button name="СопоставлениеКатегорийУстановитьФлажки" id="170">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеКатегорийУстановитьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеКатегорийУстановитьФлажкиРасширеннаяПодсказка" id="171"/>
-											</Button>
-											<Button name="СопоставлениеКатегорийСопоставлениеКатегорийСнятьФлажки" id="172">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеКатегорийСнятьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеКатегорийСопоставлениеКатегорийСнятьФлажкиРасширеннаяПодсказка" id="173"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-								</ChildItems>
-							</AutoCommandBar>
+							<AutoCommandBar name="СопоставлениеКатегорийКоманднаяПанель" id="5"/>
 							<ExtendedTooltip name="СопоставлениеКатегорийРасширеннаяПодсказка" id="6"/>
 							<SearchStringAddition name="СопоставлениеКатегорийСтрокаПоиска" id="7">
 								<AdditionSource>
@@ -186,36 +168,44 @@
 										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="СопоставлениеКатегорийТехническаяИнформацияРасширеннаяПодсказка" id="125"/>
 									<ChildItems>
-										<LabelField name="СопоставлениеКатегорийИд" id="25">
+										<InputField name="СопоставлениеКатегорийИд" id="25">
 											<DataPath>Объект.СопоставлениеКатегорий.Ид</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеКатегорийИдКонтекстноеМеню" id="26"/>
 											<ExtendedTooltip name="СопоставлениеКатегорийИдРасширеннаяПодсказка" id="27"/>
-										</LabelField>
-										<LabelField name="СопоставлениеКатегорийСистемныйИд" id="28">
+										</InputField>
+										<InputField name="СопоставлениеКатегорийСистемныйИд" id="28">
 											<DataPath>Объект.СопоставлениеКатегорий.СистемныйИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеКатегорийСистемныйИдКонтекстноеМеню" id="29"/>
 											<ExtendedTooltip name="СопоставлениеКатегорийСистемныйИдРасширеннаяПодсказка" id="30"/>
-										</LabelField>
-										<LabelField name="СопоставлениеКатегорийКлассификаторИд" id="31">
+										</InputField>
+										<InputField name="СопоставлениеКатегорийКлассификаторИд" id="31">
 											<DataPath>Объект.СопоставлениеКатегорий.КлассификаторИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеКатегорийКлассификаторИдКонтекстноеМеню" id="32"/>
 											<ExtendedTooltip name="СопоставлениеКатегорийКлассификаторИдРасширеннаяПодсказка" id="33"/>
-										</LabelField>
+										</InputField>
 									</ChildItems>
 								</ColumnGroup>
 							</ChildItems>
@@ -237,10 +227,6 @@
 					<ChildItems>
 						<Table name="СопоставлениеТоваров" id="81">
 							<TitleLocation>Top</TitleLocation>
-							<ChangeRowSet>false</ChangeRowSet>
-							<ChangeRowOrder>false</ChangeRowOrder>
-							<HeightInTableRows>5</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -253,40 +239,31 @@
 									<v8:content>Товары</v8:content>
 								</v8:item>
 							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
 							<CommandSet>
 								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>CancelSearch</ExcludedCommand>
 								<ExcludedCommand>Change</ExcludedCommand>
 								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 								<ExcludedCommand>Delete</ExcludedCommand>
 								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>Find</ExcludedCommand>
+								<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+								<ExcludedCommand>SearchHistory</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="СопоставлениеТоваровКонтекстноеМеню" id="82"/>
-							<AutoCommandBar name="СопоставлениеТоваровКоманднаяПанель" id="83">
-								<ChildItems>
-									<ButtonGroup name="СопоставлениеТоваровГруппа1" id="190">
-										<Representation>Compact</Representation>
-										<ExtendedTooltip name="СопоставлениеТоваровГруппа1РасширеннаяПодсказка" id="191"/>
-										<ChildItems>
-											<Button name="СопоставлениеТоваровСопоставлениеТоваровУстановитьФлажки" id="174">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеТоваровУстановитьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеТоваровСопоставлениеТоваровУстановитьФлажкиРасширеннаяПодсказка" id="175"/>
-											</Button>
-											<Button name="СопоставлениеТоваровСопоставлениеТоваровСнятьФлажки" id="176">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеТоваровСнятьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеТоваровСопоставлениеТоваровСнятьФлажкиРасширеннаяПодсказка" id="177"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-								</ChildItems>
-							</AutoCommandBar>
+							<AutoCommandBar name="СопоставлениеТоваровКоманднаяПанель" id="83"/>
 							<ExtendedTooltip name="СопоставлениеТоваровРасширеннаяПодсказка" id="84"/>
 							<SearchStringAddition name="СопоставлениеТоваровСтрокаПоиска" id="85">
 								<AdditionSource>
@@ -313,8 +290,8 @@
 								<ExtendedTooltip name="СопоставлениеТоваровУправлениеПоискомРасширеннаяПодсказка" id="93"/>
 							</SearchControlAddition>
 							<Events>
-								<Event name="BeforeAddRow">СопоставлениеТаблицаПередНачаломДобавления2</Event>
-								<Event name="BeforeDeleteRow">СопоставлениеТаблицаПередУдалением2</Event>
+								<Event name="BeforeAddRow">СопоставлениеТаблицаПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">СопоставлениеТаблицаПередУдалением</Event>
 							</Events>
 							<ChildItems>
 								<LabelField name="СопоставлениеТоваровНомерСтроки" id="94">
@@ -373,55 +350,63 @@
 										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="СопоставлениеТоваровТехническаяИнформацияРасширеннаяПодсказка" id="127"/>
 									<ChildItems>
-										<LabelField name="СопоставлениеТоваровИд" id="103">
+										<InputField name="СопоставлениеТоваровИд" id="103">
 											<DataPath>Объект.СопоставлениеТоваров.Ид</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеТоваровИдКонтекстноеМеню" id="104"/>
 											<ExtendedTooltip name="СопоставлениеТоваровИдРасширеннаяПодсказка" id="105"/>
-										</LabelField>
-										<LabelField name="СопоставлениеТоваровСистемныйИд" id="106">
+										</InputField>
+										<InputField name="СопоставлениеТоваровСистемныйИд" id="106">
 											<DataPath>Объект.СопоставлениеТоваров.СистемныйИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеТоваровСистемныйИдКонтекстноеМеню" id="107"/>
 											<ExtendedTooltip name="СопоставлениеТоваровСистемныйИдРасширеннаяПодсказка" id="108"/>
-										</LabelField>
-										<LabelField name="СопоставлениеТоваровКлассификаторИд" id="109">
+										</InputField>
+										<InputField name="СопоставлениеТоваровКлассификаторИд" id="109">
 											<DataPath>Объект.СопоставлениеТоваров.КлассификаторИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеТоваровКлассификаторИдКонтекстноеМеню" id="110"/>
 											<ExtendedTooltip name="СопоставлениеТоваровКлассификаторИдРасширеннаяПодсказка" id="111"/>
-										</LabelField>
-										<LabelField name="СопоставлениеТоваровТипТовара" id="112">
+										</InputField>
+										<InputField name="СопоставлениеТоваровТипТовара" id="112">
 											<DataPath>Объект.СопоставлениеТоваров.ТипТовара</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеТоваровТипТовараКонтекстноеМеню" id="113"/>
 											<ExtendedTooltip name="СопоставлениеТоваровТипТовараРасширеннаяПодсказка" id="114"/>
-										</LabelField>
+										</InputField>
 									</ChildItems>
 								</ColumnGroup>
 							</ChildItems>
 						</Table>
 						<Table name="СопоставлениеСвойств" id="41">
 							<TitleLocation>Top</TitleLocation>
-							<ChangeRowSet>false</ChangeRowSet>
-							<ChangeRowOrder>false</ChangeRowOrder>
 							<HeightInTableRows>5</HeightInTableRows>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -434,40 +419,31 @@
 									<v8:content>Свойства товаров (дополнительные реквизиты)</v8:content>
 								</v8:item>
 							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
 							<CommandSet>
 								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>CancelSearch</ExcludedCommand>
 								<ExcludedCommand>Change</ExcludedCommand>
 								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
 								<ExcludedCommand>Delete</ExcludedCommand>
 								<ExcludedCommand>EndEdit</ExcludedCommand>
+								<ExcludedCommand>Find</ExcludedCommand>
+								<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
+								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+								<ExcludedCommand>SearchHistory</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
 								<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
 							<RowFilter xsi:nil="true"/>
 							<ContextMenu name="СопоставлениеСвойствКонтекстноеМеню" id="42"/>
-							<AutoCommandBar name="СопоставлениеСвойствКоманднаяПанель" id="43">
-								<ChildItems>
-									<ButtonGroup name="СопоставлениеСвойствГруппа1" id="192">
-										<Representation>Compact</Representation>
-										<ExtendedTooltip name="СопоставлениеСвойствГруппа1РасширеннаяПодсказка" id="193"/>
-										<ChildItems>
-											<Button name="СопоставлениеСвойствСопоставлениеСвойствУстановитьФлажки" id="178">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеСвойствУстановитьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеСвойствСопоставлениеСвойствУстановитьФлажкиРасширеннаяПодсказка" id="179"/>
-											</Button>
-											<Button name="СопоставлениеСвойствСопоставлениеСвойствСнятьФлажки" id="180">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.СопоставлениеСвойствСнятьФлажки</CommandName>
-												<ExtendedTooltip name="СопоставлениеСвойствСопоставлениеСвойствСнятьФлажкиРасширеннаяПодсказка" id="181"/>
-											</Button>
-										</ChildItems>
-									</ButtonGroup>
-								</ChildItems>
-							</AutoCommandBar>
+							<AutoCommandBar name="СопоставлениеСвойствКоманднаяПанель" id="43"/>
 							<ExtendedTooltip name="СопоставлениеСвойствРасширеннаяПодсказка" id="44"/>
 							<SearchStringAddition name="СопоставлениеСвойствСтрокаПоиска" id="45">
 								<AdditionSource>
@@ -494,8 +470,8 @@
 								<ExtendedTooltip name="СопоставлениеСвойствУправлениеПоискомРасширеннаяПодсказка" id="53"/>
 							</SearchControlAddition>
 							<Events>
-								<Event name="BeforeAddRow">СопоставлениеТаблицаПередНачаломДобавления3</Event>
-								<Event name="BeforeDeleteRow">СопоставлениеТаблицаПередУдалением3</Event>
+								<Event name="BeforeAddRow">СопоставлениеТаблицаПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">СопоставлениеТаблицаПередУдалением</Event>
 							</Events>
 							<ChildItems>
 								<LabelField name="СопоставлениеСвойствНомерСтроки" id="54">
@@ -542,49 +518,61 @@
 										</v8:item>
 									</Title>
 									<Group>Horizontal</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="СопоставлениеСвойствТехническаяИнформацияРасширеннаяПодсказка" id="129"/>
 									<ChildItems>
-										<LabelField name="СопоставлениеСвойствИд" id="63">
+										<InputField name="СопоставлениеСвойствИд" id="63">
 											<DataPath>Объект.СопоставлениеСвойств.Ид</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеСвойствИдКонтекстноеМеню" id="64"/>
 											<ExtendedTooltip name="СопоставлениеСвойствИдРасширеннаяПодсказка" id="65"/>
-										</LabelField>
-										<LabelField name="СопоставлениеСвойствСистемныйИд" id="66">
+										</InputField>
+										<InputField name="СопоставлениеСвойствСистемныйИд" id="66">
 											<DataPath>Объект.СопоставлениеСвойств.СистемныйИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеСвойствСистемныйИдКонтекстноеМеню" id="67"/>
 											<ExtendedTooltip name="СопоставлениеСвойствСистемныйИдРасширеннаяПодсказка" id="68"/>
-										</LabelField>
-										<LabelField name="СопоставлениеСвойствКлассификаторИд" id="69">
+										</InputField>
+										<InputField name="СопоставлениеСвойствКлассификаторИд" id="69">
 											<DataPath>Объект.СопоставлениеСвойств.КлассификаторИд</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеСвойствКлассификаторИдКонтекстноеМеню" id="70"/>
 											<ExtendedTooltip name="СопоставлениеСвойствКлассификаторИдРасширеннаяПодсказка" id="71"/>
-										</LabelField>
-										<LabelField name="СопоставлениеСвойствТипТовара" id="75">
+										</InputField>
+										<InputField name="СопоставлениеСвойствТипТовара" id="75">
 											<DataPath>Объект.СопоставлениеСвойств.ТипТовара</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
 											<Width>10</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>10</MaxWidth>
 											<HorizontalStretch>false</HorizontalStretch>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеСвойствТипТовараКонтекстноеМеню" id="76"/>
 											<ExtendedTooltip name="СопоставлениеСвойствТипТовараРасширеннаяПодсказка" id="77"/>
-										</LabelField>
+										</InputField>
 										<CheckBoxField name="СопоставлениеСвойствОбщее" id="72">
 											<DataPath>Объект.СопоставлениеСвойств.Общее</DataPath>
 											<EditMode>EnterOnInput</EditMode>
 											<AutoEditMode>true</AutoEditMode>
+											<BackColor>style:ЦветТекстаНевыбраннойКартинки</BackColor>
 											<ContextMenu name="СопоставлениеСвойствОбщееКонтекстноеМеню" id="73"/>
 											<ExtendedTooltip name="СопоставлениеСвойствОбщееРасширеннаяПодсказка" id="74"/>
 										</CheckBoxField>
@@ -596,15 +584,30 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<CheckBoxField name="ОтображатьТехническуюИнформацию" id="121">
-			<DataPath>ОтображатьТехническуюИнформацию</DataPath>
-			<TitleLocation>Right</TitleLocation>
-			<ContextMenu name="ОтображатьТехническуюИнформациюКонтекстноеМеню" id="122"/>
-			<ExtendedTooltip name="ОтображатьТехническуюИнформациюРасширеннаяПодсказка" id="123"/>
-			<Events>
-				<Event name="OnChange">ОтображатьТехнчиескуюИнформациюПриИзменении</Event>
-			</Events>
-		</CheckBoxField>
+		<CommandBar name="Группа1" id="134">
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="135"/>
+			<ChildItems>
+				<Button name="ФормаСохранитьСопоставление" id="130">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.СохранитьСопоставление</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаСохранитьСопоставлениеРасширеннаяПодсказка" id="131"/>
+				</Button>
+				<Button name="ФормаЗакрыть" id="132">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="133"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -750,121 +753,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СохранитьСопоставление</Action>
-			<ActionPurpose>Finish</ActionPurpose>
-		</Command>
-		<Command name="СопоставлениеКатегорийУстановитьФлажки" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.CheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеКатегорийУстановитьФлажки</Action>
-		</Command>
-		<Command name="СопоставлениеКатегорийСнятьФлажки" id="3">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеКатегорийСнятьФлажки</Action>
-		</Command>
-		<Command name="СопоставлениеТоваровСнятьФлажки" id="4">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеТоваровСнятьФлажки</Action>
-		</Command>
-		<Command name="СопоставлениеТоваровУстановитьФлажки" id="5">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.CheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеТоваровУстановитьФлажки</Action>
-		</Command>
-		<Command name="СопоставлениеСвойствСнятьФлажки" id="6">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Снять флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеСвойствСнятьФлажки</Action>
-		</Command>
-		<Command name="СопоставлениеСвойствУстановитьФлажки" id="7">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Установить флажки</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.CheckAll</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>СопоставлениеСвойствУстановитьФлажки</Action>
 		</Command>
 	</Commands>
 	<Parameters>

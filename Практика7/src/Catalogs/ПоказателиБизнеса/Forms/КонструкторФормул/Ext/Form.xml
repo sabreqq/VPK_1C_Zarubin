@@ -2,35 +2,63 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<Group>Vertical</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<ChildItems>
-			<Button name="ОК" id="20">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<SkipOnInput>false</SkipOnInput>
-				<CommandName>Form.Command.ОК</CommandName>
-				<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ОКРасширеннаяПодсказка" id="32"/>
-			</Button>
-			<Button name="Проверить" id="17">
-				<Type>CommandBarButton</Type>
-				<SkipOnInput>false</SkipOnInput>
-				<CommandName>Form.Command.ПроверитьФормулу</CommandName>
-				<LocationInCommandBar>InCommandBar</LocationInCommandBar>
-				<ExtendedTooltip name="ПроверитьРасширеннаяПодсказка" id="33"/>
-			</Button>
+			<ButtonGroup name="ФормаГруппаЗавершить" id="36">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа завершить</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппаЗавершитьРасширеннаяПодсказка" id="37"/>
+				<ChildItems>
+					<Button name="Проверить" id="17">
+						<Type>CommandBarButton</Type>
+						<SkipOnInput>false</SkipOnInput>
+						<CommandName>Form.Command.ПроверитьФормулу</CommandName>
+						<ExtendedTooltip name="ПроверитьExtendedTooltip" id="33"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<UsualGroup name="ГруппаФормула" id="91">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формула расчета</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формула расчета показателя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаФормулаРасширеннаяПодсказка" id="92"/>
+			<ChildItems>
+				<TextDocumentField name="Формула" id="93">
+					<DataPath>Формула</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Height>3</Height>
+					<BackColor>style:ReportGroup1BackColor</BackColor>
+					<ContextMenu name="ФормулаКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="ФормулаРасширеннаяПодсказка" id="95"/>
+					<Events>
+						<Event name="OnChange">ФормулаПриИзменении</Event>
+					</Events>
+				</TextDocumentField>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="38">
 			<Title>
 				<v8:item>
@@ -76,7 +104,7 @@
 							<RowPictureDataPath>ДеревоОперандов.НомерКартинкиСтроки</RowPictureDataPath>
 							<RowsPicture>
 								<xr:Ref>CommonPicture.КоллекцияТипыПоказателей</xr:Ref>
-								<xr:LoadTransparent>false</xr:LoadTransparent>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
 							</RowsPicture>
 							<Title>
 								<v8:item>
@@ -123,6 +151,7 @@
 							<ChildItems>
 								<InputField name="ДеревоОперандовПредставление" id="96">
 									<DataPath>ДеревоОперандов.Представление</DataPath>
+									<TitleBackColor>style:FormBackColor</TitleBackColor>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<TextEdit>false</TextEdit>
@@ -151,7 +180,6 @@
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<HeightControlVariant>UseHeightInTableRows</HeightControlVariant>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
@@ -183,6 +211,7 @@
 								<ExcludedCommand>MoveDown</ExcludedCommand>
 								<ExcludedCommand>MoveUp</ExcludedCommand>
 								<ExcludedCommand>OutputList</ExcludedCommand>
+								<ExcludedCommand>SelectAll</ExcludedCommand>
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 								<ExcludedCommand>Tree</ExcludedCommand>
@@ -224,6 +253,7 @@
 								<InputField name="ОператорыНаименование" id="99">
 									<DataPath>Операторы.Наименование</DataPath>
 									<ReadOnly>true</ReadOnly>
+									<TitleBackColor>style:FormBackColor</TitleBackColor>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<TextEdit>false</TextEdit>
@@ -236,40 +266,30 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="ГруппаФормула" id="91">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Формула расчета</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Формула расчета показателя</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Group>Vertical</Group>
-			<Behavior>Usual</Behavior>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаФормулаРасширеннаяПодсказка" id="92"/>
-			<ChildItems>
-				<TextDocumentField name="Формула" id="93">
-					<DataPath>Формула</DataPath>
-					<TitleLocation>None</TitleLocation>
-					<Height>3</Height>
-					<BackColor>style:ReportGroup1BackColor</BackColor>
-					<ContextMenu name="ФормулаКонтекстноеМеню" id="94"/>
-					<ExtendedTooltip name="ФормулаРасширеннаяПодсказка" id="95"/>
-					<Events>
-						<Event name="OnChange">ФормулаПриИзменении</Event>
-					</Events>
-				</TextDocumentField>
-			</ChildItems>
-		</UsualGroup>
 		<CommandBar name="Группа1" id="102">
 			<HorizontalLocation>Right</HorizontalLocation>
 			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="103"/>
+			<ChildItems>
+				<Button name="ОК" id="20">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<SkipOnInput>false</SkipOnInput>
+					<CommandName>Form.Command.ОК</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ОКExtendedTooltip" id="32"/>
+				</Button>
+				<Button name="Закрыть" id="104">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отмена</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="105"/>
+				</Button>
+			</ChildItems>
 		</CommandBar>
 	</ChildItems>
 	<Attributes>
@@ -427,18 +447,17 @@
 			</ToolTip>
 			<Picture>
 				<xr:Ref>CommonPicture.Готово</xr:Ref>
-				<xr:LoadTransparent>false</xr:LoadTransparent>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
 			</Picture>
 			<Action>ПроверитьФормулу</Action>
 			<Representation>Text</Representation>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="ОК" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -449,7 +468,6 @@
 			</ToolTip>
 			<Action>ОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

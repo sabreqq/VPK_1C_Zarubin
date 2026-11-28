@@ -11,8 +11,9 @@
 	<CommandSet>
 		<ExcludedCommand>CancelSearch</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -42,8 +43,7 @@
 				<InputField name="ВладелецПартииСтрокой" id="119">
 					<DataPath>ВладелецПартииСтрокой</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
 					<DropListButton>true</DropListButton>
 					<ChoiceButton>true</ChoiceButton>
@@ -66,8 +66,7 @@
 				<InputField name="ЭлеваторСтрокой" id="122">
 					<DataPath>ЭлеваторСтрокой</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
 					<DropListButton>true</DropListButton>
 					<ChoiceButton>true</ChoiceButton>
@@ -90,8 +89,7 @@
 				<InputField name="МестоположениеСтрокой" id="125">
 					<DataPath>МестоположениеСтрокой</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
 					<MaxWidth>28</MaxWidth>
 					<DropListButton>true</DropListButton>
 					<ChoiceButton>true</ChoiceButton>
@@ -129,9 +127,6 @@
 				<CheckBoxField name="ИспользоватьОтборНоменклатуры" id="164">
 					<DataPath>ИспользоватьОтборНоменклатуры</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<CheckBoxType>Switcher</CheckBoxType>
 					<ContextMenu name="ИспользоватьОтборНоменклатурыКонтекстноеМеню" id="165"/>
 					<ExtendedTooltip name="ИспользоватьОтборНоменклатурыРасширеннаяПодсказка" id="166"/>
 					<Events>
@@ -141,8 +136,6 @@
 				<LabelField name="ПредставлениеОтбораНоменклатуры" id="167">
 					<DataPath>ПредставлениеОтбораНоменклатуры</DataPath>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПредставлениеОтбораНоменклатурыКонтекстноеМеню" id="168"/>
 					<ExtendedTooltip name="ПредставлениеОтбораНоменклатурыРасширеннаяПодсказка" id="169"/>
 				</LabelField>
@@ -151,8 +144,6 @@
 		<LabelField name="НеСопоставленныеКлючиАдресов" id="101">
 			<DataPath>НеСопоставленныеКлючиАдресов</DataPath>
 			<TitleLocation>None</TitleLocation>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<AutoMaxWidth>false</AutoMaxWidth>
 			<ContextMenu name="НеСопоставленныеКлючиАдресовКонтекстноеМеню" id="102"/>
 			<ExtendedTooltip name="НеСопоставленныеКлючиАдресовРасширеннаяПодсказка" id="103"/>
@@ -162,14 +153,12 @@
 		</LabelField>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
-			<CommandBarLocation>Top</CommandBarLocation>
 			<RowSelectionMode>Cell</RowSelectionMode>
 			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<DataPath>Список</DataPath>
 			<CommandSet>
 				<ExcludedCommand>CancelSearch</ExcludedCommand>
 			</CommandSet>
-			<ShowCommandBar>true</ShowCommandBar>
 			<AutoRefresh>false</AutoRefresh>
 			<AutoRefreshPeriod>60</AutoRefreshPeriod>
 			<Period>
@@ -186,6 +175,7 @@
 			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 			<ContextMenu name="СписокКонтекстноеМеню" id="3"/>
 			<AutoCommandBar name="СписокКоманднаяПанель" id="2">
+				<Autofill>false</Autofill>
 				<ChildItems>
 					<Popup name="ГруппаЗагрузить" id="170">
 						<Title>
@@ -213,21 +203,29 @@
 							</Button>
 						</ChildItems>
 					</Popup>
+					<ButtonGroup name="КомандыФормы" id="72">
+						<CommandSource>Form</CommandSource>
+						<ExtendedTooltip name="КомандыФормыРасширеннаяПодсказка" id="73"/>
+					</ButtonGroup>
 					<Button name="ФормаСформироватьПартию" id="41">
 						<Type>CommandBarButton</Type>
 						<CommandName>Form.Command.СформироватьПартию</CommandName>
 						<ExtendedTooltip name="ФормаСформироватьПартиюРасширеннаяПодсказка" id="42"/>
 					</Button>
-					<Button name="СписокИзменитьФорму" id="205">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
-						<ExtendedTooltip name="СписокИзменитьФормуРасширеннаяПодсказка" id="206"/>
-					</Button>
-					<Button name="СписокСправка" id="207">
-						<Type>CommandBarButton</Type>
-						<CommandName>Form.StandardCommand.Help</CommandName>
-						<ExtendedTooltip name="СписокСправкаРасширеннаяПодсказка" id="208"/>
-					</Button>
+					<SearchStringAddition name="СтрокаПоискаСписка" id="85">
+						<AdditionSource>
+							<Item>Список</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Строка поиска списка</v8:content>
+							</v8:item>
+						</Title>
+						<ContextMenu name="СтрокаПоискаСпискаКонтекстноеМеню" id="86"/>
+						<ExtendedTooltip name="СтрокаПоискаСпискаРасширеннаяПодсказка" id="87"/>
+					</SearchStringAddition>
 				</ChildItems>
 			</AutoCommandBar>
 			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
@@ -263,20 +261,16 @@
 			<ChildItems>
 				<InputField name="СписокПартия" id="14">
 					<DataPath>Список.Партия</DataPath>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокПартияКонтекстноеМеню" id="15"/>
 					<ExtendedTooltip name="СписокПартияРасширеннаяПодсказка" id="16"/>
 				</InputField>
-				<InputField name="СписокРазделУчета" id="17">
-					<DataPath>Список.РазделУчета</DataPath>
+				<InputField name="СписокВидПродукции" id="17">
+					<DataPath>Список.ВидПродукции</DataPath>
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<ContextMenu name="СписокРазделУчетаКонтекстноеМеню" id="18"/>
-					<ExtendedTooltip name="СписокРазделУчетаРасширеннаяПодсказка" id="19"/>
+					<ContextMenu name="СписокВидПродукцииКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="СписокВидПродукцииРасширеннаяПодсказка" id="19"/>
 				</InputField>
 				<InputField name="СписокПродукция" id="142">
 					<DataPath>Список.Продукция</DataPath>
@@ -286,8 +280,6 @@
 							<v8:content>Продукция</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<Width>30</Width>
 					<ContextMenu name="СписокПродукцияКонтекстноеМеню" id="143"/>
 					<ExtendedTooltip name="СписокПродукцияРасширеннаяПодсказка" id="144"/>
@@ -297,8 +289,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокОКПД2КонтекстноеМеню" id="30"/>
 					<ExtendedTooltip name="СписокОКПД2РасширеннаяПодсказка" id="31"/>
 				</InputField>
@@ -307,8 +297,6 @@
 					<UserVisible>
 						<xr:Common>false</xr:Common>
 					</UserVisible>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокКодТНВЭДКонтекстноеМеню" id="33"/>
 					<ExtendedTooltip name="СписокКодТНВЭДРасширеннаяПодсказка" id="34"/>
 				</InputField>
@@ -323,8 +311,6 @@
 							<v8:content>Владелец партии (ключ)</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВладелецПартииКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="СписокВладелецПартииРасширеннаяПодсказка" id="22"/>
 				</InputField>
@@ -336,8 +322,6 @@
 							<v8:content>Владелец партии</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВладелецПартииПредставлениеКонтекстноеМеню" id="160"/>
 					<ExtendedTooltip name="СписокВладелецПартииПредставлениеРасширеннаяПодсказка" id="161"/>
 				</InputField>
@@ -352,8 +336,6 @@
 							<v8:content>Элеватор (ключ)</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокЭлеваторКонтекстноеМеню" id="24"/>
 					<ExtendedTooltip name="СписокЭлеваторРасширеннаяПодсказка" id="25"/>
 				</InputField>
@@ -365,8 +347,6 @@
 							<v8:content>Элеватор</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокЭлеваторПредставлениеКонтекстноеМеню" id="154"/>
 					<ExtendedTooltip name="СписокЭлеваторПредставлениеРасширеннаяПодсказка" id="155"/>
 				</InputField>
@@ -381,8 +361,6 @@
 							<v8:content>Местоположение (ключ)</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокМестоположениеКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="СписокМестоположениеРасширеннаяПодсказка" id="28"/>
 				</InputField>
@@ -394,8 +372,6 @@
 							<v8:content>Местоположение</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокМестоположениеПредставлениеКонтекстноеМеню" id="157"/>
 					<ExtendedTooltip name="СписокМестоположениеПредставлениеРасширеннаяПодсказка" id="158"/>
 				</InputField>
@@ -407,8 +383,6 @@
 							<v8:content>Доступный остаток, кг</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокДоступныйОстатокКонтекстноеМеню" id="61"/>
 					<ExtendedTooltip name="СписокДоступныйОстатокРасширеннаяПодсказка" id="62"/>
 				</InputField>
@@ -423,8 +397,6 @@
 							<v8:content>Остаток, кг</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокОстатокКонтекстноеМеню" id="64"/>
 					<ExtendedTooltip name="СписокОстатокРасширеннаяПодсказка" id="65"/>
 				</InputField>
@@ -439,8 +411,6 @@
 							<v8:content>В обработке, кг</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокВОбработкеКонтекстноеМеню" id="67"/>
 					<ExtendedTooltip name="СписокВОбработкеРасширеннаяПодсказка" id="68"/>
 				</InputField>
@@ -455,8 +425,6 @@
 							<v8:content>Номенклатура</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокНоменклатураКонтекстноеМеню" id="75"/>
 					<ExtendedTooltip name="СписокНоменклатураРасширеннаяПодсказка" id="76"/>
 				</InputField>
@@ -471,8 +439,6 @@
 							<v8:content>Характеристика</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокХарактеристикаКонтекстноеМеню" id="78"/>
 					<ExtendedTooltip name="СписокХарактеристикаРасширеннаяПодсказка" id="79"/>
 				</InputField>
@@ -487,8 +453,6 @@
 							<v8:content>Серия</v8:content>
 						</v8:item>
 					</Title>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="СписокСерияКонтекстноеМеню" id="81"/>
 					<ExtendedTooltip name="СписокСерияРасширеннаяПодсказка" id="82"/>
 				</InputField>
@@ -508,6 +472,7 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<UseAlways>
+				<Field>Список.ВидПродукции</Field>
 				<Field>Список.ВладелецПартии</Field>
 				<Field>Список.ВладелецПартииПредставление</Field>
 				<Field>Список.ДоступныйОстаток</Field>
@@ -521,7 +486,6 @@
 				<Field>Список.Остаток</Field>
 				<Field>Список.Партия</Field>
 				<Field>Список.Продукция</Field>
-				<Field>Список.РазделУчета</Field>
 				<Field>Список.Серия</Field>
 				<Field>Список.Статус</Field>
 				<Field>Список.Характеристика</Field>
@@ -537,7 +501,7 @@
 	Остатки.Партия КАК Партия,
 	Партии.Статус КАК Статус,
 	Партии.НазначениеПартии = ЗНАЧЕНИЕ(Справочник.КлассификаторНСИЗЕРНО.НазначениеПартииВывозСТерриторииРФ) КАК ЭтоЭкспорт,
-	КлючиПартий.РазделУчета КАК РазделУчета,
+	КлючиПартий.ВидПродукции КАК ВидПродукции,
 	КлючиПартий.ВладелецПартии КАК ВладелецПартии,
 	КлючиПартий.Элеватор КАК Элеватор,
 	КлючиПартий.Местоположение КАК Местоположение,
@@ -567,218 +531,7 @@
 		И КлассификаторНСИ.ВидКлассификатора = ЗНАЧЕНИЕ(Перечисление.ВидыКлассификаторовЗЕРНО.ОКПД2)
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СоответствиеПартийЗЕРНО КАК СоответствиеПартий
 		ПО &amp;УсловиеСоответствиеПартий
-		{ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СоответствиеПартийЗЕРНО КАК СоответствиеПартийОтбор
-		ПО СоответствиеПартийОтбор.Партия = Остатки.Партия}
-{ГДЕ
-	ЕСТЬNULL(СоответствиеПартийОтбор.Номенклатура, Неопределено) КАК Номенклатура,
-	ЕСТЬNULL(СоответствиеПартийОтбор.Характеристика, Неопределено) КАК Характеристика,
-	ЕСТЬNULL(СоответствиеПартийОтбор.Серия, Неопределено) КАК Серия
-}
-
 </QueryText>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Партия</dcssch:dataPath>
-					<dcssch:field>Партия</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Статус</dcssch:dataPath>
-					<dcssch:field>Статус</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭтоЭкспорт</dcssch:dataPath>
-					<dcssch:field>ЭтоЭкспорт</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Это экспорт</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВладелецПартии</dcssch:dataPath>
-					<dcssch:field>ВладелецПартии</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Элеватор</dcssch:dataPath>
-					<dcssch:field>Элеватор</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Местоположение</dcssch:dataPath>
-					<dcssch:field>Местоположение</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ОКПД2</dcssch:dataPath>
-					<dcssch:field>ОКПД2</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КодТНВЭД</dcssch:dataPath>
-					<dcssch:field>КодТНВЭД</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Остаток</dcssch:dataPath>
-					<dcssch:field>Остаток</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Остаток</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВОбработке</dcssch:dataPath>
-					<dcssch:field>ВОбработке</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>В обработке</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ДоступныйОстаток</dcssch:dataPath>
-					<dcssch:field>ДоступныйОстаток</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Доступный остаток</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ИдентификаторПартии</dcssch:dataPath>
-					<dcssch:field>ИдентификаторПартии</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Идентификатор партии</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЦельИспользования</dcssch:dataPath>
-					<dcssch:field>ЦельИспользования</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>НаименованиеВидаСХКультуры</dcssch:dataPath>
-					<dcssch:field>НаименованиеВидаСХКультуры</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Наименование вида СХКультуры</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Номенклатура</dcssch:dataPath>
-					<dcssch:field>Номенклатура</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Номенклатура</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Характеристика</dcssch:dataPath>
-					<dcssch:field>Характеристика</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Характеристика</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Серия</dcssch:dataPath>
-					<dcssch:field>Серия</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Серия</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВладелецПартииПредставление</dcssch:dataPath>
-					<dcssch:field>ВладелецПартииПредставление</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Владелец партии представление</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ЭлеваторПредставление</dcssch:dataPath>
-					<dcssch:field>ЭлеваторПредставление</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Элеватор представление</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>МестоположениеПредставление</dcssch:dataPath>
-					<dcssch:field>МестоположениеПредставление</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Местоположение представление</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Продукция</dcssch:dataPath>
-					<dcssch:field>Продукция</dcssch:field>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Продукция</v8:content>
-						</v8:item>
-					</dcssch:title>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>РазделУчета</dcssch:dataPath>
-					<dcssch:field>РазделУчета</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>КоличествоЗЕРНООстаток</dcssch:dataPath>
-					<dcssch:field>КоличествоЗЕРНООстаток</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>ВОбработкеЗЕРНООстаток</dcssch:dataPath>
-					<dcssch:field>ВОбработкеЗЕРНООстаток</dcssch:field>
-				</Field>
-				<Parameter>
-					<dcssch:name>Период</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Период</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:valueType>
-						<v8:Type>xs:dateTime</v8:Type>
-						<v8:DateQualifiers>
-							<v8:DateFractions>DateTime</v8:DateFractions>
-						</v8:DateQualifiers>
-					</dcssch:valueType>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>false</dcssch:useRestriction>
-				</Parameter>
-				<Parameter>
-					<dcssch:name>УсловиеСоответствиеПартий</dcssch:name>
-					<dcssch:title xsi:type="v8:LocalStringType">
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Условие соответствие партий</v8:content>
-						</v8:item>
-					</dcssch:title>
-					<dcssch:value xsi:nil="true"/>
-					<dcssch:useRestriction>true</dcssch:useRestriction>
-				</Parameter>
-				<MainTable>AccumulationRegister.ОстаткиПартийЗЕРНО.Balance</MainTable>
 				<ListSettings>
 					<dcsset:filter>
 						<dcsset:userSettingID>d7a4bf12-0644-494c-a203-3b2af7e9fef4</dcsset:userSettingID>
@@ -1025,9 +778,6 @@
 				</v8:item>
 			</Title>
 			<Action>СформироватьПартию</Action>
-			<CurrentRowUse>DontUse</CurrentRowUse>
-			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
-			<SelectedRowsUse>Use</SelectedRowsUse>
 		</Command>
 		<Command name="ЗапроситьПартии" id="2">
 			<Title>
@@ -1085,9 +835,9 @@
 				<v8:Type>cfg:CatalogRef.КлючиАдресовЗЕРНО</v8:Type>
 			</Type>
 		</Parameter>
-		<Parameter name="РазделУчета">
+		<Parameter name="ВидПродукции">
 			<Type>
-				<v8:Type>cfg:EnumRef.РазделыУчетаЗЕРНО</v8:Type>
+				<v8:Type>cfg:EnumRef.ВидыПродукцииИС</v8:Type>
 			</Type>
 		</Parameter>
 		<Parameter name="ОКПД2">

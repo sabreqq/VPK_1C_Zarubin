@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройка отборов по категории</v8:content>
+			<v8:content>Настройка отборов для ленты новостей по категории</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
@@ -22,17 +22,21 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
 		<ChildItems>
-			<Button name="КомандаВыбрать" id="59">
+			<Button name="КнопкаОК" id="59">
 				<Type>CommandBarButton</Type>
 				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.КомандаВыбрать</CommandName>
+				<CommandName>Form.Command.КомандаОК</CommandName>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="КомандаВыбратьРасширеннаяПодсказка" id="94"/>
+				<ExtendedTooltip name="КнопкаОКExtendedTooltip" id="94"/>
+			</Button>
+			<Button name="КнопкаОтмена" id="61">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.КомандаОтмена</CommandName>
+				<ExtendedTooltip name="КнопкаОтменаExtendedTooltip" id="95"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -40,36 +44,22 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаКатегорияЛента" id="196">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Группа категория лента</v8:content>
-				</v8:item>
-			</Title>
-			<Group>AlwaysHorizontal</Group>
-			<Representation>None</Representation>
-			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаКатегорияЛентаРасширеннаяПодсказка" id="197"/>
-			<ChildItems>
-				<LabelField name="ЛентаНовостей" id="26">
-					<DataPath>ЛентаНовостей</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ЛентаНовостейКонтекстноеМеню" id="27"/>
-					<ExtendedTooltip name="ЛентаНовостейРасширеннаяПодсказка" id="96"/>
-				</LabelField>
-				<LabelField name="КатегорияНовостей" id="1">
-					<DataPath>КатегорияНовостей</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="КатегорияНовостейКонтекстноеМеню" id="2"/>
-					<ExtendedTooltip name="КатегорияНовостейРасширеннаяПодсказка" id="97"/>
-				</LabelField>
-			</ChildItems>
-		</UsualGroup>
+		<LabelField name="ЛентаНовостей" id="26">
+			<DataPath>ЛентаНовостей</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ЛентаНовостейКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="ЛентаНовостейExtendedTooltip" id="96"/>
+		</LabelField>
+		<LabelField name="КатегорияНовостей" id="1">
+			<DataPath>КатегорияНовостей</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="КатегорияНовостейКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КатегорияНовостейExtendedTooltip" id="97"/>
+		</LabelField>
 		<LabelField name="ТипЗначенияКатегорииНадпись" id="72">
 			<DataPath>ТипЗначенияКатегории</DataPath>
 			<ContextMenu name="ТипЗначенияКатегорииНадписьКонтекстноеМеню" id="73"/>
-			<ExtendedTooltip name="ТипЗначенияКатегорииНадписьРасширеннаяПодсказка" id="98"/>
+			<ExtendedTooltip name="ТипЗначенияКатегорииНадписьExtendedTooltip" id="98"/>
 		</LabelField>
 		<Pages name="ГруппаСтраницыДоступныеЗначения" id="24">
 			<EnableContentChange>true</EnableContentChange>
@@ -80,7 +70,7 @@
 				</v8:item>
 			</Title>
 			<PagesRepresentation>None</PagesRepresentation>
-			<ExtendedTooltip name="ГруппаСтраницыДоступныеЗначенияРасширеннаяПодсказка" id="99"/>
+			<ExtendedTooltip name="ГруппаСтраницыДоступныеЗначенияExtendedTooltip" id="99"/>
 			<ChildItems>
 				<Page name="СтраницаДоступныеЗначения_Пустая" id="54">
 					<Title>
@@ -90,15 +80,14 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_ПустаяРасширеннаяПодсказка" id="100"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_ПустаяExtendedTooltip" id="100"/>
 					<ChildItems>
 						<LabelDecoration name="ДекорацияПустаяСтраница" id="56">
 							<HorizontalStretch>true</HorizontalStretch>
 							<VerticalStretch>true</VerticalStretch>
 							<ContextMenu name="ДекорацияПустаяСтраницаКонтекстноеМеню" id="57"/>
-							<ExtendedTooltip name="ДекорацияПустаяСтраницаРасширеннаяПодсказка" id="101"/>
+							<ExtendedTooltip name="ДекорацияПустаяСтраницаExtendedTooltip" id="101"/>
 						</LabelDecoration>
 					</ChildItems>
 				</Page>
@@ -110,16 +99,14 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_СправочникРасширеннаяПодсказка" id="102"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_СправочникExtendedTooltip" id="102"/>
 					<ChildItems>
 						<Table name="ДоступныеЗначенияКатегории_Справочник" id="14">
 							<Representation>Tree</Representation>
 							<CommandBarLocation>Top</CommandBarLocation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -149,18 +136,18 @@
 										<Representation>Picture</Representation>
 										<CommandName>Form.Command.КомандаУстановитьФлажки_Справочник</CommandName>
 										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-										<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникКомандаУстановитьФлажки_СправочникРасширеннаяПодсказка" id="103"/>
+										<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникКомандаУстановитьФлажки_СправочникExtendedTooltip" id="103"/>
 									</Button>
 									<Button name="ДоступныеЗначенияКатегории_СправочникКомандаСнятьФлажки_Справочник" id="84">
 										<Type>CommandBarButton</Type>
 										<Representation>Picture</Representation>
 										<CommandName>Form.Command.КомандаСнятьФлажки_Справочник</CommandName>
 										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-										<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникКомандаСнятьФлажки_СправочникРасширеннаяПодсказка" id="104"/>
+										<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникКомандаСнятьФлажки_СправочникExtendedTooltip" id="104"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникРасширеннаяПодсказка" id="105"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникExtendedTooltip" id="105"/>
 							<SearchStringAddition name="ДоступныеЗначенияКатегории_СправочникСтрокаПоиска" id="125">
 								<AdditionSource>
 									<Item>ДоступныеЗначенияКатегории_Справочник</Item>
@@ -190,9 +177,8 @@
 									<DataPath>ДоступныеЗначенияКатегории_Справочник.Пометка</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>CheckBox</CheckBoxType>
 									<ContextMenu name="ДоступныеЗначенияКатегории_СправочникПометкаКонтекстноеМеню" id="83"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникПометкаРасширеннаяПодсказка" id="106"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникПометкаExtendedTooltip" id="106"/>
 									<Events>
 										<Event name="OnChange">ДоступныеЗначенияКатегории_СправочникПометкаПриИзменении</Event>
 									</Events>
@@ -214,7 +200,7 @@
 										<xr:LinkItem>0</xr:LinkItem>
 									</TypeLink>
 									<ContextMenu name="ДоступныеЗначенияКатегории_СправочникСсылкаКонтекстноеМеню" id="19"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникСсылкаРасширеннаяПодсказка" id="107"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СправочникСсылкаExtendedTooltip" id="107"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -234,13 +220,11 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_СтрокаРасширеннаяПодсказка" id="108"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_СтрокаExtendedTooltip" id="108"/>
 					<ChildItems>
 						<Table name="ДоступныеЗначенияКатегории_Строка" id="40">
 							<Representation>List</Representation>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -257,7 +241,7 @@
 							<SearchControlLocation>None</SearchControlLocation>
 							<ContextMenu name="ДоступныеЗначенияКатегории_СтрокаКонтекстноеМеню" id="41"/>
 							<AutoCommandBar name="ДоступныеЗначенияКатегории_СтрокаКоманднаяПанель" id="42"/>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_СтрокаРасширеннаяПодсказка" id="109"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_СтрокаExtendedTooltip" id="109"/>
 							<SearchStringAddition name="ДоступныеЗначенияКатегории_СтрокаСтрокаПоиска" id="134">
 								<AdditionSource>
 									<Item>ДоступныеЗначенияКатегории_Строка</Item>
@@ -288,7 +272,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДоступныеЗначенияКатегории_СтрокаЗначениеКонтекстноеМеню" id="45"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СтрокаЗначениеРасширеннаяПодсказка" id="110"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_СтрокаЗначениеExtendedTooltip" id="110"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -308,13 +292,11 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_ЧислоРасширеннаяПодсказка" id="111"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_ЧислоExtendedTooltip" id="111"/>
 					<ChildItems>
 						<Table name="ДоступныеЗначенияКатегории_Число" id="47">
 							<Representation>List</Representation>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -331,7 +313,7 @@
 							<SearchControlLocation>None</SearchControlLocation>
 							<ContextMenu name="ДоступныеЗначенияКатегории_ЧислоКонтекстноеМеню" id="48"/>
 							<AutoCommandBar name="ДоступныеЗначенияКатегории_ЧислоКоманднаяПанель" id="49"/>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_ЧислоРасширеннаяПодсказка" id="112"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_ЧислоExtendedTooltip" id="112"/>
 							<SearchStringAddition name="ДоступныеЗначенияКатегории_ЧислоСтрокаПоиска" id="143">
 								<AdditionSource>
 									<Item>ДоступныеЗначенияКатегории_Число</Item>
@@ -362,7 +344,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДоступныеЗначенияКатегории_ЧислоЗначениеКонтекстноеМеню" id="52"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_ЧислоЗначениеРасширеннаяПодсказка" id="113"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_ЧислоЗначениеExtendedTooltip" id="113"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -382,13 +364,11 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_ДатаРасширеннаяПодсказка" id="114"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_ДатаExtendedTooltip" id="114"/>
 					<ChildItems>
 						<Table name="ДоступныеЗначенияКатегории_Дата" id="87">
 							<Representation>List</Representation>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -405,7 +385,7 @@
 							<SearchControlLocation>None</SearchControlLocation>
 							<ContextMenu name="ДоступныеЗначенияКатегории_ДатаКонтекстноеМеню" id="88"/>
 							<AutoCommandBar name="ДоступныеЗначенияКатегории_ДатаКоманднаяПанель" id="89"/>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_ДатаРасширеннаяПодсказка" id="115"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_ДатаExtendedTooltip" id="115"/>
 							<SearchStringAddition name="ДоступныеЗначенияКатегории_ДатаСтрокаПоиска" id="152">
 								<AdditionSource>
 									<Item>ДоступныеЗначенияКатегории_Дата</Item>
@@ -436,7 +416,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДоступныеЗначенияКатегории_ДатаЗначениеКонтекстноеМеню" id="91"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_ДатаЗначениеРасширеннаяПодсказка" id="116"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_ДатаЗначениеExtendedTooltip" id="116"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -456,9 +436,8 @@
 						</v8:item>
 					</ToolTip>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_БулевоРасширеннаяПодсказка" id="117"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_БулевоExtendedTooltip" id="117"/>
 					<ChildItems>
 						<InputField name="ДоступныеЗначенияКатегории_Булево" id="37">
 							<DataPath>ДоступныеЗначенияКатегории_Булево</DataPath>
@@ -483,7 +462,7 @@
 								</v8:item>
 							</EditFormat>
 							<ContextMenu name="ДоступныеЗначенияКатегории_БулевоКонтекстноеМеню" id="38"/>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_БулевоРасширеннаяПодсказка" id="118"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_БулевоExtendedTooltip" id="118"/>
 						</InputField>
 					</ChildItems>
 				</Page>
@@ -495,15 +474,13 @@
 						</v8:item>
 					</Title>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
 					<ScrollOnCompress>false</ScrollOnCompress>
-					<ExtendedTooltip name="СтраницаДоступныеЗначения_СписокЗначенийРасширеннаяПодсказка" id="119"/>
+					<ExtendedTooltip name="СтраницаДоступныеЗначения_СписокЗначенийExtendedTooltip" id="119"/>
 					<ChildItems>
 						<Table name="ДоступныеЗначенияКатегории_НастроеноАдминистратором" id="75">
 							<Representation>List</Representation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -533,17 +510,17 @@
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.Item.ДоступныеЗначенияКатегории_НастроеноАдминистратором.StandardCommand.CheckAll</CommandName>
 										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-										<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомУстановитьФлажкиРасширеннаяПодсказка" id="120"/>
+										<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомУстановитьФлажкиExtendedTooltip" id="120"/>
 									</Button>
 									<Button name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомСнятьФлажки" id="93">
 										<Type>CommandBarButton</Type>
 										<CommandName>Form.Item.ДоступныеЗначенияКатегории_НастроеноАдминистратором.StandardCommand.UncheckAll</CommandName>
 										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
-										<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомСнятьФлажкиРасширеннаяПодсказка" id="121"/>
+										<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомСнятьФлажкиExtendedTooltip" id="121"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
-							<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомРасширеннаяПодсказка" id="122"/>
+							<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомExtendedTooltip" id="122"/>
 							<SearchStringAddition name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомСтрокаПоиска" id="161">
 								<AdditionSource>
 									<Item>ДоступныеЗначенияКатегории_НастроеноАдминистратором</Item>
@@ -573,9 +550,8 @@
 									<DataPath>ДоступныеЗначенияКатегории_НастроеноАдминистратором.Check</DataPath>
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
-									<CheckBoxType>CheckBox</CheckBoxType>
 									<ContextMenu name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомПометкаКонтекстноеМеню" id="81"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомПометкаРасширеннаяПодсказка" id="123"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомПометкаExtendedTooltip" id="123"/>
 								</CheckBoxField>
 								<InputField name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомЗначение" id="78">
 									<DataPath>ДоступныеЗначенияКатегории_НастроеноАдминистратором.Value</DataPath>
@@ -583,7 +559,7 @@
 									<EditMode>EnterOnInput</EditMode>
 									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомЗначениеКонтекстноеМеню" id="79"/>
-									<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомЗначениеРасширеннаяПодсказка" id="124"/>
+									<ExtendedTooltip name="ДоступныеЗначенияКатегории_НастроеноАдминистраторомЗначениеExtendedTooltip" id="124"/>
 								</InputField>
 							</ChildItems>
 						</Table>
@@ -776,11 +752,11 @@
 		</Attribute>
 	</Attributes>
 	<Commands>
-		<Command name="КомандаВыбрать" id="1">
+		<Command name="КомандаОК" id="1">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать</v8:content>
+					<v8:content>ОК</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -789,9 +765,8 @@
 					<v8:content>Сохранить настройки и закрыть форму</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>КомандаВыбрать</Action>
+			<Action>КомандаОК</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="КомандаОтмена" id="2">
 			<Title>
@@ -808,7 +783,6 @@
 			</ToolTip>
 			<Action>КомандаОтмена</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="КомандаУстановитьФлажки_Справочник" id="3">
 			<Title>

@@ -11,20 +11,8 @@
 	<AutoURL>false</AutoURL>
 	<Group>Vertical</Group>
 	<Customizable>false</Customizable>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="ФормаВыбрать" id="123">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Выбрать</CommandName>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="124"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -40,8 +28,19 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаКоманднаяПанель1РасширеннаяПодсказка" id="193"/>
 			<ChildItems>
+				<Button name="ФормаВыбрать" id="123">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Выбрать</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="ФормаВыбратьРасширеннаяПодсказка" id="124"/>
+				</Button>
+				<LabelDecoration name="ДекорацияОтступ" id="194">
+					<Width>1</Width>
+					<ContextMenu name="ДекорацияОтступКонтекстноеМеню" id="195"/>
+					<ExtendedTooltip name="ДекорацияОтступРасширеннаяПодсказка" id="196"/>
+				</LabelDecoration>
 				<Pages name="СтраницыЭлементовДлительногоОжидания" id="152">
-					<Visible>false</Visible>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -95,7 +94,7 @@
 									<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
 									<Picture>
 										<xr:Ref>CommonPicture.ДлительнаяОперация32БЭД</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<ContextMenu name="КартинкаДлительноеОжиданиеКонтекстноеМеню" id="161"/>
 									<ExtendedTooltip name="КартинкаДлительноеОжиданиеРасширеннаяПодсказка" id="162"/>
@@ -147,7 +146,6 @@
 							<ExtendedTooltip name="ГруппаЛоготипИЗаголовокРасширеннаяПодсказка" id="128"/>
 							<ChildItems>
 								<PictureDecoration name="ДекорацияЛоготип" id="129">
-									<Visible>false</Visible>
 									<Width>4</Width>
 									<Height>1</Height>
 									<Title formatted="false">
@@ -159,7 +157,7 @@
 									<PictureSize>Proportionally</PictureSize>
 									<Picture>
 										<xr:Ref>CommonPicture.ЛоготипOzon1</xr:Ref>
-										<xr:LoadTransparent>false</xr:LoadTransparent>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
 									</Picture>
 									<ContextMenu name="ДекорацияЛоготипКонтекстноеМеню" id="130"/>
 									<ExtendedTooltip name="ДекорацияЛоготипРасширеннаяПодсказка" id="131"/>
@@ -176,12 +174,26 @@
 								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
+						<SearchStringAddition name="ДополнениеСтрокаПоиска" id="203">
+							<AdditionSource>
+								<Item>ДеревоКатегорийМаркетплейса</Item>
+								<Type>SearchStringRepresentation</Type>
+							</AdditionSource>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнение строка поиска</v8:content>
+								</v8:item>
+							</Title>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ДополнениеСтрокаПоискаКонтекстноеМеню" id="204"/>
+							<ExtendedTooltip name="ДополнениеСтрокаПоискаРасширеннаяПодсказка" id="205"/>
+						</SearchStringAddition>
 						<Table name="ДеревоКатегорийМаркетплейса" id="1">
 							<Representation>Tree</Representation>
 							<ChangeRowSet>false</ChangeRowSet>
 							<ChangeRowOrder>false</ChangeRowOrder>
 							<Width>50</Width>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<Header>false</Header>
 							<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
@@ -198,7 +210,6 @@
 								<ExcludedCommand>SortListAsc</ExcludedCommand>
 								<ExcludedCommand>SortListDesc</ExcludedCommand>
 							</CommandSet>
-							<SearchStringLocation>CommandBar</SearchStringLocation>
 							<ContextMenu name="ДеревоКатегорийМаркетплейсаКонтекстноеМеню" id="2">
 								<ChildItems>
 									<Button name="ДеревоКатегорийВывестиСписок" id="217">
@@ -208,9 +219,11 @@
 									</Button>
 								</ChildItems>
 							</ContextMenu>
-							<AutoCommandBar name="ДеревоКатегорийМаркетплейсаКоманднаяПанель" id="3" DisplayImportance="VeryHigh"/>
+							<AutoCommandBar name="ДеревоКатегорийМаркетплейсаКоманднаяПанель" id="3">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
 							<ExtendedTooltip name="ДеревоКатегорийМаркетплейсаРасширеннаяПодсказка" id="4"/>
-							<SearchStringAddition name="ДеревоКатегорийМаркетплейсаСтрокаПоиска" id="5" DisplayImportance="VeryHigh">
+							<SearchStringAddition name="ДеревоКатегорийМаркетплейсаСтрокаПоиска" id="5">
 								<AdditionSource>
 									<Item>ДеревоКатегорийМаркетплейса</Item>
 									<Type>SearchStringRepresentation</Type>
@@ -226,7 +239,7 @@
 								<ContextMenu name="ДеревоКатегорийМаркетплейсаСостояниеПросмотраКонтекстноеМеню" id="9"/>
 								<ExtendedTooltip name="ДеревоКатегорийМаркетплейсаСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
 							</ViewStatusAddition>
-							<SearchControlAddition name="ДеревоКатегорийМаркетплейсаУправлениеПоиском" id="11" DisplayImportance="VeryHigh">
+							<SearchControlAddition name="ДеревоКатегорийМаркетплейсаУправлениеПоиском" id="11">
 								<AdditionSource>
 									<Item>ДеревоКатегорийМаркетплейса</Item>
 									<Type>SearchControl</Type>
@@ -255,11 +268,8 @@
 											<AutoEditMode>true</AutoEditMode>
 											<ValuesPicture>
 												<xr:Ref>CommonPicture.ПиктограммыЭлементов</xr:Ref>
-												<xr:LoadTransparent>false</xr:LoadTransparent>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
 											</ValuesPicture>
-											<Border width="1">
-												<v8ui:style xsi:type="v8ui:ControlBorderType">WithoutBorder</v8ui:style>
-											</Border>
 											<ContextMenu name="ДеревоКатегорийМаркетплейсаУровеньКонтекстноеМеню" id="215"/>
 											<ExtendedTooltip name="ДеревоКатегорийМаркетплейсаУровеньРасширеннаяПодсказка" id="216"/>
 										</PictureField>
@@ -320,15 +330,6 @@
 									<ScrollOnCompress>false</ScrollOnCompress>
 									<ExtendedTooltip name="СтраницаАтрибутовРасширеннаяПодсказка" id="179"/>
 									<ChildItems>
-										<LabelField name="ЗаголовокТабличногоДокументаАтрибутов" id="206">
-											<DataPath>ЗаголовокТабличногоДокументаАтрибутов</DataPath>
-											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
-											<AutoMaxWidth>false</AutoMaxWidth>
-											<ContextMenu name="ЗаголовокТабличногоДокументаАтрибутовКонтекстноеМеню" id="207"/>
-											<ExtendedTooltip name="ЗаголовокТабличногоДокументаАтрибутовРасширеннаяПодсказка" id="208"/>
-										</LabelField>
 										<UsualGroup name="ГруппаСопоставленныеКатегории" id="115">
 											<Title>
 												<v8:item>
@@ -340,33 +341,31 @@
 											<Group>HorizontalIfPossible</Group>
 											<Collapsed>true</Collapsed>
 											<Representation>None</Representation>
-											<ShowTitle>false</ShowTitle>
 											<ExtendedTooltip name="ГруппаСопоставленныеКатегорииРасширеннаяПодсказка" id="116"/>
 											<ChildItems>
-												<LabelField name="ИнформацияОСопоставленныхКатегориях1С" id="185">
+												<InputField name="ИнформацияОСопоставленныхКатегориях1С" id="185">
 													<DataPath>ИнформацияОСопоставленныхКатегориях1С</DataPath>
 													<ReadOnly>true</ReadOnly>
-													<Title>
-														<v8:item>
-															<v8:lang>ru</v8:lang>
-															<v8:content>Сопоставленные категории 1С</v8:content>
-														</v8:item>
-													</Title>
-													<EditMode>EnterOnInput</EditMode>
-													<AutoEditMode>true</AutoEditMode>
+													<TitleLocation>None</TitleLocation>
 													<AutoMaxWidth>false</AutoMaxWidth>
-													<Height>1</Height>
 													<HorizontalStretch>true</HorizontalStretch>
+													<MultiLine>true</MultiLine>
+													<BorderColor>style:FormBackColor</BorderColor>
 													<ContextMenu name="ИнформацияОСопоставленныхКатегориях1СКонтекстноеМеню" id="186"/>
 													<ExtendedTooltip name="ИнформацияОСопоставленныхКатегориях1СРасширеннаяПодсказка" id="187"/>
-												</LabelField>
+												</InputField>
 											</ChildItems>
 										</UsualGroup>
+										<LabelField name="ЗаголовокТабличногоДокументаАтрибутов" id="206">
+											<DataPath>ЗаголовокТабличногоДокументаАтрибутов</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ЗаголовокТабличногоДокументаАтрибутовКонтекстноеМеню" id="207"/>
+											<ExtendedTooltip name="ЗаголовокТабличногоДокументаАтрибутовРасширеннаяПодсказка" id="208"/>
+										</LabelField>
 										<SpreadSheetDocumentField name="ДанныеПоКатегорииМаркетплейса" id="200">
 											<DataPath>ДанныеПоКатегорииМаркетплейса</DataPath>
 											<TitleLocation>None</TitleLocation>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<EnableStartDrag>false</EnableStartDrag>
 											<EnableDrag>false</EnableDrag>
 											<ContextMenu name="ДанныеПоКатегорииМаркетплейсаКонтекстноеМеню" id="201"/>
@@ -455,7 +454,7 @@
 													<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
 													<Picture>
 														<xr:Ref>CommonPicture.ДлительнаяОперация48</xr:Ref>
-														<xr:LoadTransparent>false</xr:LoadTransparent>
+														<xr:LoadTransparent>true</xr:LoadTransparent>
 													</Picture>
 													<ContextMenu name="КартинкаДлительноеОжиданиеАтрибутовКонтекстноеМеню" id="176"/>
 													<ExtendedTooltip name="КартинкаДлительноеОжиданиеАтрибутовРасширеннаяПодсказка" id="177"/>
@@ -654,7 +653,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>Выбрать</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

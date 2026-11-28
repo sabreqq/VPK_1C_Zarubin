@@ -6,7 +6,6 @@
 		<ExcludedCommand>Delete</ExcludedCommand>
 		<ExcludedCommand>ShowInList</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
@@ -14,48 +13,52 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаГоризонтально" id="129">
+		<UsualGroup name="ГруппаШапка" id="22">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа горизонтально</v8:content>
+					<v8:content>Шапка</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Группа горизонтально</v8:content>
+					<v8:content>Шапка формы</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			<Width>48</Width>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаГоризонтальноРасширеннаяПодсказка" id="130"/>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="23"/>
 			<ChildItems>
-				<UsualGroup name="ГруппаШапка" id="22">
+				<UsualGroup name="ГруппаНаименованиеКод" id="24">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка</v8:content>
+							<v8:content>Наименование код</v8:content>
 						</v8:item>
 					</Title>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Шапка формы</v8:content>
+							<v8:content>Код и наименование</v8:content>
 						</v8:item>
 					</ToolTip>
-					<HorizontalStretch>false</HorizontalStretch>
-					<Group>Vertical</Group>
+					<Width>48</Width>
+					<Group>AlwaysHorizontal</Group>
 					<Behavior>Usual</Behavior>
 					<Representation>None</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="23"/>
+					<ExtendedTooltip name="ГруппаНаименованиеКодРасширеннаяПодсказка" id="25"/>
 					<ChildItems>
 						<InputField name="Наименование" id="4">
 							<DataPath>Объект.Description</DataPath>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<Width>15</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>28</MaxWidth>
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
 							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
@@ -64,22 +67,32 @@
 							<DataPath>Объект.Порядок</DataPath>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<Width>2</Width>
 							<SpinButton>true</SpinButton>
 							<ContextMenu name="ПорядокКонтекстноеМеню" id="11"/>
 							<ExtendedTooltip name="ПорядокРасширеннаяПодсказка" id="12"/>
 						</InputField>
-						<InputField name="ТипПоказателя" id="19">
-							<DataPath>Объект.ТипПоказателя</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ListChoiceMode>true</ListChoiceMode>
-							<TextEdit>false</TextEdit>
-							<ContextMenu name="ТипПоказателяКонтекстноеМеню" id="20"/>
-							<ExtendedTooltip name="ТипПоказателяРасширеннаяПодсказка" id="21"/>
-							<Events>
-								<Event name="OnChange">ТипПоказателяПриИзменении</Event>
-							</Events>
-						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаРодительПорядок" id="26">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Родитель порядок</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Родитель и порядок</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРодительПорядокРасширеннаяПодсказка" id="27"/>
+					<ChildItems>
 						<InputField name="Родитель" id="7">
 							<DataPath>Объект.Parent</DataPath>
 							<Title>
@@ -90,6 +103,7 @@
 							</Title>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
 							<MaxWidth>40</MaxWidth>
 							<ChoiceParameterLinks>
 								<xr:Link>
@@ -119,277 +133,298 @@
 							</UserVisible>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
+							<Width>7</Width>
 							<ContextMenu name="КодКонтекстноеМеню" id="2"/>
 							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
 						</InputField>
-						<InputField name="ВидОтчета" id="71">
-							<DataPath>Объект.ВидОтчета</DataPath>
-							<UserVisible>
-								<xr:Common>false</xr:Common>
-							</UserVisible>
-							<TextEdit>false</TextEdit>
-							<ContextMenu name="ВидОтчетаКонтекстноеМеню" id="72"/>
-							<ExtendedTooltip name="ВидОтчетаРасширеннаяПодсказка" id="73"/>
-							<Events>
-								<Event name="OnChange">ВидОтчетаПриИзменении</Event>
-							</Events>
-						</InputField>
-						<InputField name="ИдентификаторПоказателя" id="68">
-							<DataPath>Объект.ИдентификаторПоказателя</DataPath>
-							<UserVisible>
-								<xr:Common>false</xr:Common>
-							</UserVisible>
-							<ContextMenu name="ИдентификаторПоказателяКонтекстноеМеню" id="69"/>
-							<ExtendedTooltip name="ИдентификаторПоказателяРасширеннаяПодсказка" id="70"/>
-						</InputField>
-						<CheckBoxField name="НеИспользоватьВИтогах" id="107">
-							<DataPath>Объект.НеИспользоватьВИтогах</DataPath>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Установите данный флаг, если значение показателя не должно использоваться в группировках и итогах</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
-							<ContextMenu name="НеИспользоватьВИтогахКонтекстноеМеню" id="108"/>
-							<ExtendedTooltip name="НеИспользоватьВИтогахРасширеннаяПодсказка" id="109"/>
-						</CheckBoxField>
 					</ChildItems>
 				</UsualGroup>
-				<UsualGroup name="ГруппаРасчетПоДанным" id="28">
+				<InputField name="ВидОтчета" id="71">
+					<DataPath>Объект.ВидОтчета</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ВидОтчетаКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="ВидОтчетаРасширеннаяПодсказка" id="73"/>
+					<Events>
+						<Event name="OnChange">ВидОтчетаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ИдентификаторПоказателя" id="68">
+					<DataPath>Объект.ИдентификаторПоказателя</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ИдентификаторПоказателяКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ИдентификаторПоказателяРасширеннаяПодсказка" id="70"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ТипПоказателя" id="19">
+			<DataPath>Объект.ТипПоказателя</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoEditMode>true</AutoEditMode>
+			<ListChoiceMode>true</ListChoiceMode>
+			<TextEdit>false</TextEdit>
+			<ContextMenu name="ТипПоказателяКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ТипПоказателяРасширеннаяПодсказка" id="21"/>
+			<Events>
+				<Event name="OnChange">ТипПоказателяПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаРасчетПоДанным" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>По данным</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Button</ControlRepresentation>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаРасчетПоДаннымРасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<InputField name="ИсточникДанных" id="44">
+					<DataPath>Объект.ИсточникДанных</DataPath>
+					<ClearButton>true</ClearButton>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Будет создан автоматически, если не выбран</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="ИсточникДанныхКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ИсточникДанныхРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="СпособПолученияДанныхИсточника" id="47">
+					<DataPath>Объект.СпособПолученияДанныхИсточника</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Источник</v8:content>
+							<v8:content>Способ получения</v8:content>
 						</v8:item>
 					</Title>
+					<ContextMenu name="СпособПолученияДанныхИсточникаКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="СпособПолученияДанныхИсточникаРасширеннаяПодсказка" id="49"/>
+					<Events>
+						<Event name="OnChange">СпособПолученияДанныхИсточникаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Коэффициент" id="104">
+					<DataPath>Объект.Коэффициент</DataPath>
 					<ToolTip>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>По данным</v8:content>
+							<v8:content>Число, на которое умножается результат показателя при выводе в отчет. Пустое значение игнорируется. Если необходимо, чтобы в отчет выводилась отрицательная сумма, установите значение "-1".</v8:content>
 						</v8:item>
 					</ToolTip>
-					<Width>41</Width>
-					<Group>Vertical</Group>
-					<Behavior>Usual</Behavior>
-					<Collapsed>true</Collapsed>
-					<ControlRepresentation>Button</ControlRepresentation>
-					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаРасчетПоДаннымРасширеннаяПодсказка" id="29"/>
-					<ChildItems>
-						<InputField name="ИсточникДанных" id="44">
-							<DataPath>Объект.ИсточникДанных</DataPath>
-							<ClearButton>true</ClearButton>
-							<InputHint>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Будет создан автоматически, если не выбран</v8:content>
-								</v8:item>
-							</InputHint>
-							<ContextMenu name="ИсточникДанныхКонтекстноеМеню" id="45"/>
-							<ExtendedTooltip name="ИсточникДанныхРасширеннаяПодсказка" id="46"/>
-						</InputField>
-						<InputField name="СпособПолученияДанныхИсточника" id="47">
-							<DataPath>Объект.СпособПолученияДанныхИсточника</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Способ получения</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="СпособПолученияДанныхИсточникаКонтекстноеМеню" id="48"/>
-							<ExtendedTooltip name="СпособПолученияДанныхИсточникаРасширеннаяПодсказка" id="49"/>
-							<Events>
-								<Event name="OnChange">СпособПолученияДанныхИсточникаПриИзменении</Event>
-							</Events>
-						</InputField>
-						<InputField name="Коэффициент" id="104">
-							<DataPath>Объект.Коэффициент</DataPath>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Число, на которое умножается результат показателя при выводе в отчет. Пустое значение игнорируется. Если необходимо, чтобы в отчет выводилась отрицательная сумма, установите значение "-1".</v8:content>
-								</v8:item>
-							</ToolTip>
-							<ToolTipRepresentation>Button</ToolTipRepresentation>
-							<ContextMenu name="КоэффициентКонтекстноеМеню" id="105"/>
-							<ExtendedTooltip name="КоэффициентРасширеннаяПодсказка" id="106"/>
-						</InputField>
-						<UsualGroup name="ГруппаПодсказкаДляПользователя" id="94">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Подсказка для пользователя</v8:content>
-								</v8:item>
-							</Title>
-							<Width>14</Width>
-							<Group>AlwaysHorizontal</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>NormalSeparation</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПодсказкаДляПользователяРасширеннаяПодсказка" id="95"/>
-						</UsualGroup>
-					</ChildItems>
-				</UsualGroup>
-				<UsualGroup name="ГруппаРасчетПоФормуле" id="33">
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="КоэффициентКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="КоэффициентРасширеннаяПодсказка" id="106"/>
+				</InputField>
+				<UsualGroup name="ГруппаПодсказкаДляПользователя" id="94">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Группа расчет по данным</v8:content>
+							<v8:content>Подсказка для пользователя</v8:content>
 						</v8:item>
 					</Title>
-					<ToolTip>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>По формуле</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Width>41</Width>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
-					<Representation>None</Representation>
+					<Representation>NormalSeparation</Representation>
 					<ShowTitle>false</ShowTitle>
-					<ExtendedTooltip name="ГруппаРасчетПоФормулеРасширеннаяПодсказка" id="34"/>
+					<ExtendedTooltip name="ГруппаПодсказкаДляПользователяРасширеннаяПодсказка" id="95"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаПредставлениеФормулы" id="87">
+						<UsualGroup name="ГруппаПодсказкаПодключаемогоПоказателя" id="102">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Представление формулы</v8:content>
+									<v8:content>Подсказка подключаемого показателя</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Vertical</Group>
+							<Group>HorizontalIfPossible</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаПредставлениеФормулыРасширеннаяПодсказка" id="88"/>
+							<ExtendedTooltip name="ГруппаПодсказкаПодключаемогоПоказателяРасширеннаяПодсказка" id="103"/>
 							<ChildItems>
-								<UsualGroup name="ГруппаТекстФормулы" id="131">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа текст формулы</v8:content>
-										</v8:item>
-									</Title>
-									<Group>AlwaysHorizontal</Group>
-									<HorizontalSpacing>Half</HorizontalSpacing>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаТекстФормулыРасширеннаяПодсказка" id="132"/>
-									<ChildItems>
-										<InputField name="ПредставлениеФормулы" id="80">
-											<DataPath>ПредставлениеФормулы</DataPath>
-											<ReadOnly>true</ReadOnly>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Формула</v8:content>
-												</v8:item>
-											</Title>
-											<TitleLocation>None</TitleLocation>
-											<VerticalAlign>Center</VerticalAlign>
-											<Height>3</Height>
-											<VerticalStretch>false</VerticalStretch>
-											<MultiLine>true</MultiLine>
-											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-											<InputHint>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Для добавления формулы нажмите на кнопку</v8:content>
-												</v8:item>
-											</InputHint>
-											<ContextMenu name="ПредставлениеФормулыКонтекстноеМеню" id="81"/>
-											<ExtendedTooltip name="ПредставлениеФормулыРасширеннаяПодсказка" id="82"/>
-										</InputField>
-										<Button name="РедактироватьФормулу" id="83">
-											<Type>UsualButton</Type>
-											<Representation>Picture</Representation>
-											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-											<CommandName>Form.Command.РедактироватьФормулу</CommandName>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Редактировать</v8:content>
-												</v8:item>
-											</Title>
-											<ExtendedTooltip name="РедактироватьФормулуРасширеннаяПодсказка" id="84"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ГруппаРедактироватьФормулу" id="89">
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Редактировать формулу</v8:content>
-										</v8:item>
-									</Title>
+								<PictureDecoration name="КартинкаПодсказки" id="96">
+									<Picture>
+										<xr:Ref>CommonPicture.УдалитьИнформация</xr:Ref>
+										<xr:LoadTransparent>false</xr:LoadTransparent>
+									</Picture>
+									<ContextMenu name="КартинкаПодсказкиКонтекстноеМеню" id="97"/>
+									<ExtendedTooltip name="КартинкаПодсказкиРасширеннаяПодсказка" id="98"/>
+								</PictureDecoration>
+								<LabelDecoration name="НадписьДляПользователя" id="99">
 									<HorizontalStretch>true</HorizontalStretch>
-									<Group>AlwaysHorizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаРедактироватьФормулуРасширеннаяПодсказка" id="90"/>
-									<ChildItems>
-										<CheckBoxField name="ЭтоПроцент" id="77">
-											<DataPath>Объект.ЭтоПроцент</DataPath>
-											<ToolTip>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Устанавливается для добавления символа процента к результату расчета по формуле</v8:content>
-												</v8:item>
-											</ToolTip>
-											<ToolTipRepresentation>Button</ToolTipRepresentation>
-											<ContextMenu name="ЭтоПроцентКонтекстноеМеню" id="78"/>
-											<ExtendedTooltip name="ЭтоПроцентРасширеннаяПодсказка" id="79"/>
-										</CheckBoxField>
-									</ChildItems>
-								</UsualGroup>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Данная возможность позволяет создать показатель из любых данных вашей базы. Для этого необходимо создать расширение по шаблону. Если у вас нет опыта работы в конфигураторе, сформулируйте запрос и обратитесь в свою обслуживающую организацию.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьДляПользователяКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="НадписьДляПользователяРасширеннаяПодсказка" id="101"/>
+								</LabelDecoration>
 							</ChildItems>
 						</UsualGroup>
-						<InputField name="СтрокаФормулы" id="54">
-							<DataPath>Объект.СтрокаФормулы</DataPath>
-							<UserVisible>
-								<xr:Common>false</xr:Common>
-							</UserVisible>
-							<TitleLocation>None</TitleLocation>
-							<MaxWidth>37</MaxWidth>
-							<AutoMaxHeight>false</AutoMaxHeight>
-							<MaxHeight>2</MaxHeight>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="СтрокаФормулыКонтекстноеМеню" id="55"/>
-							<ExtendedTooltip name="СтрокаФормулыРасширеннаяПодсказка" id="56"/>
-						</InputField>
+						<LabelDecoration name="БольшеВариантов" id="91">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Инструкция для технического специалиста</v8:content>
+								</v8:item>
+							</Title>
+							<Hyperlink>true</Hyperlink>
+							<ContextMenu name="БольшеВариантовКонтекстноеМеню" id="92"/>
+							<ExtendedTooltip name="БольшеВариантовРасширеннаяПодсказка" id="93"/>
+							<Events>
+								<Event name="Click">БольшеВариантовНажатие</Event>
+							</Events>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
+		<UsualGroup name="ГруппаРасчетПоФормуле" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа расчет по данным</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>По формуле</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Width>51</Width>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРасчетПоФормулеРасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаПредставлениеФормулы" id="87">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Представление формулы</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПредставлениеФормулыРасширеннаяПодсказка" id="88"/>
+					<ChildItems>
+						<LabelField name="ПредставлениеФормулы" id="80">
+							<DataPath>ПредставлениеФормулы</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<VerticalAlign>Center</VerticalAlign>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>51</MaxWidth>
+							<Height>2</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<BackColor>style:ReportGroup1BackColor</BackColor>
+							<ContextMenu name="ПредставлениеФормулыКонтекстноеМеню" id="81"/>
+							<ExtendedTooltip name="ПредставлениеФормулыРасширеннаяПодсказка" id="82"/>
+						</LabelField>
+						<UsualGroup name="ГруппаРедактироватьФормулу" id="89">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Редактировать формулу</v8:content>
+								</v8:item>
+							</Title>
+							<Width>51</Width>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРедактироватьФормулуРасширеннаяПодсказка" id="90"/>
+							<ChildItems>
+								<CheckBoxField name="ЭтоПроцент" id="77">
+									<DataPath>Объект.ЭтоПроцент</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Устанавливается для добавления символа процента к результату расчета по формуле</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<ContextMenu name="ЭтоПроцентКонтекстноеМеню" id="78"/>
+									<ExtendedTooltip name="ЭтоПроцентРасширеннаяПодсказка" id="79"/>
+								</CheckBoxField>
+								<Button name="РедактироватьФормулу" id="83">
+									<Type>UsualButton</Type>
+									<Representation>PictureAndText</Representation>
+									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+									<CommandName>Form.Command.РедактироватьФормулу</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Редактировать</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="РедактироватьФормулуРасширеннаяПодсказка" id="84"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="СтрокаФормулы" id="54">
+					<DataPath>Объект.СтрокаФормулы</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<TitleLocation>None</TitleLocation>
+					<Width>50</Width>
+					<HorizontalStretch>true</HorizontalStretch>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="СтрокаФормулыКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="СтрокаФормулыРасширеннаяПодсказка" id="56"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="НеИспользоватьВИтогах" id="107">
+			<DataPath>Объект.НеИспользоватьВИтогах</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установите данный флаг, если значение показателя не должно использоваться в группировках и итогах</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>Button</ToolTipRepresentation>
+			<ContextMenu name="НеИспользоватьВИтогахКонтекстноеМеню" id="108"/>
+			<ExtendedTooltip name="НеИспользоватьВИтогахРасширеннаяПодсказка" id="109"/>
+		</CheckBoxField>
 		<InputField name="Описание" id="74">
 			<DataPath>Объект.Описание</DataPath>
 			<TitleLocation>None</TitleLocation>
+			<Width>50</Width>
 			<Height>2</Height>
-			<VerticalStretch>false</VerticalStretch>
+			<HorizontalStretch>true</HorizontalStretch>
 			<MultiLine>true</MultiLine>
-			<ChoiceButton>true</ChoiceButton>
 			<InputHint>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Описание показателя</v8:content>
 				</v8:item>
 			</InputHint>
-			<ContextMenu name="ОписаниеКонтекстноеМеню" id="75">
-				<ChildItems>
-					<Button name="ОписаниеКонтекстноеМенюРедактироватьОписание" id="127">
-						<Type>CommandBarButton</Type>
-						<Representation>PictureAndText</Representation>
-						<CommandName>Form.Command.РедактироватьОписание</CommandName>
-						<ExtendedTooltip name="ОписаниеКонтекстноеМенюРедактироватьОписаниеРасширеннаяПодсказка" id="128"/>
-					</Button>
-				</ChildItems>
-			</ContextMenu>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="75"/>
 			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="76"/>
-			<Events>
-				<Event name="StartChoice">ОписаниеНачалоВыбора</Event>
-			</Events>
 		</InputField>
 	</ChildItems>
 	<Attributes>
@@ -408,11 +443,7 @@
 				</v8:item>
 			</Title>
 			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
+				<v8:Type>v8ui:FormattedString</v8:Type>
 			</Type>
 		</Attribute>
 		<ConditionalAppearance>
@@ -477,25 +508,6 @@
 				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Action>РедактироватьФормулу</Action>
-		</Command>
-		<Command name="РедактироватьОписание" id="2">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Изменить</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Редактировать описание</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Change</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
-			<Action>РедактироватьОписание</Action>
 		</Command>
 	</Commands>
 </Form>

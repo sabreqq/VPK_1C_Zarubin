@@ -11,10 +11,27 @@
 	<Group>Vertical</Group>
 	<CommandBarLocation>None</CommandBarLocation>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>false</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаДиаграмма" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Диаграмма</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаДиаграммаРасширеннаяПодсказка" id="43"/>
+			</Button>
+			<Button name="ФормаИзменитьФорму" id="35">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+				<ExtendedTooltip name="ФормаИзменитьФормуРасширеннаяПодсказка" id="36"/>
+			</Button>
+			<Button name="ФормаСправка" id="37">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="38"/>
+			</Button>
+		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
@@ -22,7 +39,7 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаПанельИнформации" id="214">
+		<UsualGroup name="ГруппаПанельИнформации" id="130">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -31,11 +48,174 @@
 			</Title>
 			<HorizontalStretch>true</HorizontalStretch>
 			<VerticalStretch>false</VerticalStretch>
-			<Group>AlwaysHorizontal</Group>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаПанельИнформацииРасширеннаяПодсказка" id="215"/>
+			<BackColor>style:ToolTipBackColor</BackColor>
+			<ExtendedTooltip name="ГруппаПанельИнформацииРасширеннаяПодсказка" id="131"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаИнформацияШапка" id="132">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Информация шапка</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>HorizontalIfPossible</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаИнформацияШапкаРасширеннаяПодсказка" id="133"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияЗаголовок" id="134">
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="style:ВажнаяНадписьШрифт" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты установки цен</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияЗаголовокКонтекстноеМеню" id="135"/>
+							<ExtendedTooltip name="ДекорацияЗаголовокРасширеннаяПодсказка" id="136"/>
+						</LabelDecoration>
+						<PictureDecoration name="ДекорацияЗакрыть" id="137">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Декорация закрыть</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+							<Hyperlink>true</Hyperlink>
+							<Picture>
+								<xr:Ref>CommonPicture.ОчиститьЗначение</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="ДекорацияЗакрытьКонтекстноеМеню" id="138"/>
+							<ExtendedTooltip name="ДекорацияЗакрытьРасширеннаяПодсказка" id="139"/>
+							<Events>
+								<Event name="Click">ДекорацияЗакрытьНажатие</Event>
+							</Events>
+						</PictureDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<LabelDecoration name="ДекорацияОбщаяИнформация" id="140">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Для установки цены номенклатуры можно воспользоваться следующими инструментами:</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияОбщаяИнформацияКонтекстноеМеню" id="141"/>
+					<ExtendedTooltip name="ДекорацияОбщаяИнформацияРасширеннаяПодсказка" id="142"/>
+				</LabelDecoration>
+				<UsualGroup name="ГруппаИнформация" id="143">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Информация</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаИнформацияРасширеннаяПодсказка" id="144"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаУстановкаЦен" id="145">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Установка цен</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаУстановкаЦенРасширеннаяПодсказка" id="146"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияТочка" id="147">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>•</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияТочкаКонтекстноеМеню" id="148"/>
+									<ExtendedTooltip name="ДекорацияТочкаРасширеннаяПодсказка" id="149"/>
+								</LabelDecoration>
+								<LabelDecoration name="ДекорацияУстановкаЦенСсылка" id="150">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Документ "Установка цен"</v8:content>
+										</v8:item>
+									</Title>
+									<Hyperlink>true</Hyperlink>
+									<ContextMenu name="ДекорацияУстановкаЦенСсылкаКонтекстноеМеню" id="151"/>
+									<ExtendedTooltip name="ДекорацияУстановкаЦенСсылкаРасширеннаяПодсказка" id="152"/>
+									<Events>
+										<Event name="Click">ДекорацияУстановкаЦенСсылкаНажатие</Event>
+									</Events>
+								</LabelDecoration>
+								<LabelDecoration name="ДекорацияУстановкаЦенОписание" id="153">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Продажи - Цены и скидки - Установка цен или вводом на основании документа "Приходная накладная"</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияУстановкаЦенОписаниеКонтекстноеМеню" id="154"/>
+									<ExtendedTooltip name="ДекорацияУстановкаЦенОписаниеРасширеннаяПодсказка" id="155"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаРучноеНазначение" id="156">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ручное назначение</v8:content>
+								</v8:item>
+							</Title>
+							<Group>HorizontalIfPossible</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаРучноеНазначениеРасширеннаяПодсказка" id="157"/>
+							<ChildItems>
+								<LabelDecoration name="ДекорацияТочка1" id="158">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>•</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияТочка1КонтекстноеМеню" id="159"/>
+									<ExtendedTooltip name="ДекорацияТочка1РасширеннаяПодсказка" id="160"/>
+								</LabelDecoration>
+								<LabelDecoration name="ДекорацияРучноеНазначение" id="161">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>В этом списке кнопкой "Создать"</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДекорацияРучноеНазначениеКонтекстноеМеню" id="162"/>
+									<ExtendedTooltip name="ДекорацияРучноеНазначениеРасширеннаяПодсказка" id="163"/>
+									<Events>
+										<Event name="Click">ДекорацияРучноеНазначениеНажатие</Event>
+									</Events>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
 		</UsualGroup>
 		<Pages name="Страницы" id="84">
 			<Title>
@@ -62,7 +242,6 @@
 						<Table name="Список" id="1">
 							<Representation>List</Representation>
 							<SkipOnInput>false</SkipOnInput>
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<EnableStartDrag>true</EnableStartDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -75,6 +254,7 @@
 								</v8:item>
 							</Title>
 							<SearchStringLocation>CommandBar</SearchStringLocation>
+							<ViewStatusLocation>Top</ViewStatusLocation>
 							<SearchControlLocation>CommandBar</SearchControlLocation>
 							<CurrentRowUse>SelectionPresentationAndChoice</CurrentRowUse>
 							<AutoRefresh>true</AutoRefresh>
@@ -93,12 +273,19 @@
 							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 							<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
 							<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+								<Autofill>false</Autofill>
 								<ChildItems>
-									<Button name="ФормаДиаграмма" id="42">
+									<Button name="СписокСоздать" id="90">
 										<Type>CommandBarButton</Type>
-										<CommandName>Form.Command.Диаграмма</CommandName>
-										<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
-										<ExtendedTooltip name="ФормаДиаграммаРасширеннаяПодсказка" id="43"/>
+										<CommandName>Form.Item.Список.StandardCommand.Create</CommandName>
+										<ExtendedTooltip name="СписокСоздатьРасширеннаяПодсказка" id="91"/>
+									</Button>
+									<Button name="СписокОбновить" id="98">
+										<Type>CommandBarButton</Type>
+										<Representation>Picture</Representation>
+										<CommandName>Form.Item.Список.StandardCommand.Refresh</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="СписокОбновитьРасширеннаяПодсказка" id="99"/>
 									</Button>
 									<ButtonGroup name="СписокГруппа1" id="102">
 										<Title>
@@ -111,19 +298,43 @@
 										<ChildItems>
 											<Button name="СписокХронология" id="94">
 												<Type>CommandBarButton</Type>
-												<Representation>PictureAndText</Representation>
 												<CommandName>Form.Command.Хронология</CommandName>
 												<Picture>
 													<xr:Ref>StdPicture.EventLog</xr:Ref>
 													<xr:LoadTransparent>true</xr:LoadTransparent>
 												</Picture>
-												<Title>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>История изменений</v8:content>
-													</v8:item>
-												</Title>
 												<ExtendedTooltip name="СписокХронологияРасширеннаяПодсказка" id="95"/>
+											</Button>
+										</ChildItems>
+									</ButtonGroup>
+									<Button name="СписокНайти" id="108">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Список.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="СписокНайтиРасширеннаяПодсказка" id="109"/>
+									</Button>
+									<Button name="СписокОтменитьПоиск" id="110">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.Список.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="СписокОтменитьПоискРасширеннаяПодсказка" id="111"/>
+									</Button>
+									<ButtonGroup name="СписокГруппа2" id="112">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Группа 2</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="СписокГруппа2РасширеннаяПодсказка" id="113"/>
+										<ChildItems>
+											<Button name="СписокНастройкаСписка" id="106">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.Список.StandardCommand.ListSettings</CommandName>
+												<ExtendedTooltip name="СписокНастройкаСпискаРасширеннаяПодсказка" id="107"/>
+											</Button>
+											<Button name="СписокВывестиСписок" id="100">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.Список.StandardCommand.OutputList</CommandName>
+												<ExtendedTooltip name="СписокВывестиСписокРасширеннаяПодсказка" id="101"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
@@ -171,16 +382,12 @@
 											<v8:content>А</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="АктуальностьКонтекстноеМеню" id="13"/>
 									<ExtendedTooltip name="АктуальностьРасширеннаяПодсказка" id="28"/>
 								</CheckBoxField>
 								<LabelField name="Период" id="4">
 									<DataPath>Список.Период</DataPath>
 									<DefaultItem>true</DefaultItem>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>10</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ПериодКонтекстноеМеню" id="5"/>
@@ -194,8 +401,6 @@
 											<v8:content>Вид цен</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ВидЦенКонтекстноеМеню" id="7"/>
 									<ExtendedTooltip name="ВидЦенРасширеннаяПодсказка" id="30"/>
 								</LabelField>
@@ -207,7 +412,6 @@
 										</v8:item>
 									</Title>
 									<Group>InCell</Group>
-									<ShowTitle>true</ShowTitle>
 									<ExtendedTooltip name="ЦенаВалютаРасширеннаяПодсказка" id="165"/>
 									<ChildItems>
 										<LabelField name="Цена" id="10">
@@ -218,8 +422,6 @@
 													<v8:content>Цена</v8:content>
 												</v8:item>
 											</Title>
-											<EditMode>EnterOnInput</EditMode>
-											<AutoEditMode>true</AutoEditMode>
 											<Width>12</Width>
 											<HorizontalStretch>false</HorizontalStretch>
 											<ContextMenu name="ЦенаКонтекстноеМеню" id="11"/>
@@ -227,9 +429,7 @@
 										</LabelField>
 										<InputField name="СписокВалютаЦеныСимвольноеПредставление" id="169">
 											<DataPath>Список.ВалютаЦены.СимвольноеПредставление</DataPath>
-											<EditMode>EnterOnInput</EditMode>
 											<ShowInHeader>false</ShowInHeader>
-											<AutoEditMode>true</AutoEditMode>
 											<Width>2</Width>
 											<ContextMenu name="СписокВалютаЦеныСимвольноеПредставлениеКонтекстноеМеню" id="170"/>
 											<ExtendedTooltip name="СписокВалютаЦеныСимвольноеПредставлениеРасширеннаяПодсказка" id="171"/>
@@ -244,8 +444,6 @@
 											<v8:content>Ед.</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<Width>5</Width>
 									<HorizontalStretch>false</HorizontalStretch>
 									<ContextMenu name="ЕдиницаИзмеренияКонтекстноеМеню" id="15"/>
@@ -259,8 +457,6 @@
 											<v8:content>Характеристика</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="ХарактеристикаКонтекстноеМеню" id="9"/>
 									<ExtendedTooltip name="ХарактеристикаРасширеннаяПодсказка" id="33"/>
 								</LabelField>
@@ -269,8 +465,6 @@
 									<UserVisible>
 										<xr:Common>false</xr:Common>
 									</UserVisible>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="АвторКонтекстноеМеню" id="17"/>
 									<ExtendedTooltip name="АвторРасширеннаяПодсказка" id="34"/>
 								</LabelField>
@@ -279,8 +473,6 @@
 						<ChartField name="ДинамикаИзмененияЦены" id="39">
 							<DataPath>ДинамикаИзмененияЦены</DataPath>
 							<TitleLocation>None</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<MaxHeight>10</MaxHeight>
 							<ContextMenu name="ДинамикаИзмененияЦеныКонтекстноеМеню" id="40"/>
 							<ExtendedTooltip name="ДинамикаИзмененияЦеныРасширеннаяПодсказка" id="41"/>
@@ -300,7 +492,6 @@
 					<ExtendedTooltip name="СтраницаСписокИсторияРасширеннаяПодсказка" id="89"/>
 					<ChildItems>
 						<Table name="СписокИстория" id="44">
-							<SelectionMode>SingleRow</SelectionMode>
 							<RowSelectionMode>Cell</RowSelectionMode>
 							<EnableStartDrag>true</EnableStartDrag>
 							<FileDragMode>AsFile</FileDragMode>
@@ -312,8 +503,6 @@
 									<v8:content>Список история</v8:content>
 								</v8:item>
 							</Title>
-							<SearchStringLocation>CommandBar</SearchStringLocation>
-							<SearchControlLocation>CommandBar</SearchControlLocation>
 							<AutoRefresh>false</AutoRefresh>
 							<AutoRefreshPeriod>60</AutoRefreshPeriod>
 							<Period>
@@ -330,7 +519,20 @@
 							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
 							<ContextMenu name="СписокИсторияКонтекстноеМеню" id="45"/>
 							<AutoCommandBar name="СписокИсторияКоманднаяПанель" id="46">
+								<Autofill>false</Autofill>
 								<ChildItems>
+									<Button name="СписокИсторияСоздать" id="92">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.СписокИстория.StandardCommand.Create</CommandName>
+										<ExtendedTooltip name="СписокИсторияСоздатьРасширеннаяПодсказка" id="93"/>
+									</Button>
+									<Button name="СписокИсторияОбновить" id="114">
+										<Type>CommandBarButton</Type>
+										<Representation>Picture</Representation>
+										<CommandName>Form.Item.СписокИстория.StandardCommand.Refresh</CommandName>
+										<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+										<ExtendedTooltip name="СписокИсторияОбновитьРасширеннаяПодсказка" id="115"/>
+									</Button>
 									<ButtonGroup name="СписокИсторияГруппа1" id="116">
 										<Title>
 											<v8:item>
@@ -342,19 +544,43 @@
 										<ChildItems>
 											<Button name="СписокИсторияХронология" id="96">
 												<Type>CommandBarButton</Type>
-												<Representation>PictureAndText</Representation>
 												<CommandName>Form.Command.Хронология</CommandName>
 												<Picture>
 													<xr:Ref>CommonPicture.ИсторияВыгрузок</xr:Ref>
 													<xr:LoadTransparent>false</xr:LoadTransparent>
 												</Picture>
-												<Title>
-													<v8:item>
-														<v8:lang>ru</v8:lang>
-														<v8:content>История изменений</v8:content>
-													</v8:item>
-												</Title>
 												<ExtendedTooltip name="СписокИсторияХронологияРасширеннаяПодсказка" id="97"/>
+											</Button>
+										</ChildItems>
+									</ButtonGroup>
+									<Button name="СписокИсторияНайти" id="118">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.СписокИстория.StandardCommand.Find</CommandName>
+										<ExtendedTooltip name="СписокИсторияНайтиРасширеннаяПодсказка" id="119"/>
+									</Button>
+									<Button name="СписокИсторияОтменитьПоиск" id="120">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Item.СписокИстория.StandardCommand.CancelSearch</CommandName>
+										<ExtendedTooltip name="СписокИсторияОтменитьПоискРасширеннаяПодсказка" id="121"/>
+									</Button>
+									<ButtonGroup name="СписокИсторияГруппа2" id="122">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>История группа 2</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="СписокИсторияГруппа2РасширеннаяПодсказка" id="123"/>
+										<ChildItems>
+											<Button name="СписокИсторияНастройкаСписка" id="124">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.СписокИстория.StandardCommand.ListSettings</CommandName>
+												<ExtendedTooltip name="СписокИсторияНастройкаСпискаРасширеннаяПодсказка" id="125"/>
+											</Button>
+											<Button name="СписокИсторияВывестиСписок" id="126">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Item.СписокИстория.StandardCommand.OutputList</CommandName>
+												<ExtendedTooltip name="СписокИсторияВывестиСписокРасширеннаяПодсказка" id="127"/>
 											</Button>
 										</ChildItems>
 									</ButtonGroup>
@@ -367,7 +593,6 @@
 							</AutoCommandBar>
 							<ExtendedTooltip name="СписокИсторияРасширеннаяПодсказка" id="47"/>
 							<SearchStringAddition name="СписокИсторияСтрокаПоиска" id="48">
-								<Enabled>false</Enabled>
 								<AdditionSource>
 									<Item>СписокИстория</Item>
 									<Type>SearchStringRepresentation</Type>
@@ -376,7 +601,6 @@
 								<ExtendedTooltip name="СписокИсторияСтрокаПоискаРасширеннаяПодсказка" id="50"/>
 							</SearchStringAddition>
 							<ViewStatusAddition name="СписокИсторияСостояниеПросмотра" id="51">
-								<Enabled>false</Enabled>
 								<AdditionSource>
 									<Item>СписокИстория</Item>
 									<Type>ViewStatusRepresentation</Type>
@@ -385,7 +609,6 @@
 								<ExtendedTooltip name="СписокИсторияСостояниеПросмотраРасширеннаяПодсказка" id="53"/>
 							</ViewStatusAddition>
 							<SearchControlAddition name="СписокИсторияУправлениеПоиском" id="54">
-								<Enabled>false</Enabled>
 								<AdditionSource>
 									<Item>СписокИстория</Item>
 									<Type>SearchControl</Type>
@@ -402,43 +625,31 @@
 											<v8:content>А</v8:content>
 										</v8:item>
 									</Title>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияАктуальностьКонтекстноеМеню" id="73"/>
 									<ExtendedTooltip name="СписокИсторияАктуальностьРасширеннаяПодсказка" id="74"/>
 								</CheckBoxField>
 								<LabelField name="СписокИсторияПериод" id="57">
 									<DataPath>СписокИстория.Period</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияПериодКонтекстноеМеню" id="58"/>
 									<ExtendedTooltip name="СписокИсторияПериодРасширеннаяПодсказка" id="59"/>
 								</LabelField>
 								<LabelField name="СписокИсторияВидЦен" id="60">
 									<DataPath>СписокИстория.ВидЦен</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияВидЦенКонтекстноеМеню" id="61"/>
 									<ExtendedTooltip name="СписокИсторияВидЦенРасширеннаяПодсказка" id="62"/>
 								</LabelField>
 								<LabelField name="СписокИсторияЕдиницаИзмерения" id="75">
 									<DataPath>СписокИстория.ЕдиницаИзмерения</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияЕдиницаИзмеренияКонтекстноеМеню" id="76"/>
 									<ExtendedTooltip name="СписокИсторияЕдиницаИзмеренияРасширеннаяПодсказка" id="77"/>
 								</LabelField>
 								<LabelField name="СписокИсторияХарактеристика" id="66">
 									<DataPath>СписокИстория.Характеристика</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияХарактеристикаКонтекстноеМеню" id="67"/>
 									<ExtendedTooltip name="СписокИсторияХарактеристикаРасширеннаяПодсказка" id="68"/>
 								</LabelField>
 								<LabelField name="СписокИсторияЦена" id="69">
 									<DataPath>СписокИстория.Цена</DataPath>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияЦенаКонтекстноеМеню" id="70"/>
 									<ExtendedTooltip name="СписокИсторияЦенаРасширеннаяПодсказка" id="71"/>
 								</LabelField>
@@ -447,8 +658,6 @@
 									<UserVisible>
 										<xr:Common>false</xr:Common>
 									</UserVisible>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="СписокИсторияАвторКонтекстноеМеню" id="82"/>
 									<ExtendedTooltip name="СписокИсторияАвторРасширеннаяПодсказка" id="83"/>
 								</LabelField>
@@ -876,10 +1085,6 @@
 					<v8:content>Диаграмма</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Picture>
-				<xr:Ref>StdPicture.Chart</xr:Ref>
-				<xr:LoadTransparent>true</xr:LoadTransparent>
-			</Picture>
 			<Action>Диаграмма</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>

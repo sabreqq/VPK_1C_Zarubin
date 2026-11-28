@@ -10,7 +10,6 @@
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalScroll>useIfNecessary</VerticalScroll>
-	<ShowTitle>false</ShowTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 		<ChildItems>
@@ -34,8 +33,6 @@
 	<ChildItems>
 		<InputField name="Период" id="1">
 			<DataPath>Запись.Period</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<AutoEditMode>true</AutoEditMode>
 			<ContextMenu name="ПериодКонтекстноеМеню" id="2"/>
 			<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="26"/>
 		</InputField>
@@ -46,9 +43,9 @@
 					<v8:content>Сведения по вычету</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			<Group>Horizontal</Group>
 			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаДанныеВычетаРасширеннаяПодсказка" id="27"/>
 			<ChildItems>
@@ -61,35 +58,19 @@
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
-					<ShowTitle>false</ShowTitle>
+					<Representation>WeakSeparation</Representation>
 					<ExtendedTooltip name="ГруппаСуммаВычетаРасширеннаяПодсказка" id="28"/>
 					<ChildItems>
 						<InputField name="СуммаРасходов" id="9">
 							<DataPath>Запись.СуммаРасходов</DataPath>
-							<HorizontalAlign>Right</HorizontalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="СуммаРасходовКонтекстноеМеню" id="10"/>
 							<ExtendedTooltip name="СуммаРасходовРасширеннаяПодсказка" id="29"/>
 						</InputField>
 						<InputField name="ПроцентыПоКредиту" id="11">
 							<DataPath>Запись.ПроцентыПоКредиту</DataPath>
-							<HorizontalAlign>Right</HorizontalAlign>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ПроцентыПоКредитуКонтекстноеМеню" id="12"/>
 							<ExtendedTooltip name="ПроцентыПоКредитуРасширеннаяПодсказка" id="30"/>
 						</InputField>
-						<CheckBoxField name="Применяется" id="7">
-							<DataPath>Запись.Применяется</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<ContextMenu name="ПрименяетсяКонтекстноеМеню" id="8"/>
-							<ExtendedTooltip name="ПрименяетсяРасширеннаяПодсказка" id="35"/>
-							<Events>
-								<Event name="OnChange">ПрименяетсяПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="ГруппаУведомление" id="21">
@@ -99,33 +80,24 @@
 							<v8:content>Уведомление ИФНС</v8:content>
 						</v8:item>
 					</Title>
-					<Width>26</Width>
-					<HorizontalStretch>false</HorizontalStretch>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
-					<ShowTitle>false</ShowTitle>
+					<Representation>WeakSeparation</Representation>
 					<ExtendedTooltip name="ГруппаУведомлениеРасширеннаяПодсказка" id="31"/>
 					<ChildItems>
 						<InputField name="КодИФНС" id="13">
 							<DataPath>Запись.КодИФНС</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="КодИФНСКонтекстноеМеню" id="14"/>
 							<ExtendedTooltip name="КодИФНСРасширеннаяПодсказка" id="32"/>
 						</InputField>
 						<InputField name="НомерУведомления" id="15">
 							<DataPath>Запись.НомерУведомления</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<Width>10</Width>
 							<ContextMenu name="НомерУведомленияКонтекстноеМеню" id="16"/>
 							<ExtendedTooltip name="НомерУведомленияРасширеннаяПодсказка" id="33"/>
 						</InputField>
 						<InputField name="ДатаУведомления" id="17">
 							<DataPath>Запись.ДатаУведомления</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
-							<HorizontalStretch>true</HorizontalStretch>
 							<ContextMenu name="ДатаУведомленияКонтекстноеМеню" id="18"/>
 							<ExtendedTooltip name="ДатаУведомленияРасширеннаяПодсказка" id="34"/>
 						</InputField>
@@ -133,6 +105,14 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
+		<CheckBoxField name="Применяется" id="7">
+			<DataPath>Запись.Применяется</DataPath>
+			<ContextMenu name="ПрименяетсяКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ПрименяетсяРасширеннаяПодсказка" id="35"/>
+			<Events>
+				<Event name="OnChange">ПрименяетсяПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Запись" id="1">
@@ -159,13 +139,12 @@
 			</ToolTip>
 			<Action>ЗаписатьИЗакрыть</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 		<Command name="Сохранить" id="2">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Записать</v8:content>
+					<v8:content>Сохранить</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -174,9 +153,12 @@
 					<v8:content>Сохранить</v8:content>
 				</v8:item>
 			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Action>Сохранить</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>

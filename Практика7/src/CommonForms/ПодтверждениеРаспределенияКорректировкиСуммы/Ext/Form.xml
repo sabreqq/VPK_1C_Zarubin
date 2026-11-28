@@ -3,34 +3,15 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Была изменена сумма</v8:content>
+			<v8:content>Выбор варианта изменения суммы</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>LockOwner</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Vertical</Group>
 	<VerticalSpacing>Double</VerticalSpacing>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
 		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="Применить" id="25">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<CommandName>Form.Command.Применить</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Сохранить</v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="ПрименитьРасширеннаяПодсказка" id="26"/>
-			</Button>
-		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
@@ -38,6 +19,18 @@
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
+		<LabelDecoration name="ДекорацияВариантаРаспределения" id="1">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Была изменена сумма.
+Как отразить это изменение в документе?
+</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияВариантаРаспределенияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ДекорацияВариантаРаспределенияРасширеннаяПодсказка" id="3"/>
+		</LabelDecoration>
 		<UsualGroup name="ГруппаВариантыСброса" id="30">
 			<Title>
 				<v8:item>
@@ -54,16 +47,8 @@
 			<ChildItems>
 				<RadioButtonField name="ВариантРаспределения" id="27">
 					<DataPath>НастройкаРаспределенияКорректировки</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Как отразить это изменение в документе</v8:content>
-						</v8:item>
-					</Title>
-					<TitleLocation>Top</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<RadioButtonType>RadioButtons</RadioButtonType>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Auto</RadioButtonType>
 					<ColumnsCount>1</ColumnsCount>
 					<ChoiceList>
 						<xr:Item>
@@ -132,8 +117,6 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ЗапомнитьВыбранноеЗначениеКонтекстноеМеню" id="5"/>
 					<ExtendedTooltip name="ЗапомнитьВыбранноеЗначениеРасширеннаяПодсказка" id="6"/>
 					<Events>
@@ -153,6 +136,33 @@
 					<ContextMenu name="ДекорацияПодсказкаКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ДекорацияПодсказкаРасширеннаяПодсказка" id="18"/>
 				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<LabelDecoration name="ДекорацияРазделитель" id="34">
+			<ContextMenu name="ДекорацияРазделительКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="ДекорацияРазделительРасширеннаяПодсказка" id="36"/>
+		</LabelDecoration>
+		<UsualGroup name="ГруппаПрименить" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить</v8:content>
+				</v8:item>
+			</Title>
+			<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПрименитьРасширеннаяПодсказка" id="22"/>
+			<ChildItems>
+				<Button name="Применить" id="25">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.Применить</CommandName>
+					<BackColor>style:ImportantColor</BackColor>
+					<Font ref="style:ВажнаяНадписьШрифт" kind="StyleItem"/>
+					<ExtendedTooltip name="ПрименитьРасширеннаяПодсказка" id="26"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -211,7 +221,6 @@
 				</v8:item>
 			</ToolTip>
 			<Action>Применить</Action>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 </Form>

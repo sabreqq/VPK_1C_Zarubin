@@ -17,7 +17,6 @@
 		<ExcludedCommand>SaveValues</ExcludedCommand>
 		<ExcludedCommand>Yes</ExcludedCommand>
 	</CommandSet>
-	<ShowTitle>true</ShowTitle>
 	<ShowCommandBar>true</ShowCommandBar>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<HorizontalAlign>Right</HorizontalAlign>
@@ -39,18 +38,18 @@
 					</v8:item>
 				</Title>
 				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="КнопкаСохранитьРасширеннаяПодсказка" id="80"/>
+				<ExtendedTooltip name="КнопкаСохранитьExtendedTooltip" id="80"/>
 			</Button>
 			<Button name="КнопкаОтмена" id="64">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Cancel</CommandName>
-				<ExtendedTooltip name="КнопкаОтменаРасширеннаяПодсказка" id="81"/>
+				<ExtendedTooltip name="КнопкаОтменаExtendedTooltip" id="81"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnSaveDataInSettingsAtServer">ПриСохраненииДанныхВНастройкахНаСервере</Event>
-		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 		<Event name="BeforeLoadDataFromSettingsAtServer">ПередЗагрузкойДанныхИзНастроекНаСервере</Event>
 	</Events>
@@ -66,9 +65,9 @@
 			<Behavior>Usual</Behavior>
 			<Representation>NormalSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ВыборМестаСохраненияФайлаРасширеннаяПодсказка" id="82"/>
+			<ExtendedTooltip name="ВыборМестаСохраненияФайлаExtendedTooltip" id="82"/>
 			<ChildItems>
-				<RadioButtonField name="ВариантСохранения" id="122">
+				<RadioButtonField name="ВариантСохранения" id="67" DisplayImportance="VeryHigh">
 					<DataPath>ВариантСохранения</DataPath>
 					<Title>
 						<v8:item>
@@ -77,9 +76,7 @@
 						</v8:item>
 					</Title>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
-					<RadioButtonType>Tumbler</RadioButtonType>
+					<RadioButtonType>RadioButtons</RadioButtonType>
 					<ChoiceList>
 						<xr:Item>
 							<xr:Presentation/>
@@ -92,10 +89,6 @@
 									</v8:item>
 								</Presentation>
 								<Value xsi:type="xs:string">СохранитьВПапку</Value>
-								<Picture>
-									<xr:Ref>CommonPicture.Скачать</xr:Ref>
-									<xr:LoadTransparent>false</xr:LoadTransparent>
-								</Picture>
 							</xr:Value>
 						</xr:Item>
 						<xr:Item>
@@ -109,36 +102,31 @@
 									</v8:item>
 								</Presentation>
 								<Value xsi:type="xs:string">Присоединить</Value>
-								<Picture>
-									<xr:Ref>CommonPicture.Скрепка</xr:Ref>
-									<xr:LoadTransparent>false</xr:LoadTransparent>
-								</Picture>
 							</xr:Value>
 						</xr:Item>
 					</ChoiceList>
-					<ContextMenu name="ВариантСохраненияКонтекстноеМеню" id="123"/>
-					<ExtendedTooltip name="ВариантСохраненияРасширеннаяПодсказка" id="124"/>
+					<ContextMenu name="ВариантСохраненияКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ВариантСохраненияExtendedTooltip" id="83"/>
 					<Events>
 						<Event name="OnChange">ВариантСохраненияПриИзменении</Event>
 					</Events>
 				</RadioButtonField>
-				<InputField name="КаталогСохраненияФайлов" id="42">
+				<InputField name="ПапкаДляСохраненияФайлов" id="42">
 					<DataPath>ВыбраннаяПапка</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Сохранить в каталог на компьютер</v8:content>
+							<v8:content>Сохранить в папку на компьютер</v8:content>
 						</v8:item>
 					</Title>
 					<TitleLocation>None</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
 					<Width>40</Width>
 					<AutoMaxWidth>false</AutoMaxWidth>
 					<ChoiceButton>true</ChoiceButton>
 					<AutoMarkIncomplete>true</AutoMarkIncomplete>
-					<ContextMenu name="КаталогСохраненияФайловКонтекстноеМеню" id="43"/>
-					<ExtendedTooltip name="КаталогСохраненияФайловРасширеннаяПодсказка" id="86"/>
+					<ContextMenu name="ПапкаДляСохраненияФайловКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ПапкаДляСохраненияФайловExtendedTooltip" id="86"/>
 					<Events>
 						<Event name="StartChoice">ПапкаДляСохраненияФайловНачалоВыбора</Event>
 					</Events>
@@ -155,14 +143,12 @@
 			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>WeakSeparation</Representation>
-			<ShowTitle>true</ShowTitle>
-			<ExtendedTooltip name="ГруппаВыборФорматовРасширеннаяПодсказка" id="89"/>
+			<ExtendedTooltip name="ГруппаВыборФорматовExtendedTooltip" id="89"/>
 			<ChildItems>
 				<Table name="ВыбранныеФорматыСохранения" id="72">
 					<Representation>List</Representation>
 					<ChangeRowSet>false</ChangeRowSet>
 					<ChangeRowOrder>false</ChangeRowOrder>
-					<SelectionMode>SingleRow</SelectionMode>
 					<RowSelectionMode>Cell</RowSelectionMode>
 					<Header>false</Header>
 					<HorizontalLinesBWA>false</HorizontalLinesBWA>
@@ -179,49 +165,46 @@
 					</Title>
 					<CommandSet>
 						<ExcludedCommand>Add</ExcludedCommand>
-						<ExcludedCommand>CancelSearch</ExcludedCommand>
 						<ExcludedCommand>Change</ExcludedCommand>
 						<ExcludedCommand>Copy</ExcludedCommand>
 						<ExcludedCommand>Delete</ExcludedCommand>
 						<ExcludedCommand>EndEdit</ExcludedCommand>
-						<ExcludedCommand>Find</ExcludedCommand>
-						<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
 						<ExcludedCommand>MoveDown</ExcludedCommand>
 						<ExcludedCommand>MoveUp</ExcludedCommand>
 						<ExcludedCommand>Pickup</ExcludedCommand>
-						<ExcludedCommand>SearchEverywhere</ExcludedCommand>
-						<ExcludedCommand>SearchHistory</ExcludedCommand>
+						<ExcludedCommand>SelectAll</ExcludedCommand>
 						<ExcludedCommand>SortListAsc</ExcludedCommand>
 						<ExcludedCommand>SortListDesc</ExcludedCommand>
 					</CommandSet>
+					<SearchStringLocation>Top</SearchStringLocation>
 					<ContextMenu name="ВыбранныеФорматыСохраненияКонтекстноеМеню" id="73"/>
 					<AutoCommandBar name="ВыбранныеФорматыСохраненияКоманднаяПанель" id="74">
 						<Autofill>false</Autofill>
 					</AutoCommandBar>
-					<ExtendedTooltip name="ВыбранныеФорматыСохраненияРасширеннаяПодсказка" id="90"/>
-					<SearchStringAddition name="ВыбранныеФорматыСохраненияСтрокаПоиска" id="95">
+					<ExtendedTooltip name="ВыбранныеФорматыСохраненияExtendedTooltip" id="90"/>
+					<SearchStringAddition name="ВыбранныеФорматыСохраненияSearchString" id="95">
 						<AdditionSource>
 							<Item>ВыбранныеФорматыСохранения</Item>
 							<Type>SearchStringRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="ВыбранныеФорматыСохраненияСтрокаПоискаКонтекстноеМеню" id="96"/>
-						<ExtendedTooltip name="ВыбранныеФорматыСохраненияСтрокаПоискаРасширеннаяПодсказка" id="97"/>
+						<ContextMenu name="ВыбранныеФорматыСохраненияSearchStringContextMenu" id="96"/>
+						<ExtendedTooltip name="ВыбранныеФорматыСохраненияSearchStringExtendedTooltip" id="97"/>
 					</SearchStringAddition>
-					<ViewStatusAddition name="ВыбранныеФорматыСохраненияСостояниеПросмотра" id="98">
+					<ViewStatusAddition name="ВыбранныеФорматыСохраненияViewStatus" id="98">
 						<AdditionSource>
 							<Item>ВыбранныеФорматыСохранения</Item>
 							<Type>ViewStatusRepresentation</Type>
 						</AdditionSource>
-						<ContextMenu name="ВыбранныеФорматыСохраненияСостояниеПросмотраКонтекстноеМеню" id="99"/>
-						<ExtendedTooltip name="ВыбранныеФорматыСохраненияСостояниеПросмотраРасширеннаяПодсказка" id="100"/>
+						<ContextMenu name="ВыбранныеФорматыСохраненияViewStatusContextMenu" id="99"/>
+						<ExtendedTooltip name="ВыбранныеФорматыСохраненияViewStatusExtendedTooltip" id="100"/>
 					</ViewStatusAddition>
-					<SearchControlAddition name="ВыбранныеФорматыСохраненияУправлениеПоиском" id="101">
+					<SearchControlAddition name="ВыбранныеФорматыСохраненияSearchControl" id="101">
 						<AdditionSource>
 							<Item>ВыбранныеФорматыСохранения</Item>
 							<Type>SearchControl</Type>
 						</AdditionSource>
-						<ContextMenu name="ВыбранныеФорматыСохраненияУправлениеПоискомКонтекстноеМеню" id="102"/>
-						<ExtendedTooltip name="ВыбранныеФорматыСохраненияУправлениеПоискомРасширеннаяПодсказка" id="103"/>
+						<ContextMenu name="ВыбранныеФорматыСохраненияSearchControlContextMenu" id="102"/>
+						<ExtendedTooltip name="ВыбранныеФорматыСохраненияSearchControlExtendedTooltip" id="103"/>
 					</SearchControlAddition>
 					<ChildItems>
 						<CheckBoxField name="ВыбранныеФорматыСохраненияПометка" id="78">
@@ -234,9 +217,8 @@
 							</Title>
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
-							<CheckBoxType>CheckBox</CheckBoxType>
 							<ContextMenu name="ВыбранныеФорматыСохраненияПометкаКонтекстноеМеню" id="79"/>
-							<ExtendedTooltip name="ВыбранныеФорматыСохраненияПометкаРасширеннаяПодсказка" id="91"/>
+							<ExtendedTooltip name="ВыбранныеФорматыСохраненияПометкаExtendedTooltip" id="91"/>
 						</CheckBoxField>
 						<InputField name="ВыбранныеФорматыСохраненияЗначение" id="75">
 							<DataPath>ВыбранныеФорматыСохранения.Value</DataPath>
@@ -250,7 +232,7 @@
 							<EditMode>EnterOnInput</EditMode>
 							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ВыбранныеФорматыСохраненияЗначениеКонтекстноеМеню" id="76"/>
-							<ExtendedTooltip name="ВыбранныеФорматыСохраненияЗначениеРасширеннаяПодсказка" id="92"/>
+							<ExtendedTooltip name="ВыбранныеФорматыСохраненияЗначениеExtendedTooltip" id="92"/>
 						</InputField>
 					</ChildItems>
 				</Table>
@@ -267,7 +249,7 @@
 			<Behavior>Usual</Behavior>
 			<Representation>NormalSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаДополнительныеПараметрыРасширеннаяПодсказка" id="93"/>
+			<ExtendedTooltip name="ГруппаДополнительныеПараметрыExtendedTooltip" id="93"/>
 			<ChildItems>
 				<CheckBoxField name="УпаковатьВАрхив" id="14">
 					<DataPath>УпаковатьВАрхив</DataPath>
@@ -278,10 +260,8 @@
 						</v8:item>
 					</Title>
 					<TitleLocation>Right</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="УпаковатьВАрхивКонтекстноеМеню" id="15"/>
-					<ExtendedTooltip name="УпаковатьВАрхивРасширеннаяПодсказка" id="94"/>
+					<ExtendedTooltip name="УпаковатьВАрхивExtendedTooltip" id="94"/>
 				</CheckBoxField>
 				<CheckBoxField name="ПереводитьИменаФайловВТранслит" id="104">
 					<DataPath>ПереводитьИменаФайловВТранслит</DataPath>
@@ -299,8 +279,6 @@
 						</v8:item>
 					</ToolTip>
 					<ToolTipRepresentation>Button</ToolTipRepresentation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПереводитьИменаФайловВТранслитКонтекстноеМеню" id="105"/>
 					<ExtendedTooltip name="ПереводитьИменаФайловВТранслитРасширеннаяПодсказка" id="106"/>
 				</CheckBoxField>
@@ -313,8 +291,6 @@
 						</v8:item>
 					</Title>
 					<TitleLocation>Right</TitleLocation>
-					<EditMode>EnterOnInput</EditMode>
-					<AutoEditMode>true</AutoEditMode>
 					<ContextMenu name="ПодписатьКонтекстноеМеню" id="108"/>
 					<ExtendedTooltip name="ПодписатьРасширеннаяПодсказка" id="109"/>
 				</CheckBoxField>
@@ -441,7 +417,6 @@
 			</ToolTip>
 			<Action>Сохранить</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
 		</Command>
 	</Commands>
 	<Parameters>
@@ -463,16 +438,6 @@
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
-		</Parameter>
-		<Parameter name="Назначение">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-			<KeyParameter>true</KeyParameter>
 		</Parameter>
 	</Parameters>
 </Form>

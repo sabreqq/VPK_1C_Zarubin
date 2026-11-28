@@ -3,35 +3,15 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Настройка состава печати контактной информации</v8:content>
+			<v8:content>Управление составом печати контактной информации</v8:content>
 		</v8:item>
 	</Title>
 	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
 	<Group>Horizontal</Group>
-	<CommandBarLocation>Bottom</CommandBarLocation>
-	<ShowTitle>true</ShowTitle>
-	<ShowCommandBar>true</ShowCommandBar>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
-		<HorizontalAlign>Right</HorizontalAlign>
-		<Autofill>false</Autofill>
-		<ChildItems>
-			<Button name="СохранитьИЗакрыть" id="41">
-				<Type>CommandBarButton</Type>
-				<DefaultButton>true</DefaultButton>
-				<DefaultItem>true</DefaultItem>
-				<CommandName>Form.Command.СохранитьИЗакрыть</CommandName>
-				<Title>
-					<v8:item>
-						<v8:lang>ru</v8:lang>
-						<v8:content>Сохранить</v8:content>
-					</v8:item>
-				</Title>
-				<ButtonImportance>Main</ButtonImportance>
-				<ExtendedTooltip name="СохранитьИЗакрытьРасширеннаяПодсказка" id="42"/>
-			</Button>
-		</ChildItems>
-	</AutoCommandBar>
+	<CommandBarLocation>None</CommandBarLocation>
+	<ShowCommandBar>false</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -44,8 +24,7 @@
 					<v8:content>Состав контактной информации</v8:content>
 				</v8:item>
 			</Title>
-			<Group>AutoScreenTypeSensitive</Group>
-			<HorizontalSpacing>Double</HorizontalSpacing>
+			<Group>Vertical</Group>
 			<Behavior>Usual</Behavior>
 			<Representation>None</Representation>
 			<ShowTitle>false</ShowTitle>
@@ -58,8 +37,12 @@
 							<v8:content>Контрагент</v8:content>
 						</v8:item>
 					</Title>
+					<TitleTextColor>style:FormTextColor</TitleTextColor>
+					<TitleFont ref="style:ExtraLargeTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
 					<Group>Vertical</Group>
-					<ShowTitle>true</ShowTitle>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="6"/>
 					<ChildItems>
 						<UsualGroup name="РеквизитыКонтрагента" id="45">
@@ -75,35 +58,108 @@
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="РеквизитыКонтрагентаРасширеннаяПодсказка" id="46"/>
 							<ChildItems>
+								<LabelDecoration name="КонтрагентЗаголовок" id="7">
+									<Font ref="style:ExtraLargeTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контрагент</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="КонтрагентЗаголовокКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="КонтрагентЗаголовокРасширеннаяПодсказка" id="9"/>
+								</LabelDecoration>
+								<LabelDecoration name="Декорация1" id="66">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>20</MaxWidth>
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="Декорация1КонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="68"/>
+								</LabelDecoration>
 								<CheckBoxField name="КонтрагентИНН" id="10">
 									<DataPath>КонтрагентИНН</DataPath>
 									<TitleLocation>Right</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
 									<ContextMenu name="КонтрагентИННКонтекстноеМеню" id="11"/>
 									<ExtendedTooltip name="КонтрагентИННРасширеннаяПодсказка" id="12"/>
 								</CheckBoxField>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="КонтактнаяИнформацияКонтрагент" id="13">
+						<UsualGroup name="КИКонтрагент" id="13">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>КИ контрагент</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Контактная информация контрагент</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>Vertical</Group>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="КонтактнаяИнформацияКонтрагентРасширеннаяПодсказка" id="14"/>
+							<ExtendedTooltip name="КИКонтрагентРасширеннаяПодсказка" id="14"/>
+							<ChildItems>
+								<UsualGroup name="КонтактнаяИнформацияКонтрагент1" id="47">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контрагент 1</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтактнаяИнформацияКонтрагент1РасширеннаяПодсказка" id="48"/>
+								</UsualGroup>
+								<UsualGroup name="КонтактнаяИнформацияКонтрагент2" id="49">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контрагент 2</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контрагент1</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтактнаяИнформацияКонтрагент2РасширеннаяПодсказка" id="50"/>
+								</UsualGroup>
+								<UsualGroup name="КонтактнаяИнформацияКонтрагент3" id="51">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контрагент 3</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контрагент1</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтактнаяИнформацияКонтрагент3РасширеннаяПодсказка" id="52"/>
+								</UsualGroup>
+							</ChildItems>
 						</UsualGroup>
+						<LabelDecoration name="ДекорацияОтступКонтрагент" id="58">
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="sys:DefaultGUIFont" height="5" kind="WindowsFont"/>
+							<BorderColor>style:FormTextColor</BorderColor>
+							<Border width="1">
+								<v8ui:style xsi:type="v8ui:ControlBorderType">Underline</v8ui:style>
+							</Border>
+							<ContextMenu name="ДекорацияОтступКонтрагентКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="ДекорацияОтступКонтрагентРасширеннаяПодсказка" id="60"/>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="КонтактныеЛица" id="15">
@@ -115,53 +171,74 @@
 					</Title>
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
-					<ShowTitle>true</ShowTitle>
+					<Representation>WeakSeparation</Representation>
 					<ExtendedTooltip name="КонтактныеЛицаРасширеннаяПодсказка" id="16"/>
 					<ChildItems>
-						<UsualGroup name="ГруппаОсновноеКонтактноеЛицо" id="17">
+						<UsualGroup name="КонтактныеЛицаДанные" id="61">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Основное контактное лицо</v8:content>
+									<v8:content>Контактные лица данные</v8:content>
 								</v8:item>
 							</Title>
-							<Group>Vertical</Group>
+							<Group>Horizontal</Group>
 							<Behavior>Usual</Behavior>
 							<Representation>None</Representation>
 							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаОсновноеКонтактноеЛицоРасширеннаяПодсказка" id="18"/>
+							<ExtendedTooltip name="КонтактныеЛицаДанныеРасширеннаяПодсказка" id="62"/>
 							<ChildItems>
-								<CheckBoxField name="ОсновноеКонтактноеЛицо" id="19">
-									<DataPath>ОсновноеКонтактноеЛицо</DataPath>
-									<TitleLocation>Right</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ОсновноеКонтактноеЛицоКонтекстноеМеню" id="20"/>
-									<ExtendedTooltip name="ОсновноеКонтактноеЛицоРасширеннаяПодсказка" id="21"/>
-								</CheckBoxField>
-								<CheckBoxField name="ПрочиеКонтактныеЛица" id="53">
-									<DataPath>ПрочиеКонтактныеЛица</DataPath>
-									<TitleLocation>Right</TitleLocation>
-									<EditMode>EnterOnInput</EditMode>
-									<AutoEditMode>true</AutoEditMode>
-									<ContextMenu name="ПрочиеКонтактныеЛицаКонтекстноеМеню" id="54"/>
-									<ExtendedTooltip name="ПрочиеКонтактныеЛицаРасширеннаяПодсказка" id="55"/>
-								</CheckBoxField>
+								<UsualGroup name="ГруппаОсновноеКонтактноеЛицо" id="17">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Основное контактное лицо</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаОсновноеКонтактноеЛицоРасширеннаяПодсказка" id="18"/>
+									<ChildItems>
+										<CheckBoxField name="ОсновноеКонтактноеЛицо" id="19">
+											<DataPath>ОсновноеКонтактноеЛицо</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ОсновноеКонтактноеЛицоКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="ОсновноеКонтактноеЛицоРасширеннаяПодсказка" id="21"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПрочиеКонтактныеЛица" id="53">
+											<DataPath>ПрочиеКонтактныеЛица</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ContextMenu name="ПрочиеКонтактныеЛицаКонтекстноеМеню" id="54"/>
+											<ExtendedTooltip name="ПрочиеКонтактныеЛицаРасширеннаяПодсказка" id="55"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="КонтактнаяИнформацияКонтактныеЛица" id="22">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контактная информация контактные лица</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КонтактнаяИнформацияКонтактныеЛицаРасширеннаяПодсказка" id="23"/>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="КонтактнаяИнформацияКонтактныеЛица" id="22">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Контактная информация контактные лица</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="КонтактнаяИнформацияКонтактныеЛицаРасширеннаяПодсказка" id="23"/>
-						</UsualGroup>
+						<LabelDecoration name="ДекорацияОтступКонтактныеЛица" id="63">
+							<HorizontalStretch>true</HorizontalStretch>
+							<Font ref="sys:DefaultGUIFont" height="5" kind="WindowsFont"/>
+							<BorderColor>style:FormTextColor</BorderColor>
+							<Border width="1">
+								<v8ui:style xsi:type="v8ui:ControlBorderType">Underline</v8ui:style>
+							</Border>
+							<ContextMenu name="ДекорацияОтступКонтактныеЛицаКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="ДекорацияОтступКонтактныеЛицаРасширеннаяПодсказка" id="65"/>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="Менеджер" id="34">
@@ -171,16 +248,14 @@
 							<v8:content>Менеджер</v8:content>
 						</v8:item>
 					</Title>
-					<Group>Vertical</Group>
+					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
-					<ShowTitle>true</ShowTitle>
+					<Representation>WeakSeparation</Representation>
 					<ExtendedTooltip name="МенеджерРасширеннаяПодсказка" id="35"/>
 					<ChildItems>
 						<CheckBoxField name="ОтветственныйМенеджер" id="36">
 							<DataPath>ОтветственныйМенеджер</DataPath>
 							<TitleLocation>Right</TitleLocation>
-							<EditMode>EnterOnInput</EditMode>
-							<AutoEditMode>true</AutoEditMode>
 							<ContextMenu name="ОтветственныйМенеджерКонтекстноеМеню" id="37"/>
 							<ExtendedTooltip name="ОтветственныйМенеджерРасширеннаяПодсказка" id="38"/>
 						</CheckBoxField>
@@ -199,6 +274,32 @@
 						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Настройки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>true</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="4"/>
+			<ChildItems>
+				<Button name="СохранитьИЗакрыть" id="41">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.СохранитьИЗакрыть</CommandName>
+					<ExtendedTooltip name="СохранитьИЗакрытьРасширеннаяПодсказка" id="42"/>
+				</Button>
+				<Button name="Отменить" id="56">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.Отменить</CommandName>
+					<ExtendedTooltip name="ОтменитьРасширеннаяПодсказка" id="57"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>
@@ -276,7 +377,22 @@
 			</ToolTip>
 			<Action>СохранитьИЗакрыть</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
-			<ActionPurpose>Finish</ActionPurpose>
+		</Command>
+		<Command name="Отменить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Отменить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
 </Form>
